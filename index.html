@@ -79,6 +79,14 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav div{pointer-events:auto;display:flex;width:100%;max-width:444px;background:rgba(14,22,18,.94);backdrop-filter:blur(12px);border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;border-radius:14px;font-size:11px;font-weight:500;color:rgba(246,241,227,.55)}
 .nav button.on{color:var(--cream);background:rgba(246,241,227,.08)}.nav button.on svg.i{color:var(--gold)}
+.nav div{overflow:visible;align-items:flex-end}
+.nav .homeb{position:relative;flex:1;padding-top:0;overflow:visible;color:rgba(246,241,227,.75)}
+.nav .homeb.on{background:none;color:var(--gold)}
+.nav .homeb .hb{display:grid;place-items:center;width:64px;height:64px;margin-top:-34px;margin-bottom:2px;border-radius:50%;background:linear-gradient(150deg,#e2c272,var(--gold) 55%,#a9862f);color:#1d1606;border:4px solid var(--bg);box-shadow:0 8px 20px rgba(156,122,44,.45);transition:transform .2s}
+.nav .homeb .hb svg.i{width:30px;height:30px;stroke-width:1.7;color:#1d1606}
+.nav .homeb:not(.on) .hb{background:linear-gradient(150deg,#2a6b50,var(--g));color:var(--cream);box-shadow:0 8px 20px rgba(15,61,44,.4)}
+.nav .homeb:not(.on) .hb svg.i{color:var(--gold)}
+.nav .homeb:active .hb{transform:scale(.94)}
 .note{display:flex;gap:14px;align-items:flex-start;background:var(--gold2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .note svg.i{color:#8a6a1c;margin-top:2px}
 .note q{display:block;font-family:var(--disp);font-size:21px;font-weight:600;line-height:1.15;quotes:none;margin-top:4px}
@@ -376,8 +384,8 @@ const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?
 
 // ---------- Screens ----------
 function nav(a){return `<nav class="nav"><div>
- <button data-act="nav" data-s="home" class="${a==='home'?'on':''}">${I('home')}Home</button>
  <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}">${I('trophy')}Trophies</button>
+ <button data-act="nav" data-s="home" class="homeb ${a==='home'?'on':''}" aria-label="Home"><span class="hb">${I('ball')}</span>Home</button>
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}">${I('lock')}Grown-ups</button>
 </div></nav>`}
 
