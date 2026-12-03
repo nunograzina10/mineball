@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7a3d">
+<title>Mine Ball</title>
+<style>
+:root{--pitch:#12873f;--pitch-d:#0b5f2c;--lime:#c6f432;--gold:#ffc83d;--ink:#10231a;--muted:#5b6f63;--card:#fff;--bg:#eef6ef;--line:#dbe8dd;--r:20px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 16px calc(96px + env(safe-area-inset-bottom));position:relative}
+.top{background:linear-gradient(160deg,var(--pitch),var(--pitch-d));color:#fff;margin:0 -16px 16px;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border:3px solid rgba(255,255,255,.12);border-radius:50%}
+.top h1{margin:0;font-size:26px;letter-spacing:-.3px}
+.top p{margin:4px 0 0;opacity:.85}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 2px 0 var(--line)}
+.card h2{margin:0 0 10px;font-size:18px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:16px;font-weight:800;font-size:18px;background:var(--lime);color:var(--ink);box-shadow:0 4px 0 #8fb31c;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8fb31c}
+.btn.sec{background:#fff;box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.dark{background:var(--pitch);color:#fff;box-shadow:0 4px 0 var(--pitch-d)}
+.btn.sm{padding:10px 14px;font-size:15px;width:auto;border-radius:12px}
+.btn.danger{background:#ffe3e3;color:#b3261e;box-shadow:0 4px 0 #f3b7b7}
+.link{color:var(--pitch);font-weight:700;text-decoration:underline}
+.avatar{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:38px;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.lvl{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;border-radius:999px;padding:3px 10px;font-size:13px}
+.bar{height:14px;background:rgba(0,0,0,.12);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--lime);border-radius:999px;transition:width .6s}
+.card .bar{background:#e8efe9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:16px;padding:12px 8px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+.goal{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#f6faf6;margin-bottom:10px;border:2px solid transparent}
+.goal .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none}
+.goal .tx{flex:1;font-weight:700;font-size:17px;line-height:1.3}
+.goal .cat{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fff3c4;color:#7a5a00;margin-left:4px;vertical-align:middle}
+.tip{font-size:14px;color:var(--muted);font-weight:500;margin-top:6px;background:#fff;border-radius:10px;padding:8px 10px}
+.swap{width:40px;height:40px;border-radius:12px;background:#fff;font-size:20px;flex:none;box-shadow:0 2px 0 var(--line)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.choice{padding:12px 4px;border-radius:14px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:14px;text-align:center}
+.choice .e{display:block;font-size:26px}
+.choice.on{border-color:var(--pitch);background:#e3f7e8}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.type{padding:18px 6px;border-radius:18px;background:#fff;border:3px solid var(--line);text-align:center;font-weight:800}
+.type .e{font-size:40px;display:block;margin-bottom:4px}
+.type.on{border-color:var(--pitch);background:#e3f7e8}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:700}
+.chip.on{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{text-align:center;padding:12px 6px;border-radius:16px;background:#f6faf6}
+.badge .e{font-size:36px;display:block}
+.badge b{display:block;font-size:13px;margin-top:4px}
+.badge span{font-size:11px;color:var(--muted)}
+.badge.off{opacity:.35;filter:grayscale(1)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav div{display:flex;max-width:480px;width:100%}
+.nav button{flex:1;padding:10px 0 12px;font-size:12px;font-weight:700;color:var(--muted)}
+.nav button .e{display:block;font-size:24px}
+.nav button.on{color:var(--pitch)}
+.note{background:#fff8dc;border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start;border:2px dashed #f0d27a}
+.note .e{font-size:30px}
+label.f{display:block;font-weight:700;margin:12px 0 6px}
+.in{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:17px}
+.in:focus{outline:none;border-color:var(--pitch)}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.av{font-size:30px;padding:8px 0;border-radius:14px;background:#fff;border:3px solid var(--line)}
+.av.on{border-color:var(--pitch);background:#e3f7e8}
+.kids .k{display:flex;align-items:center;gap:14px;padding:14px;background:#fff;border-radius:18px;margin-bottom:10px;width:100%;text-align:left;box-shadow:0 2px 0 var(--line)}
+.kids .k .avatar{width:52px;height:52px;font-size:30px;box-shadow:none;background:#e3f7e8}
+.pin{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.pin i{width:18px;height:18px;border-radius:50%;border:3px solid var(--pitch)}
+.pin i.on{background:var(--pitch)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}
+.pad button{height:64px;border-radius:18px;background:#fff;font-size:26px;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:14px;box-shadow:0 2px 0 var(--line)}
+.tabs button{flex:1;padding:10px 0;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.tabs button.on{background:var(--pitch);color:#fff}
+.skill{margin-bottom:12px}
+.skill .row{font-weight:700;font-size:15px;margin-bottom:4px}
+.hist{border-top:1px solid var(--line);padding:12px 0}
+.hist:first-of-type{border-top:0}
+.res{font-size:14px;margin-top:4px}
+.big{font-size:64px;text-align:center;margin:10px 0}
+.center{text-align:center}
+.celebrate h1{font-size:30px;margin:8px 0}
+.starsEarned{font-size:44px;font-weight:900;color:#e2a400}
+.reward{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.reward:first-of-type{border-top:0}
+.reward .e{font-size:28px}
+.x{margin-left:auto;color:#b3261e;font-weight:800;padding:6px 10px}
+.hero{text-align:center;padding:40px 10px 20px}
+.hero .ball{font-size:90px;display:inline-block;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;animation:pop .3s}
+.sp{height:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- Content ----------
+const CATS=[
+ {id:'pass',name:'Passing',e:'🎯',c:'#dbe9ff',t:'#1f5fbf'},
+ {id:'drib',name:'Dribbling',e:'🌀',c:'#efe3ff',t:'#6a3fbf'},
+ {id:'shoot',name:'Shooting',e:'🥅',c:'#ffe1e1',t:'#c0392b'},
+ {id:'def',name:'Defending',e:'🛡️',c:'#e3e9ef',t:'#34495e'},
+ {id:'team',name:'Teamwork',e:'🤝',c:'#ffeccf',t:'#b9690b'},
+ {id:'mind',name:'Mindset',e:'💪',c:'#ffe0f0',t:'#b0306f'}
+];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+// a: [minAge,maxAge]; t: kid text; tip: for grown-ups
+const GOALS=[
+ ['p1','pass',5,7,'Pass the ball to a teammate 3 times','Inside of the foot, like a golf putter. Praise the pass, not where it ends up.'],
+ ['p2','pass',5,8,"Say your teammate's name before you pass",'Talking makes kids look up and notice teammates. Practise at home: say a name, then pass to you.'],
+ ['p3','pass',5,8,'Look up once before you kick the ball','Looking up is the first step to good decisions. Ask afterwards: who did you see?'],
+ ['p4','pass',8,10,'Make 5 passes with the inside of your foot','Standing foot next to the ball, toes pointing at the target.'],
+ ['p5','pass',8,12,'Pass with your weaker foot at least 2 times','Both feet is a superpower. At home, 20 wall passes a day with the weaker foot works wonders.'],
+ ['p6','pass',8,12,'After you pass, move to a new space','"Pass and move" is the habit coaches love. Ask: where did you run after passing?'],
+ ['p7','pass',10,12,'Play a one-two (pass and get it back) once','Needs a teammate. Your kid should pass, sprint past the defender and call for it back.'],
+ ['p8','pass',10,12,'Check over your shoulder 5 times before getting the ball','Scanning is what top players do most. A quick head turn before the ball arrives.'],
+ ['p9','pass',11,12,'Make a pass that gets past a defender','Forward passes between or past opponents. Celebrate the attempt even if it is cut out.'],
+ ['d1','drib',5,7,'Keep the ball close with tiny touches, like a mouse','Small, soft touches. At home: dribble around cushions in the living room.'],
+ ['d2','drib',5,8,'Dribble using both feet','Left and right, left and right. It is fine if it is slow.'],
+ ['d3','drib',5,7,'Stop the ball with the bottom of your foot 3 times','Sole-of-the-foot stops build control. Make it a game: run, freeze, stop!'],
+ ['d4','drib',8,10,'Try one skill move (like a step-over) in training','Training is the place to try. Mistakes here are good. Watch one skill video together before.'],
+ ['d5','drib',8,12,'Beat a player by changing speed','Slow, slow... then BURST. Speed changes beat players more than tricks.'],
+ ['d6','drib',8,10,'Look up while dribbling 3 times','Head up = seeing teammates. Practise by holding up fingers for them to count while they dribble.'],
+ ['d7','drib',10,12,'Use your weaker foot to get past someone','Brave goal. Praise the try loudly.'],
+ ['d8','drib',10,12,'Protect the ball with your body when someone is close','Arm out, body between the ball and the defender, knees bent.'],
+ ['d9','drib',11,12,'Turn away from pressure with the outside of your foot','Drag or hook the ball away from the defender into space.'],
+ ['s1','shoot',5,7,'Have 2 shots at goal','Shooting needs courage. Celebrate every shot, goal or not.'],
+ ['s2','shoot',6,9,'Kick with your laces, toes pointing down','Laces = power. Ankle locked, toe down, land on the kicking foot.'],
+ ['s3','shoot',8,12,'Aim for the corners, not the goalkeeper','Pick a corner BEFORE shooting. Placement beats power.'],
+ ['s4','shoot',8,12,'Shoot with your weaker foot once','Even a soft shot counts. It builds confidence for later.'],
+ ['s5','shoot',8,12,'Follow your shot in case the keeper drops it','Strikers who follow in score lots of "easy" goals.'],
+ ['s6','shoot',10,12,'Shoot first time (no extra touch) once','Quick shots surprise goalkeepers.'],
+ ['s7','shoot',10,12,'Look at the goal, then at the ball, then shoot','A quick look at the target before striking.'],
+ ['f1','def',5,8,'Run back to help when the other team has the ball','Everyone defends! Praise the effort of running back.'],
+ ['f2','def',5,9,"Stay on your feet, don't dive in",'Patience. Stay close and wait for the attacker to make a mistake.'],
+ ['f3','def',8,12,'Stand between the attacker and your goal','Goal-side is the first rule of defending.'],
+ ['f4','def',8,12,'Win the ball back 2 times','Tackles, interceptions and blocks all count.'],
+ ['f5','def',9,12,'Stand side-on and push the attacker to the outside','Sideways stance, push them toward the touchline, away from goal.'],
+ ['f6','def',10,12,'Shout "I\'ve got this one!" when you mark someone','Communicating helps the team organise.'],
+ ['f7','def',10,12,'Chase the ball quickly right after losing it','The best time to win the ball back is the first few seconds.'],
+ ['f8','def',8,12,'Block a shot or a pass','Body in the way, eyes open, brave!'],
+ ['t1','team',5,8,'High-five a teammate after a good play','Celebrating others builds a team, and makes kids want to pass to yours.'],
+ ['t2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the pitch. Great for the big kids who never pass.'],
+ ['t3','team',5,8,'Find empty space away from the crowd','Little kids swarm the ball. Space = time = getting the ball.'],
+ ['t4','team',7,12,"Cheer up a teammate who made a mistake",'"Next one!" is the best thing to say on a pitch.'],
+ ['t5','team',7,12,'Call for the ball: "Here! Pass!"','Loud and clear. Kids who ask, get the ball.'],
+ ['t6','team',8,12,'Give an assist (the pass before a goal)','Count assists like goals at home.'],
+ ['t7','team',10,12,'Tell a teammate where to stand','Leadership grows from small helpful talk.'],
+ ['t8','team',9,12,'Pass when a teammate has a better chance to score','The unselfish pass. Praise it more than a goal.'],
+ ['t9','team',5,12,"Celebrate a teammate's goal like it was yours",'Joy for others makes a great teammate.'],
+ ['m1','mind',5,8,'Try your best until the very last whistle','Effort is the thing kids can always control.'],
+ ['m2','mind',5,12,'Say thank you to your coach at the end','Respect, and coaches notice kids who connect.'],
+ ['m3','mind',5,8,'If you fall, get up fast like a superhero','Resilience in a fun way.'],
+ ['m4','mind',8,12,'After a mistake, take a big breath and try again','Mistakes are part of learning. Ask later: what did you do after your mistake?'],
+ ['m5','mind',8,12,'Ask your coach one question','Builds confidence and gets them more coaching attention.'],
+ ['m6','mind',7,12,'Be the first one ready for each drill','Hunger and focus. Coaches remember it.'],
+ ['m7','mind',10,12,'After the game, tell your parent one thing you did well','Self-reflection. Listen, and do not add a "but".'],
+ ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials.'],
+ ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Emotional control wins games. Practise a calm-down word together.']
+].map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
+
+const AVATARS=['⚽','🦁','🐯','🦊','🐼','🐸','🦄','🐲','🚀','⚡','🌟','🦅'];
+const POSITIONS=['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'];
+const TYPES={train:{n:'Training',e:'🏃'},game:{n:'Game',e:'⚽'},tour:{n:'Tournament',e:'🏆'}};
+const RESULTS={did:{n:'Did it!',e:'✅',s:3},almost:{n:'Almost',e:'👍',s:2},not:{n:'Not yet',e:'⏳',s:1}};
+const FEEL=['😄','🙂','😐','😟'];
+const LEVELS=[[0,'Rookie'],[10,'Ball Buddy'],[25,'Team Player'],[45,'Playmaker'],[70,'Captain'],[100,'Rising Star'],[140,'Club Hero'],[190,'Superstar'],[250,'Legend'],[320,'Hall of Fame']];
+const done=(k,cat)=>k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.result==='did'&&(!cat||g.cat===cat)).length,0);
+const BADGES=[
+ {id:'first',e:'🎉',n:'First Whistle',d:'Finish your first session',f:k=>k.sessions.length>=1},
+ {id:'hat',e:'🎩',n:'Hat-trick',d:'Finish 3 sessions',f:k=>k.sessions.length>=3},
+ {id:'season',e:'📅',n:'Season Regular',d:'Finish 10 sessions',f:k=>k.sessions.length>=10},
+ {id:'perfect',e:'💯',n:'Perfect Day',d:'Do all 3 goals in one session',f:k=>k.sessions.some(s=>s.goals.every(g=>g.result==='did'))},
+ {id:'fire',e:'🔥',n:'On Fire',d:'3 sessions in a row with a goal done',f:k=>streak(k)>=3},
+ {id:'match',e:'🏟️',n:'Match Day',d:'Finish a Game session',f:k=>k.sessions.some(s=>s.type==='game')},
+ {id:'tour',e:'🏆',n:'Tournament Hero',d:'Finish a Tournament session',f:k=>k.sessions.some(s=>s.type==='tour')},
+ {id:'pass',e:'🎯',n:'Pass Master',d:'Do 5 passing goals',f:k=>done(k,'pass')>=5},
+ {id:'drib',e:'🪄',n:'Dribble Wizard',d:'Do 5 dribbling goals',f:k=>done(k,'drib')>=5},
+ {id:'shoot',e:'🚀',n:'Sharpshooter',d:'Do 5 shooting goals',f:k=>done(k,'shoot')>=5},
+ {id:'def',e:'🧱',n:'The Wall',d:'Do 5 defending goals',f:k=>done(k,'def')>=5},
+ {id:'team',e:'❤️',n:'Team Heart',d:'Do 5 teamwork goals',f:k=>done(k,'team')>=5},
+ {id:'mind',e:'🦸',n:'Never Give Up',d:'Do 5 mindset goals',f:k=>done(k,'mind')>=5},
+ {id:'all',e:'🌈',n:'All-Rounder',d:'Do a goal in every skill',f:k=>CATS.every(c=>done(k,c.id)>0)},
+ {id:'brave',e:'🦁',n:'Brave Try',d:'Keep going after 3 "not yet"s',f:k=>k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.result==='not').length,0)>=3&&k.sessions.length>=4}
+];
+
+// ---------- Storage ----------
+const KEY='mineball.v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+let DB=load()||{pin:null,kids:[],cur:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+const kid=()=>DB.kids.find(k=>k.id===DB.cur);
+let UI={screen:null};
+
+// ---------- Helpers ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const fmtDate=d=>new Date(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+function weighted(items,w){const t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<items.length;i++){r-=w[i];if(r<=0)return items[i]}return items[items.length-1]}
+function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const cur=LEVELS[i],nxt=LEVELS[i+1];return{n:i+1,title:cur[1],from:cur[0],to:nxt?nxt[0]:null,pct:nxt?Math.round((stars-cur[0])/(nxt[0]-cur[0])*100):100}}
+function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
+function catStats(k){const s={};CATS.forEach(c=>s[c.id]={did:0,almost:0,not:0,tried:0});k.sessions.forEach(se=>se.goals.forEach(g=>{if(!s[g.cat])return;s[g.cat].tried++;s[g.cat][g.result]++}));return s}
+function pool(k){return GOALS.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
+function findGoal(k,id){return GOALS.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
+const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
+function suggest(k){
+ const picked=[],used=new Set(),recent=new Set();
+ k.sessions.slice(-2).forEach(s=>s.goals.forEach(g=>{if(g.result==='did')recent.add(g.gid)}));
+ const last=k.sessions[k.sessions.length-1];
+ if(last){const r=last.goals.find(g=>g.result!=='did');const gg=r&&findGoal(k,r.gid);if(gg){picked.push({...gg,retry:true});used.add(gg.cat)}}
+ const cu=(k.customGoals||[]).filter(c=>!recent.has(c.id)&&!used.has(c.cat)&&!picked.some(p=>p.id===c.id));
+ if(cu.length){const c=rand(cu);picked.push({...c,custom:true});used.add(c.cat)}
+ const st=catStats(k);
+ while(picked.length<3){
+  let c=pool(k).filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
+  if(!c.length)c=pool(k).filter(g=>!picked.some(p=>p.id===g.id));
+  if(!c.length)break;
+  const g=weighted(c,c.map(g=>1/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
+ }
+ return picked.map(toSG);
+}
+function swapGoal(k,goals,i){
+ const ids=goals.map(g=>g.gid),cats=goals.filter((_,j)=>j!==i).map(g=>g.cat);
+ let c=pool(k).filter(g=>!ids.includes(g.id)&&!cats.includes(g.cat)&&g.cat!==goals[i].cat);
+ if(!c.length)c=pool(k).filter(g=>!ids.includes(g.id));
+ if(c.length)goals[i]=toSG(rand(c));
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function confetti(){const cols=['#c6f432','#ffc83d','#3d8bff','#ff5a5f','#fff','#12873f'];for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=rand(cols);d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.5+'s';d.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+function go(screen,extra={}){UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0)}
+function catChip(cat){const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c}">${c.e}</div>`}
+
+// ---------- Screens ----------
+function nav(active){const k=kid();return `<nav class="nav"><div>
+ <button data-act="nav" data-s="home" class="${active==='home'?'on':''}"><span class="e">🏠</span>Home</button>
+ <button data-act="nav" data-s="trophies" class="${active==='trophies'?'on':''}"><span class="e">🏅</span>Trophies</button>
+ <button data-act="nav" data-s="parent" class="${active==='parent'?'on':''}"><span class="e">🔒</span>Grown-ups</button>
+</div></nav>`}
+
+function vWelcome(){return `<div class="hero"><div class="ball">⚽</div><h1 style="font-size:34px;margin:10px 0 6px">Mine Ball</h1>
+ <p class="muted" style="font-size:17px">Small goals for every training and game.<br>Earn stars, level up, get better.</p></div>
+ <div class="card"><h2>How it works</h2>
+ <p>🎯 Before training or a game, pick <b>3 tiny goals</b>.</p>
+ <p>⚽ Go and play. Try your goals!</p>
+ <p>⭐ After, check in and <b>earn stars</b>, badges and rewards.</p>
+ <p>👨‍👩‍👧 Grown-ups see progress and set real-life rewards.</p></div>
+ <button class="btn" data-act="newkid">Add a player ➕</button><div class="sp"></div>
+ <button class="btn sec" data-act="demo">Try with a demo player 👀</button>`}
+
+function vPick(){return `<div class="top"><h1>Who's playing? ⚽</h1><p>Pick your player</p></div><div class="kids">
+ ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}"><div class="avatar">${k.avatar}</div><div><b style="font-size:18px">${esc(k.name)}</b><div class="muted small">Level ${l.n} · ${l.title} · ⭐ ${k.stars}</div></div></button>`}).join('')}
+ </div><button class="btn sec" data-act="newkid">Add another player ➕</button>`}
+
+function vNewKid(){const e=UI.edit?kid():null;const av=UI.av||(e?e.avatar:'⚽');
+ return `<div class="top"><h1>${e?'Edit player':'New player'} ⚽</h1><p>${e?'':'A grown-up can help with this part'}</p></div>
+ <div class="card"><label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(e?e.name:UI.nm||'')}">
+ <label class="f">Age</label><select class="in" id="age">${[5,6,7,8,9,10,11,12].map(a=>`<option ${(e?e.age:8)===a?'selected':''}>${a}</option>`).join('')}</select>
+ <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(e&&e.pos===p)?'selected':''}>${p}</option>`).join('')}</select>
+ <label class="f">Choose your avatar</label><div class="avs">${AVATARS.map(a=>`<button class="av ${a===av?'on':''}" data-act="av" data-a="${a}">${a}</button>`).join('')}</div></div>
+ <button class="btn" data-act="savekid">${e?'Save':"Let's go! 🚀"}</button><div class="sp"></div>
+ <button class="btn sec" data-act="${e?'parentBack':'back'}">Cancel</button>`}
+
+function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
+ const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];
+ const a=k.active;
+ return `<div class="top"><div class="row between"><div class="row"><div class="avatar">${k.avatar}</div><div><h1>Hi ${esc(k.name)}!</h1><span class="lvl">Lv ${l.n} · ${l.title}</span></div></div>
+ ${DB.kids.length>1?`<button data-act="switch" style="color:#fff;font-size:13px;font-weight:700;opacity:.9">Switch ↔</button>`:''}</div>
+ <div style="margin-top:16px" class="row between small"><b>⭐ ${k.stars} stars</b><span>${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Max level!'}</span></div>
+ <div class="bar" style="margin-top:6px"><i style="width:${l.pct}%"></i></div></div>
+ ${k.note&&k.note.text?`<div class="note"><span class="e">💬</span><div><b class="small muted">Message from ${esc(k.note.from||'your grown-up')}</b><div style="font-weight:700;margin-top:2px">${esc(k.note.text)}</div></div></div>`:''}
+ ${a?`<div class="card"><div class="row between"><h2>${TYPES[a.type].e} Your ${TYPES[a.type].n.toLowerCase()} goals</h2><span class="muted small">${esc(a.when)}</span></div>
+   ${a.goals.map(g=>`<div class="goal">${catChip(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${g.retry?'<span class="tag">TRY AGAIN</span>':''}${g.custom?'<span class="tag">FROM GROWN-UP</span>':''}</div>${esc(g.t)}</div></div>`).join('')}
+   <button class="btn" data-act="checkin">I'm back! How did it go? 📝</button>
+   <div class="center" style="margin-top:10px"><button class="link small" data-act="replan">Change goals</button></div></div>`
+ :`<div class="card center"><div style="font-size:48px">🎯</div><h2>Ready for your next session?</h2><p class="muted">Pick 3 tiny goals to try at training or in your next game.</p><button class="btn" data-act="plan">Get my goals ⚽</button></div>`}
+ <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b>${st}${st>=2?'🔥':''}</b><span>Streak</span></div></div>
+ ${nextR?`<div class="card"><div class="row between"><h2>🎁 Next reward</h2><span class="small muted">${Math.min(k.stars,nextR.stars)}/${nextR.stars} ⭐</span></div><b>${esc(nextR.name)}</b>
+  <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%;background:var(--gold)"></i></div>${k.stars>=nextR.stars?'<p class="small" style="margin:8px 0 0"><b>Unlocked! 🎉 Ask your grown-up for it.</b></p>':''}</div>`:''}
+ ${nav('home')}`}
+
+function vPlan(){const k=kid();const p=UI.plan;
+ if(!p.goals){return `<div class="top"><h1>What's next? 📅</h1><p>Choose your next session</p></div>
+ <div class="types">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}"><span class="e">${t.e}</span>${t.n}</button>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h2>When?</h2><div class="chips">${['Today','Tomorrow','This week','Weekend'].map(w=>`<button class="chip ${p.when===w?'on':''}" data-act="pwhen" data-w="${w}">${w}</button>`).join('')}</div></div>
+ <button class="btn" data-act="pgoals" ${p.type?'':'disabled style="opacity:.5"'}>Show my goals 🎯</button><div class="sp"></div><button class="btn sec" data-act="nav" data-s="home">Back</button>`}
+ return `<div class="top"><h1>Your 3 goals ${TYPES[p.type].e}</h1><p>Don't like one? Tap 🔄 to swap it.</p></div>
+ ${p.goals.map((g,i)=>`<div class="goal" style="background:#fff;box-shadow:0 2px 0 var(--line)">${catChip(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${g.retry?'<span class="tag">TRY AGAIN</span>':''}${g.custom?'<span class="tag">FROM GROWN-UP</span>':''}</div>${esc(g.t)}
+  ${UI.tips&&g.tip?`<div class="tip">💡 ${esc(g.tip)}</div>`:''}</div><button class="swap" data-act="swap" data-i="${i}" aria-label="Swap goal">🔄</button></div>`).join('')}
+ <div class="center" style="margin:6px 0 16px"><button class="link small" data-act="tips">${UI.tips?'Hide':'Show'} tips for grown-ups 💡</button></div>
+ <button class="btn" data-act="lock">Lock in my goals! 🔒</button><div class="sp"></div><button class="btn sec" data-act="pback">Back</button>`}
+
+function vCheckin(){const k=kid();const a=k.active;const c=UI.ci;
+ const ready=c.res.every(Boolean)&&c.feel!=null;
+ return `<div class="top"><h1>How did it go? 📝</h1><p>Be honest. You get stars for trying too!</p></div>
+ ${a.goals.map((g,i)=>`<div class="card"><div class="goal" style="margin:0;padding:0;background:none">${catChip(g.cat)}<div class="tx">${esc(g.t)}</div></div>
+  <div class="choices">${Object.entries(RESULTS).map(([r,v])=>`<button class="choice ${c.res[i]===r?'on':''}" data-act="res" data-i="${i}" data-r="${r}"><span class="e">${v.e}</span>${v.n}</button>`).join('')}</div></div>`).join('')}
+ <div class="card"><h2>How did you feel?</h2><div class="choices" style="grid-template-columns:repeat(4,1fr)">${FEEL.map((f,i)=>`<button class="choice ${c.feel===i?'on':''}" data-act="feel" data-i="${i}"><span class="e">${f}</span></button>`).join('')}</div></div>
+ <button class="btn" data-act="finish" ${ready?'':'disabled style="opacity:.5"'}>Get my stars ⭐</button><div class="sp"></div><button class="btn sec" data-act="nav" data-s="home">Not yet</button>`}
+
+function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);
+ return `<div class="celebrate center" style="padding-top:30px"><div class="big pop">${r.all?'🏆':r.did?'🌟':'💪'}</div>
+ <h1>${r.all?'PERFECT DAY!':r.did?'Great job, '+esc(k.name)+'!':'Brave effort, '+esc(k.name)+'!'}</h1>
+ <p class="muted">${r.did?`You did ${r.did} of ${r.total} goals.`:'Every try makes you better. Next time!'}</p>
+ <div class="starsEarned pop">+${r.stars} ⭐</div>
+ ${r.bonus?`<p class="small muted">Includes +${r.bonus} perfect-day bonus</p>`:''}</div>
+ ${r.levelUp?`<div class="card center pop" style="background:var(--gold)"><div style="font-size:40px">⬆️</div><h2>LEVEL UP! Level ${l.n}</h2><b>You are now a ${l.title}!</b></div>`:''}
+ ${r.badges.map(b=>`<div class="card center pop"><div style="font-size:48px">${b.e}</div><h2>New badge: ${b.n}</h2><p class="muted small" style="margin:0">${b.d}</p></div>`).join('')}
+ ${r.rewards.map(x=>`<div class="card center pop" style="border:3px solid var(--gold)"><div style="font-size:40px">🎁</div><h2>Reward unlocked!</h2><b>${esc(x.name)}</b><p class="muted small">Show this to your grown-up.</p></div>`).join('')}
+ <button class="btn" data-act="nav" data-s="home">Awesome! 🙌</button>`}
+
+function vTrophies(){const k=kid();const got=k.badges||{};
+ return `<div class="top"><h1>Trophy room 🏅</h1><p>${Object.keys(got).length} of ${BADGES.length} badges</p></div>
+ <div class="card"><div class="badges">${BADGES.map(b=>`<div class="badge ${got[b.id]?'':'off'}"><span class="e">${b.e}</span><b>${b.n}</b><span>${b.d}</span></div>`).join('')}</div></div>
+ <div class="card"><h2>Levels</h2>${LEVELS.map((l,i)=>`<div class="row between" style="padding:6px 0;${k.stars>=l[0]?'':'opacity:.4'}"><b>${k.stars>=l[0]?'✅':'🔒'} Level ${i+1} · ${l[1]}</b><span class="small muted">${l[0]} ⭐</span></div>`).join('')}</div>
+ ${nav('trophies')}`}
+
+function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your PIN':'Create a parent PIN'):'Grown-ups only 🔒';
+ return `<div class="top"><h1>${title}</h1><p>${p.mode==='set'?'4 digits. Keeps the parent area private from players.':'Enter your 4-digit PIN'}</p></div>
+ <div class="pin">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>
+ ${p.err?`<p class="center" style="color:#b3261e;font-weight:700">${p.err}</p>`:''}
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<button data-act="nav" data-s="home" style="font-size:15px">Cancel</button><button data-act="digit" data-d="0">0</button><button data-act="del">⌫</button></div>
+ ${p.mode==='enter'?`<p class="center small muted" style="margin-top:20px">Forgot it? Clearing this site's data in your browser resets the app.</p>`:''}`}
+
+function vParent(){const k=kid();const tab=UI.ptab||'progress';
+ const tabs=[['progress','📈 Progress'],['rewards','🎁 Rewards'],['goals','🎯 Goals'],['settings','⚙️ More']];
+ let body='';
+ if(tab==='progress'){const st=catStats(k);const tried=k.sessions.reduce((n,s)=>n+s.goals.length,0);const rate=tried?Math.round(done(k)/tried*100):0;
+  const ranked=CATS.filter(c=>pool(k).some(g=>g.cat===c.id)).map(c=>({c,s:st[c.id],r:st[c.id].tried?st[c.id].did/st[c.id].tried:0})).sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r));
+  const focus=ranked[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
+  const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
+  body=`<div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${rate}%</b><span>Goals done</span></div><div class="stat"><b>${k.stars}⭐</b><span>Level ${level(k.stars).n}</span></div></div>
+  ${k.sessions.length?`<div class="card"><h2>At a glance</h2>
+   <p>💪 Strongest skill: <b>${strong.c.e} ${strong.c.name}</b> (${strong.s.did} goals done)</p>
+   <p>🎯 Room to grow: <b>${focus.c.e} ${focus.c.name}</b>. The app will suggest more of these.</p>
+   <p>🔥 Current streak: <b>${streak(k)}</b> session${streak(k)===1?'':'s'} · Mood: <b>${feelAvg==null?'-':FEEL[Math.round(feelAvg)]}</b> on average</p></div>`:''}
+  <div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span>${c.e} ${c.name}</span><span class="small muted">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>
+  <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,12).map(s=>`<div class="hist"><div class="row between"><b>${TYPES[s.type].e} ${TYPES[s.type].n}</b><span class="small muted">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}⭐</span></div>
+   ${s.goals.map(g=>`<div class="res">${RESULTS[g.result].e} ${esc(g.t)}</div>`).join('')}</div>`).join(''):'<p class="muted">No sessions yet. Help your player pick goals before their next training.</p>'}</div>`}
+ if(tab==='rewards'){body=`<div class="card"><h2>Real-life rewards</h2><p class="muted small" style="margin-top:0">Set prizes your player unlocks at a star total. Stars are never spent, so levels never go down.</p>
+  ${(k.rewards||[]).length?[...k.rewards].sort((a,b)=>a.stars-b.stars).map(r=>`<div class="reward"><span class="e">${r.given?'✅':k.stars>=r.stars?'🎁':'🔒'}</span><div><b>${esc(r.name)}</b><div class="small muted">${r.stars} ⭐ · ${r.given?'Given':k.stars>=r.stars?'Unlocked, ready to give':`${r.stars-k.stars} stars to go`}</div>
+   ${!r.given&&k.stars>=r.stars?`<button class="btn sm dark" style="margin-top:8px" data-act="given" data-id="${r.id}">Mark as given</button>`:''}</div><button class="x" data-act="delr" data-id="${r.id}" aria-label="Delete">✕</button></div>`).join(''):'<p class="muted">No rewards yet.</p>'}</div>
+  <div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
+  <div class="chips" style="margin-top:10px">${['🍦 Ice cream','🎮 Extra game time','⚽ New football','🏟️ Watch a pro match','🍕 Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="sp"></div>
+  <button class="btn dark" data-act="addr">Add reward</button></div>`}
+ if(tab==='goals'){body=`<div class="card"><h2>Message to ${esc(k.name)}</h2><p class="muted small" style="margin-top:0">Shown on their home screen.</p>
+  <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="sp"></div>
+  <textarea class="in" id="nt" rows="2" maxlength="140" placeholder="So proud of how you kept trying today!">${esc(k.note?.text||'')}</textarea><div class="sp"></div>
+  <button class="btn dark" data-act="savenote">Save message</button></div>
+  <div class="card"><h2>Your own goals</h2><p class="muted small" style="margin-top:0">Add something the coach asked for, or something you noticed. One will be suggested in the next sessions.</p>
+  ${(k.customGoals||[]).map(g=>`<div class="goal">${catChip(g.cat)}<div class="tx">${esc(g.t)}</div><button class="x" data-act="delg" data-id="${g.id}">✕</button></div>`).join('')}
+  <input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms to keep balance when shooting"><label class="f">Skill</label>
+  <select class="in" id="gc">${CATS.map(c=>`<option value="${c.id}">${c.e} ${c.name}</option>`).join('')}</select><div class="sp"></div>
+  <button class="btn dark" data-act="addg">Add goal</button></div>
+  <div class="card"><h2>Goal library for age ${k.age}</h2><p class="muted small" style="margin-top:0">With tips so you can help, even if you're not a coach.</p>
+  ${CATS.map(c=>`<details style="margin-bottom:8px"><summary style="font-weight:700;padding:6px 0">${c.e} ${c.name}</summary>${pool(k).filter(g=>g.cat===c.id&&!g.custom).map(g=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(g.t)}</b><div class="small muted">💡 ${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
+ if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn sec" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="sp"></div>
+  <button class="btn sec" data-act="switch">Switch player</button><div class="sp"></div><button class="btn sec" data-act="newkid">Add another player</button></div>
+  <div class="card"><h2>Security</h2><button class="btn sec" data-act="chpin">Change PIN</button></div>
+  <div class="card"><h2>Data</h2><p class="muted small" style="margin-top:0">Everything is saved in this browser only. Nothing is sent anywhere.</p>
+  <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="sp"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button></div>`}
+ return `<div class="top"><div class="row between"><div><h1>${esc(k.name)}'s progress</h1><p>Grown-ups area</p></div><button data-act="lockp" style="color:#fff;font-weight:700">🔒 Lock</button></div></div>
+ <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
+
+function render(){
+ if(!DB.kids.length&&!['newkid'].includes(UI.screen))UI.screen='welcome';
+ else if(DB.kids.length&&!kid()&&!['newkid','pick'].includes(UI.screen))UI.screen='pick';
+ if(!UI.screen)UI.screen='home';
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent}[UI.screen]||vHome;
+ $('#app').innerHTML=v();
+}
+
+// ---------- Actions ----------
+function finishSession(k){
+ const a=k.active;const before=level(k.stars).n;const hadB={...(k.badges||{})};
+ a.goals.forEach((g,i)=>g.result=UI.ci.res[i]);
+ const did=a.goals.filter(g=>g.result==='did').length;
+ let stars=a.goals.reduce((n,g)=>n+RESULTS[g.result].s,0);const bonus=did===a.goals.length?3:0;stars+=bonus;
+ const prevStars=k.stars;
+ k.sessions.push({id:a.id,type:a.type,date:Date.now(),goals:a.goals.map(({tip,...g})=>g),feel:UI.ci.feel,stars});
+ k.stars+=stars;k.active=null;k.badges=k.badges||{};
+ const nb=BADGES.filter(b=>!hadB[b.id]&&b.f(k));nb.forEach(b=>k.badges[b.id]=Date.now());
+ const rw=(k.rewards||[]).filter(r=>!r.given&&prevStars<r.stars&&k.stars>=r.stars);
+ save();
+ return{stars,bonus,did,total:a.goals.length,all:!!bonus,levelUp:level(k.stars).n>before,badges:nb,rewards:rw};
+}
+const ACT={
+ nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
+ back:()=>go(DB.kids.length?(kid()?'home':'pick'):'welcome'),
+ newkid:()=>go('newkid',{edit:false,av:null}),
+ editkid:()=>go('newkid',{edit:true,av:null}),
+ parentBack:()=>go('parent'),
+ av:d=>{UI.av=d.a;const nm=$('#nm').value,age=$('#age').value,pos=$('#pos').value;render();$('#nm').value=nm;$('#age').value=age;$('#pos').value=pos},
+ savekid:()=>{const name=$('#nm').value.trim();if(!name){toast('Type a name first ✏️');return}
+  const f={name,age:+$('#age').value,pos:$('#pos').value};
+  if(UI.edit){Object.assign(kid(),f,{avatar:UI.av||kid().avatar});save();toast('Saved ✅');go('parent');return}
+  const k={id:uid(),...f,avatar:UI.av||'⚽',stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
+  DB.kids.push(k);DB.cur=k.id;save();go('home')},
+ pick:d=>{DB.cur=d.id;save();go('home')},
+ switch:()=>{DB.cur=null;save();go('pick')},
+ plan:()=>go('plan',{plan:{type:null,when:'Today',goals:null},tips:false}),
+ replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,when:a.when,goals:a.goals},tips:false})},
+ ptype:d=>{UI.plan.type=d.t;render()},
+ pwhen:d=>{UI.plan.when=d.w;render()},
+ pgoals:()=>{if(!UI.plan.type)return;UI.plan.goals=suggest(kid());render();window.scrollTo(0,0)},
+ pback:()=>{UI.plan.goals=null;render()},
+ swap:d=>{swapGoal(kid(),UI.plan.goals,+d.i);render()},
+ tips:()=>{UI.tips=!UI.tips;render()},
+ lock:()=>{const k=kid();k.active={id:uid(),type:UI.plan.type,when:UI.plan.when,goals:UI.plan.goals,created:Date.now()};save();confetti();toast('Goals locked in! Good luck ⚽');go('home')},
+ checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null}}),
+ res:d=>{UI.ci.res[+d.i]=d.r;render()},
+ feel:d=>{UI.ci.feel=+d.i;render()},
+ finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r});confetti()},
+ digit:d=>{const p=UI.pin;if(p.v.length>=4)return;p.v+=d.d;p.err=null;
+  if(p.v.length<4){render();return}
+  if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
+  if(!p.first){p.first=p.v;p.v='';render();return}
+  if(p.first===p.v){DB.pin=p.v;save();toast('PIN saved 🔒');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
+ del:()=>{UI.pin.v=UI.pin.v.slice(0,-1);render()},
+ lockp:()=>go('home'),
+ ptab:d=>{UI.ptab=d.t;UI.confirm=null;render()},
+ rsug:d=>{$('#rn').value=d.v},
+ addr:()=>{const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and star total');return}
+  const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();toast('Reward added 🎁');render()},
+ delr:d=>{const k=kid();k.rewards=k.rewards.filter(r=>r.id!==d.id);save();render()},
+ given:d=>{const r=kid().rewards.find(r=>r.id===d.id);r.given=true;save();toast('Nice! Reward given ✅');render()},
+ savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();toast('Message saved 💬')},
+ addg:()=>{const t=$('#gt').value.trim();if(!t){toast('Type a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();toast('Goal added 🎯');render()},
+ delg:d=>{const k=kid();k.customGoals=k.customGoals.filter(g=>g.id!==d.id);save();render()},
+ chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
+ delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}UI.confirm=null;DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
+ reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}UI.confirm=null;try{localStorage.removeItem(KEY)}catch(e){}DB={pin:null,kids:[],cur:null};go('welcome')},
+ demo:()=>{
+  const k={id:uid(),name:'Leo',age:8,pos:'Midfielder',avatar:'🦁',stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'🍦 Ice cream after training',stars:30,given:true},{id:uid(),name:'⚽ New football',stars:60,given:false},{id:uid(),name:'🏟️ Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday! 💚'},active:null,created:Date.now()};
+  const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['tour',['did','did','not']]];
+  plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
+   k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
+   BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
+  DB.kids.push(k);DB.cur=k.id;save();toast('Demo player added. Parent PIN is set on first visit.');go('home')}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
+render();
+</script>
+</body>
+</html>
