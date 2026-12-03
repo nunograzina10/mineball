@@ -1,0 +1,46 @@
+# Avoid the "built with AI" look
+
+This is a standing rule for Mine Ball. Check every change against this list before it ships.
+
+## Visual design
+- **No emojis** anywhere in the UI or content. Use the app's own line-icon set, one consistent style and stroke.
+- **One idea for colour.** In Midnight: violet marks interaction and selection, gold marks stars, rewards and earned things. Cyan and magenta only show up for a moment inside a glitch. Don't add a third accent.
+- **Glow means state.** Neon glow is only for something selected, active, earned or just won, such as a chosen option, the active tab, PIN dots, earned medals or the star count. No glow on every card, heading, body text or container.
+- **No decorative gradients.** No aurora or radial page backgrounds, no purple-to-indigo washes, and no gradient text. Surfaces are flat colour fields. The only gradient left is the medal, which is a physical object.
+- **No decorative textures**, such as scanlines, noise or glassmorphism, unless they carry meaning.
+- **Don't box everything.** Avoid cards inside cards, and don't put every block in a bordered tile. Group with spacing and headings.
+- **No rows of identical cards.** Stats sit in one scoreboard strip with one figure leading, not three equal tiles.
+- **Vary the shapes.** Cards, buttons, inputs and chips don't all share one corner radius.
+
+## Typography
+- **No Inter, Roboto or system defaults as the identity.** Headings use Barlow Condensed and body text uses Barlow. They come from one family, like kit lettering.
+- **No uppercase eyebrows with wide letter-spacing.** Labels are sentence case.
+- **Use plain numbers** for ordered steps (1, 2, 3), never "01 / 02 / 03".
+- **Headlines say something concrete** about the product. No slogans like "Small goals. Big steps."
+
+## Copy
+- **No em dashes or en dashes.** Use full stops, commas or "and".
+- **No buzzwords.** Avoid seamless, unlock your potential, empower, leverage, journey, elevate, delve, and "best-in-class".
+- **Avoid reflexive triads** ("X, Y, and Z" rhythms) and "not just X but Y" constructions.
+- **Be specific and plain.** Talk about training, matches, goals, stars and parents. Don't promise outcomes you can't prove.
+- **No fake proof.** No invented testimonials, user counts or round-number stats.
+- **Sample data uses realistic local names** (Leo, Tomás, Rui), never John Doe or Acme.
+
+## Motion
+- **Motion responds to something.** It plays on a screen change, a card swipe, a reward, a level-up or a button press. Nothing animates on a loop with no reason. No ambient glitch timers and no fade-up on scroll.
+- **Keep it short:** under about 350 ms for routine changes. Longer is allowed only for celebrations.
+- **Respect reduced motion.** Under `prefers-reduced-motion`, everything is skipped.
+
+## Code and polish
+- Every control has focus, active and disabled states. Nothing depends on hover.
+- Animate transform and opacity, not width, height or layout.
+- Use custom toasts, dialogs and empty states. Never use `alert()` or `confirm()`.
+- Real meta description, favicon and Open Graph tags. No boilerplate titles.
+- Escape all user text before rendering.
+
+## How to check a change
+1. Search for emojis, em dashes, `letter-spacing` paired with `uppercase`, and `linear-gradient` or `radial-gradient`.
+2. Look at it at phone width in Midnight. Ask whether each glow, gradient or animation marks a state or moment. If it doesn't, remove it.
+3. Read every new string out loud. If it sounds like a slogan or a press release, rewrite it.
+
+Sources: [Fountain Institute, 7 signs a UI has been vibe coded](https://www.thefountaininstitute.com/blog/signs-vibe-coded-ui), [Utsubo, 12 "built with AI" signals](https://www.utsubo.com/blog/built-with-ai-trust-signals-2026), [Anti AI slop ban list](https://github.com/Laith0003/ux-skill/wiki/Anti-AI-slop-ban-list), [Pangram, signs of AI writing](https://www.pangram.com/signs-of-ai-writing), [Netcraft, emojis as an AI indicator](https://netcraft.com/blog/excessive-emojis-as-an-ai-indicator).

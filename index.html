@@ -5,57 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2c">
 <title>Mine Ball</title>
+<meta name="description" content="Three small, age-matched goals for every training and match. Kids aged 5 to 12 check in afterwards, earn stars and unlock rewards their parents set.">
+<meta property="og:title" content="Mine Ball"><meta property="og:description" content="Small goals for young footballers, with progress parents can follow.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f2ec;--sf:#fff;--ink:#0e1612;--mut:#6b736d;--line:#e5e2d9;--g:#0f3d2c;--g2:#17573f;--gh2:#2a6b50;--gold:#c8a24a;--gh:#e2c272;--gl:#a9862f;--gold2:#f4ecd6;--accd:#8a6a1c;--acci:#1d1606;--cream:#f6f1e3;
 --cr:246,241,227;--gr:200,162,74;--gp:15,61,44;--field:#fbfaf7;--tabbg:#e9e6dd;--track:#eeebe3;--gsoft:#e3eee8;--navbg:rgba(14,22,18,.94);--m1:#f7e7b4;--m3:#9c7a2c;--mi:#3b2b07;--r:18px;
---disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 /* Purple style proposals */
 :root[data-skin=royal]{--bg:#f5f3f8;--ink:#17121f;--mut:#6d6880;--line:#e6e1ee;--g:#3a1d6e;--g2:#4b2a8a;--gh2:#5a3a9c;--gp:58,29,110;--field:#faf9fc;--tabbg:#e9e4f1;--track:#eeeaf4;--gsoft:#ebe4f6;--navbg:rgba(23,18,31,.95)}
 :root[data-skin=electric]{--bg:#f4f3fb;--ink:#120e24;--mut:#6a6685;--line:#e4e1f3;--g:#5b2be0;--g2:#6a3df0;--gh2:#7d55ff;--gp:91,43,224;--gold:#c6f135;--gh:#dcff6e;--gl:#9fcc12;--gr:198,241,53;--gold2:#eefbc9;--accd:#4d6b00;--acci:#1a2300;--cream:#ffffff;--cr:255,255,255;--field:#fafaff;--tabbg:#e8e5f7;--track:#ecebf7;--gsoft:#ece6ff;--navbg:rgba(18,14,36,.95);--m1:#eaff9e;--m3:#86ad0a;--mi:#213000}
 :root[data-skin=plum]{--bg:#f8f3f1;--ink:#1e1219;--mut:#77666f;--line:#ebe0dc;--g:#4a1942;--g2:#5e2354;--gh2:#73306a;--gp:74,25,66;--gold:#d99a7e;--gh:#f0c0a6;--gl:#b87358;--gr:217,154,126;--gold2:#f8e6dd;--accd:#8c4a32;--acci:#2b120a;--cream:#fbf1ec;--cr:251,241,236;--field:#fcf9f8;--tabbg:#efe5e1;--track:#f1e9e6;--gsoft:#f1e2ee;--navbg:rgba(30,18,25,.95);--m1:#f7d5c3;--m3:#a8644a;--mi:#3a170c}
 :root[data-skin=midnight]{--bg:#0f0b1a;--sf:#1a1429;--ink:#f1edfa;--mut:#a49cbc;--line:#2c2442;--g:#6b3df0;--g2:#7c52ff;--gh2:#9372ff;--gp:107,61,240;--gold:#e8c26a;--gh:#f6dc9a;--gl:#b8913a;--gr:232,194,106;--gold2:#2a2140;--accd:#e8c26a;--acci:#1a1206;--cream:#f4f0ff;--cr:244,240,255;--field:#140f22;--tabbg:#221a36;--track:#2a2240;--gsoft:#241c3a;--navbg:rgba(38,30,62,.96);--m1:#f6dc9a;--m3:#9c7a2c;--mi:#2b1f05;color-scheme:dark}
-:root[data-skin=midnight] .lvlcard,:root[data-skin=midnight] .top{background:linear-gradient(160deg,#2a1859,#160e2e)}
-:root[data-skin=midnight] .obwrap{background:linear-gradient(170deg,#2a1859,#0f0b1a)}
-/* ===== Midnight neon ===== */
+:root[data-skin=midnight] .lvlcard,:root[data-skin=midnight] .top{background:#1d1240}
+:root[data-skin=midnight] .obwrap{background:#1d1240}
+/* ===== Midnight neon: glow only marks state (selected, active, earned) ===== */
 :root[data-skin=midnight]{--neon:#b06bff;--cyan:#2de2e6;--mag:#ff2bd6}
-[data-skin=midnight] body{background:radial-gradient(120% 60% at 50% -10%,#1d1240 0,var(--bg) 60%) fixed}
-[data-skin=midnight] .top{border-bottom:1px solid rgba(176,107,255,.55);box-shadow:0 12px 40px rgba(107,61,240,.35)}
-[data-skin=midnight] .top::before,[data-skin=midnight] .obwrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:0}
-[data-skin=midnight] .pitch{opacity:.28!important;filter:drop-shadow(0 0 4px var(--neon))}
-[data-skin=midnight] .pitch *{stroke:var(--neon)!important}
-[data-skin=midnight] .top h1,[data-skin=midnight] .oh,[data-skin=midnight] .hero h1,[data-skin=midnight] .cele h1{text-shadow:0 0 10px rgba(176,107,255,.75),0 0 28px rgba(107,61,240,.45)}
-[data-skin=midnight] .lvl,[data-skin=midnight] .cele .big small{text-shadow:0 0 8px rgba(232,194,106,.8)}
-[data-skin=midnight] .cele .big{color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--neon),0 0 42px var(--neon),3px 0 0 rgba(45,226,230,.7),-3px 0 0 rgba(255,43,214,.7)}
-[data-skin=midnight] .btn:not(.out):not(.danger):not(.gold){box-shadow:0 0 0 1px rgba(176,107,255,.7),0 0 18px rgba(124,82,255,.6),0 0 44px rgba(124,82,255,.25)}
-[data-skin=midnight] .btn.gold{box-shadow:0 0 0 1px rgba(246,220,154,.6),0 0 22px rgba(232,194,106,.55)}
-[data-skin=midnight] .btn.out{border-color:rgba(176,107,255,.45)}
-[data-skin=midnight] .btn.out:hover{box-shadow:0 0 16px rgba(176,107,255,.35)}
-[data-skin=midnight] .btn:active{animation:glM .22s steps(2)}
-[data-skin=midnight] .card,[data-skin=midnight] .stat,[data-skin=midnight] .kids .k{border-color:#2f2650;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(176,107,255,.06)}
-[data-skin=midnight] .bar>i{background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 0 10px rgba(45,226,230,.8),0 0 2px #fff}
-[data-skin=midnight] .opt.on,[data-skin=midnight] .type.on,[data-skin=midnight] .pick.on,[data-skin=midnight] .chip.on,[data-skin=midnight] .kchip.on{background:var(--g);color:#fff;border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 18px rgba(176,107,255,.6)}
-[data-skin=midnight] .pick.on{background:rgba(107,61,240,.18)}
-[data-skin=midnight] .tabs button.on{background:var(--g);color:#fff;box-shadow:0 0 14px rgba(176,107,255,.55)}
-[data-skin=midnight] .in:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(45,226,230,.18),0 0 14px rgba(45,226,230,.35)}
-[data-skin=midnight] .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 20px rgba(232,194,106,.5)}
+[data-skin=midnight] .top{border-bottom:1px solid rgba(176,107,255,.45)}
+[data-skin=midnight] .pitch{opacity:.22!important}
+[data-skin=midnight] .pitch *{stroke:var(--neon)!important;fill:none}
+[data-skin=midnight] .cele .big{color:#fff;text-shadow:0 0 18px var(--neon),2px 0 0 rgba(45,226,230,.6),-2px 0 0 rgba(255,43,214,.6)}
+[data-skin=midnight] .btn:not(.out):not(.danger):not(.gold){box-shadow:0 0 0 1px rgba(176,107,255,.8)}
+[data-skin=midnight] .btn.out{border-color:#3a2f5c}
+[data-skin=midnight] .btn:active{animation:glM .2s steps(2)}
+[data-skin=midnight] .card,[data-skin=midnight] .stats,[data-skin=midnight] .kids .k{border-color:#2c2442}
+[data-skin=midnight] .opt.on,[data-skin=midnight] .type.on,[data-skin=midnight] .chip.on,[data-skin=midnight] .kchip.on{background:var(--g);color:#fff;border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.55)}
+[data-skin=midnight] .pick.on{background:rgba(107,61,240,.16);border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.45)}
+[data-skin=midnight] .tabs button.on{background:var(--g);color:#fff}
+[data-skin=midnight] .in:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(176,107,255,.2)}
+[data-skin=midnight] .badge:not(.off) .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 0 16px rgba(232,194,106,.45)}
 [data-skin=midnight] .badge.off .medal{box-shadow:inset 0 0 0 1px #3a3058}
-[data-skin=midnight] .nav div{background:rgba(22,16,40,.92);box-shadow:0 0 0 1px rgba(176,107,255,.4),0 0 30px rgba(107,61,240,.35),0 10px 30px rgba(0,0,0,.6)}
-[data-skin=midnight] .nav button.on:not(.homeb) svg.i{color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
-[data-skin=midnight] .nav .homeb.on{box-shadow:0 0 0 1px rgba(246,220,154,.7),0 0 22px rgba(232,194,106,.7)}
-[data-skin=midnight] .nav .homeb:not(.on){background:var(--g);box-shadow:0 0 0 1px var(--neon),0 0 18px rgba(176,107,255,.6)}
-[data-skin=midnight] .ocard{box-shadow:0 0 0 1px rgba(176,107,255,.55),0 0 40px rgba(107,61,240,.5),0 24px 50px rgba(0,0,0,.5)}
+[data-skin=midnight] .nav div{background:rgba(22,16,40,.94);box-shadow:0 0 0 1px #2f2650,0 10px 30px rgba(0,0,0,.6)}
+[data-skin=midnight] .nav button.on:not(.homeb) svg.i{color:var(--neon)}
+[data-skin=midnight] .nav .homeb:not(.on){background:var(--g)}
+[data-skin=midnight] .ocard{box-shadow:0 0 0 1px rgba(176,107,255,.45),0 24px 50px rgba(0,0,0,.5)}
 [data-skin=midnight] .ghost{background:#2a1f48}
-[data-skin=midnight] .steps-bar i.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-[data-skin=midnight] .pin i.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+[data-skin=midnight] .steps-bar i.on{background:var(--neon)}
+[data-skin=midnight] .pin i.on{background:var(--neon);border-color:var(--neon);box-shadow:0 0 10px var(--neon)}
 [data-skin=midnight] .pin i{border-color:var(--neon)}
-[data-skin=midnight] .hero .mark{box-shadow:0 0 0 1px var(--neon),0 0 30px rgba(176,107,255,.6)}
-[data-skin=midnight] .note{border:1px solid rgba(232,194,106,.35);box-shadow:0 0 20px rgba(232,194,106,.12)}
-[data-skin=midnight] .step:before{text-shadow:0 0 8px rgba(232,194,106,.8)}
-[data-skin=midnight] .link{color:var(--cyan)}
-[data-skin=midnight] .swap{border-color:rgba(176,107,255,.45);color:var(--cyan)}
-[data-skin=midnight] .conf{box-shadow:0 0 6px currentColor}
+[data-skin=midnight] .link{color:#c7a8ff}
+[data-skin=midnight] .swap{border-color:#3a2f5c;color:#c7a8ff}
 /* glitch */
 .gl{position:relative}
 .gl::before,.gl::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0;white-space:pre-line;mix-blend-mode:screen;text-shadow:none}
@@ -77,7 +68,7 @@ input,select,textarea{font:inherit;color:inherit}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 #app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 18px calc(100px + env(safe-area-inset-bottom))}
 .disp{font-family:var(--disp);font-weight:700;letter-spacing:.2px;line-height:1.02}
-.lab{font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+.lab{font-size:13px;font-weight:600;color:var(--mut)}
 .top{position:relative;overflow:hidden;background:var(--g);color:var(--cream);margin:0 -18px 20px;padding:calc(22px + env(safe-area-inset-top)) 22px 26px;border-radius:0 0 28px 28px}
 .top .pitch{position:absolute;inset:0;pointer-events:none;opacity:.13}
 .top>*:not(.pitch){position:relative}
@@ -101,9 +92,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card .bar{background:var(--track)}
 .bar>i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .kit{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--cream)}
-.lvl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.4px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px 12px}
+.lvl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--gold)}
+.stats{display:flex;background:var(--sf);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.stat{flex:1;padding:14px 16px;border-left:1px solid var(--line)}.stat:first-child{flex:1.5;border-left:0}.stat:first-child b{font-size:44px}
 .stat b{display:block;font-family:var(--disp);font-size:30px;font-weight:700;line-height:1}
 .stat span{font-size:12px;color:var(--mut)}
 .goal{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
@@ -111,8 +102,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
 .ic svg.i{width:22px;height:22px}
 .goal .tx{flex:1;font-weight:600;font-size:16px;line-height:1.35}
-.cat{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font-size:10px;letter-spacing:1px;padding:2px 7px;border-radius:99px;background:var(--gold2);color:var(--accd)}
+.cat{font-size:13px;font-weight:600;margin-bottom:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10px;padding:1px 8px;border-radius:6px;background:var(--gold2);color:var(--accd)}
 .tip{font-size:13px;color:var(--mut);font-weight:400;margin-top:8px;padding-left:12px;border-left:2px solid var(--gold)}
 .swap{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--g);flex:none}
 .seg{display:grid;gap:8px;margin-top:14px}
@@ -138,9 +129,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav div{pointer-events:auto;display:flex;width:100%;max-width:444px;background:var(--navbg);backdrop-filter:blur(12px);border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;border-radius:14px;font-size:11px;font-weight:500;color:rgba(var(--cr),.55)}
 .nav button.on{color:var(--cream);background:rgba(var(--cr),.08)}.nav button.on svg.i{color:var(--gold)}
-.nav .homeb{color:var(--cream);background:linear-gradient(150deg,var(--gh2),var(--g));box-shadow:0 4px 14px rgba(var(--gp),.45);margin:0 4px}
+.nav .homeb{color:var(--cream);background:var(--g);margin:0 4px}
 .nav .homeb svg.i{color:var(--gold)}
-.nav .homeb.on{background:linear-gradient(150deg,var(--gh),var(--gold) 55%,var(--gl));color:var(--acci);font-weight:600;box-shadow:0 4px 16px rgba(var(--gr),.45)}
+.nav .homeb.on{background:var(--gold);color:var(--acci);font-weight:600}
 .nav .homeb.on svg.i{color:var(--acci)}
 .nav .homeb .hb{display:contents}
 .note{display:flex;gap:14px;align-items:flex-start;background:var(--gold2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
@@ -183,11 +174,11 @@ label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .hero p{font-size:17px;color:var(--mut);margin:0;max-width:30ch}
 .steps{counter-reset:s;margin:28px 0}
 .step{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--disp);font-weight:700;font-size:20px;color:var(--gold);width:28px;flex:none}
+.step:before{counter-increment:s;content:counter(s);font-family:var(--disp);font-weight:700;font-size:20px;color:var(--gold);width:28px;flex:none}
 .step b{display:block;font-weight:600}.step span{color:var(--mut);font-size:14px}
 .cele{padding:calc(40px + env(safe-area-inset-top)) 0 10px;text-align:center}
 .cele .big{font-family:var(--disp);font-weight:700;font-size:96px;line-height:.9;color:var(--g)}
-.cele .big small{display:block;font-size:18px;font-family:var(--body);font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.cele .big small{display:block;font-size:18px;font-family:var(--body);font-weight:600;color:var(--gold);margin-top:10px}
 .cele h1{font-family:var(--disp);font-size:36px;margin:28px 0 6px;line-height:1}
 .feat{display:flex;gap:16px;align-items:center;text-align:left}
 .feat .medal{margin:0;flex:none}
@@ -449,9 +440,8 @@ const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('
 function screenGlitch(){if(!NEON())return;const a=$('#app');a.classList.remove('scr-gl');void a.offsetWidth;a.classList.add('scr-gl');setTimeout(()=>a.classList.remove('scr-gl'),400);
  const h=document.querySelector('.top h1.gl,.hero h1.gl,.cele h1.gl,.oh.gl');if(h)setTimeout(()=>glitch(h),120)}
 function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
-function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.cele h1,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
-let glTimer=null;function glLoop(){clearTimeout(glTimer);glTimer=setTimeout(()=>{if(NEON()&&!document.hidden){const els=[...document.querySelectorAll('.gl')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});if(els.length)glitch(els[Math.random()<.6?0:Math.floor(Math.random()*els.length)])}glLoop()},2800+Math.random()*3200)}
-glLoop();
+function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.cele h1').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
+
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 function shirt(color,num,size=56){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-.8 1.6-2.2 2.5-3.8 2.5S9 4.6 8.2 3z" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
@@ -465,8 +455,8 @@ function nav(a){return `<nav class="nav"><div>
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}">${I('lock')}Grown-ups</button>
 </div></nav>`}
 
-function vWelcome(){return `<div class="hero"><div class="mark">${I('ball')}</div><h1>Small goals.<br>Big steps.</h1>
- <p>Three tiny goals for every training and match. Earn stars, level up, and watch your player grow.</p></div>
+function vWelcome(){return `<div class="hero"><div class="mark">${I('ball')}</div><h1>A plan for every<br>training and match.</h1>
+ <p>Before each session your player gets three small goals for their age. Afterwards they check in, earn stars and unlock the rewards you set.</p></div>
  <div class="steps">
   <div class="step"><div><b>Pick three goals</b><span>Before training or a match, matched to their age.</span></div></div>
   <div class="step"><div><b>Go and play</b><span>Short enough to remember on the pitch.</span></div></div>
@@ -580,7 +570,7 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
    ${a.goals.map(g=>`<div class="goal">${catIc(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}</div></div>`).join('')}
    <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go? ${I('arrow')}</button>
    <div class="center" style="margin-top:14px"><button class="link" data-act="replan">Change goals</button></div></div>`
- :`<div class="card"><div class="lab">Next session</div><h2 style="font-size:28px;margin-top:6px">Ready for your next challenge?</h2><p class="mut" style="margin:-4px 0 18px">Pick three tiny goals to try at training or in your next match.</p><button class="btn" data-act="plan">Get my goals ${I('arrow')}</button></div>`}
+ :`<div class="card"><div class="lab">Next session</div><h2 style="font-size:28px;margin-top:6px">Training or match coming up?</h2><p class="mut" style="margin:-4px 0 18px">Get three goals to try next time you play.</p><button class="btn" data-act="plan">Get my goals ${I('arrow')}</button></div>`}
  <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b style="display:flex;align-items:center;gap:4px">${st}${st>=2?`<span style="color:#d9661c">${I('flame')}</span>`:''}</b><span>Streak</span></div></div>
  ${nextR?`<div class="card"><div class="row" style="gap:14px"><div class="rico u">${I('gift')}</div><div style="flex:1"><div class="lab">Next reward</div><b style="font-size:16px">${esc(nextR.name)}</b></div><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars}</span></div>
   <div class="bar" style="margin-top:14px"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div>`:''}
