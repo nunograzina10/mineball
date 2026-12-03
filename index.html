@@ -46,6 +46,7 @@
 [data-skin=midnight] .pin i.on{background:var(--neon);border-color:var(--neon);box-shadow:0 0 10px var(--neon)}
 [data-skin=midnight] .pin i{border-color:var(--neon)}
 [data-skin=midnight] .link{color:#c7a8ff}
+[data-skin=midnight] .authtabs button.on{background:var(--g);color:#fff}
 [data-skin=midnight] .swap{border-color:#3a2f5c;color:#c7a8ff}
 /* glitch */
 .gl{position:relative}
@@ -228,6 +229,41 @@ details[open] summary .chev{transform:rotate(90deg)}
 .hint{position:relative;text-align:center;color:rgba(var(--cr),.55);font-size:12px;margin:0;min-height:16px}
 .ready{text-align:center;padding:calc(50px + env(safe-area-inset-top)) 6px 10px}
 .ready h1{font-family:var(--disp);font-size:48px;line-height:.95;margin:28px 0 12px}
+/* Accounts and Premium */
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;line-height:1.4;cursor:pointer}
+.chk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--g2)}
+.err{color:#b3392d;font-weight:600;font-size:14px;margin:12px 0 0}
+[data-skin=midnight] .err{color:#ff8f80}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th{font-weight:600;font-size:13px;color:var(--mut);text-align:center;padding:0 0 10px;width:76px}
+.cmp th:first-child{text-align:left;width:auto}
+.cmp th.pm{color:var(--gold)}
+.cmp td{padding:12px 0;border-top:1px solid var(--line);text-align:center;vertical-align:top;color:var(--mut)}
+.cmp td:first-child{text-align:left;font-weight:600;color:var(--ink);padding-right:8px}
+.cmp td:last-child{color:var(--ink);font-weight:600}
+.cmp td svg.i{width:18px;height:18px}
+.cmp td:last-child svg.i{color:var(--gold);stroke-width:2.4}
+.price{display:flex;align-items:baseline;gap:8px;margin:2px 0 4px}
+.price b{font-family:var(--disp);font-size:58px;font-weight:700;line-height:.9}
+.locked{display:flex;gap:12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px}
+.locked>svg.i{color:var(--gold)}
+.locked .link{white-space:nowrap}
+.tier{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:7px;font-weight:600;font-size:13px;background:var(--track);color:var(--mut)}
+.tier svg.i{width:16px;height:16px}
+.tier.pm{background:var(--gold2);color:var(--accd)}
+[data-skin=midnight] .tier.pm{background:transparent;color:var(--gold);box-shadow:0 0 0 1px rgba(232,194,106,.65),0 0 14px rgba(232,194,106,.35)}
+.testband{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;padding:10px 12px;border:1px dashed var(--gold);border-radius:10px;margin-bottom:14px}
+.testband svg.i{color:var(--gold);width:18px;height:18px;margin-top:1px}
+.testband code{font:600 13px var(--body);white-space:nowrap}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0 14px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.sum b{font-family:var(--disp);font-size:26px}
+.lib.pl b,.lib.pl div{color:var(--mut)}.lib.pl b{font-weight:500}
+.lib .tag{margin-left:6px;vertical-align:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cele svg.i.big-i{width:52px;height:52px;stroke-width:1.6}
+.acct{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.acct .rico{border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -348,6 +384,9 @@ const GOALS=[
  ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials.'],
  ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Emotional control wins games. Practise a calm-down word together.']
 ].map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
+// Goals that come with Premium. Free keeps a core set that still covers every skill at every age.
+const PM_GOALS=new Set(['p3','p6','p8','p9','d3','d6','d8','d9','s5','s7','f5','f6','f8','t3','t7','t8','m5','m7','m9']);
+GOALS.forEach(g=>g.pm=PM_GOALS.has(g.id));
 
 const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
 const POSITIONS=['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'];
@@ -374,11 +413,91 @@ const BADGES=[
  {id:'brave',i:'shield',n:'Brave Try',d:'Kept going after 3 "not yet"s',f:k=>k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.result==='not').length,0)>=3&&k.sessions.length>=4}
 ];
 
+// ---------- Config ----------
+// Public values only. Never put a Stripe secret key or the Supabase service key here: this file is served to everyone.
+// The Supabase anon key is meant for browsers and is safe once row-level security is on (supabase/schema.sql).
+// With supabaseUrl empty, accounts and data stay in this browser and checkout runs in test mode.
+const MB_CONFIG={
+ supabaseUrl:'',
+ supabaseAnonKey:'',
+ sso:[],                 // 'google' and/or 'apple', once enabled in Supabase Auth
+ stripeMonthlyLink:'',   // Stripe Payment Link for the monthly plan
+ stripeYearlyLink:'',    // Stripe Payment Link for the yearly plan
+ stripePortalLink:''     // Stripe customer portal login link, for managing or cancelling
+};
+const PRICE={month:4.99,year:39.99};
+const FREE={kids:1,rewards:1,history:3};
+
+// ---------- Online accounts (Supabase) ----------
+const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,user:null,timer:null,
+ load(){return new Promise((ok,no)=>{if(window.supabase)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';sc.onload=ok;sc.onerror=()=>no(new Error("Can't reach the account service. Check your connection."));document.head.appendChild(sc)})},
+ async init(){if(!this.on)return;try{await this.load()}catch(e){return}
+  this.sb=window.supabase.createClient(MB_CONFIG.supabaseUrl,MB_CONFIG.supabaseAnonKey);
+  this.sb.auth.onAuthStateChange((ev,ses)=>{
+   if(ev==='PASSWORD_RECOVERY'){setTimeout(()=>go('auth',{auth:'newpw'}),0);return}
+   if(ev==='INITIAL_SESSION'&&!ses&&DB.account){DB.prev={name:DB.account.name,email:DB.account.email,role:DB.account.role};DB.account=null;saveLocal();setTimeout(render,0);return}
+   if(ses&&(!this.user||this.user.id!==ses.user.id)&&['SIGNED_IN','INITIAL_SESSION'].includes(ev))setTimeout(()=>this.adopt(ses.user).then(()=>{if(['welcome','auth'].includes(UI.screen)&&UI.auth!=='newpw')go(DB.kids.length?(kid()?'home':'pick'):'welcome');else render()}).catch(()=>{}),0)})},
+ need(){if(!this.sb)throw new Error("Can't reach the account service. Check your connection.")},
+ async adopt(user){this.user=user;const m=user.user_metadata||{};
+  DB.account={name:m.name||m.full_name||DB.account?.name||'',email:user.email,role:DB.account?.role||m.role||'',cloud:true};
+  await this.pull();await this.refreshPlan();saveLocal()},
+ payload(){const{account,...rest}=DB;if(rest.plan&&rest.plan.source==='stripe')delete rest.plan;return rest},
+ async pull(){const{data,error}=await this.sb.from('families').select('data').eq('user_id',this.user.id).maybeSingle();if(error)throw error;
+  const r=data&&data.data;
+  if(r&&Array.isArray(r.kids)){const ids=new Set(r.kids.map(k=>k.id));const merged=r.kids.concat(DB.kids.filter(k=>!ids.has(k.id)));
+   const acc=DB.account,plan=DB.plan;DB={...r,kids:merged,account:acc,plan:r.plan||plan,skin:r.skin||DB.skin};if(merged.length>r.kids.length)this.push(true)}
+  else await this.push(true)},
+ push(now){if(!this.sb||!this.user||PREVIEW)return;clearTimeout(this.timer);
+  const run=()=>this.sb.from('families').upsert({user_id:this.user.id,data:this.payload(),updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast("Couldn't sync. Changes are kept on this device.")});
+  if(now)return run();this.timer=setTimeout(run,800)},
+ async refreshPlan(){if(!this.user)return;const{data}=await this.sb.from('subscriptions').select('tier,status,interval,current_period_end').eq('user_id',this.user.id).maybeSingle();
+  if(data&&data.tier==='premium'&&['active','trialing','past_due'].includes(data.status))DB.plan={tier:'premium',interval:data.interval,renews:Date.parse(data.current_period_end)||null,source:'stripe'};
+  else if(DB.plan&&DB.plan.source==='stripe')DB.plan=null},
+ redirect(){return location.origin+location.pathname},
+ async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,consent_at:new Date().toISOString()},emailRedirectTo:this.redirect()}});
+  if(error)throw error;if(!data.session)return 'confirm';await this.adopt(data.user)},
+ async signIn(email,pw){this.need();const{data,error}=await this.sb.auth.signInWithPassword({email,password:pw});
+  if(error)throw new Error(/invalid/i.test(error.message)?"That email and password don't match.":error.message);await this.adopt(data.user)},
+ async sso(provider){this.need();const{error}=await this.sb.auth.signInWithOAuth({provider,options:{redirectTo:this.redirect()}});if(error)throw error},
+ async reset(email){this.need();const{error}=await this.sb.auth.resetPasswordForEmail(email,{redirectTo:this.redirect()});if(error)throw error},
+ async newPassword(pw){this.need();const{error}=await this.sb.auth.updateUser({password:pw});if(error)throw error},
+ async signOut(){clearTimeout(this.timer);if(this.user)await this.push(true);this.user=null;if(this.sb)await this.sb.auth.signOut()},
+ async remove(){this.need();const{error}=await this.sb.rpc('delete_account');if(error)throw error;this.user=null;await this.sb.auth.signOut().catch(()=>{})}
+};
+
+// ---------- Accounts on this device (used until Supabase is configured) ----------
+const CREDS='mineball.auth';
+const getCreds=()=>{try{return JSON.parse(localStorage.getItem(CREDS))}catch(e){return null}};
+async function hashPw(pw,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const Auth={
+ async signUp(name,email,pw){if(Cloud.on)return Cloud.signUp(name,email,pw);
+  const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');const c={email:email.toLowerCase(),name,salt,hash:await hashPw(pw,salt),consent:Date.now()};
+  localStorage.setItem(CREDS,JSON.stringify(c));DB.account={name,email,role:DB.account?.role||DB.prev?.role||'',consent:c.consent};save()},
+ async signIn(email,pw){if(Cloud.on)return Cloud.signIn(email,pw);
+  const c=getCreds(),em=email.toLowerCase();
+  if(!c){// Accounts made before passwords existed: the first sign-in sets the password.
+   if(!DB.kids.length||(DB.prev?.email&&DB.prev.email.toLowerCase()!==em))throw new Error("There's no account for that email on this device. Create one instead.");
+   const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');localStorage.setItem(CREDS,JSON.stringify({email:em,name:DB.prev?.name||'',salt,hash:await hashPw(pw,salt)}))}
+  else if(c.email!==em||c.hash!==await hashPw(pw,c.salt))throw new Error("That email and password don't match the account on this device.");
+  const n=getCreds();DB.account={name:n.name||DB.prev?.name||'',email,role:DB.prev?.role||''};save()},
+ async signOut(){if(Cloud.on&&Cloud.user){await Cloud.signOut();return true}if(DB.account)DB.prev={name:DB.account.name,email:DB.account.email,role:DB.account.role};DB.account=null;save();return false},
+ async remove(){if(Cloud.on&&Cloud.user)await Cloud.remove();try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}}
+};
+
+// ---------- Plan ----------
+const isPremium=()=>DB.plan?.tier==='premium';
+const canAddKid=()=>isPremium()||DB.kids.length<FREE.kids;
+const openRewards=k=>(k.rewards||[]).filter(r=>!r.given).length;
+const canAddReward=k=>isPremium()||openRewards(k)<FREE.rewards;
+const fmtDay=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const euro=n=>'€'+n.toFixed(2);
+
 // ---------- Storage ----------
 const KEY='mineball.v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 let DB=load()||{pin:null,kids:[],cur:null};
-let save=function(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+let save=function(){saveLocal();Cloud.push()}
 const kid=()=>DB.kids.find(k=>k.id===DB.cur);
 DB.kids.forEach(k=>{if(!k.kit)k.kit=KITS[0];if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
 function strip(s){return String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim()}
@@ -390,7 +509,7 @@ const SKINS=[
  {id:'plum',n:'Plum',d:'Plum and rose gold',c:['#4a1942','#d99a7e','#f8f3f1']},
  {id:'midnight',n:'Midnight',d:'Dark mode, violet and gold',c:['#6b3df0','#e8c26a','#0f0b1a']}];
 const QS=new URLSearchParams(location.search);const PREVIEW=QS.has('preview');
-if(PREVIEW){DB={pin:'0000',kids:[],cur:null,account:{name:'',email:'',role:'Dad'}};save=()=>{}}
+if(PREVIEW){DB={pin:'0000',kids:[],cur:null,account:{name:'',email:'',role:'Dad'},plan:{tier:'premium',interval:'year',source:'test'}};save=()=>{}}
 if(QS.get('skin')&&SKINS.some(x=>x.id===QS.get('skin'))){DB.skin=QS.get('skin');save()}
 const DEF_SKIN='midnight';const curSkin=()=>SKINS.find(x=>x.id===(DB.skin||DEF_SKIN))||SKINS[0];
 function applySkin(){const sk=curSkin();if(sk.id==='pitch')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=sk.id;
@@ -408,7 +527,8 @@ function weighted(items,w){const t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;
 function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const cur=LEVELS[i],nxt=LEVELS[i+1];return{n:i+1,title:cur[1],from:cur[0],to:nxt?nxt[0]:null,pct:nxt?Math.round((stars-cur[0])/(nxt[0]-cur[0])*100):100}}
 function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
 function catStats(k){const s={};CATS.forEach(c=>s[c.id]={did:0,almost:0,not:0,tried:0});k.sessions.forEach(se=>se.goals.forEach(g=>{if(!s[g.cat])return;s[g.cat].tried++;s[g.cat][g.result]++}));return s}
-function pool(k){return GOALS.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
+const ageGoals=k=>GOALS.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
+function pool(k){const pm=isPremium();return ageGoals(k).filter(g=>pm||!g.pm).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
 function findGoal(k,id){return GOALS.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
 function suggest(k){
@@ -433,6 +553,7 @@ function swapGoal(k,goals,i){
  if(!c.length)c=pool(k).filter(g=>!ids.includes(g.id));
  if(c.length)goals[i]=toSG(rand(c));
 }
+function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=getComputedStyle(document.documentElement);const cols=['--gold','--gh','--g','--cream','--g2'].map(v=>cs.getPropertyValue(v).trim());for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=rand(cols);d.style.animationDuration=(2+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4800)}}
 function go(screen,extra={}){const ch=UI.screen!==screen;UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);if(ch)screenGlitch()}
@@ -467,21 +588,29 @@ function vWelcome(){return `<div class="hero"><div class="mark">${I('ball')}</di
  <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
  <div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or explore with a demo player</button></div>`}
 
-function vAuth(){const up=UI.auth==='up';const f=UI.af||{};
- return `<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Mine Ball</div></div>
- <h1 style="margin-top:16px;font-size:40px">${up?'Create your account':'Welcome back'}</h1><p>${up?'For parents and guardians. Kids never need an email.':'Sign in to follow your player.'}</p>
- <div class="authtabs"><button class="${up?'on':''}" data-act="auth" data-m="up">Sign up</button><button class="${up?'':'on'}" data-act="auth" data-m="in">Sign in</button></div></div>
- <div class="card">
- ${up?`<label class="f" style="margin-top:0">Your name</label><input class="in" id="an" autocomplete="name" placeholder="e.g. Nuno" value="${esc(f.name||'')}">`:''}
- <label class="f" ${up?'':'style="margin-top:0"'}>Email</label><input class="in" id="ae" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(f.email||'')}">
- <label class="f">Password</label><input class="in" id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'At least 8 characters':'Your password'}">
- ${up?'':`<div style="text-align:right;margin-top:10px"><button class="link" data-act="forgot">Forgot password?</button></div>`}
- <div class="gap"></div><div class="gap"></div>
- <button class="btn" data-act="authgo">${up?'Create account':'Sign in'} ${I('arrow')}</button>
- <div class="or">or</div>
- <button class="btn out" data-act="authgo" data-sso="1">Continue with Apple</button><div class="gap"></div>
- <button class="btn out" data-act="authgo" data-sso="1">Continue with Google</button></div>
- <p class="fine">${up?'By creating an account you agree to the Terms and Privacy Policy. ':''}Preview only: accounts aren't live yet, and nothing you type is sent anywhere.</p>`}
+function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
+ const head=(t,sub,tabs)=>`<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Mine Ball</div></div>
+  <h1 style="margin-top:16px;font-size:40px">${t}</h1><p>${sub}</p>
+  ${tabs?`<div class="authtabs"><button class="${up?'on':''}" data-act="auth" data-m="up">Sign up</button><button class="${up?'':'on'}" data-act="auth" data-m="in">Sign in</button></div>`:''}</div>`;
+ if(m==='sent')return head('Check your email',f.kind==='reset'?`We sent a link to ${esc(f.email)}. Open it on this phone to choose a new password.`:`We sent a link to ${esc(f.email)}. Open it on this phone to finish creating your account.`)+
+  `<button class="btn" data-act="auth" data-m="in">Back to sign in</button>`;
+ if(m==='newpw')return head('Choose a new password','You opened a reset link. Pick a password you haven\'t used here before.')+
+  `<div class="card"><label class="f" style="margin-top:0">New password</label><input class="in" id="ap" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+  <p class="err" id="aerr" role="alert" hidden></p><div class="gap"></div><div class="gap"></div><button class="btn" data-act="setpw" id="ago">Save password ${I('arrow')}</button></div>`;
+ const sso=Cloud.on?MB_CONFIG.sso.filter(x=>['apple','google'].includes(x)):[];
+ return head(up?'Create your account':'Welcome back',up?'For parents and guardians. Kids never need an email.':'Sign in to follow your player.',true)+
+ `<div class="card">
+  ${up?`<label class="f" style="margin-top:0" for="an">Your name</label><input class="in" id="an" autocomplete="name" placeholder="e.g. Nuno" value="${esc(f.name||'')}">`:''}
+  <label class="f" for="ae" ${up?'':'style="margin-top:0"'}>Email</label><input class="in" id="ae" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="${esc(f.email||'')}">
+  <label class="f" for="ap">Password</label><input class="in" id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'At least 8 characters':'Your password'}">
+  ${up?`<label class="chk"><input type="checkbox" id="acons"><span>I'm the parent or legal guardian of the players I add, and I agree to the Terms and Privacy Policy.</span></label>`:`<div style="text-align:right;margin-top:10px"><button class="link" data-act="forgot">Forgot password?</button></div>`}
+  <p class="err" id="aerr" role="alert" hidden></p>
+  <div class="gap"></div><div class="gap"></div>
+  <button class="btn" data-act="authgo" id="ago">${up?'Create account':'Sign in'} ${I('arrow')}</button>
+  ${sso.length?`<div class="or">or</div>${sso.map(x=>`<button class="btn out" data-act="sso" data-p="${x}">Continue with ${x==='apple'?'Apple':'Google'}</button>`).join('<div class="gap"></div>')}`:''}</div>
+  <p class="fine">${Cloud.on?'Your players sync to your account, so you can follow them from any phone. You can delete the account and its data in Settings.':'Accounts are kept on this phone for now. Signing in on another phone comes with online sync.'}</p>`}
+function aerr(msg){const e=$('#aerr');if(e){e.textContent=msg;e.hidden=false}else toast(msg)}
+function abusy(on,lbl){const b=$('#ago');if(!b)return;if(on){b.dataset.lbl=b.innerHTML;b.disabled=true;b.textContent=lbl}else if(b.dataset.lbl){b.disabled=false;b.innerHTML=b.dataset.lbl}}
 
 const OB_STEPS=5;
 const FOCUS_SUB={pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'};
@@ -619,56 +748,104 @@ function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your
 function vParent(){const k=kid();const tab=UI.ptab||'progress';
  const tabs=[['progress','Progress'],['rewards','Rewards'],['goals','Coaching'],['settings','Settings']];
  let body='';
- if(tab==='progress'){const st=catStats(k);const tried=k.sessions.reduce((n,s)=>n+s.goals.length,0);const rate=tried?Math.round(done(k)/tried*100):0;
+ if(tab==='progress'){const pm=isPremium();const st=catStats(k);const tried=k.sessions.reduce((n,s)=>n+s.goals.length,0);const rate=tried?Math.round(done(k)/tried*100):0;
   const ranked=CATS.map(c=>({c,s:st[c.id],r:st[c.id].tried?st[c.id].did/st[c.id].tried:0}));
   const focus=[...ranked].sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r))[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
   body=`<div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${rate}%</b><span>Goals done</span></div><div class="stat"><b>${k.stars}</b><span>Stars · Lv ${level(k.stars).n}</span></div></div>
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
    return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${TYPES[x.active.type].n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div><span class="mut">${I('chev')}</span></button>`}).join('')}</div>`:''}
-  ${k.sessions.length?`<div class="card"><h2>At a glance</h2>
+  ${k.sessions.length&&pm?`<div class="card"><h2>At a glance</h2>
    <div class="row" style="padding:8px 0"><div class="ic" style="background:${strong.c.c};color:${strong.c.t};width:34px;height:34px">${I(strong.c.i)}</div><div><div class="lab">Strongest skill</div><b>${strong.c.name}</b> <span class="mut sm">· ${strong.s.did} goals done</span></div></div>
    <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div class="ic" style="background:${focus.c.c};color:${focus.c.t};width:34px;height:34px">${I(focus.c.i)}</div><div><div class="lab">Room to grow</div><b>${focus.c.name}</b> <span class="mut sm">· suggested more often</span></div></div>
    <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div class="ic" style="background:#f3e6da;color:#d9661c;width:34px;height:34px">${I('flame')}</div><div><div class="lab">Streak and mood</div><b>${streak(k)} session${streak(k)===1?'':'s'}</b> <span class="mut sm">· usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}"</span></div></div></div>`:''}
-  <div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span class="row" style="gap:8px"><span class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</span>${c.name}</span><span class="sm mut" style="font-weight:400">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>
-  <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,12).map(s=>`<div class="hist"><div class="row between"><b style="display:flex;gap:8px;align-items:center">${I(TYPES[s.type].i)}${TYPES[s.type].n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
-   ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}</div>`}
+  ${pm?`<div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span class="row" style="gap:8px"><span class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</span>${c.name}</span><span class="sm mut" style="font-weight:400">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>`:''}
+  <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b style="display:flex;gap:8px;align-items:center">${I(TYPES[s.type].i)}${TYPES[s.type].n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
+   ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}
+   ${!pm&&k.sessions.length?lockRow(k.sessions.length>FREE.history?`${k.sessions.length-FREE.history} older sessions and the breakdown by skill are in Premium.`:'The breakdown by skill is in Premium.','reports'):''}</div>`}
  if(tab==='rewards'){body=`<div class="card"><h2>Real-life rewards</h2><p class="mut sm" style="margin:-4px 0 14px">Prizes unlock at a star total. Stars are never spent, so levels never go down.</p>
   ${(k.rewards||[]).length?[...k.rewards].sort((a,b)=>a.stars-b.stars).map(r=>{const u=k.stars>=r.stars;return `<div class="reward"><div class="rico ${r.given?'d':u?'u':''}">${I(r.given?'check':u?'gift':'lock')}</div><div style="flex:1"><b>${esc(r.name)}</b><div class="sm mut">${r.stars} stars · ${r.given?'Given':u?'Unlocked, ready to give':`${r.stars-k.stars} to go`}</div>
    ${!r.given&&u?`<button class="btn sm" style="margin-top:10px" data-act="given" data-id="${r.id}">Mark as given</button>`:''}</div><button class="x" data-act="delr" data-id="${r.id}" aria-label="Delete reward">${I('x')}</button></div>`}).join(''):'<p class="mut" style="margin:0">No rewards yet.</p>'}</div>
-  <div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" inputmode="numeric" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
+  ${canAddReward(k)?`<div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" inputmode="numeric" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
   <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time','A new football','Watch a pro match','Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="gap"></div><div class="gap"></div>
-  <button class="btn" data-act="addr">${I('plus')} Add reward</button></div>`}
+  <button class="btn" data-act="addr">${I('plus')} Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('Premium lets you line up several.','rewards')}</div>`}`}
  if(tab==='goals'){body=`<div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
   <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="gap"></div>
   <textarea class="in" id="nt" rows="2" maxlength="140" placeholder="So proud of how you kept trying today.">${esc(k.note?.text||'')}</textarea><div class="gap"></div>
   <button class="btn" data-act="savenote">Save message</button></div>
   <div class="card"><h2>Your own goals</h2><p class="mut sm" style="margin:-4px 0 12px">Something the coach asked for, or something you noticed. One is suggested in upcoming sessions.</p>
   ${(k.customGoals||[]).map(g=>`<div class="goal">${catIc(g.cat)}<div class="tx">${esc(g.t)}</div><button class="x" data-act="delg" data-id="${g.id}" aria-label="Delete goal">${I('x')}</button></div>`).join('')}
-  <input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms for balance when shooting"><label class="f">Skill</label>
+  ${isPremium()?`<input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms for balance when shooting"><label class="f">Skill</label>
   <select class="in" id="gc">${CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><div class="gap"></div>
-  <button class="btn" data-act="addg">${I('plus')} Add goal</button></div>
-  <div class="card"><h2>Goal library, age ${k.age}</h2><p class="mut sm" style="margin:-4px 0 12px">Each goal comes with a tip, so you can help even if you're not a coach.</p>
-  ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${pool(k).filter(g=>g.cat===c.id&&!g.custom).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
+  <button class="btn" data-act="addg">${I('plus')} Add goal</button>`:lockRow('Adding your own goals comes with Premium.','goals')}</div>
+  <div class="card"><h2>Goal library, age ${k.age}</h2><p class="mut sm" style="margin:-4px 0 12px">Each goal comes with a tip, so you can help even if you're not a coach.${isPremium()?'':` ${ageGoals(k).filter(g=>!g.pm).length} of the ${ageGoals(k).length} goals for this age are on the free plan.`}</p>
+  ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>{const lk=g.pm&&!isPremium();return `<div class="lib ${lk?'pl':''}"><b>${esc(g.t)}</b>${lk?'<span class="tag">Premium</span>':''}<div>${esc(g.tip)}</div></div>`}).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
   <button class="btn out" data-act="addkid">${I('plus')} Add another player</button></div>
   <div class="card"><h2>Look</h2><p class="mut sm" style="margin:-4px 0 12px">Choose the app's style. <a class="link" href="styles.html">Compare side by side</a></p>
   ${SKINS.map(x=>`<button class="pick ${((DB.skin||DEF_SKIN)===x.id)?'on':''}" data-act="skin" data-k="${x.id}"><span style="display:flex">${x.c.map((c,i)=>`<i style="width:22px;height:22px;border-radius:50%;background:${c};margin-left:${i?-6:0}px;box-shadow:0 0 0 2px var(--sf)"></i>`).join('')}</span><span>${x.n}<small>${x.d}</small></span><span class="ck">${I('check')}</span></button>`).join('')}</div>
-  <div class="card"><h2>Account</h2><p class="mut sm" style="margin:-4px 0 14px">${DB.account?.email?'Signed in as '+esc(DB.account.email):'Using the app without an account'}</p><button class="btn out" data-act="signout">Sign out</button></div>
+  <div class="card"><h2>Plan</h2>${planBlock()}</div>
+  <div class="card"><h2>Account</h2><div class="acct"><span class="rico">${I('user')}</span><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
+  <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
-  <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">Everything is saved in this browser only. Nothing is sent anywhere.</p>
-  <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button></div>`}
+  <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
+  <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button><div class="gap"></div><button class="btn danger" data-act="delacct">${UI.confirm==='delacct'?'Tap again to delete for good':'Delete account and all data'}</button></div>`}
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">${I('lock')}Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
  <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">${I('plus')}Add player</button></div>
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
+
+// ---------- Premium ----------
+function planBlock(){const p=DB.plan;
+ if(!isPremium())return `<div style="margin-bottom:12px"><span class="tier">Free</span></div>
+  <p class="mut sm" style="margin:0 0 14px">One player, the core goal set and the last ${FREE.history} sessions. Premium is ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p>
+  <button class="btn gold" data-act="premium">See Premium ${I('arrow')}</button>`;
+ return `<div class="row between" style="margin-bottom:12px"><span class="tier pm">${I('crown')}Premium</span><span class="sm mut">${p.interval==='year'?'Yearly':'Monthly'}${p.source==='test'?', test mode':''}</span></div>
+  <p class="mut sm" style="margin:0 0 14px">${p.renews?`Renews on ${fmtDay(p.renews)}.`:'Active.'} ${p.source==='test'?'No real payment was taken.':''}</p>
+  <button class="btn out" data-act="cancelplan">${UI.confirm==='cancelplan'?'Tap again to go back to Free':p.source==='stripe'?'Manage billing':'Cancel Premium'}</button>`}
+const WHY={kids:'The free plan covers one player. Premium covers brothers and sisters too.',
+ rewards:'The free plan keeps one reward on the go at a time. Premium lets you line up as many as you like.',
+ goals:'Adding your own goals, like something the coach asked for, comes with Premium.',
+ reports:'The full skill breakdown and every past session come with Premium.'};
+function vPremium(){const iv=UI.iv||'year';const pm=isPremium();const nf=GOALS.filter(g=>!g.pm).length;
+ const Y=I('check'),N='<span aria-label="Not included">-</span>';
+ const rows=[['Players','1','Any'],['Goals in the library',String(nf),String(GOALS.length)],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Session history',`Last ${FREE.history}`,'All'],['Progress by skill',N,Y],['Messages to your player',Y,Y]];
+ return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="parentBack" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Grown-ups</div></div>
+ <h1 style="margin-top:16px">Mine Ball Premium</h1><p>${pm?'You have Premium. Thanks for backing Mine Ball.':WHY[UI.why]||'One subscription for the whole family. Your player never sees prices or this screen.'}</p></div>
+ <div class="card"><table class="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Premium</th></tr></thead><tbody>
+  ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
+ ${pm?`<button class="btn out" data-act="parentBack">Back to grown-ups</button>`:`
+ <div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year">Yearly</button></div>
+ <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
+ <p class="mut sm" style="margin:0 0 20px">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month, about a third less than monthly.`:'Billed every month. Cancel whenever you like.'}</p>
+ <button class="btn gold" data-act="checkout">Continue to checkout ${I('arrow')}</button>
+ <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>`}`}
+function vCheckout(){const iv=UI.co.iv;
+ return `<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="premium" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
+ <h1 style="margin-top:16px">Pay for Premium</h1><p>${esc(DB.account?.email||'')}</p></div>
+ <div class="testband">${I('bulb')}<div><b>Test mode.</b> No money moves. Use card <code>4242 4242 4242 4242</code>, any future date and any CVC. <code>4000 0000 0000 0002</code> shows a decline.</div></div>
+ <div class="card"><div class="sum"><span>Premium, ${iv==='year'?'yearly':'monthly'}</span><b>${euro(PRICE[iv])}</b></div>
+  <label class="f" for="ccn">Card number</label><input class="in" id="ccn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23">
+  <div class="cc"><div><label class="f" for="cce">Expiry</label><input class="in" id="cce" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
+  <div><label class="f" for="ccc">CVC</label><input class="in" id="ccc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div></div>
+  <p class="err" id="aerr" role="alert" hidden></p><div class="gap"></div><div class="gap"></div>
+  <button class="btn gold" data-act="pay" id="ago">Pay ${euro(PRICE[iv])}</button></div>
+ <p class="fine">Renews ${iv==='year'?'every year':'every month'} until you cancel. Card details in test mode are checked on this phone and never stored.</p>`}
+function vPaid(){const p=DB.plan||{};
+ return `<div class="cele"><div class="pop" style="display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--gold);color:var(--acci)">${I('crown','big-i')}</div>
+ <h1>Premium is on</h1><p class="mut" style="margin:0 0 26px">${p.interval==='year'?'Yearly':'Monthly'} plan. Next payment ${p.renews?fmtDay(p.renews):''}.</p></div>
+ <div class="card"><h2>What's new for you</h2>
+  ${[['people','Add every player in the family','Settings, Add another player'],['target',`All ${GOALS.length} goals in the library`,'New ones start showing up in the next plan'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
+   .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="rico u">${I(i)}</span><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
+ <button class="btn" data-act="parentBack">Back to grown-ups ${I('arrow')}</button>`}
+const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See Premium</button></div>`;
 
 function render(){
  if(!DB.account&&!['auth','welcome'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb}[UI.screen]||vHome;
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
  $('#app').innerHTML=v();markGlitch();
 }
 
@@ -694,10 +871,11 @@ const ACT={
  newkid:()=>go('newkid',{edit:false,kit:null,num:null,nm:null,age:null,pos:null}),
  editkid:()=>go('newkid',{edit:true,kit:null,num:null,nm:null,age:null,pos:null,focus:null}),
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
- addkid:()=>go('ob',{ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null}),
+ addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
+  go('ob',{ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
  skin:d=>{DB.skin=d.k;save();applySkin();render();screenGlitch()},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;render();window.scrollTo(0,0)},
- obanother:()=>{const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
+ obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
  kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
  savekid:()=>{const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
@@ -730,24 +908,36 @@ const ACT={
  lockp:()=>go('home'),
  ptab:d=>{UI.ptab=d.t;UI.confirm=null;render()},
  rsug:d=>{$('#rn').value=d.v},
- addr:()=>{const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and a star total');return}
+ addr:()=>{if(!canAddReward(kid())){go('premium',{why:'rewards'});return}const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and a star total');return}
   const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();toast('Reward added');render()},
  delr:d=>{const k=kid();k.rewards=k.rewards.filter(r=>r.id!==d.id);save();render()},
  given:d=>{const r=kid().rewards.find(r=>r.id===d.id);r.given=true;save();toast('Marked as given');render()},
  savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();toast('Message saved')},
- addg:()=>{const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();toast('Goal added');render()},
+ addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();toast('Goal added');render()},
  delg:d=>{const k=kid();k.customGoals=k.customGoals.filter(g=>g.id!==d.id);save();render()},
  chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
- reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY)}catch(e){}DB={pin:null,kids:[],cur:null};go('welcome')},
+ reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null};save();go('welcome')},
  welcome:()=>go('welcome'),
  auth:d=>{const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
- forgot:()=>toast('Password reset arrives with real accounts'),
- authgo:d=>{const name=($('#an')?.value||'').trim(),email=($('#ae')?.value||'').trim();
-  if(!d.sso&&!email){toast('Add your email to continue');return}
-  DB.account={name:name||DB.account?.name||'',email,role:DB.account?.role||''};save();
-  if(UI.auth==='in'&&DB.kids.length){go(kid()?'home':'pick');return}
-  startOb()},
+ forgot:async()=>{const email=($('#ae')?.value||'').trim();
+  if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){aerr('Enter your email above first.');return}
+  abusy(true,'Sending link');try{await Cloud.reset(email);go('auth',{auth:'sent',af:{email,kind:'reset'}})}catch(e){abusy(false);aerr(e.message)}},
+ authgo:async()=>{const up=UI.auth==='up';const name=($('#an')?.value||'').trim(),email=($('#ae')?.value||'').trim(),pw=$('#ap')?.value||'';
+  UI.af={name,email};
+  if(!/^\S+@\S+\.\S+$/.test(email)){aerr('Enter a valid email address.');return}
+  if(up&&pw.length<8){aerr('Use at least 8 characters for the password.');return}
+  if(!up&&!pw){aerr('Enter your password.');return}
+  if(up&&!$('#acons').checked){aerr('Tick the box to confirm you are the parent or guardian.');return}
+  abusy(true,up?'Creating account':'Signing in');
+  try{const r=up?await Auth.signUp(name,email,pw):await Auth.signIn(email,pw);
+   if(r==='confirm'){go('auth',{auth:'sent',af:{email,kind:'confirm'}});return}
+   if(DB.kids.length){if(!kid()&&DB.kids.length===1){DB.cur=DB.kids[0].id;saveLocal()}go(kid()?'home':'pick');return}
+   startOb()}catch(e){abusy(false);aerr(e.message||'Something went wrong. Try again.')}},
+ sso:async d=>{try{await Cloud.sso(d.p)}catch(e){aerr(e.message)}},
+ setpw:async()=>{const pw=$('#ap').value;if(pw.length<8){aerr('Use at least 8 characters for the password.');return}
+  abusy(true,'Saving');try{await Cloud.newPassword(pw);toast('Password changed');go(DB.kids.length?(kid()?'home':'pick'):'welcome')}catch(e){abusy(false);aerr(e.message)}},
  obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
   if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;obAnim(-1)},
  obrole:d=>{UI.ob.role=d.r;render()},
@@ -767,7 +957,28 @@ const ACT={
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
  obdone:()=>{confetti();go('home')},
- signout:()=>{DB.account=null;DB.cur=null;save();go('welcome');toast('Signed out. Your players stay on this device.')},
+ signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
+  if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
+  DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
+ delacct:async()=>{if(UI.confirm!=='delacct'){UI.confirm='delacct';render();return}
+  try{await Auth.remove()}catch(e){toast(e.message);return}
+  DB={pin:null,kids:[],cur:null};go('welcome');toast('Account and data deleted')},
+ premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year'}),
+ iv:d=>{UI.iv=d.v;render()},
+ checkout:()=>{const iv=UI.iv||'year';const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
+  if(link&&Cloud.user){location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(Cloud.user.id)+'&prefilled_email='+encodeURIComponent(Cloud.user.email);return}
+  go('checkout',{co:{iv}})},
+ pay:async()=>{const num=$('#ccn').value.replace(/\D/g,''),exp=$('#cce').value.trim(),cvc=$('#ccc').value.trim();
+  if(num.length<15||!luhn(num)){aerr('That card number looks wrong. In test mode, use 4242 4242 4242 4242.');return}
+  const em=exp.match(/^(\d{1,2})\s*\/\s*(\d{2})$/);if(!em||+em[1]<1||+em[1]>12||new Date(2000+ +em[2],+em[1])<new Date()){aerr('Enter the expiry as MM/YY, in the future.');return}
+  if(!/^\d{3,4}$/.test(cvc)){aerr('Enter the 3 digits on the back of the card.');return}
+  abusy(true,'Processing');await new Promise(r=>setTimeout(r,900));
+  if(num==='4000000000000002'){abusy(false);aerr('Your card was declined. This is the test card for a decline.');return}
+  const iv=UI.co.iv;DB.plan={tier:'premium',interval:iv,since:Date.now(),renews:Date.now()+(iv==='year'?365:30)*864e5,source:'test'};save();
+  go('paid');confetti()},
+ cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
+  if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
+  DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
  demo:()=>{
   const k={id:uid(),name:'Leo',age:8,pos:'Midfielder',kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['tour',['did','did','not']]];
@@ -777,7 +988,10 @@ const ACT={
   DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad'};save();if(!PREVIEW)toast('Demo player added');go('home')}
 };
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else render();
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Cloud.init();
+ if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
+  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');confetti();return}}
+  if(n>8){clearInterval(t);toast('Payment received. Premium can take a minute to show up.')}},2500)}}
 }
 </script>
 </body>
