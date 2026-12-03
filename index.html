@@ -140,6 +140,20 @@ details summary .chev{margin-left:auto;transition:transform .2s;color:var(--mut)
 details[open] summary .chev{transform:rotate(90deg)}
 .lib{padding:10px 0 10px 36px;border-top:1px solid var(--line)}
 .lib b{font-weight:600;font-size:14px}.lib div{font-size:13px;color:var(--mut)}
+
+.steps-bar{display:flex;gap:6px;margin:4px 0 18px}.steps-bar i{flex:1;height:4px;border-radius:99px;background:rgba(246,241,227,.2)}.steps-bar i.on{background:var(--gold)}
+.authtabs{display:flex;background:rgba(246,241,227,.1);border-radius:12px;padding:4px;margin-top:22px}
+.authtabs button{flex:1;padding:10px 0;border-radius:9px;font-weight:600;font-size:14px;color:rgba(246,241,227,.65)}
+.authtabs button.on{background:var(--cream);color:var(--ink)}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;margin:18px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.pick{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--sf);text-align:left;margin-bottom:10px;font-weight:600}
+.pick .ck{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent}
+.pick.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}.pick.on .ck{background:var(--g);border-color:var(--g);color:var(--cream)}
+.pick .ck svg.i{width:14px;height:14px;stroke-width:2.4}
+.pick small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.fine{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+.ready{text-align:center;padding:calc(50px + env(safe-area-inset-top)) 6px 10px}
+.ready h1{font-family:var(--disp);font-size:48px;line-height:.95;margin:28px 0 12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -189,6 +203,9 @@ const P={
  medal:'<circle cx="12" cy="15" r="5"/><path d="m8 3 4 7 4-7"/>',
  cal2:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 14l2 2 4-4"/>',
  stadium:'<ellipse cx="12" cy="9" rx="9" ry="4"/><path d="M3 9v6c0 2.2 4 4 9 4s9-1.8 9-4V9M7.5 12.5v6M16.5 12.5v6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
  whistle:'<circle cx="9" cy="14" r="5"/><path d="M13 11h8v4h-4M9 9V5"/>'
 };
 const I=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
@@ -291,6 +308,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 const kid=()=>DB.kids.find(k=>k.id===DB.cur);
 DB.kids.forEach(k=>{if(!k.kit)k.kit=KITS[0];if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
 function strip(s){return String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim()}
+if(!DB.account&&DB.kids.length)DB.account={name:'',email:'',role:''};
 let UI={screen:null};
 
 // ---------- Helpers ----------
@@ -318,7 +336,7 @@ function suggest(k){
   let c=pool(k).filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
   if(!c.length)c=pool(k).filter(g=>!picked.some(p=>p.id===g.id));
   if(!c.length)break;
-  const g=weighted(c,c.map(g=>1/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
+  const fo=k.focus||[];const g=weighted(c,c.map(g=>(fo.includes(g.cat)?2.5:1)/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
  }
  return picked.map(toSG);
 }
@@ -352,23 +370,68 @@ function vWelcome(){return `<div class="hero"><div class="mark">${I('ball')}</di
   <div class="step"><div><b>Check in and earn</b><span>Stars, levels, badges and real rewards.</span></div></div>
   <div class="step"><div><b>Parents follow along</b><span>Progress by skill, with tips to help at home.</span></div></div>
  </div>
- <button class="btn" data-act="newkid">Add a player ${I('arrow')}</button><div class="gap"></div>
- <button class="btn out" data-act="demo">Explore with a demo player</button>`}
+ <button class="btn" data-act="auth" data-m="up">Get started ${I('arrow')}</button><div class="gap"></div>
+ <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
+ <div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or explore with a demo player</button></div>`}
+
+function vAuth(){const up=UI.auth==='up';const f=UI.af||{};
+ return `<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Mine Ball</div></div>
+ <h1 style="margin-top:16px;font-size:40px">${up?'Create your account':'Welcome back'}</h1><p>${up?'For parents and guardians. Kids never need an email.':'Sign in to follow your player.'}</p>
+ <div class="authtabs"><button class="${up?'on':''}" data-act="auth" data-m="up">Sign up</button><button class="${up?'':'on'}" data-act="auth" data-m="in">Sign in</button></div></div>
+ <div class="card">
+ ${up?`<label class="f" style="margin-top:0">Your name</label><input class="in" id="an" autocomplete="name" placeholder="e.g. Nuno" value="${esc(f.name||'')}">`:''}
+ <label class="f" ${up?'':'style="margin-top:0"'}>Email</label><input class="in" id="ae" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(f.email||'')}">
+ <label class="f">Password</label><input class="in" id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'At least 8 characters':'Your password'}">
+ ${up?'':`<div style="text-align:right;margin-top:10px"><button class="link" data-act="forgot">Forgot password?</button></div>`}
+ <div class="gap"></div><div class="gap"></div>
+ <button class="btn" data-act="authgo">${up?'Create account':'Sign in'} ${I('arrow')}</button>
+ <div class="or">or</div>
+ <button class="btn out" data-act="authgo" data-sso="1">Continue with Apple</button><div class="gap"></div>
+ <button class="btn out" data-act="authgo" data-sso="1">Continue with Google</button></div>
+ <p class="fine">${up?'By creating an account you agree to the Terms and Privacy Policy. ':''}Preview only: accounts aren't live yet, and nothing you type is sent anywhere.</p>`}
+
+const OB_STEPS=5;
+function obHead(step,title,sub){return `<div class="top">${PITCH}<div class="row between"><button data-act="obback" aria-label="Back" style="color:var(--cream)">${I('back')}</button><span class="sm" style="color:rgba(246,241,227,.65)">Step ${step} of ${OB_STEPS}</span></div>
+ <div class="steps-bar" style="margin-top:14px">${Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>
+ <h1>${title}</h1><p>${sub}</p></div>`}
+function vOb(){const o=UI.ob;const st=o.step;
+ if(st===1)return obHead(1,`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
+  ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><span class="rico">${I('user')}</span>${r}<span class="ck">${I('check')}</span></button>`).join('')+
+  `<div class="gap"></div><button class="btn" data-act="obnext" ${o.role?'':'disabled'}>Continue ${I('arrow')}</button>`;
+ if(st===2)return obHead(2,'Add your player','Build their kit. Goals are matched to their age.')+kidFields(null)+`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`;
+ if(st===3){const fo=o.focus||[];return obHead(3,`What should ${esc(o.kid.name)} work on?`,'Pick up to two. We\'ll suggest more goals in these skills.')+
+  CATS.map(c=>`<button class="pick ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}">${catIc(c.id)}<span>${c.name}<small>${{pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'}[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+
+  `<div class="gap"></div><button class="btn" data-act="obnext">${fo.length?'Continue':'Skip for now'} ${I('arrow')}</button>`}
+ if(st===4)return obHead(4,'Set a first reward','Something real to work towards. Unlocks at a star total.')+
+  `<div class="card"><label class="f" style="margin-top:0">Reward</label><input class="in" id="rn" maxlength="50" placeholder="e.g. Ice cream after training" value="${esc(o.rn||'')}">
+  <label class="f">Unlocks at</label><div class="chips">${[20,30,50].map(n=>`<button class="chip ${(o.rs||30)===n?'on':''}" data-act="obrs" data-n="${n}">${n} stars</button>`).join('')}</div>
+  <p class="mut sm" style="margin:12px 0 0">About ${Math.round((o.rs||30)/9)} sessions of good effort.</p>
+  <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time','A new football','Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div></div>
+  <button class="btn" data-act="obnext">Continue ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="obskip">Skip for now</button>`;
+ if(st===5){const p=UI.pin;return obHead(5,p.first?'Confirm your PIN':'Create a parent PIN','Keeps progress, rewards and settings for grown-ups only.')+
+  `<div class="pin">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
+  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
+ const k=kid();return `<div class="ready"><div class="pop" style="display:inline-block">${kitBadge(k,140)}</div><h1>${esc(k.name)}'s kit<br>is ready.</h1>
+  <p class="mut" style="font-size:17px;max-width:30ch;margin:0 auto">Hand the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
+  <div class="card" style="margin-top:24px">${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}</div>
+  <button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button>`}
 
 function vPick(){return `<div class="top">${PITCH}<div class="lab">Mine Ball</div><h1 style="margin-top:6px">Who's playing?</h1></div><div class="kids">
  ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}">${kitBadge(k,52)}<div><b style="font-size:17px">${esc(k.name)}</b><div class="mut sm">Level ${l.n} · ${l.title} · ${k.stars} stars</div></div><span class="go">${I('chev')}</span></button>`}).join('')}
  </div><button class="btn out" data-act="newkid">${I('plus')} Add another player</button>`}
 
-function vNewKid(){const e=UI.edit?kid():null;const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
+function vNewKid(){const e=UI.edit?kid():null;
  return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Build your kit'}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
- <div class="card"><div class="preview">${kitBadge({kit,num},120)}</div>
+ ${kidFields(e)}
+ <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"} ${I('arrow')}</button><div class="gap"></div>
+ <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
+function kidFields(e){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
+ return `<div class="card"><div class="preview">${kitBadge({kit,num},120)}</div>
  <label class="f">Kit colour</label><div class="kits">${KITS.map(c=>`<button class="sw ${c===kit?'on':''}" style="background:${c}" data-act="kit" data-c="${c}" aria-label="Kit colour"></button>`).join('')}</div>
  <label class="f">Shirt number</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
  <label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(UI.nm??(e?e.name:''))}">
  <label class="f">Age</label><select class="in" id="age">${[5,6,7,8,9,10,11,12].map(a=>`<option ${(UI.age??(e?e.age:8))==a?'selected':''}>${a}</option>`).join('')}</select>
- <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select></div>
- <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"} ${I('arrow')}</button><div class="gap"></div>
- <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
+ <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select></div>`}
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
@@ -461,6 +524,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${pool(k).filter(g=>g.cat===c.id&&!g.custom).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
   <button class="btn out" data-act="switch">Switch player</button><div class="gap"></div><button class="btn out" data-act="newkid">Add another player</button></div>
+  <div class="card"><h2>Account</h2><p class="mut sm" style="margin:-4px 0 14px">${DB.account?.email?'Signed in as '+esc(DB.account.email):'Using the app without an account'}</p><button class="btn out" data-act="signout">Sign out</button></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">Everything is saved in this browser only. Nothing is sent anywhere.</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button></div>`}
@@ -469,10 +533,11 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
 
 function render(){
- if(!DB.kids.length&&UI.screen!=='newkid')UI.screen='welcome';
- else if(DB.kids.length&&!kid()&&!['newkid','pick'].includes(UI.screen))UI.screen='pick';
+ if(!DB.account&&!['auth','welcome'].includes(UI.screen))UI.screen='welcome';
+ else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth'].includes(UI.screen))UI.screen='welcome';
+ else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent}[UI.screen]||vHome;
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb}[UI.screen]||vHome;
  $('#app').innerHTML=v();
 }
 
@@ -490,6 +555,7 @@ function finishSession(k){
  save();
  return{stars,bonus,did,total:a.goals.length,all:!!bonus,levelUp:level(k.stars).n>before,badges:nb,rewards:rw};
 }
+function startOb(){go('ob',{ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
 const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
 const ACT={
  nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
@@ -523,7 +589,7 @@ const ACT={
   if(p.v.length<4){render();return}
   if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
   if(!p.first){p.first=p.v;p.v='';render();return}
-  if(p.first===p.v){DB.pin=p.v;save();toast('PIN saved');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
+  if(p.first===p.v){DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;go('ob');return}toast('PIN saved');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
  del:()=>{UI.pin.v=UI.pin.v.slice(0,-1);render()},
  lockp:()=>go('home'),
  ptab:d=>{UI.ptab=d.t;UI.confirm=null;render()},
@@ -538,13 +604,41 @@ const ACT={
  chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
  reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY)}catch(e){}DB={pin:null,kids:[],cur:null};go('welcome')},
+ welcome:()=>go('welcome'),
+ auth:d=>{const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
+ forgot:()=>toast('Password reset arrives with real accounts'),
+ authgo:d=>{const name=($('#an')?.value||'').trim(),email=($('#ae')?.value||'').trim();
+  if(!d.sso&&!email){toast('Add your email to continue');return}
+  DB.account={name:name||DB.account?.name||'',email,role:DB.account?.role||''};save();
+  if(UI.auth==='in'&&DB.kids.length){go(kid()?'home':'pick');return}
+  startOb()},
+ obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};render();return}
+  if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;render();window.scrollTo(0,0)},
+ obrole:d=>{UI.ob.role=d.r;render()},
+ obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render()},
+ obrs:d=>{UI.ob.rn=$('#rn').value;UI.ob.rs=+d.n;render()},
+ obskip:()=>{UI.ob.rn='';UI.ob.skipR=true;ACT.obnext()},
+ obnext:()=>{const o=UI.ob;
+  if(o.step===1){DB.account.role=o.role;save()}
+  if(o.step===2){const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
+   o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0]}}
+  if(o.step===4&&!o.skipR){o.rn=$('#rn').value.trim()}
+  if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
+   if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
+   if(o.role)k.note={from:o.role,text:`Welcome to Mine Ball, ${o.kid.name}. Let's have fun and get better together.`,date:Date.now()};
+   DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;save();
+   if(DB.pin){o.step=6;go('ob');return}
+   UI.pin={mode:'set',v:'',first:null,next:'ob'}}
+  o.skipR=false;o.step++;render();window.scrollTo(0,0)},
+ obdone:()=>{confetti();go('home')},
+ signout:()=>{DB.account=null;DB.cur=null;save();go('welcome');toast('Signed out. Your players stay on this device.')},
  demo:()=>{
   const k={id:uid(),name:'Leo',age:8,pos:'Midfielder',kit:'#0f3d2c',num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['tour',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
-  DB.kids.push(k);DB.cur=k.id;save();toast('Demo player added');go('home')}
+  DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad'};save();toast('Demo player added');go('home')}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 render();
