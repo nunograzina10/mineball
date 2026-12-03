@@ -152,6 +152,20 @@ details[open] summary .chev{transform:rotate(90deg)}
 .pick .ck svg.i{width:14px;height:14px;stroke-width:2.4}
 .pick small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .fine{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+.obwrap{position:relative;overflow:hidden;margin:0 -18px calc(-100px - env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;background:var(--g);padding:calc(16px + env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column}
+.obwrap .pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.1;pointer-events:none}
+.obhead{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:18px}.obhead .steps-bar{flex:1;margin:0}
+.deck{position:relative;flex:1;display:flex;flex-direction:column;margin-bottom:24px}
+.ocard{position:relative;z-index:2;flex:1;background:var(--sf);border-radius:28px;padding:26px 22px 22px;box-shadow:0 24px 50px rgba(0,0,0,.28);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.ocard input,.ocard select,.ocard textarea{user-select:text;-webkit-user-select:text}
+.ghost{position:absolute;inset:0;border-radius:28px;background:var(--cream);z-index:1}
+.ghost.g1{transform:translateY(12px) scale(.95);opacity:.55}.ghost.g2{transform:translateY(24px) scale(.9);opacity:.25}
+.oh{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;margin:8px 0 8px}
+.osub{margin:0 0 20px;font-size:15px}
+.ofoot{margin-top:auto;padding-top:18px}
+.pick.slim{padding:11px 14px;margin-bottom:8px}.pick.slim .ic{width:36px;height:36px}
+.ocard .pad{width:100%;align-self:center}
+.hint{position:relative;text-align:center;color:rgba(246,241,227,.55);font-size:12px;margin:0;min-height:16px}
 .ready{text-align:center;padding:calc(50px + env(safe-area-inset-top)) 6px 10px}
 .ready h1{font-family:var(--disp);font-size:48px;line-height:.95;margin:28px 0 12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -391,30 +405,61 @@ function vAuth(){const up=UI.auth==='up';const f=UI.af||{};
  <p class="fine">${up?'By creating an account you agree to the Terms and Privacy Policy. ':''}Preview only: accounts aren't live yet, and nothing you type is sent anywhere.</p>`}
 
 const OB_STEPS=5;
-function obHead(step,title,sub){return `<div class="top">${PITCH}<div class="row between"><button data-act="obback" aria-label="Back" style="color:var(--cream)">${I('back')}</button><span class="sm" style="color:rgba(246,241,227,.65)">Step ${step} of ${OB_STEPS}</span></div>
- <div class="steps-bar" style="margin-top:14px">${Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>
- <h1>${title}</h1><p>${sub}</p></div>`}
-function vOb(){const o=UI.ob;const st=o.step;
- if(st===1)return obHead(1,`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
-  ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><span class="rico">${I('user')}</span>${r}<span class="ck">${I('check')}</span></button>`).join('')+
-  `<div class="gap"></div><button class="btn" data-act="obnext" ${o.role?'':'disabled'}>Continue ${I('arrow')}</button>`;
- if(st===2)return obHead(2,'Add your player','Build their kit. Goals are matched to their age.')+kidFields(null)+`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`;
- if(st===3){const fo=o.focus||[];return obHead(3,`What should ${esc(o.kid.name)} work on?`,'Pick up to two. We\'ll suggest more goals in these skills.')+
-  CATS.map(c=>`<button class="pick ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}">${catIc(c.id)}<span>${c.name}<small>${{pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'}[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+
-  `<div class="gap"></div><button class="btn" data-act="obnext">${fo.length?'Continue':'Skip for now'} ${I('arrow')}</button>`}
- if(st===4)return obHead(4,'Set a first reward','Something real to work towards. Unlocks at a star total.')+
-  `<div class="card"><label class="f" style="margin-top:0">Reward</label><input class="in" id="rn" maxlength="50" placeholder="e.g. Ice cream after training" value="${esc(o.rn||'')}">
+const FOCUS_SUB={pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'};
+function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?'Card '+st+' of '+OB_STEPS:'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
+ const next=(lbl,dis)=>`<div class="ofoot"><button class="btn" data-act="obnext" ${dis?'disabled':''}>${lbl} ${I('arrow')}</button></div>`;
+ if(st===1)return h(`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
+  ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><span class="rico">${I('user')}</span>${r}<span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
+ if(st===2)return h('Add your player','Build their kit. Goals are matched to their age.')+kidFields(null,true)+next('Continue');
+ if(st===3){const fo=o.focus||[];return h(`What should ${esc(o.kid.name)} work on?`,'Pick up to two. Goals in these skills come up more often.')+
+  CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}">${catIc(c.id)}<span>${c.name}<small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
+ if(st===4)return h('Set a first reward','Something real to work towards. It unlocks at a star total.')+
+  `<label class="f" style="margin-top:0">Reward</label><input class="in" id="rn" maxlength="50" placeholder="e.g. Ice cream after training" value="${esc(o.rn||'')}">
+  <div class="chips" style="margin-top:10px">${['Ice cream after training','Extra game time','A new football','Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div>
   <label class="f">Unlocks at</label><div class="chips">${[20,30,50].map(n=>`<button class="chip ${(o.rs||30)===n?'on':''}" data-act="obrs" data-n="${n}">${n} stars</button>`).join('')}</div>
-  <p class="mut sm" style="margin:12px 0 0">About ${Math.round((o.rs||30)/9)} sessions of good effort.</p>
-  <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time','A new football','Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div></div>
-  <button class="btn" data-act="obnext">Continue ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="obskip">Skip for now</button>`;
- if(st===5){const p=UI.pin;return obHead(5,p.first?'Confirm your PIN':'Create a parent PIN','Keeps progress, rewards and settings for grown-ups only.')+
-  `<div class="pin">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
+  <p class="mut sm" style="margin:10px 0 0">About ${Math.round((o.rs||30)/9)} sessions of good effort.</p>
+  <div class="ofoot"><button class="btn" data-act="obnext">Continue ${I('arrow')}</button><div class="center" style="margin-top:12px"><button class="link" data-act="obskip">Skip for now</button></div></div>`;
+ if(st===5){const p=UI.pin;return h(p.first?'Confirm your PIN':'Create a parent PIN','Keeps progress, rewards and settings for grown-ups only.')+
+  `<div class="pin" style="margin:18px 0 22px">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
- const k=kid();return `<div class="ready"><div class="pop" style="display:inline-block">${kitBadge(k,140)}</div><h1>${esc(k.name)}'s kit<br>is ready.</h1>
-  <p class="mut" style="font-size:17px;max-width:30ch;margin:0 auto">Hand the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
-  <div class="card" style="margin-top:24px">${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}</div>
-  <button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button>`}
+ const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s kit is ready.</h2>
+  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">Hand the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
+  ${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
+  <div class="ofoot"><button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button></div>`}
+function vOb(){const st=UI.ob.step;const ghosts=Math.max(0,Math.min(2,OB_STEPS-st));
+ return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st>OB_STEPS?'hidden':'visible'}">${I('back')}</button>
+ <div class="steps-bar">${Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<st?'on':''}"></i>`).join('')}</div></div>
+ <div class="deck">${ghosts>1?'<div class="ghost g2"></div>':''}${ghosts>0?'<div class="ghost g1"></div>':''}<div class="ocard" id="ocard">${obCard()}</div></div>
+ <p class="hint">${st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':''}</p></div>`}
+// ---------- Card deck motion ----------
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
+ if(!deck||!old||RM()){render();window.scrollTo(0,0);return}
+ const r=old.getBoundingClientRect(),dr=deck.getBoundingClientRect();const ghost=old.cloneNode(true);ghost.removeAttribute('id');
+ Object.assign(ghost.style,{position:'absolute',left:(r.left-dr.left)+'px',top:(r.top-dr.top)+'px',width:r.width+'px',height:r.height+'px',zIndex:5,pointerEvents:'none',margin:0});
+ const from=old.style.transform||'none';
+ render();window.scrollTo(0,0);
+ const nd=$('.deck');nd.appendChild(ghost);const card=$('#ocard');
+ const outT=dir>0?'translateX(-130%) rotate(-14deg)':'translateX(130%) rotate(14deg)';
+ if(dir>0){ghost.animate([{transform:from,opacity:1},{transform:outT,opacity:.6}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>ghost.remove();
+  card.animate([{transform:'translateY(22px) scale(.94)',opacity:.4},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.9,.3,1.15)'})}
+ else{ghost.style.zIndex=0;ghost.animate([{transform:from,opacity:1},{transform:'translateY(22px) scale(.94)',opacity:0}],{duration:380,easing:'ease-out'}).onfinish=()=>ghost.remove();
+  card.animate([{transform:'translateX(-130%) rotate(-14deg)',opacity:.6},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.9,.3,1.1)'})}
+}
+function snapBack(card,shake){const from=card.style.transform||'none';card.style.transform='';
+ card.animate(shake?[{transform:from},{transform:'translateX(14px)'},{transform:'translateX(-10px)'},{transform:'translateX(6px)'},{transform:'none'}]:[{transform:from},{transform:'none'}],{duration:shake?420:320,easing:'cubic-bezier(.2,.9,.3,1.3)'})}
+let DRAG=null,SUPPRESS=false;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('#ocard');if(!c||UI.screen!=='ob'||e.target.closest('input,select,textarea'))return;
+ DRAG={x:e.clientX,y:e.clientY,dx:0,on:false,c,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const dx=e.clientX-DRAG.x,dy=e.clientY-DRAG.y;
+ if(!DRAG.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){DRAG.on=true;try{DRAG.c.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>12){DRAG=null;return}else return}
+ const st=UI.ob.step;let d=dx;if((d>0&&(st===1||st>OB_STEPS))||(d<0&&st>=OB_STEPS))d=d*.25;
+ DRAG.dx=d;DRAG.c.style.transform=`translateX(${d}px) rotate(${d/22}deg)`;e.preventDefault()},{passive:false});
+function endDrag(){if(!DRAG)return;const d=DRAG,st=UI.ob.step;DRAG=null;if(!d.on)return;SUPPRESS=true;setTimeout(()=>SUPPRESS=false,60);
+ if(d.dx<-90&&st<OB_STEPS){const s0=st;ACT.obnext();if(UI.ob.step===s0&&UI.screen==='ob')snapBack($('#ocard')||d.c,true);return}
+ if(d.dx>90&&st>1&&st<=OB_STEPS){ACT.obback();return}
+ snapBack(d.c)}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 
 function vPick(){return `<div class="top">${PITCH}<div class="lab">Mine Ball</div><h1 style="margin-top:6px">Who's playing?</h1></div><div class="kids">
  ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}">${kitBadge(k,52)}<div><b style="font-size:17px">${esc(k.name)}</b><div class="mut sm">Level ${l.n} · ${l.title} · ${k.stars} stars</div></div><span class="go">${I('chev')}</span></button>`}).join('')}
@@ -425,8 +470,8 @@ function vNewKid(){const e=UI.edit?kid():null;
  ${kidFields(e)}
  <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"} ${I('arrow')}</button><div class="gap"></div>
  <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
-function kidFields(e){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
- return `<div class="card"><div class="preview">${kitBadge({kit,num},120)}</div>
+function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
+ return `<div class="${bare?'':'card'}"><div class="preview">${kitBadge({kit,num},120)}</div>
  <label class="f">Kit colour</label><div class="kits">${KITS.map(c=>`<button class="sw ${c===kit?'on':''}" style="background:${c}" data-act="kit" data-c="${c}" aria-label="Kit colour"></button>`).join('')}</div>
  <label class="f">Shirt number</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
  <label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(UI.nm??(e?e.name:''))}">
@@ -588,8 +633,8 @@ const ACT={
  digit:d=>{const p=UI.pin;if(p.v.length>=4)return;p.v+=d.d;p.err=null;
   if(p.v.length<4){render();return}
   if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
-  if(!p.first){p.first=p.v;p.v='';render();return}
-  if(p.first===p.v){DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;go('ob');return}toast('PIN saved');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
+  if(!p.first){p.first=p.v;p.v='';if(UI.screen==='ob')obAnim(1);else render();return}
+  if(p.first===p.v){DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;obAnim(1);return}toast('PIN saved');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
  del:()=>{UI.pin.v=UI.pin.v.slice(0,-1);render()},
  lockp:()=>go('home'),
  ptab:d=>{UI.ptab=d.t;UI.confirm=null;render()},
@@ -612,14 +657,14 @@ const ACT={
   DB.account={name:name||DB.account?.name||'',email,role:DB.account?.role||''};save();
   if(UI.auth==='in'&&DB.kids.length){go(kid()?'home':'pick');return}
   startOb()},
- obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};render();return}
-  if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;render();window.scrollTo(0,0)},
+ obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
+  if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;obAnim(-1)},
  obrole:d=>{UI.ob.role=d.r;render()},
  obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render()},
  obrs:d=>{UI.ob.rn=$('#rn').value;UI.ob.rs=+d.n;render()},
  obskip:()=>{UI.ob.rn='';UI.ob.skipR=true;ACT.obnext()},
  obnext:()=>{const o=UI.ob;
-  if(o.step===1){DB.account.role=o.role;save()}
+  if(o.step===1){if(!o.role){toast('Pick one to continue');return}DB.account.role=o.role;save()}
   if(o.step===2){const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
    o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0]}}
   if(o.step===4&&!o.skipR){o.rn=$('#rn').value.trim()}
@@ -627,9 +672,9 @@ const ACT={
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
    if(o.role)k.note={from:o.role,text:`Welcome to Mine Ball, ${o.kid.name}. Let's have fun and get better together.`,date:Date.now()};
    DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;save();
-   if(DB.pin){o.step=6;go('ob');return}
+   if(DB.pin){o.step=6;obAnim(1);return}
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
-  o.skipR=false;o.step++;render();window.scrollTo(0,0)},
+  o.skipR=false;o.step++;obAnim(1)},
  obdone:()=>{confetti();go('home')},
  signout:()=>{DB.account=null;DB.cur=null;save();go('welcome');toast('Signed out. Your players stay on this device.')},
  demo:()=>{
@@ -640,7 +685,7 @@ const ACT={
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
   DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad'};save();toast('Demo player added');go('home')}
 };
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
+document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 render();
 }
 </script>
