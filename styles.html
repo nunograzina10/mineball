@@ -27,7 +27,7 @@ iframe{border:0;width:375px;height:747px;transform:scale(.837);transform-origin:
 </style>
 </head>
 <body>
-<header><div><h1>Mine Ball styles</h1><p>Four purple directions next to the current green. Each phone is live with a demo player, so you can tap around. Pick one to apply it to the app on this device.</p></div>
+<header><div><h1>Mine Ball styles</h1><p>Four purple directions and the original green. Midnight is now the default. Each phone is live with a demo player, so you can tap around. Pick one to apply it to the app on this device.</p></div>
 <div class="seg" id="seg"><button class="on" data-s="home">Home</button><button data-s="trophies">Trophies</button><button data-s="parent">Grown-ups</button></div></header>
 <div class="row" id="row"></div>
 <script>
@@ -35,12 +35,12 @@ iframe{border:0;width:375px;height:747px;transform:scale(.837);transform-origin:
 const S=[['royal','Royal','Deep royal purple and gold. Classic, club-crest premium.',['#3a1d6e','#c8a24a','#f5f3f8']],
 ['electric','Electric','Vivid violet with a lime accent. Energetic and sporty, like a modern kit.',['#5b2be0','#c6f135','#f4f3fb']],
 ['plum','Plum','Plum with rose gold. Warm, soft and refined.',['#4a1942','#d99a7e','#f8f3f1']],
-['midnight','Midnight','Dark mode in violet with gold stars. Night-match atmosphere.',['#6b3df0','#e8c26a','#0f0b1a']],
-['pitch','Pitch (current)','The current racing green and gold, for comparison.',['#0f3d2c','#c8a24a','#f4f2ec']]];
+['midnight','Midnight (current)','Dark mode in violet with gold stars, neon glow and glitch effects.',['#6b3df0','#e8c26a','#0f0b1a']],
+['pitch','Pitch','The original racing green and gold.',['#0f3d2c','#c8a24a','#f4f2ec']]];
 const row=document.getElementById('row');let scr='home';
 const draw=()=>{row.innerHTML=S.map(([id,n,d,c])=>`<div class="col"><div class="frame"><div><iframe title="${n} preview" loading="lazy" src="index.html?preview=1&skin=${id}&screen=${scr}"></iframe></div></div>
 <div class="meta"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><div><b>${n}</b><span>${d}</span></div></div>
-<a class="use ${id==='pitch'?'cur':''}" href="index.html?skin=${id}">Use ${n.replace(' (current)','')}</a></div>`).join('')};
+<a class="use ${id==='midnight'?'cur':''}" href="index.html?skin=${id}">Use ${n.replace(' (current)','')}</a></div>`).join('')};
 draw();
 document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scr=b.dataset.s;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));draw()});
 }

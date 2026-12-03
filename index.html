@@ -18,6 +18,57 @@
 :root[data-skin=midnight]{--bg:#0f0b1a;--sf:#1a1429;--ink:#f1edfa;--mut:#a49cbc;--line:#2c2442;--g:#6b3df0;--g2:#7c52ff;--gh2:#9372ff;--gp:107,61,240;--gold:#e8c26a;--gh:#f6dc9a;--gl:#b8913a;--gr:232,194,106;--gold2:#2a2140;--accd:#e8c26a;--acci:#1a1206;--cream:#f4f0ff;--cr:244,240,255;--field:#140f22;--tabbg:#221a36;--track:#2a2240;--gsoft:#241c3a;--navbg:rgba(38,30,62,.96);--m1:#f6dc9a;--m3:#9c7a2c;--mi:#2b1f05;color-scheme:dark}
 :root[data-skin=midnight] .lvlcard,:root[data-skin=midnight] .top{background:linear-gradient(160deg,#2a1859,#160e2e)}
 :root[data-skin=midnight] .obwrap{background:linear-gradient(170deg,#2a1859,#0f0b1a)}
+/* ===== Midnight neon ===== */
+:root[data-skin=midnight]{--neon:#b06bff;--cyan:#2de2e6;--mag:#ff2bd6}
+[data-skin=midnight] body{background:radial-gradient(120% 60% at 50% -10%,#1d1240 0,var(--bg) 60%) fixed}
+[data-skin=midnight] .top{border-bottom:1px solid rgba(176,107,255,.55);box-shadow:0 12px 40px rgba(107,61,240,.35)}
+[data-skin=midnight] .top::before,[data-skin=midnight] .obwrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:0}
+[data-skin=midnight] .pitch{opacity:.28!important;filter:drop-shadow(0 0 4px var(--neon))}
+[data-skin=midnight] .pitch *{stroke:var(--neon)!important}
+[data-skin=midnight] .top h1,[data-skin=midnight] .oh,[data-skin=midnight] .hero h1,[data-skin=midnight] .cele h1{text-shadow:0 0 10px rgba(176,107,255,.75),0 0 28px rgba(107,61,240,.45)}
+[data-skin=midnight] .lvl,[data-skin=midnight] .cele .big small{text-shadow:0 0 8px rgba(232,194,106,.8)}
+[data-skin=midnight] .cele .big{color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--neon),0 0 42px var(--neon),3px 0 0 rgba(45,226,230,.7),-3px 0 0 rgba(255,43,214,.7)}
+[data-skin=midnight] .btn:not(.out):not(.danger):not(.gold){box-shadow:0 0 0 1px rgba(176,107,255,.7),0 0 18px rgba(124,82,255,.6),0 0 44px rgba(124,82,255,.25)}
+[data-skin=midnight] .btn.gold{box-shadow:0 0 0 1px rgba(246,220,154,.6),0 0 22px rgba(232,194,106,.55)}
+[data-skin=midnight] .btn.out{border-color:rgba(176,107,255,.45)}
+[data-skin=midnight] .btn.out:hover{box-shadow:0 0 16px rgba(176,107,255,.35)}
+[data-skin=midnight] .btn:active{animation:glM .22s steps(2)}
+[data-skin=midnight] .card,[data-skin=midnight] .stat,[data-skin=midnight] .kids .k{border-color:#2f2650;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(176,107,255,.06)}
+[data-skin=midnight] .bar>i{background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 0 10px rgba(45,226,230,.8),0 0 2px #fff}
+[data-skin=midnight] .opt.on,[data-skin=midnight] .type.on,[data-skin=midnight] .pick.on,[data-skin=midnight] .chip.on,[data-skin=midnight] .kchip.on{background:var(--g);color:#fff;border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 18px rgba(176,107,255,.6)}
+[data-skin=midnight] .pick.on{background:rgba(107,61,240,.18)}
+[data-skin=midnight] .tabs button.on{background:var(--g);color:#fff;box-shadow:0 0 14px rgba(176,107,255,.55)}
+[data-skin=midnight] .in:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(45,226,230,.18),0 0 14px rgba(45,226,230,.35)}
+[data-skin=midnight] .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 20px rgba(232,194,106,.5)}
+[data-skin=midnight] .badge.off .medal{box-shadow:inset 0 0 0 1px #3a3058}
+[data-skin=midnight] .nav div{background:rgba(22,16,40,.92);box-shadow:0 0 0 1px rgba(176,107,255,.4),0 0 30px rgba(107,61,240,.35),0 10px 30px rgba(0,0,0,.6)}
+[data-skin=midnight] .nav button.on:not(.homeb) svg.i{color:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+[data-skin=midnight] .nav .homeb.on{box-shadow:0 0 0 1px rgba(246,220,154,.7),0 0 22px rgba(232,194,106,.7)}
+[data-skin=midnight] .nav .homeb:not(.on){background:var(--g);box-shadow:0 0 0 1px var(--neon),0 0 18px rgba(176,107,255,.6)}
+[data-skin=midnight] .ocard{box-shadow:0 0 0 1px rgba(176,107,255,.55),0 0 40px rgba(107,61,240,.5),0 24px 50px rgba(0,0,0,.5)}
+[data-skin=midnight] .ghost{background:#2a1f48}
+[data-skin=midnight] .steps-bar i.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+[data-skin=midnight] .pin i.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+[data-skin=midnight] .pin i{border-color:var(--neon)}
+[data-skin=midnight] .hero .mark{box-shadow:0 0 0 1px var(--neon),0 0 30px rgba(176,107,255,.6)}
+[data-skin=midnight] .note{border:1px solid rgba(232,194,106,.35);box-shadow:0 0 20px rgba(232,194,106,.12)}
+[data-skin=midnight] .step:before{text-shadow:0 0 8px rgba(232,194,106,.8)}
+[data-skin=midnight] .link{color:var(--cyan)}
+[data-skin=midnight] .swap{border-color:rgba(176,107,255,.45);color:var(--cyan)}
+[data-skin=midnight] .conf{box-shadow:0 0 6px currentColor}
+/* glitch */
+.gl{position:relative}
+.gl::before,.gl::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0;white-space:pre-line;mix-blend-mode:screen;text-shadow:none}
+.gl::before{color:var(--cyan)}.gl::after{color:var(--mag)}
+.gl.glitching{animation:glM .5s steps(3) both}
+.gl.glitching::before{animation:glA .5s steps(2) both}
+.gl.glitching::after{animation:glB .5s steps(2) both}
+@keyframes glA{0%{opacity:.95;transform:translate(-4px,0);clip-path:inset(8% 0 62% 0)}25%{transform:translate(4px,-1px);clip-path:inset(55% 0 18% 0)}50%{transform:translate(-3px,1px);clip-path:inset(30% 0 45% 0)}75%{opacity:.9;transform:translate(5px,0);clip-path:inset(78% 0 4% 0)}100%{opacity:0}}
+@keyframes glB{0%{opacity:.95;transform:translate(4px,0);clip-path:inset(60% 0 12% 0)}25%{transform:translate(-4px,1px);clip-path:inset(12% 0 70% 0)}50%{transform:translate(3px,-1px);clip-path:inset(42% 0 30% 0)}75%{opacity:.9;transform:translate(-5px,0);clip-path:inset(2% 0 82% 0)}100%{opacity:0}}
+@keyframes glM{0%{transform:none}20%{transform:translate(-2px,1px) skewX(-8deg)}40%{transform:translate(3px,-1px)}60%{transform:translate(-1px,0) skewX(5deg)}80%{transform:translate(1px,1px)}100%{transform:none}}
+#app.scr-gl>:not(.nav){animation:scrGl .34s steps(4) both}
+@keyframes scrGl{0%{transform:translateX(-8px);filter:hue-rotate(60deg) saturate(2.2) brightness(1.3);clip-path:inset(0 0 65% 0)}25%{transform:translateX(6px);clip-path:inset(35% 0 25% 0)}50%{transform:translateX(-3px);filter:hue-rotate(-40deg);clip-path:inset(0)}75%{transform:translateX(2px);filter:none;opacity:.9}100%{transform:none;filter:none;opacity:1}}
+[data-skin=midnight] .cele .big{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both,glM .5s steps(3) .5s 2}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -307,7 +358,7 @@ const GOALS=[
  ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Emotional control wins games. Practise a calm-down word together.']
 ].map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
 
-const KITS=['#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#5b2c83','#d9661c','#e9e6dd'];
+const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
 const POSITIONS=['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'];
 const TYPES={train:{n:'Training',i:'cone'},game:{n:'Game',i:'ball'},tour:{n:'Tournament',i:'trophy'}};
 const RESULTS={did:{n:'Did it',i:'check',s:3},almost:{n:'Almost',i:'up',s:2},not:{n:'Not yet',i:'clock',s:1}};
@@ -350,8 +401,9 @@ const SKINS=[
 const QS=new URLSearchParams(location.search);const PREVIEW=QS.has('preview');
 if(PREVIEW){DB={pin:'0000',kids:[],cur:null,account:{name:'',email:'',role:'Dad'}};save=()=>{}}
 if(QS.get('skin')&&SKINS.some(x=>x.id===QS.get('skin'))){DB.skin=QS.get('skin');save()}
-function applySkin(){const sk=SKINS.find(x=>x.id===DB.skin)||SKINS[0];if(sk.id==='pitch')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=sk.id;
- document.querySelector('meta[name=theme-color]').content=sk.c[0]}
+const DEF_SKIN='midnight';const curSkin=()=>SKINS.find(x=>x.id===(DB.skin||DEF_SKIN))||SKINS[0];
+function applySkin(){const sk=curSkin();if(sk.id==='pitch')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=sk.id;
+ document.querySelector('meta[name=theme-color]').content=sk.id==='midnight'?'#1d1240':sk.c[0]}
 applySkin();
 let UI={screen:null};
 
@@ -392,7 +444,14 @@ function swapGoal(k,goals,i){
 }
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=getComputedStyle(document.documentElement);const cols=['--gold','--gh','--g','--cream','--g2'].map(v=>cs.getPropertyValue(v).trim());for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=rand(cols);d.style.animationDuration=(2+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4800)}}
-function go(screen,extra={}){UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0)}
+function go(screen,extra={}){const ch=UI.screen!==screen;UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);if(ch)screenGlitch()}
+const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function screenGlitch(){if(!NEON())return;const a=$('#app');a.classList.remove('scr-gl');void a.offsetWidth;a.classList.add('scr-gl');setTimeout(()=>a.classList.remove('scr-gl'),400);
+ const h=document.querySelector('.top h1.gl,.hero h1.gl,.cele h1.gl,.oh.gl');if(h)setTimeout(()=>glitch(h),120)}
+function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
+function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.cele h1,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
+let glTimer=null;function glLoop(){clearTimeout(glTimer);glTimer=setTimeout(()=>{if(NEON()&&!document.hidden){const els=[...document.querySelectorAll('.gl')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});if(els.length)glitch(els[Math.random()<.6?0:Math.floor(Math.random()*els.length)])}glLoop()},2800+Math.random()*3200)}
+glLoop();
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 function shirt(color,num,size=56){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-.8 1.6-2.2 2.5-3.8 2.5S9 4.6 8.2 3z" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
@@ -470,6 +529,7 @@ function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
  Object.assign(ghost.style,{position:'absolute',left:(r.left-dr.left)+'px',top:(r.top-dr.top)+'px',width:r.width+'px',height:r.height+'px',zIndex:5,pointerEvents:'none',margin:0});
  const from=old.style.transform||'none';
  render();window.scrollTo(0,0);
+ {const oh=$('.ocard .oh');if(oh&&NEON())setTimeout(()=>glitch(oh),220)}
  const nd=$('.deck');nd.appendChild(ghost);const card=$('#ocard');
  const outT=dir>0?'translateX(-130%) rotate(-14deg)':'translateX(130%) rotate(14deg)';
  if(dir>0){ghost.animate([{transform:from,opacity:1},{transform:outT,opacity:.6}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>ghost.remove();
@@ -603,7 +663,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
   <button class="btn out" data-act="addkid">${I('plus')} Add another player</button></div>
   <div class="card"><h2>Look</h2><p class="mut sm" style="margin:-4px 0 12px">Choose the app's style. <a class="link" href="styles.html">Compare side by side</a></p>
-  ${SKINS.map(x=>`<button class="pick ${((DB.skin||'pitch')===x.id)?'on':''}" data-act="skin" data-k="${x.id}"><span style="display:flex">${x.c.map((c,i)=>`<i style="width:22px;height:22px;border-radius:50%;background:${c};margin-left:${i?-6:0}px;box-shadow:0 0 0 2px var(--sf)"></i>`).join('')}</span><span>${x.n}<small>${x.d}</small></span><span class="ck">${I('check')}</span></button>`).join('')}</div>
+  ${SKINS.map(x=>`<button class="pick ${((DB.skin||DEF_SKIN)===x.id)?'on':''}" data-act="skin" data-k="${x.id}"><span style="display:flex">${x.c.map((c,i)=>`<i style="width:22px;height:22px;border-radius:50%;background:${c};margin-left:${i?-6:0}px;box-shadow:0 0 0 2px var(--sf)"></i>`).join('')}</span><span>${x.n}<small>${x.d}</small></span><span class="ck">${I('check')}</span></button>`).join('')}</div>
   <div class="card"><h2>Account</h2><p class="mut sm" style="margin:-4px 0 14px">${DB.account?.email?'Signed in as '+esc(DB.account.email):'Using the app without an account'}</p><button class="btn out" data-act="signout">Sign out</button></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">Everything is saved in this browser only. Nothing is sent anywhere.</p>
@@ -619,7 +679,7 @@ function render(){
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb}[UI.screen]||vHome;
- $('#app').innerHTML=v();
+ $('#app').innerHTML=v();markGlitch();
 }
 
 // ---------- Actions ----------
@@ -645,7 +705,7 @@ const ACT={
  editkid:()=>go('newkid',{edit:true,kit:null,num:null,nm:null,age:null,pos:null,focus:null}),
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
  addkid:()=>go('ob',{ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null}),
- skin:d=>{DB.skin=d.k;save();applySkin();render()},
+ skin:d=>{DB.skin=d.k;save();applySkin();render();screenGlitch()},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;render();window.scrollTo(0,0)},
  obanother:()=>{const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
@@ -719,7 +779,7 @@ const ACT={
  obdone:()=>{confetti();go('home')},
  signout:()=>{DB.account=null;DB.cur=null;save();go('welcome');toast('Signed out. Your players stay on this device.')},
  demo:()=>{
-  const k={id:uid(),name:'Leo',age:8,pos:'Midfielder',kit:(SKINS.find(x=>x.id===DB.skin)||SKINS[0]).c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
+  const k={id:uid(),name:'Leo',age:8,pos:'Midfielder',kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['tour',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
