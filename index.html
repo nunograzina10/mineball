@@ -165,6 +165,11 @@ details[open] summary .chev{transform:rotate(90deg)}
 .ofoot{margin-top:auto;padding-top:18px}
 .pick.slim{padding:11px 14px;margin-bottom:8px}.pick.slim .ic{width:36px;height:36px}
 .ocard .pad{width:100%;align-self:center}
+.sibs{display:flex;gap:6px;align-items:center}.sibs .kit{box-shadow:0 0 0 2px var(--g)}.sibs button{border-radius:50%}
+.kidbar{display:flex;gap:8px;overflow-x:auto;margin:-6px -18px 14px;padding:2px 18px;scrollbar-width:none}.kidbar::-webkit-scrollbar{display:none}
+.kchip{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:99px;border:1px solid var(--line);background:var(--sf);font-weight:600;font-size:14px;flex:none}
+.kchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.kchip.add{padding:8px 14px;color:var(--g);gap:6px}.kchip.add svg.i{width:16px;height:16px}
+.fam{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}.fam:first-of-type{border-top:0;padding-top:0}
 .hint{position:relative;text-align:center;color:rgba(246,241,227,.55);font-size:12px;margin:0;min-height:16px}
 .ready{text-align:center;padding:calc(50px + env(safe-area-inset-top)) 6px 10px}
 .ready h1{font-family:var(--disp);font-size:48px;line-height:.95;margin:28px 0 12px}
@@ -406,11 +411,12 @@ function vAuth(){const up=UI.auth==='up';const f=UI.af||{};
 
 const OB_STEPS=5;
 const FOCUS_SUB={pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'};
-function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?'Card '+st+' of '+OB_STEPS:'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
+const obTot=()=>UI.ob.add?3:OB_STEPS,obIdx=()=>UI.ob.add?UI.ob.step-1:UI.ob.step;
+function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?(o.add?'New player · ':'')+'Card '+obIdx()+' of '+obTot():'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
  const next=(lbl,dis)=>`<div class="ofoot"><button class="btn" data-act="obnext" ${dis?'disabled':''}>${lbl} ${I('arrow')}</button></div>`;
  if(st===1)return h(`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
   ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><span class="rico">${I('user')}</span>${r}<span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
- if(st===2)return h('Add your player','Build their kit. Goals are matched to their age.')+kidFields(null,true)+next('Continue');
+ if(st===2)return h(o.add?'Add another player':'Add your player','Build their kit. Goals are matched to their age.')+kidFields(null,true)+next('Continue');
  if(st===3){const fo=o.focus||[];return h(`What should ${esc(o.kid.name)} work on?`,'Pick up to two. Goals in these skills come up more often.')+
   CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}">${catIc(c.id)}<span>${c.name}<small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
  if(st===4)return h('Set a first reward','Something real to work towards. It unlocks at a star total.')+
@@ -425,10 +431,10 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
  const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s kit is ready.</h2>
   <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">Hand the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
   ${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
-  <div class="ofoot"><button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button></div>`}
-function vOb(){const st=UI.ob.step;const ghosts=Math.max(0,Math.min(2,OB_STEPS-st));
+  <div class="ofoot"><button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
+function vOb(){const st=UI.ob.step;const ghosts=st>OB_STEPS?0:Math.max(0,Math.min(2,obTot()-obIdx()));
  return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st>OB_STEPS?'hidden':'visible'}">${I('back')}</button>
- <div class="steps-bar">${Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<st?'on':''}"></i>`).join('')}</div></div>
+ <div class="steps-bar">${Array.from({length:obTot()},(_,i)=>`<i class="${i<(st>OB_STEPS?99:obIdx())?'on':''}"></i>`).join('')}</div></div>
  <div class="deck">${ghosts>1?'<div class="ghost g2"></div>':''}${ghosts>0?'<div class="ghost g1"></div>':''}<div class="ocard" id="ocard">${obCard()}</div></div>
  <p class="hint">${st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':''}</p></div>`}
 // ---------- Card deck motion ----------
@@ -463,11 +469,11 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 
 function vPick(){return `<div class="top">${PITCH}<div class="lab">Mine Ball</div><h1 style="margin-top:6px">Who's playing?</h1></div><div class="kids">
  ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}">${kitBadge(k,52)}<div><b style="font-size:17px">${esc(k.name)}</b><div class="mut sm">Level ${l.n} · ${l.title} · ${k.stars} stars</div></div><span class="go">${I('chev')}</span></button>`}).join('')}
- </div><button class="btn out" data-act="newkid">${I('plus')} Add another player</button>`}
+ </div><button class="btn out" data-act="addkid">${I('plus')} Add another player</button>`}
 
-function vNewKid(){const e=UI.edit?kid():null;
+function vNewKid(){const e=UI.edit?kid():null;const fo=UI.focus??(e?.focus||[]);
  return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Build your kit'}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
- ${kidFields(e)}
+ ${kidFields(e)}${e?`<div class="card"><h2>Focus skills</h2><p class="mut sm" style="margin:-4px 0 12px">Up to two. Goals in these skills come up more often.</p><div class="chips">${CATS.map(c=>`<button class="chip ${fo.includes(c.id)?'on':''}" data-act="efocus" data-c="${c.id}">${c.name}</button>`).join('')}</div></div>`:''}
  <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"} ${I('arrow')}</button><div class="gap"></div>
  <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
 function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
@@ -481,7 +487,7 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
  return `<div class="top">${PITCH}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">${I('crown')}Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
- ${DB.kids.length>1?`<button data-act="switch" class="sm" style="color:rgba(246,241,227,.75);display:flex;gap:4px;align-items:center">${I('swap')}Switch</button>`:''}</div>
+ ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(246,241,227,.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
  ${k.note&&k.note.text?`<div class="note">${I('msg')}<div><div class="lab" style="color:#8a6a1c">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
@@ -543,6 +549,8 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   const focus=[...ranked].sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r))[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
   body=`<div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${rate}%</b><span>Goals done</span></div><div class="stat"><b>${k.stars}</b><span>Stars · Lv ${level(k.stars).n}</span></div></div>
+  ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
+   return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${TYPES[x.active.type].n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div><span class="mut">${I('chev')}</span></button>`}).join('')}</div>`:''}
   ${k.sessions.length?`<div class="card"><h2>At a glance</h2>
    <div class="row" style="padding:8px 0"><div class="ic" style="background:${strong.c.c};color:${strong.c.t};width:34px;height:34px">${I(strong.c.i)}</div><div><div class="lab">Strongest skill</div><b>${strong.c.name}</b> <span class="mut sm">· ${strong.s.did} goals done</span></div></div>
    <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div class="ic" style="background:${focus.c.c};color:${focus.c.t};width:34px;height:34px">${I(focus.c.i)}</div><div><div class="lab">Room to grow</div><b>${focus.c.name}</b> <span class="mut sm">· suggested more often</span></div></div>
@@ -568,13 +576,14 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   <div class="card"><h2>Goal library, age ${k.age}</h2><p class="mut sm" style="margin:-4px 0 12px">Each goal comes with a tip, so you can help even if you're not a coach.</p>
   ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${pool(k).filter(g=>g.cat===c.id&&!g.custom).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
-  <button class="btn out" data-act="switch">Switch player</button><div class="gap"></div><button class="btn out" data-act="newkid">Add another player</button></div>
+  <button class="btn out" data-act="addkid">${I('plus')} Add another player</button></div>
   <div class="card"><h2>Account</h2><p class="mut sm" style="margin:-4px 0 14px">${DB.account?.email?'Signed in as '+esc(DB.account.email):'Using the app without an account'}</p><button class="btn out" data-act="signout">Sign out</button></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">Everything is saved in this browser only. Nothing is sent anywhere.</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button></div>`}
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">${I('lock')}Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
+ <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">${I('plus')}Add player</button></div>
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
 
 function render(){
@@ -606,13 +615,17 @@ const ACT={
  nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
  back:()=>go(DB.kids.length?(kid()?'home':'pick'):'welcome'),
  newkid:()=>go('newkid',{edit:false,kit:null,num:null,nm:null,age:null,pos:null}),
- editkid:()=>go('newkid',{edit:true,kit:null,num:null,nm:null,age:null,pos:null}),
+ editkid:()=>go('newkid',{edit:true,kit:null,num:null,nm:null,age:null,pos:null,focus:null}),
+ efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
+ addkid:()=>go('ob',{ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null}),
+ pkid:d=>{DB.cur=d.id;save();UI.confirm=null;render();window.scrollTo(0,0)},
+ obanother:()=>{const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
  kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
  savekid:()=>{const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
   const n=Math.max(1,Math.min(99,parseInt($('#num').value,10)||10));
   const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0])};
-  if(UI.edit){Object.assign(kid(),f);save();toast('Saved');go('parent');return}
+  if(UI.edit){Object.assign(kid(),f,{focus:UI.focus??(kid().focus||[])});save();toast('Saved');go('parent');return}
   const k={id:uid(),...f,stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
   DB.kids.push(k);DB.cur=k.id;save();go('home')},
  pick:d=>{DB.cur=d.id;save();go('home')},
@@ -657,7 +670,7 @@ const ACT={
   DB.account={name:name||DB.account?.name||'',email,role:DB.account?.role||''};save();
   if(UI.auth==='in'&&DB.kids.length){go(kid()?'home':'pick');return}
   startOb()},
- obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
+ obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
   if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;obAnim(-1)},
  obrole:d=>{UI.ob.role=d.r;render()},
  obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render()},
