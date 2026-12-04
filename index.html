@@ -187,8 +187,6 @@ label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .lvlcard .lab{color:rgba(var(--cr),.6)}
 .pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
-.conf{position:fixed;top:-20px;width:7px;height:12px;z-index:50;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;font-size:14px;z-index:60;animation:pop .3s;max-width:90vw}
 details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;padding:8px 0}
 details summary::-webkit-details-marker{display:none}
@@ -636,7 +634,6 @@ function swapGoal(k,goals,i){
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=getComputedStyle(document.documentElement);const cols=['--gold','--gh','--g','--cream','--g2'].map(v=>cs.getPropertyValue(v).trim());for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=rand(cols);d.style.animationDuration=(2+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4800)}}
 function go(screen,extra={}){const ch=UI.screen!==screen;UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);if(ch)screenGlitch()}
 const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 function screenGlitch(){if(!NEON())return;const a=$('#app');a.classList.remove('scr-gl');void a.offsetWidth;a.classList.add('scr-gl');setTimeout(()=>a.classList.remove('scr-gl'),400);
@@ -1019,7 +1016,7 @@ const ACT={
  checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null}}),
  res:d=>{UI.ci.res[+d.i]=d.r;render()},
  feel:d=>{UI.ci.feel=+d.i;render()},
- finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r});confetti()},
+ finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r})},
  digit:d=>{const p=UI.pin;if(p.v.length>=4)return;p.v+=d.d;p.err=null;
   if(p.v.length<4){render();return}
   if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
@@ -1078,7 +1075,7 @@ const ACT={
    if(DB.pin){o.step=6;obAnim(1);return}
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
- obdone:()=>{confetti();go('home')},
+ obdone:()=>{go('home')},
  signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
   if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
@@ -1097,7 +1094,7 @@ const ACT={
   abusy(true,'Processing');await new Promise(r=>setTimeout(r,900));
   if(num==='4000000000000002'){abusy(false);aerr('Your card was declined. This is the test card for a decline.');return}
   const iv=UI.co.iv;DB.plan={tier:'premium',interval:iv,since:Date.now(),renews:Date.now()+(iv==='year'?365:30)*864e5,source:'test'};save();
-  go('paid');confetti()},
+  go('paid')},
  cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
   DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
@@ -1112,7 +1109,7 @@ const ACT={
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
-  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');confetti();return}}
+  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
 }
 </script>
