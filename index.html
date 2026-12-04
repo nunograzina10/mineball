@@ -339,7 +339,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 [data-skin=midnight] .wsk .wtr i{background:var(--g2)}
 [data-skin=midnight] .wsk.up .wtr i{background:var(--gold);box-shadow:0 0 10px rgba(232,194,106,.5)}
 [data-skin=midnight] .wfoot.won b{color:#fff}
-/* Perfect Day moment. Three options to compare with ?cele=stamp|sweep|board (stamp is the default) */
+/* Perfect Day moment: the medal lands like a stamp */
 .wfoot .medal{position:relative}
 .wring{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);pointer-events:none;opacity:0}
 .m-stamp .medal{animation:wstamp .42s cubic-bezier(.3,1.4,.5,1) both}
@@ -348,17 +348,6 @@ details[open] summary .chev{transform:rotate(90deg)}
 @keyframes wstamp{0%{transform:scale(1.9) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
 @keyframes wring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 @keyframes wthud{0%{transform:none}40%{transform:translateY(3px)}100%{transform:none}}
-.wgoal::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
-.wsweep .wgoal::after{animation:wsweep .5s cubic-bezier(.2,.8,.2,1) both}
-.wsweep .wgoal:nth-of-type(2)::after{animation-delay:.1s}.wsweep .wgoal:nth-of-type(3)::after{animation-delay:.2s}
-@keyframes wsweep{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-.m-sweep{animation:wslide .3s cubic-bezier(.2,.8,.2,1) .3s both}
-@keyframes wslide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
-.wstars b span.flip{display:inline-block;animation:wflip .14s ease-out}
-@keyframes wflip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
-.wstars>span.wbonus{display:block;margin:4px 0 0 auto;width:max-content;padding:1px 7px;border-radius:6px;background:var(--gold);color:var(--acci);font:700 12px var(--body);vertical-align:middle;animation:pop .3s cubic-bezier(.2,.9,.3,1.3) .45s both}
-.m-board{animation:pop .3s cubic-bezier(.2,.9,.3,1.3) .45s both}
-[data-skin=midnight] .wsweep .wgoal::after{box-shadow:0 0 10px rgba(232,194,106,.6)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -671,7 +660,6 @@ function nav(a){return `<nav class="nav"><div>
 const WDEMO=[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}];
 const WSK=[['pass','Passing',52],['drib','Dribbling',38],['shoot','Shooting',61],['mind','Mindset',70]];
 let WS={on:[false,false,false]};
-const WCELE=()=>['stamp','sweep','board'].includes(QS.get('cele'))?QS.get('cele'):'stamp';
 const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
 let PREVSCR=null;
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
@@ -716,13 +704,10 @@ function wTick(d,el){const i=+d.i;const was=WS.on.every(Boolean);WS.on[i]=!WS.on
  const st=$('#wst');$('#wsn').textContent=wStars();st.classList.toggle('lit',wStars()>0);st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump');
  const sk=document.querySelector(`.wsk[data-sk="${WDEMO[i].cat}"]`);if(sk){const base=WSK.find(x=>x[0]===WDEMO[i].cat)[2];const v=on?base+8:base;sk.querySelector('i').style.transform=`scaleX(${v/100})`;sk.querySelector('em').textContent=v+'%';sk.classList.toggle('up',on)}
  const ft=$('#wft');
- const demo=$('.wdemo');demo.classList.remove('wsweep','wthud');
- if(all&&!was){const m=WCELE();ft.className='wfoot m-'+m;ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus 3 bonus stars. Leo's skill bars just moved too.</div>`;
-  if(m==='stamp'){void demo.offsetWidth;demo.classList.add('wthud')}
-  if(m==='sweep'){void demo.offsetWidth;demo.classList.add('wsweep')}
-  if(m==='board'&&!RM()){const n=$('#wsn');let v=9;n.textContent=v;const step=()=>{v++;n.textContent=v;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip');if(v<12)setTimeout(step,110)};setTimeout(step,110);
-   const bz=document.createElement('span');bz.className='wbonus';bz.textContent='+3 bonus';$('#wst b').after(bz)}}
- else if(!all){const bz=$('.wbonus');if(bz)bz.remove();const n=WS.on.filter(Boolean).length;ft.className='wfoot';ft.innerHTML=`<span>${n?`${n} of 3 done. ${3-n===1?'One to go.':'Keep going.'}`:'Try it. Tap a goal once Leo has done it.'}</span>`}}
+ const demo=$('.wdemo');demo.classList.remove('wthud');
+ if(all&&!was){ft.className='wfoot m-stamp';ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus 3 bonus stars. Leo's skill bars just moved too.</div>`;
+  void demo.offsetWidth;demo.classList.add('wthud')}
+ else if(!all){const n=WS.on.filter(Boolean).length;ft.className='wfoot';ft.innerHTML=`<span>${n?`${n} of 3 done. ${3-n===1?'One to go.':'Keep going.'}`:'Try it. Tap a goal once Leo has done it.'}</span>`}}
 
 function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
  const head=(t,sub,tabs)=>`<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Mine Ball</div></div>
