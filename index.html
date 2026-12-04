@@ -333,7 +333,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .win .wgoal:nth-of-type(1){animation-delay:.2s}.win .wgoal:nth-of-type(2){animation-delay:.27s}.win .wgoal:nth-of-type(3){animation-delay:.34s}
 @keyframes wrise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes wdeal{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
-[data-skin=midnight] .whero{background:#1d1240;border-bottom:1px solid rgba(176,107,255,.45)}
+[data-skin=midnight] .whero{--wbg:#1d1240}
 [data-skin=midnight] .wdemo{border-color:#3a2f5c;box-shadow:0 24px 50px rgba(0,0,0,.55)}
 [data-skin=midnight] .wgoal.on .wck{box-shadow:0 0 12px rgba(232,194,106,.55)}
 [data-skin=midnight] .wstars.lit b{text-shadow:0 0 14px rgba(232,194,106,.6)}
@@ -369,6 +369,10 @@ details[open] summary .chev{transform:rotate(90deg)}
 .whero.wpause .wmow svg,.whero.wpause .wplay *{animation-play-state:paused}
 [data-skin=midnight] .wplay .ln,[data-skin=midnight] .wplay .pl,[data-skin=midnight] .wplay .op{stroke:var(--neon)}
 [data-skin=midnight] .wplay svg{opacity:.4}
+/* The header has no bottom edge: its colour, stripes and chalk lines fade out into the page */
+.whero{background:none;border-radius:0}
+.whero::before{content:"";position:absolute;inset:0;background:var(--wbg,var(--g))}
+.whero::before,.whero .pitch,.whero .wmow,.whero .wplay{-webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 100%);mask-image:linear-gradient(to bottom,#000 48%,transparent 100%)}
 /* ===== In-app flow: sections are open, ruled and spaced, not boxed ===== */
 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 26px;margin:0}
 .top+.card,.tabs+.card,.types+.card{border-top:0;padding-top:6px}
