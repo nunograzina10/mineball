@@ -401,6 +401,9 @@ details[open] summary .chev{transform:rotate(90deg)}
 [data-skin=midnight] .next{background:#17112a;border-bottom:1px solid #2c2442}
 [data-skin=midnight] .slot{border-color:#3a2f5c}
 [data-skin=midnight] .stats{border-color:#2c2442}
+.demobar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(var(--cr),.14);font-size:13px;color:rgba(var(--cr),.72)}
+.demobar .link{color:var(--cream);font-size:13px;white-space:nowrap;min-height:32px}
+[data-skin=midnight] .demobar .link{color:#c7a8ff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -879,7 +882,7 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
- return `<div class="top home-top">${PITCH}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">${I('crown')}Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
+ return `<div class="top home-top">${PITCH}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">${I('crown')}Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
@@ -1171,13 +1174,14 @@ const ACT={
  cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
   DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
+ leavedemo:()=>{DB.kids=DB.kids.filter(x=>!x.demo);DB.cur=DB.kids[0]?.id||null;if(DB.account?.demo&&!DB.kids.length)DB.account=null;save();go(DB.kids.length?'home':'welcome')},
  demo:()=>{
-  const k={id:uid(),name:'Leo',age:8,pos:'Midfielder',kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
+  const k={id:uid(),demo:true,name:'Leo',age:8,pos:'Midfielder',kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['tour',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
-  DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad'};save();if(!PREVIEW)toast('Demo player added');go('home')}
+  DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();if(!PREVIEW)toast('Demo player added');go('home')}
 };
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
