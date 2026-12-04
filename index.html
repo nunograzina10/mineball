@@ -365,6 +365,42 @@ details[open] summary .chev{transform:rotate(90deg)}
 .whero.wpause .wmow svg,.whero.wpause .wplay *{animation-play-state:paused}
 [data-skin=midnight] .wplay .ln,[data-skin=midnight] .wplay .pl,[data-skin=midnight] .wplay .op{stroke:var(--neon)}
 [data-skin=midnight] .wplay svg{opacity:.4}
+/* ===== In-app flow: sections are open, ruled and spaced, not boxed ===== */
+.card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 26px;margin:0}
+.top+.card,.tabs+.card,.types+.card{border-top:0;padding-top:6px}
+.card h2{font-size:26px;margin-bottom:14px}
+.card+.btn,.card+.gap+.btn,.card+.center{margin-top:6px}
+.stats{background:none;border:0;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 6px}
+.stat{padding:16px 0 14px 16px}.stat:first-child{padding-left:0}
+.kids .k{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:16px 0}
+.kids .k:first-child{border-top:0}.kids{margin-bottom:18px}
+.feat{padding:20px 0}
+.cele+.feat,.cele+.gap{border-top:0}
+.lvlcard{margin:0 -18px;padding:24px 22px;border:0}
+.lvlcard+.feat{border-top:0}
+.feat.rw .rico{width:64px;height:64px;border-radius:50%}
+.note{background:none;border-radius:0;padding:4px 0 4px 18px;margin:0 0 26px;border-left:3px solid var(--gold)}
+.note svg.i{display:none}
+.note q{font-size:24px}
+/* Home: the next goals lead the screen */
+.home-top{margin-bottom:0;padding-bottom:22px;z-index:1}
+.next{position:relative;margin:-28px -18px 28px;padding:52px 22px 26px;background:var(--sf)}
+.next .lab{display:flex;gap:6px;align-items:center}
+.next h2{font-family:var(--disp);font-weight:700;font-size:44px;line-height:.92;margin:10px 0 10px;max-width:8em}
+.next>p{margin:0 0 20px;color:var(--mut);font-size:15px;max-width:30ch}
+.slots{margin:0 0 22px}
+.slot{display:flex;align-items:baseline;gap:14px;padding:12px 0 10px;border-bottom:1px dashed var(--line);font-family:var(--disp);font-weight:700;font-size:22px;color:var(--gold);line-height:1}
+.slot span{font:500 14px var(--body);color:var(--mut)}
+.next .goal{border-top-color:var(--line)}
+.next .goal:first-of-type{padding-top:8px}
+.next .whenr{display:flex;justify-content:space-between;align-items:center}
+.next .btn{min-height:58px;font-size:17px}
+.next .link{margin-top:14px}
+.reward-row{display:flex;gap:14px;align-items:center;padding:20px 0 6px}
+.reward-row .bar{background:var(--track);margin-top:10px}
+[data-skin=midnight] .next{background:#17112a;border-bottom:1px solid #2c2442}
+[data-skin=midnight] .slot{border-color:#3a2f5c}
+[data-skin=midnight] .stats{border-color:#2c2442}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -843,19 +879,21 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
- return `<div class="top">${PITCH}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">${I('crown')}Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
+ return `<div class="top home-top">${PITCH}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">${I('crown')}Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
- <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(246,241,227,.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
+ <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
- ${k.note&&k.note.text?`<div class="note">${I('msg')}<div><div class="lab" style="color:var(--accd)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
- ${a?`<div class="card"><div class="row between" style="margin-bottom:6px"><div class="lab" style="display:flex;gap:6px;align-items:center">${I(TYPES[a.type].i)}Next ${TYPES[a.type].n.toLowerCase()}</div><span class="mut sm">${esc(a.when)}</span></div><h2>Your three goals</h2>
+ ${a?`<section class="next"><div class="whenr"><div class="lab">${I(TYPES[a.type].i)}Next ${TYPES[a.type].n.toLowerCase()}</div><span class="mut sm">${esc(a.when)}</span></div><h2>Your three goals</h2>
    ${a.goals.map(g=>`<div class="goal">${catIc(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}</div></div>`).join('')}
    <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go? ${I('arrow')}</button>
-   <div class="center" style="margin-top:14px"><button class="link" data-act="replan">Change goals</button></div></div>`
- :`<div class="card"><div class="lab">Next session</div><h2 style="font-size:28px;margin-top:6px">Training or match coming up?</h2><p class="mut" style="margin:-4px 0 18px">Get three goals to try next time you play.</p><button class="btn" data-act="plan">Get my goals ${I('arrow')}</button></div>`}
+   <div class="center"><button class="link" data-act="replan">Change goals</button></div></section>`
+ :`<section class="next"><div class="lab">${I('cal2')}${k.sessions.length?'Next session':'First session'}</div><h2>Set your next three goals</h2><p>Training, match or tournament coming up? Pick it and get three things to try when you play.</p>
+   <div class="slots" aria-hidden="true">${[1,2,3].map(n=>`<div class="slot">${n}</div>`).join('')}</div>
+   <button class="btn" data-act="plan">Set my goals ${I('arrow')}</button></section>`}
+ ${k.note&&k.note.text?`<div class="note">${I('msg')}<div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
  <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b style="display:flex;align-items:center;gap:4px">${st}${st>=2?`<span style="color:#d9661c">${I('flame')}</span>`:''}</b><span>Streak</span></div></div>
- ${nextR?`<div class="card"><div class="row" style="gap:14px"><div class="rico u">${I('gift')}</div><div style="flex:1"><div class="lab">Next reward</div><b style="font-size:16px">${esc(nextR.name)}</b></div><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars}</span></div>
-  <div class="bar" style="margin-top:14px"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div>`:''}
+ ${nextR?`<div class="reward-row"><div class="rico u">${I('gift')}</div><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
+  <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}
  ${nav('home')}`}
 
 function vPlan(){const k=kid();const p=UI.plan;
@@ -882,8 +920,8 @@ function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);
  <p class="mut" style="margin:0 0 26px">${r.did?`You did ${r.did} of ${r.total} goals${r.bonus?`, plus a ${r.bonus}-star perfect-day bonus`:''}.`:'Every try makes you better. Next time.'}</p></div>
  ${r.levelUp?`<div class="card lvlcard pop feat"><div class="medal">${I('crown')}</div><div><div class="lab">Level up</div><h2 style="margin:4px 0 0;color:var(--cream)">Level ${l.n} · ${l.title}</h2></div></div>`:''}
  ${r.badges.map(b=>`<div class="card pop feat"><div class="medal">${I(b.i)}</div><div><div class="lab">New badge</div><h2 style="margin:4px 0 2px">${b.n}</h2><div class="mut sm">${b.d}</div></div></div>`).join('')}
- ${r.rewards.map(x=>`<div class="card pop feat" style="background:var(--gold2);border-color:var(--line)"><div class="rico u" style="width:64px;height:64px;border-radius:50%;background:var(--sf)">${I('gift')}</div><div><div class="lab" style="color:var(--accd)">Reward unlocked</div><h2 style="margin:4px 0 2px">${esc(x.name)}</h2><div class="mut sm">Show this to your grown-up.</div></div></div>`).join('')}
- <div class="gap"></div><button class="btn" data-act="nav" data-s="home">Continue ${I('arrow')}</button>`}
+ ${r.rewards.map(x=>`<div class="card pop feat rw"><div class="rico u">${I('gift')}</div><div><div class="lab" style="color:var(--accd)">Reward unlocked</div><h2 style="margin:4px 0 2px">${esc(x.name)}</h2><div class="mut sm">Show this to your grown-up.</div></div></div>`).join('')}
+ <div class="gap"></div><button class="btn" data-act="plan">Set my next goals ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back to home</button>`}
 
 function vTrophies(){const k=kid();const got=k.badges||{};
  return `<div class="top">${PITCH}<div class="lab">Trophy room</div><h1 style="margin-top:6px">${Object.keys(got).length} of ${BADGES.length} badges</h1></div>
