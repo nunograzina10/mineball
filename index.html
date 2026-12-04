@@ -308,7 +308,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wsec>p{margin:0 0 18px;color:var(--mut);font-size:15px}
 .wrow{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
 .wrow>svg.i{width:24px;height:24px;margin-top:1px;color:var(--gold)}
-.wrow b{display:block;font-weight:600;font-size:16px}.wrow span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
+.wrow b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}.wrow span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
 .wshelf{display:flex;justify-content:space-between;gap:6px;padding:18px 0 4px;border-top:1px solid var(--line)}
 .wshelf div{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);line-height:1.25}
 .wshelf .medal{width:52px;height:52px;margin:0 auto 7px}.wshelf .medal svg.i{width:24px;height:24px}
@@ -747,7 +747,7 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <div class="wbrand"><span class="wball">${BADGE()}</span>Mine Ball<small>For players aged 5 to 12</small></div>
   <h1>Three goals before every kick-off.</h1>
   <p>Your player gets three small goals before each training or match. After the final whistle they tell you how it went and earn stars towards a reward you pick.</p>
-  <button class="btn" data-act="auth" data-m="up">Set up your player ${I('arrow')}</button>
+  <button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
  </div>
  <div class="wdemo" aria-label="Try it with a sample player">
@@ -757,22 +757,22 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <div class="wfoot" id="wft"><span>Try it. Tap a goal once Leo has done it.</span></div>
  </div>
  <div class="wsec"><h2>For your player</h2><p>The goals are for the pitch. The stars are for later.</p>
-  <div class="wrow">${I('target')}<div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
-  <div class="wrow">${I('star')}<div><b>Stars for trying, as well as doing</b><span>Did it earns 3 stars, Almost earns 2, and Not yet still earns 1. All three done adds a bonus 3.</span></div></div>
-  <div class="wrow">${I('crown')}<div><b>Ten levels and fourteen medals</b><span>From Rookie up to Hall of Fame, with medals like these on the way.</span></div></div>
+  <div class="wrow"><div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
+  <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns 3 stars, Almost earns 2, and Not yet still earns 1. All three done adds a bonus 3.</span></div></div>
+  <div class="wrow"><div><b>Ten levels and fourteen medals</b><span>From Rookie up to Hall of Fame, with medals like these on the way.</span></div></div>
   <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div>
  </div>
  <div class="wsec"><h2>For you</h2><p>You don't need to be a coach to help.</p>
-  <div class="wpanel"><div class="lab">${I('lock')}Leo's progress by skill, behind your PIN</div>
+  <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
    ${WSK.map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
-  <div class="wrow">${I('chart')}<div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
-  <div class="wrow">${I('bulb')}<div><b>One tip with every goal</b><span>A line on how to help at home, written for parents rather than coaches.</span></div></div>
-  <div class="wrow">${I('gift')}<div><b>Rewards you choose</b><span>Pick dinner at 30 stars, a new football at 60. They watch the bar fill up.</span></div></div>
-  <div class="wrow">${I('shield')}<div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div>
+  <div class="wrow"><div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
+  <div class="wrow"><div><b>One tip with every goal</b><span>A line on how to help at home, written for parents rather than coaches.</span></div></div>
+  <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, a new football at 60. They watch the bar fill up.</span></div></div>
+  <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div>
  </div>
- <div class="wprice">${I('crown')}<span><b>Free for one player.</b> The Season Ticket covers every player you follow for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</span></div>
+ <div class="wprice"><span><b>Free for one player.</b> The Season Ticket covers every player you follow for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</span></div>
  <div class="wend"><h2>Get your player ready for their next training.</h2>
-  <button class="btn" data-act="auth" data-m="up">Set up your player ${I('arrow')}</button><div class="gap"></div>
+  <button class="btn" data-act="auth" data-m="up">Set up your player</button><div class="gap"></div>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   ${signedIn()?'':`<div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or look around with Leo's full profile</button></div>`}</div>
  </div>`}
