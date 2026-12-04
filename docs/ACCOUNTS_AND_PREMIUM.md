@@ -1,29 +1,28 @@
-# Accounts and Premium
+# Accounts and the Season Ticket
 
-The app now has real sign-up and sign-in, a Free and Premium plan, and a checkout. Until Supabase and Stripe are set up it runs on its own:
+The app now has real sign-up and sign-in, a free plan and a paid Season Ticket, and a checkout. Until Supabase and Stripe are set up it runs on its own:
 
 - **Accounts** are kept on the phone. The password is salted and hashed before it's stored. Data stays in localStorage, as before.
 - **Checkout** runs in test mode inside the app. Card `4242 4242 4242 4242` succeeds and `4000 0000 0000 0002` is declined. No money moves and no card details are stored.
 
 Once the values in `MB_CONFIG` at the top of the script in `index.html` are filled in, the same screens use Supabase for accounts and sync, and Stripe for payments.
 
-## Free and Premium (draft, to confirm)
+## Free and Season Ticket
 
-| | Free | Premium |
+| | Free | Season Ticket |
 |---|---|---|
 | Players | 1 | Any |
-| Goal library | 32 core goals, covering every skill at every age | All 51 |
 | Rewards on the go | 1 at a time | Any |
 | Your own goals | No | Yes |
 | Session history | Last 3 | All |
 | Progress by skill | No | Yes |
 | Messages to your player | Yes | Yes |
 
-Price: €4.99 a month or €39.99 a year. The limits live in `FREE` and `PRICE`, and the Premium goals in `PM_GOALS`.
+The paid plan is called the Season Ticket. Price: €4.99 a month or €39.99 a year. The limits live in `FREE` and `PRICE`. The whole goal library is free for everyone.
 
 Rules the code follows:
 
-- Kids never see a price or a paywall. Every upgrade prompt sits behind the parent PIN. On the kid side, a free plan only means a smaller pool of goals.
+- Kids never see a price or a paywall. Every upgrade prompt sits behind the parent PIN. Players get the same goals on both plans.
 - Going back to Free removes nothing. Extra players, rewards and custom goals already added keep working. Only adding new ones is blocked.
 - Families who already used the app with more than one player keep them.
 
@@ -39,7 +38,7 @@ Never paste the `service_role` key into `index.html`. It bypasses row-level secu
 
 ## Setting up Stripe (payments)
 
-1. In Stripe, stay in test mode. Create a product "Mine Ball Premium" with two recurring prices: €4.99 monthly and €39.99 yearly.
+1. In Stripe, stay in test mode. Create a product "Mine Ball Season Ticket" with two recurring prices: €4.99 monthly and €39.99 yearly.
 2. Create a Payment Link for each price. Under After payment, choose to redirect to `https://nunograzina10.github.io/mineball/?checkout=done`.
 3. Paste the two links into `MB_CONFIG.stripeMonthlyLink` and `MB_CONFIG.stripeYearlyLink`. The app adds the parent's user id and email to the link.
 4. Turn on the customer portal and paste its login link into `MB_CONFIG.stripePortalLink`, so parents can cancel.
@@ -50,7 +49,7 @@ Never paste the `service_role` key into `index.html`. It bypasses row-level secu
    ```
 6. In Stripe, Developers, Webhooks, add the function URL (`https://<project>.supabase.co/functions/v1/stripe-webhook`) with the events `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`. Its signing secret is the `STRIPE_WEBHOOK_SECRET` above.
 
-Secret keys only go in Supabase secrets. The webhook is the only thing that can switch a parent to Premium.
+Secret keys only go in Supabase secrets. The webhook is the only thing that can switch a parent to the Season Ticket.
 
 ## Still to do before charging real money
 

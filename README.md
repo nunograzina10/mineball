@@ -8,4 +8,4 @@ Gamified goals for young football players (ages 5 to 12) and their parents. MVP.
 - After the session they check in and earn stars, levels, badges and parent-set rewards.
 - Parents get a PIN-protected area with skill progress, history, messages, custom goals and coaching tips.
 
-Single static `index.html`, no build step. Style proposals: [styles.html](https://nunograzina10.github.io/mineball/styles.html). Accounts and data are stored in the browser until Supabase is configured, and Premium checkout runs in test mode until Stripe is. See [docs/ACCOUNTS_AND_PREMIUM.md](docs/ACCOUNTS_AND_PREMIUM.md) and [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md).
+Single static `index.html`, no build step. Style proposals: [styles.html](https://nunograzina10.github.io/mineball/styles.html). Accounts and data are stored in the browser until Supabase is configured, and Season Ticket checkout runs in test mode until Stripe is. See [docs/ACCOUNTS_AND_PREMIUM.md](docs/ACCOUNTS_AND_PREMIUM.md) and [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md).

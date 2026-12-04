@@ -229,7 +229,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .hint{position:relative;text-align:center;color:rgba(var(--cr),.55);font-size:12px;margin:0;min-height:16px}
 .ready{text-align:center;padding:calc(50px + env(safe-area-inset-top)) 6px 10px}
 .ready h1{font-family:var(--disp);font-size:48px;line-height:.95;margin:28px 0 12px}
-/* Accounts and Premium */
+/* Accounts and Season Ticket */
 .chk{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;line-height:1.4;cursor:pointer}
 .chk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--g2)}
 .err{color:#b3392d;font-weight:600;font-size:14px;margin:12px 0 0}
@@ -258,8 +258,6 @@ details[open] summary .chev{transform:rotate(90deg)}
 .cc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sum{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0 14px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .sum b{font-family:var(--disp);font-size:26px}
-.lib.pl b,.lib.pl div{color:var(--mut)}.lib.pl b{font-weight:500}
-.lib .tag{margin-left:6px;vertical-align:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cele svg.i.big-i{width:52px;height:52px;stroke-width:1.6}
 .acct{display:flex;gap:12px;align-items:center;margin-bottom:14px}
@@ -384,9 +382,6 @@ const GOALS=[
  ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials.'],
  ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Emotional control wins games. Practise a calm-down word together.']
 ].map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
-// Goals that come with Premium. Free keeps a core set that still covers every skill at every age.
-const PM_GOALS=new Set(['p3','p6','p8','p9','d3','d6','d8','d9','s5','s7','f5','f6','f8','t3','t7','t8','m5','m7','m9']);
-GOALS.forEach(g=>g.pm=PM_GOALS.has(g.id));
 
 const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
 const POSITIONS=['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'];
@@ -528,7 +523,7 @@ function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const 
 function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
 function catStats(k){const s={};CATS.forEach(c=>s[c.id]={did:0,almost:0,not:0,tried:0});k.sessions.forEach(se=>se.goals.forEach(g=>{if(!s[g.cat])return;s[g.cat].tried++;s[g.cat][g.result]++}));return s}
 const ageGoals=k=>GOALS.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
-function pool(k){const pm=isPremium();return ageGoals(k).filter(g=>pm||!g.pm).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
+function pool(k){return ageGoals(k).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
 function findGoal(k,id){return GOALS.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
 function suggest(k){
@@ -762,13 +757,13 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${pm?`<div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span class="row" style="gap:8px"><span class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</span>${c.name}</span><span class="sm mut" style="font-weight:400">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>`:''}
   <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b style="display:flex;gap:8px;align-items:center">${I(TYPES[s.type].i)}${TYPES[s.type].n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
    ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}
-   ${!pm&&k.sessions.length?lockRow(k.sessions.length>FREE.history?`${k.sessions.length-FREE.history} older sessions and the breakdown by skill are in Premium.`:'The breakdown by skill is in Premium.','reports'):''}</div>`}
+   ${!pm&&k.sessions.length?lockRow(k.sessions.length>FREE.history?`${k.sessions.length-FREE.history} older sessions and the breakdown by skill come with a Season Ticket.`:'The breakdown by skill comes with a Season Ticket.','reports'):''}</div>`}
  if(tab==='rewards'){body=`<div class="card"><h2>Real-life rewards</h2><p class="mut sm" style="margin:-4px 0 14px">Prizes unlock at a star total. Stars are never spent, so levels never go down.</p>
   ${(k.rewards||[]).length?[...k.rewards].sort((a,b)=>a.stars-b.stars).map(r=>{const u=k.stars>=r.stars;return `<div class="reward"><div class="rico ${r.given?'d':u?'u':''}">${I(r.given?'check':u?'gift':'lock')}</div><div style="flex:1"><b>${esc(r.name)}</b><div class="sm mut">${r.stars} stars · ${r.given?'Given':u?'Unlocked, ready to give':`${r.stars-k.stars} to go`}</div>
    ${!r.given&&u?`<button class="btn sm" style="margin-top:10px" data-act="given" data-id="${r.id}">Mark as given</button>`:''}</div><button class="x" data-act="delr" data-id="${r.id}" aria-label="Delete reward">${I('x')}</button></div>`}).join(''):'<p class="mut" style="margin:0">No rewards yet.</p>'}</div>
   ${canAddReward(k)?`<div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" inputmode="numeric" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
   <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time','A new football','Watch a pro match','Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="gap"></div><div class="gap"></div>
-  <button class="btn" data-act="addr">${I('plus')} Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('Premium lets you line up several.','rewards')}</div>`}`}
+  <button class="btn" data-act="addr">${I('plus')} Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('A Season Ticket lets you line up several.','rewards')}</div>`}`}
  if(tab==='goals'){body=`<div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
   <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="gap"></div>
   <textarea class="in" id="nt" rows="2" maxlength="140" placeholder="So proud of how you kept trying today.">${esc(k.note?.text||'')}</textarea><div class="gap"></div>
@@ -777,9 +772,9 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${(k.customGoals||[]).map(g=>`<div class="goal">${catIc(g.cat)}<div class="tx">${esc(g.t)}</div><button class="x" data-act="delg" data-id="${g.id}" aria-label="Delete goal">${I('x')}</button></div>`).join('')}
   ${isPremium()?`<input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms for balance when shooting"><label class="f">Skill</label>
   <select class="in" id="gc">${CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><div class="gap"></div>
-  <button class="btn" data-act="addg">${I('plus')} Add goal</button>`:lockRow('Adding your own goals comes with Premium.','goals')}</div>
-  <div class="card"><h2>Goal library, age ${k.age}</h2><p class="mut sm" style="margin:-4px 0 12px">Each goal comes with a tip, so you can help even if you're not a coach.${isPremium()?'':` ${ageGoals(k).filter(g=>!g.pm).length} of the ${ageGoals(k).length} goals for this age are on the free plan.`}</p>
-  ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>{const lk=g.pm&&!isPremium();return `<div class="lib ${lk?'pl':''}"><b>${esc(g.t)}</b>${lk?'<span class="tag">Premium</span>':''}<div>${esc(g.tip)}</div></div>`}).join('')}</details>`).join('')}</div>`}
+  <button class="btn" data-act="addg">${I('plus')} Add goal</button>`:lockRow('Adding your own goals comes with a Season Ticket.','goals')}</div>
+  <div class="card"><h2>Goal library, age ${k.age}</h2><p class="mut sm" style="margin:-4px 0 12px">Each goal comes with a tip, so you can help even if you're not a coach.</p>
+  ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
   <button class="btn out" data-act="addkid">${I('plus')} Add another player</button></div>
   <div class="card"><h2>Look</h2><p class="mut sm" style="margin:-4px 0 12px">Choose the app's style. <a class="link" href="styles.html">Compare side by side</a></p>
@@ -795,24 +790,24 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
  <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">${I('plus')}Add player</button></div>
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
 
-// ---------- Premium ----------
+// ---------- Season Ticket ----------
 function planBlock(){const p=DB.plan;
  if(!isPremium())return `<div style="margin-bottom:12px"><span class="tier">Free</span></div>
-  <p class="mut sm" style="margin:0 0 14px">One player, the core goal set and the last ${FREE.history} sessions. Premium is ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p>
-  <button class="btn gold" data-act="premium">See Premium ${I('arrow')}</button>`;
- return `<div class="row between" style="margin-bottom:12px"><span class="tier pm">${I('crown')}Premium</span><span class="sm mut">${p.interval==='year'?'Yearly':'Monthly'}${p.source==='test'?', test mode':''}</span></div>
+  <p class="mut sm" style="margin:0 0 14px">One player, one reward at a time and the last ${FREE.history} sessions. A Season Ticket is ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p>
+  <button class="btn gold" data-act="premium">See the Season Ticket ${I('arrow')}</button>`;
+ return `<div class="row between" style="margin-bottom:12px"><span class="tier pm">${I('crown')}Season Ticket</span><span class="sm mut">${p.interval==='year'?'Yearly':'Monthly'}${p.source==='test'?', test mode':''}</span></div>
   <p class="mut sm" style="margin:0 0 14px">${p.renews?`Renews on ${fmtDay(p.renews)}.`:'Active.'} ${p.source==='test'?'No real payment was taken.':''}</p>
-  <button class="btn out" data-act="cancelplan">${UI.confirm==='cancelplan'?'Tap again to go back to Free':p.source==='stripe'?'Manage billing':'Cancel Premium'}</button>`}
-const WHY={kids:'The free plan covers one player. Premium covers brothers and sisters too.',
- rewards:'The free plan keeps one reward on the go at a time. Premium lets you line up as many as you like.',
- goals:'Adding your own goals, like something the coach asked for, comes with Premium.',
- reports:'The full skill breakdown and every past session come with Premium.'};
-function vPremium(){const iv=UI.iv||'year';const pm=isPremium();const nf=GOALS.filter(g=>!g.pm).length;
+  <button class="btn out" data-act="cancelplan">${UI.confirm==='cancelplan'?'Tap again to go back to Free':p.source==='stripe'?'Manage billing':'Cancel the Season Ticket'}</button>`}
+const WHY={kids:'The free plan covers one player. A Season Ticket covers every player you follow, family or not.',
+ rewards:'The free plan keeps one reward on the go at a time. A Season Ticket lets you line up as many as you like.',
+ goals:'Adding your own goals, like something the coach asked for, comes with a Season Ticket.',
+ reports:'The full skill breakdown and every past session come with a Season Ticket.'};
+function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  const Y=I('check'),N='<span aria-label="Not included">-</span>';
- const rows=[['Players','1','Any'],['Goals in the library',String(nf),String(GOALS.length)],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Session history',`Last ${FREE.history}`,'All'],['Progress by skill',N,Y],['Messages to your player',Y,Y]];
+ const rows=[['Players','1','Any'],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Session history',`Last ${FREE.history}`,'All'],['Progress by skill',N,Y],['Messages to your player',Y,Y]];
  return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="parentBack" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Grown-ups</div></div>
- <h1 style="margin-top:16px">Mine Ball Premium</h1><p>${pm?'You have Premium. Thanks for backing Mine Ball.':WHY[UI.why]||'One subscription for the whole family. Your player never sees prices or this screen.'}</p></div>
- <div class="card"><table class="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Premium</th></tr></thead><tbody>
+ <h1 style="margin-top:16px">Mine Ball Season Ticket</h1><p>${pm?'You have a Season Ticket. Thanks for backing Mine Ball.':WHY[UI.why]||'One subscription for every player you follow. Players never see prices or this screen.'}</p></div>
+ <div class="card"><table class="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Season Ticket</th></tr></thead><tbody>
   ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
  ${pm?`<button class="btn out" data-act="parentBack">Back to grown-ups</button>`:`
  <div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year">Yearly</button></div>
@@ -822,9 +817,9 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();const nf=GOALS.f
  <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>`}`}
 function vCheckout(){const iv=UI.co.iv;
  return `<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="premium" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
- <h1 style="margin-top:16px">Pay for Premium</h1><p>${esc(DB.account?.email||'')}</p></div>
+ <h1 style="margin-top:16px">Buy a Season Ticket</h1><p>${esc(DB.account?.email||'')}</p></div>
  <div class="testband">${I('bulb')}<div><b>Test mode.</b> No money moves. Use card <code>4242 4242 4242 4242</code>, any future date and any CVC. <code>4000 0000 0000 0002</code> shows a decline.</div></div>
- <div class="card"><div class="sum"><span>Premium, ${iv==='year'?'yearly':'monthly'}</span><b>${euro(PRICE[iv])}</b></div>
+ <div class="card"><div class="sum"><span>Season Ticket, ${iv==='year'?'yearly':'monthly'}</span><b>${euro(PRICE[iv])}</b></div>
   <label class="f" for="ccn">Card number</label><input class="in" id="ccn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23">
   <div class="cc"><div><label class="f" for="cce">Expiry</label><input class="in" id="cce" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
   <div><label class="f" for="ccc">CVC</label><input class="in" id="ccc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div></div>
@@ -833,12 +828,12 @@ function vCheckout(){const iv=UI.co.iv;
  <p class="fine">Renews ${iv==='year'?'every year':'every month'} until you cancel. Card details in test mode are checked on this phone and never stored.</p>`}
 function vPaid(){const p=DB.plan||{};
  return `<div class="cele"><div class="pop" style="display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--gold);color:var(--acci)">${I('crown','big-i')}</div>
- <h1>Premium is on</h1><p class="mut" style="margin:0 0 26px">${p.interval==='year'?'Yearly':'Monthly'} plan. Next payment ${p.renews?fmtDay(p.renews):''}.</p></div>
+ <h1>Your Season Ticket is active</h1><p class="mut" style="margin:0 0 26px">${p.interval==='year'?'Yearly':'Monthly'} plan. Next payment ${p.renews?fmtDay(p.renews):''}.</p></div>
  <div class="card"><h2>What's new for you</h2>
-  ${[['people','Add every player in the family','Settings, Add another player'],['target',`All ${GOALS.length} goals in the library`,'New ones start showing up in the next plan'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
+  ${[['people','Add every player in the family','Settings, Add another player'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
    .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="rico u">${I(i)}</span><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
  <button class="btn" data-act="parentBack">Back to grown-ups ${I('arrow')}</button>`}
-const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See Premium</button></div>`;
+const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See the Season Ticket</button></div>`;
 
 function render(){
  if(!DB.account&&!['auth','welcome'].includes(UI.screen))UI.screen='welcome';
@@ -991,7 +986,7 @@ document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}con
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');confetti();return}}
-  if(n>8){clearInterval(t);toast('Payment received. Premium can take a minute to show up.')}},2500)}}
+  if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
 }
 </script>
 </body>
