@@ -41,8 +41,6 @@
 [data-skin=midnight] .badge:not(.off) .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 0 16px rgba(232,194,106,.45)}
 [data-skin=midnight] .badge.off .medal{box-shadow:inset 0 0 0 1px #3a3058}
 [data-skin=midnight] .nav div{background:rgba(22,16,40,.94);box-shadow:0 0 0 1px #2f2650,0 10px 30px rgba(0,0,0,.6)}
-[data-skin=midnight] .nav button.on:not(.homeb) svg.i{color:var(--neon)}
-[data-skin=midnight] .nav .homeb:not(.on){background:var(--g)}
 [data-skin=midnight] .ocard{box-shadow:0 0 0 1px rgba(176,107,255,.45),0 24px 50px rgba(0,0,0,.5)}
 [data-skin=midnight] .ghost{background:#2a1f48}
 [data-skin=midnight] .steps-bar i.on{background:var(--neon)}
@@ -132,12 +130,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 18px calc(14px + env(safe-area-inset-bottom));pointer-events:none}
 .nav div{pointer-events:auto;display:flex;width:100%;max-width:444px;background:var(--navbg);backdrop-filter:blur(12px);border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;border-radius:14px;font-size:11px;font-weight:500;color:rgba(var(--cr),.55)}
-.nav button.on{color:var(--cream);background:rgba(var(--cr),.08)}.nav button.on svg.i{color:var(--gold)}
-.nav .homeb{color:var(--cream);background:var(--g);margin:0 4px}
-.nav .homeb svg.i{color:var(--gold)}
-.nav .homeb.on{background:var(--gold);color:var(--acci);font-weight:600}
-.nav .homeb.on svg.i{color:var(--acci)}
-.nav .homeb .hb{display:contents}
+.nav button.on{color:var(--cream);background:rgba(var(--cr),.08);font-weight:600}.nav button.on svg.i{color:var(--gold)}
+[data-skin=midnight] .nav button.on{background:rgba(176,107,255,.14);box-shadow:inset 0 0 0 1px rgba(176,107,255,.45)}
+[data-skin=midnight] .nav button.on svg.i{color:var(--neon);filter:drop-shadow(0 0 6px rgba(176,107,255,.6))}
 .note{display:flex;gap:14px;align-items:flex-start;background:var(--gold2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .note svg.i{color:var(--accd);margin-top:2px}
 .note q{display:block;font-family:var(--disp);font-size:21px;font-weight:600;line-height:1.15;quotes:none;margin-top:4px}
@@ -435,6 +430,7 @@ const BADGE=()=>`<svg class="badge" viewBox="0 0 64 64" aria-hidden="true" focus
 
 // ---------- Icons ----------
 const P={
+ mark:'<path d="m5.5 1.6.6 1.2 1.3.2-.95.9.2 1.3-1.15-.6-1.15.6.2-1.3-.95-.9 1.3-.2z" fill="currentColor" stroke-width=".6"/><path d="m12 1.1.6 1.2 1.3.2-.95.9.2 1.3-1.15-.6-1.15.6.2-1.3-.95-.9 1.3-.2z" fill="currentColor" stroke-width=".6"/><path d="m18.5 1.6.6 1.2 1.3.2-.95.9.2 1.3-1.15-.6-1.15.6.2-1.3-.95-.9 1.3-.2z" fill="currentColor" stroke-width=".6"/><circle cx="12" cy="15" r="7.6"/><circle cx="12" cy="11.5" r="1.45" fill="currentColor" stroke="none"/><path d="M9.6 13.5 8.1 9.3M14.4 13.5l1.5-4.2" stroke-width="1.5"/><path d="M9.4 13.2h5.2l.4 8.7a7.6 7.6 0 0 1-6 0z" fill="currentColor" stroke="none"/>',
  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
@@ -735,9 +731,9 @@ const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?
 
 // ---------- Screens ----------
 function nav(a){return `<nav class="nav"><div>
- <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}">${I('trophy')}Trophies</button>
- <button data-act="nav" data-s="home" class="homeb ${a==='home'?'on':''}" aria-label="Home"><span class="hb">${I('ball')}</span>Home</button>
- <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}">${I('lock')}Grown-ups</button>
+ <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}" ${a==='trophies'?'aria-current="page"':''}>${I('trophy')}Trophies</button>
+ <button data-act="nav" data-s="home" class="${a==='home'?'on':''}" ${a==='home'?'aria-current="page"':''}>${I('mark')}My Goals</button>
+ <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${I('lock')}Grown-ups</button>
 </div></nav>`}
 
 const WDEMO=[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}];
