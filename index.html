@@ -263,7 +263,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 /* Welcome */
 .whero{position:relative;overflow:hidden;background:var(--g);color:var(--cream);margin:0 -18px;padding:calc(20px + env(safe-area-inset-top)) 22px 96px;border-radius:0 0 34px 8px}
 .whero .pitch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.13}
-.whero>*:not(.pitch){position:relative}
+.whero>*:not(.pitch):not(.wmow):not(.wplay){position:relative}
 .wbrand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:21px}
 .wbrand .wball{width:38px;height:38px;border-radius:11px;background:rgba(var(--cr),.1);display:grid;place-items:center;color:var(--gold)}
 .wbrand .wball svg.i{width:24px;height:24px;stroke-width:1.6}
@@ -346,6 +346,25 @@ details[open] summary .chev{transform:rotate(90deg)}
 @keyframes wstamp{0%{transform:scale(1.9) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
 @keyframes wring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 @keyframes wthud{0%{transform:none}40%{transform:translateY(3px)}100%{transform:none}}
+/* Welcome background: mown-grass stripes drift slowly and a chalk passing move replays behind the headline. Paused off screen, still under reduced motion. */
+.wmow,.wplay{position:absolute;inset:0;pointer-events:none}
+.wmow{overflow:hidden}
+.wmow svg{position:absolute;top:0;left:0;width:calc(100% + 88px);height:100%;animation:wmow 16s linear infinite}
+@keyframes wmow{from{transform:none}to{transform:translateX(-88px)}}
+.wplay svg{width:100%;height:100%;opacity:.3}
+.wplay .ln{fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.wplay .pl{fill:none;stroke:var(--cream);stroke-width:2}
+.wplay .op{fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;opacity:.7}
+.wplay .bl{fill:var(--gold);offset-path:path("M318 70 Q252 120 236 214 Q262 318 334 352");offset-distance:100%;offset-rotate:0deg}
+.wplay .l1{animation:wl1 9s cubic-bezier(.4,0,.2,1) infinite}
+.wplay .l2{animation:wl2 9s cubic-bezier(.4,0,.2,1) infinite}
+.wplay .bl{animation:wbl 9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes wl1{0%,8%{stroke-dashoffset:1;opacity:1}22%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wl2{0%,30%{stroke-dashoffset:1;opacity:1}44%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wbl{0%{offset-distance:0%;opacity:0}6%,8%{offset-distance:0%;opacity:1}22%,30%{offset-distance:50%;opacity:1}44%,80%{offset-distance:100%;opacity:1}92%,100%{offset-distance:100%;opacity:0}}
+.whero.wpause .wmow svg,.whero.wpause .wplay *{animation-play-state:paused}
+[data-skin=midnight] .wplay .ln,[data-skin=midnight] .wplay .pl,[data-skin=midnight] .wplay .op{stroke:var(--neon)}
+[data-skin=midnight] .wplay svg{opacity:.4}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -662,7 +681,12 @@ let PREVSCR=null;
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
  const medals=[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Tournament Hero']];
  return `<div class="${fresh?'win':''}">
- <div class="whero">${PITCH}
+ <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse"><rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/></pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
+  <div class="wplay" aria-hidden="true"><svg viewBox="0 0 390 560" preserveAspectRatio="xMaxYMin slice">
+   <path class="ln l1" pathLength="1" d="M318 70 Q252 120 236 214"/><path class="ln l2" pathLength="1" d="M236 214 Q262 318 334 352"/>
+   <circle class="pl" cx="318" cy="70" r="9"/><circle class="pl" cx="236" cy="214" r="9"/><circle class="pl" cx="334" cy="352" r="9"/>
+   <path class="op" d="M262 126l12 12M274 126l-12 12M290 282l12 12M302 282l-12 12"/>
+   <circle class="bl" r="4.5"/></svg></div>
   <div class="wbrand"><span class="wball">${I('ball')}</span>Mine Ball<small>For players aged 5 to 12</small></div>
   <h1>Three goals before every kick-off.</h1>
   <p>Your player gets three small goals before each training or match. After the final whistle they tell you how it went and earn stars towards a reward you pick.</p>
@@ -698,7 +722,9 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
 // Plays the three ticks and the medal once, the first time the card is fully scrolled into view. A tap before then cancels it.
 let WPLAYED=false,WSCROLL=null,WTIMERS=[];
 function wStop(){if(WSCROLL){removeEventListener('scroll',WSCROLL);WSCROLL=null}WTIMERS.forEach(clearTimeout);WTIMERS=[]}
-function wArm(){wStop();if(WPLAYED||UI.screen!=='welcome')return;
+let WIO=null;
+function wArm(){if(WIO){WIO.disconnect();WIO=null}const hero=$('.whero');if(hero&&'IntersectionObserver'in window){WIO=new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('wpause',!e.isIntersecting)));WIO.observe(hero)}
+ wStop();if(WPLAYED||UI.screen!=='welcome')return;
  WSCROLL=()=>{const c=$('.wdemo');if(!c){wStop();return}const b=c.getBoundingClientRect();
   if(scrollY<60||b.bottom>innerHeight-16||b.top<0)return;
   wStop();WPLAYED=true;const gap=RM()?0:560;

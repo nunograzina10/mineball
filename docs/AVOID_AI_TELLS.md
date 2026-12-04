@@ -27,7 +27,7 @@ This is a standing rule for Mine Ball. Check every change against this list befo
 - **Sample data uses realistic local names** (Leo, Tomás, Rui), never John Doe or Acme.
 
 ## Motion
-- **Motion responds to something.** It plays on a screen change, a card swipe, a reward, a level-up or a button press. Nothing animates on a loop with no reason. No ambient glitch timers and no fade-up on scroll. The one exception is the try-it card on the welcome screen: it plays its three ticks and the medal once, the first time it is scrolled fully into view, and never again after that or after a tap.
+- **Motion responds to something.** It plays on a screen change, a card swipe, a reward, a level-up or a button press. Nothing animates on a loop with no reason. No ambient glitch timers and no fade-up on scroll. The one exception is the try-it card on the welcome screen: it plays its three ticks and the medal once, the first time it is scrolled fully into view, and never again after that or after a tap. The welcome header background also moves on a loop at the owner's request: mown-grass stripes drift slowly and a chalk passing move replays every 9 seconds. It stays low contrast, pauses off screen and is still under reduced motion.
 - **Keep it short:** under about 350 ms for routine changes. Longer is allowed only for celebrations.
 - **Respect reduced motion.** Under `prefers-reduced-motion`, everything is skipped.
 
