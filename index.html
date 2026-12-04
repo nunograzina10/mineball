@@ -695,7 +695,16 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or look around with Leo's full profile</button></div></div>
  </div>`}
-function wTick(d,el){const i=+d.i;const was=WS.on.every(Boolean);WS.on[i]=!WS.on[i];const on=WS.on[i];const all=WS.on.every(Boolean);
+// Plays the three ticks and the medal once, the first time the card is fully scrolled into view. A tap before then cancels it.
+let WPLAYED=false,WSCROLL=null,WTIMERS=[];
+function wStop(){if(WSCROLL){removeEventListener('scroll',WSCROLL);WSCROLL=null}WTIMERS.forEach(clearTimeout);WTIMERS=[]}
+function wArm(){wStop();if(WPLAYED||UI.screen!=='welcome')return;
+ WSCROLL=()=>{const c=$('.wdemo');if(!c){wStop();return}const b=c.getBoundingClientRect();
+  if(scrollY<60||b.bottom>innerHeight-16||b.top<0)return;
+  wStop();WPLAYED=true;const gap=RM()?0:560;
+  [0,1,2].forEach(i=>WTIMERS.push(setTimeout(()=>{const g=document.querySelector(`.wgoal[data-i="${i}"]`);if(g&&!WS.on[i])wTick({i},g,true)},180+i*gap)))};
+ addEventListener('scroll',WSCROLL,{passive:true})}
+function wTick(d,el,auto){if(!auto){WPLAYED=true;wStop()}const i=+d.i;const was=WS.on.every(Boolean);WS.on[i]=!WS.on[i];const on=WS.on[i];const all=WS.on.every(Boolean);
  el.classList.toggle('on',on);el.setAttribute('aria-checked',on);
  if(on&&!RM()){const f=document.createElement('span');f.className='wplus';f.textContent='+3';el.appendChild(f);setTimeout(()=>f.remove(),600)}
  const st=$('#wst');$('#wsn').textContent=wStars();st.classList.toggle('lit',wStars()>0);st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump');
@@ -964,7 +973,7 @@ function render(){
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
- $('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();
+ $('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
 }
 
 // ---------- Actions ----------
