@@ -712,7 +712,10 @@ const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('
 function screenGlitch(){if(!NEON())return;const a=$('#app');a.classList.remove('scr-gl');void a.offsetWidth;a.classList.add('scr-gl');setTimeout(()=>a.classList.remove('scr-gl'),400);
  const h=document.querySelector('.top h1.gl,.hero h1.gl,.whero h1.gl,.cele h1.gl,.oh.gl');if(h)setTimeout(()=>glitch(h),120)}
 function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
-function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
+// Every 6 to 15 seconds one header that is on screen twitches with the Midnight glitch. Never under reduced motion or in a hidden tab.
+let TWT=null;
+function twitchLoop(){clearTimeout(TWT);TWT=setTimeout(()=>{if(NEON()&&!document.hidden){const vis=[...document.querySelectorAll('.gl')].filter(el=>{const b=el.getBoundingClientRect();return b.height>0&&b.top>=0&&b.bottom<=innerHeight&&!el.classList.contains('glitching')});if(vis.length)glitch(vis[Math.floor(Math.random()*vis.length)])}twitchLoop()},6000+Math.random()*9000)}
+function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.wsec h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 function shirt(color,num,size=56){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
@@ -1200,7 +1203,7 @@ const ACT={
   if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null};DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();if(!PREVIEW)toast('Demo player added');go('home')}
 };
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();twitchLoop();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
