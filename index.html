@@ -397,8 +397,10 @@ details[open] summary .chev{transform:rotate(90deg)}
 .next h2{font-family:var(--disp);font-weight:700;font-size:44px;line-height:.92;margin:10px 0 10px;text-wrap:balance}
 .next>p{margin:0 0 20px;color:var(--mut);font-size:15px;max-width:62ch}
 .slots{margin:0 0 22px}
-.slot{display:flex;align-items:baseline;gap:14px;padding:12px 0 10px;border-bottom:1px dashed var(--line);font-family:var(--disp);font-weight:700;font-size:22px;color:var(--gold);line-height:1}
-.slot span{font:500 14px var(--body);color:var(--mut)}
+.slot{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:12px 0 11px;border-bottom:1px dashed var(--line);font-family:var(--disp);font-weight:700;font-size:22px;color:var(--gold);line-height:1;transition:transform .1s}
+.slot:active{transform:translateX(3px)}
+.slot span{flex:1;font:500 15px/1.3 var(--body);color:var(--mut)}
+.slot small{display:block;font-size:12px;font-weight:600;margin-bottom:2px;opacity:.75}
 .next .goal{border-top-color:var(--line)}
 .next .goal:first-of-type{padding-top:8px}
 .next .whenr{display:flex;justify-content:space-between;align-items:center}
@@ -412,6 +414,13 @@ details[open] summary .chev{transform:rotate(90deg)}
 .demobar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(var(--cr),.14);font-size:13px;color:rgba(var(--cr),.72)}
 .demobar .link{color:var(--cream);font-size:13px;white-space:nowrap;min-height:32px}
 [data-skin=midnight] .demobar .link{color:#c7a8ff}
+/* In-app headers have no bottom edge either: colour and chalk lines fade into what follows */
+:root .top,:root[data-skin=midnight] .top{background:none;border-radius:0;border-bottom:0;margin-bottom:4px;padding-bottom:64px}
+:root[data-skin=midnight]{--tbg:#1d1240}
+.top::before{content:"";position:absolute;inset:0;background:var(--tbg,var(--g))}
+.top::before,.top .pitch{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 64px),transparent)}
+.home-top{margin-bottom:0}
+.next{margin-top:-64px;padding-top:84px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -683,6 +692,9 @@ const ageGoals=k=>GOALS.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
 function pool(k){return ageGoals(k).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
 function findGoal(k,id){return GOALS.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
+// The empty goal slots on Home preview the set the planner will offer, so they match what the player gets.
+let PREV=null;
+function previewGoals(k){if(!PREV||PREV.kid!==k.id||PREV.n!==k.sessions.length)PREV={kid:k.id,n:k.sessions.length,goals:suggest(k)};return PREV.goals}
 function suggest(k){
  const picked=[],used=new Set(),recent=new Set();
  k.sessions.slice(-2).forEach(s=>s.goals.forEach(g=>{if(g.result==='did')recent.add(g.gid)}));
@@ -799,7 +811,7 @@ function wTick(d,el,auto){if(!auto){WPLAYED=true;wStop()}const i=+d.i;const was=
  else if(!all){const n=WS.on.filter(Boolean).length;ft.className='wfoot';ft.innerHTML=`<span>${n?`${n} of 3 done. ${3-n===1?'One to go.':'Keep going.'}`:'Try it. Tap a goal once Leo has done it.'}</span>`}}
 
 function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
- const head=(t,sub,tabs)=>`<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab blab">${BADGE()}Mine Ball</div></div>
+ const head=(t,sub,tabs)=>`<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab blab">${BADGE()}Mine Ball</div></div>
   <h1 style="margin-top:16px;font-size:40px">${t}</h1><p>${sub}</p>
   ${tabs?`<div class="authtabs"><button class="${up?'on':''}" data-act="auth" data-m="up">Sign up</button><button class="${up?'':'on'}" data-act="auth" data-m="in">Sign in</button></div>`:''}</div>`;
  if(m==='sent')return head('Check your email',f.kind==='reset'?`We sent a link to ${esc(f.email)}. Open it on this phone to choose a new password.`:`We sent a link to ${esc(f.email)}. Open it on this phone to finish creating your account.`)+
@@ -909,7 +921,7 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
    <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go? ${I('arrow')}</button>
    <div class="center"><button class="link" data-act="replan">Change goals</button></div></section>`
  :`<section class="next"><div class="lab">${I('cal2')}${k.sessions.length?'Next session':'First session'}</div><h2>Set your next three goals</h2><p>Training, match or tournament coming up? Pick it and get three things to try when you play.</p>
-   <div class="slots" aria-hidden="true">${[1,2,3].map(n=>`<div class="slot">${n}</div>`).join('')}</div>
+   <div class="slots">${previewGoals(k).map((g,i)=>`<button class="slot" data-act="plan" aria-label="Goal ${i+1}, ${CAT[g.cat].name}: ${esc(g.t)}. Set my goals">${i+1}<span><small style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</small>${esc(g.t)}</span></button>`).join('')}</div>
    <button class="btn" data-act="plan">Set my goals ${I('arrow')}</button></section>`}
  ${k.note&&k.note.text?`<div class="note">${I('msg')}<div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
  <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b style="display:flex;align-items:center;gap:4px">${st}${st>=2?`<span style="color:#d9661c">${I('flame')}</span>`:''}</b><span>Streak</span></div></div>
@@ -1033,7 +1045,7 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  <button class="btn gold" data-act="checkout">Continue to checkout ${I('arrow')}</button>
  <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>`}`}
 function vCheckout(){const iv=UI.co.iv;
- return `<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="premium" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
+ return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="premium" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
  <h1 style="margin-top:16px">Buy a Season Ticket</h1><p>${esc(DB.account?.email||'')}</p></div>
  <div class="testband">${I('bulb')}<div><b>Test mode.</b> No money moves. Use card <code>4242 4242 4242 4242</code>, any future date and any CVC. <code>4000 0000 0000 0002</code> shows a decline.</div></div>
  <div class="card"><div class="sum"><span>Season Ticket, ${iv==='year'?'yearly':'monthly'}</span><b>${euro(PRICE[iv])}</b></div>
@@ -1102,11 +1114,11 @@ const ACT={
  replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,when:a.when,goals:a.goals},tips:false})},
  ptype:d=>{UI.plan.type=d.t;render()},
  pwhen:d=>{UI.plan.when=d.w;render()},
- pgoals:()=>{if(!UI.plan.type)return;UI.plan.goals=suggest(kid());render();window.scrollTo(0,0)},
+ pgoals:()=>{if(!UI.plan.type)return;const k=kid();UI.plan.goals=PREV&&PREV.kid===k.id&&PREV.n===k.sessions.length?PREV.goals.map(g=>({...g})):suggest(k);render();window.scrollTo(0,0)},
  pback:()=>{UI.plan.goals=null;render()},
  swap:d=>{swapGoal(kid(),UI.plan.goals,+d.i);render()},
  tips:()=>{UI.tips=!UI.tips;render()},
- lock:()=>{const k=kid();k.active={id:uid(),type:UI.plan.type,when:UI.plan.when,goals:UI.plan.goals,created:Date.now()};save();toast('Goals locked in. Good luck.');go('home')},
+ lock:()=>{const k=kid();PREV=null;k.active={id:uid(),type:UI.plan.type,when:UI.plan.when,goals:UI.plan.goals,created:Date.now()};save();toast('Goals locked in. Good luck.');go('home')},
  checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null}}),
  res:d=>{UI.ci.res[+d.i]=d.r;render()},
  feel:d=>{UI.ci.feel=+d.i;render()},
