@@ -187,8 +187,6 @@ label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .lvlcard .lab{color:rgba(var(--cr),.6)}
 .pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
-.conf{position:fixed;top:-20px;width:7px;height:12px;z-index:50;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;font-size:14px;z-index:60;animation:pop .3s;max-width:90vw}
 details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;padding:8px 0}
 details summary::-webkit-details-marker{display:none}
@@ -262,6 +260,92 @@ details[open] summary .chev{transform:rotate(90deg)}
 .cele svg.i.big-i{width:52px;height:52px;stroke-width:1.6}
 .acct{display:flex;gap:12px;align-items:center;margin-bottom:14px}
 .acct .rico{border-radius:50%}
+/* Welcome */
+.whero{position:relative;overflow:hidden;background:var(--g);color:var(--cream);margin:0 -18px;padding:calc(20px + env(safe-area-inset-top)) 22px 96px;border-radius:0 0 34px 8px}
+.whero .pitch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.13}
+.whero>*:not(.pitch){position:relative}
+.wbrand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:21px}
+.wbrand .wball{width:38px;height:38px;border-radius:11px;background:rgba(var(--cr),.1);display:grid;place-items:center;color:var(--gold)}
+.wbrand .wball svg.i{width:24px;height:24px;stroke-width:1.6}
+.wbrand small{margin-left:auto;font:500 13px var(--body);color:rgba(var(--cr),.6)}
+.whero h1{font-family:var(--disp);font-weight:700;font-size:58px;line-height:.9;margin:34px 0 16px;max-width:7.5em}
+.whero p{margin:0;font-size:17px;line-height:1.45;color:rgba(var(--cr),.78);max-width:31ch}
+.wdemo{position:relative;z-index:1;background:var(--sf);border:1px solid var(--line);border-radius:24px 24px 24px 10px;padding:16px 16px 14px;margin:-70px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.wdh{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.wdh .kit{width:44px;height:44px}
+.wdh b{display:block;font-weight:600;line-height:1.2}.wdh span{font-size:13px;color:var(--mut)}
+.wstars{margin-left:auto;text-align:right;line-height:1}
+.wstars b{display:inline-flex;align-items:center;gap:5px;font-family:var(--disp);font-size:30px;font-weight:700;color:var(--gold)}
+.wstars b svg.i{width:20px;height:20px;fill:currentColor;stroke-width:1.4}
+.wstars b span{font-size:inherit;color:inherit;font-variant-numeric:tabular-nums;min-width:1.1ch}
+.wstars>span{display:block;font-size:11px;margin-top:3px}
+.wstars.bump b{animation:wbump .26s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wbump{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+.wgoal{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 2px;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.3}
+.wgoal:first-of-type{border-top:0}
+.wgoal .ic{width:38px;height:38px;border-radius:11px}
+.wgoal .tx{flex:1}.wgoal .tx small{display:block;font-size:12px;font-weight:600;margin-bottom:1px}
+.wgoal .tx span{transition:color .2s}
+.wck{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--acci);transition:background .2s,border-color .2s,transform .15s}
+.wck svg.i{width:17px;height:17px;stroke-width:2.6}
+.wck path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .22s .05s}
+.wgoal:active .wck{transform:scale(.88)}
+.wgoal.on .wck{background:var(--gold);border-color:var(--gold)}
+.wgoal.on .wck path{stroke-dashoffset:0}
+.wgoal.on .tx span{color:var(--mut)}
+.wplus{position:absolute;right:4px;top:4px;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--gold);pointer-events:none;animation:wplus .55s ease-out forwards}
+@keyframes wplus{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.wfoot{display:flex;align-items:center;gap:12px;min-height:54px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
+.wfoot .medal{width:44px;height:44px;margin:0;flex:none}.wfoot .medal svg.i{width:21px;height:21px}
+.wfoot b{display:block;font-size:14px;color:var(--ink)}
+.wfoot.won{animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.wsec{margin:40px 0 0}
+.wsec h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 6px}
+.wsec>p{margin:0 0 18px;color:var(--mut);font-size:15px}
+.wrow{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.wrow>svg.i{width:24px;height:24px;margin-top:1px;color:var(--gold)}
+.wrow b{display:block;font-weight:600;font-size:16px}.wrow span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
+.wshelf{display:flex;justify-content:space-between;gap:6px;padding:18px 0 4px;border-top:1px solid var(--line)}
+.wshelf div{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);line-height:1.25}
+.wshelf .medal{width:52px;height:52px;margin:0 auto 7px}.wshelf .medal svg.i{width:24px;height:24px}
+.wpanel{background:var(--sf);border:1px solid var(--line);border-radius:10px 22px 22px 22px;padding:16px 18px 12px;margin-bottom:6px}
+.wpanel .lab{display:flex;align-items:center;gap:6px;margin-bottom:12px}.wpanel .lab svg.i{width:15px;height:15px}
+.wsk{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:5px 0}
+.wsk em{font-style:normal;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.wsk .wtr{height:7px;border-radius:99px;background:var(--track);overflow:hidden}
+.wsk .wtr i{display:block;height:100%;border-radius:99px;background:var(--g2);transform-origin:left;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.wsk.up .wtr i{background:var(--gold)}.wsk.up em{color:var(--gold)}
+.wprice{display:flex;gap:12px;align-items:flex-start;margin:30px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.wprice svg.i{color:var(--gold);margin-top:1px}.wprice b{color:var(--ink);font-weight:600}
+.wend{margin:34px 0 0}
+.wend h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 16px}
+.whero .btn{margin-top:26px}
+.whero .btn.out{margin-top:10px;color:var(--cream);border-color:rgba(var(--cr),.25)}.whero .btn.out:hover{background:rgba(var(--cr),.06)}
+/* entrance, plays once when the welcome screen opens */
+.win .wbrand .wball{animation:wroll .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wroll{from{transform:translateX(-46px) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+.win .wdemo{animation:wrise .32s cubic-bezier(.2,.8,.2,1) .08s both}
+.win .wgoal{animation:wdeal .28s cubic-bezier(.2,.8,.2,1) both}
+.win .wgoal:nth-of-type(1){animation-delay:.2s}.win .wgoal:nth-of-type(2){animation-delay:.27s}.win .wgoal:nth-of-type(3){animation-delay:.34s}
+@keyframes wrise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes wdeal{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
+[data-skin=midnight] .whero{background:#1d1240;border-bottom:1px solid rgba(176,107,255,.45)}
+[data-skin=midnight] .wdemo{border-color:#3a2f5c;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+[data-skin=midnight] .wgoal.on .wck{box-shadow:0 0 12px rgba(232,194,106,.55)}
+[data-skin=midnight] .wstars.lit b{text-shadow:0 0 14px rgba(232,194,106,.6)}
+[data-skin=midnight] .wfoot.won .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 0 18px rgba(232,194,106,.55)}
+[data-skin=midnight] .wsk .wtr i{background:var(--g2)}
+[data-skin=midnight] .wsk.up .wtr i{background:var(--gold);box-shadow:0 0 10px rgba(232,194,106,.5)}
+[data-skin=midnight] .wfoot.won b{color:#fff}
+/* Perfect Day moment: the medal lands like a stamp */
+.wfoot .medal{position:relative}
+.wring{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);pointer-events:none;opacity:0}
+.m-stamp .medal{animation:wstamp .42s cubic-bezier(.3,1.4,.5,1) both}
+.m-stamp .wring{animation:wring .55s ease-out .22s both}
+.wdemo.wthud{animation:wthud .18s ease-out .2s}
+@keyframes wstamp{0%{transform:scale(1.9) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes wring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+@keyframes wthud{0%{transform:none}40%{transform:translateY(3px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -550,13 +634,12 @@ function swapGoal(k,goals,i){
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=getComputedStyle(document.documentElement);const cols=['--gold','--gh','--g','--cream','--g2'].map(v=>cs.getPropertyValue(v).trim());for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=rand(cols);d.style.animationDuration=(2+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4800)}}
 function go(screen,extra={}){const ch=UI.screen!==screen;UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);if(ch)screenGlitch()}
 const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 function screenGlitch(){if(!NEON())return;const a=$('#app');a.classList.remove('scr-gl');void a.offsetWidth;a.classList.add('scr-gl');setTimeout(()=>a.classList.remove('scr-gl'),400);
- const h=document.querySelector('.top h1.gl,.hero h1.gl,.cele h1.gl,.oh.gl');if(h)setTimeout(()=>glitch(h),120)}
+ const h=document.querySelector('.top h1.gl,.hero h1.gl,.whero h1.gl,.cele h1.gl,.oh.gl');if(h)setTimeout(()=>glitch(h),120)}
 function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
-function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.cele h1').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
+function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 function shirt(color,num,size=56){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
@@ -571,17 +654,57 @@ function nav(a){return `<nav class="nav"><div>
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}">${I('lock')}Grown-ups</button>
 </div></nav>`}
 
-function vWelcome(){return `<div class="hero"><div class="mark">${I('ball')}</div><h1>A plan for every<br>training and match.</h1>
- <p>Before each session your player gets three small goals for their age. Afterwards they check in, earn stars and unlock the rewards you set.</p></div>
- <div class="steps">
-  <div class="step"><div><b>Pick three goals</b><span>Before training or a match, matched to their age.</span></div></div>
-  <div class="step"><div><b>Go and play</b><span>Short enough to remember on the pitch.</span></div></div>
-  <div class="step"><div><b>Check in and earn</b><span>Stars, levels, badges and real rewards.</span></div></div>
-  <div class="step"><div><b>Parents follow along</b><span>Progress by skill, with tips to help at home.</span></div></div>
+const WDEMO=[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}];
+const WSK=[['pass','Passing',52],['drib','Dribbling',38],['shoot','Shooting',61],['mind','Mindset',70]];
+let WS={on:[false,false,false]};
+const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
+let PREVSCR=null;
+function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
+ const medals=[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Tournament Hero']];
+ return `<div class="${fresh?'win':''}">
+ <div class="whero">${PITCH}
+  <div class="wbrand"><span class="wball">${I('ball')}</span>Mine Ball<small>For players aged 5 to 12</small></div>
+  <h1>Three goals before every kick-off.</h1>
+  <p>Your player gets three small goals before each training or match. After the final whistle they tell you how it went and earn stars towards a reward you pick.</p>
+  <button class="btn" data-act="auth" data-m="up">Set up your player ${I('arrow')}</button>
+  <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
  </div>
- <button class="btn" data-act="auth" data-m="up">Get started ${I('arrow')}</button><div class="gap"></div>
- <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
- <div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or explore with a demo player</button></div>`}
+ <div class="wdemo" aria-label="Try it with a sample player">
+  <div class="wdh">${kitBadge({kit,num:8},44)}<div><b>Leo, 8</b><span>Saturday's match</span></div>
+   <div class="wstars" id="wst" aria-live="polite"><b>${I('star')}<span id="wsn">0</span></b><span>stars</span></div></div>
+  ${WDEMO.map((g,i)=>`<button class="wgoal" data-act="wtick" data-i="${i}" role="checkbox" aria-checked="false">${catIc(g.cat)}<div class="tx"><small style="color:${CAT[g.cat].t}">${g.sk}</small><span>${g.t}</span></div><span class="wck">${I('check')}</span></button>`).join('')}
+  <div class="wfoot" id="wft"><span>Try it. Tap a goal once Leo has done it.</span></div>
+ </div>
+ <div class="wsec"><h2>For your player</h2><p>The goals are for the pitch. The stars are for later.</p>
+  <div class="wrow">${I('target')}<div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
+  <div class="wrow">${I('star')}<div><b>Stars for trying, as well as doing</b><span>Did it earns 3 stars, Almost earns 2, and Not yet still earns 1. All three done adds a bonus 3.</span></div></div>
+  <div class="wrow">${I('crown')}<div><b>Ten levels and fourteen medals</b><span>From Rookie up to Hall of Fame, with medals like these on the way.</span></div></div>
+  <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div>
+ </div>
+ <div class="wsec"><h2>For you</h2><p>You don't need to be a coach to help.</p>
+  <div class="wpanel"><div class="lab">${I('lock')}Leo's progress by skill, behind your PIN</div>
+   ${WSK.map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
+  <div class="wrow">${I('chart')}<div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
+  <div class="wrow">${I('bulb')}<div><b>One tip with every goal</b><span>A line on how to help at home, written for parents rather than coaches.</span></div></div>
+  <div class="wrow">${I('gift')}<div><b>Rewards you choose</b><span>Pick dinner at 30 stars, a new football at 60. They watch the bar fill up.</span></div></div>
+  <div class="wrow">${I('shield')}<div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div>
+ </div>
+ <div class="wprice">${I('crown')}<span><b>Free for one player.</b> The Season Ticket covers every player you follow for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</span></div>
+ <div class="wend"><h2>Get your player ready for their next training.</h2>
+  <button class="btn" data-act="auth" data-m="up">Set up your player ${I('arrow')}</button><div class="gap"></div>
+  <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
+  <div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or look around with Leo's full profile</button></div></div>
+ </div>`}
+function wTick(d,el){const i=+d.i;const was=WS.on.every(Boolean);WS.on[i]=!WS.on[i];const on=WS.on[i];const all=WS.on.every(Boolean);
+ el.classList.toggle('on',on);el.setAttribute('aria-checked',on);
+ if(on&&!RM()){const f=document.createElement('span');f.className='wplus';f.textContent='+3';el.appendChild(f);setTimeout(()=>f.remove(),600)}
+ const st=$('#wst');$('#wsn').textContent=wStars();st.classList.toggle('lit',wStars()>0);st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump');
+ const sk=document.querySelector(`.wsk[data-sk="${WDEMO[i].cat}"]`);if(sk){const base=WSK.find(x=>x[0]===WDEMO[i].cat)[2];const v=on?base+8:base;sk.querySelector('i').style.transform=`scaleX(${v/100})`;sk.querySelector('em').textContent=v+'%';sk.classList.toggle('up',on)}
+ const ft=$('#wft');
+ const demo=$('.wdemo');demo.classList.remove('wthud');
+ if(all&&!was){ft.className='wfoot m-stamp';ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus 3 bonus stars. Leo's skill bars just moved too.</div>`;
+  void demo.offsetWidth;demo.classList.add('wthud')}
+ else if(!all){const n=WS.on.filter(Boolean).length;ft.className='wfoot';ft.innerHTML=`<span>${n?`${n} of 3 done. ${3-n===1?'One to go.':'Keep going.'}`:'Try it. Tap a goal once Leo has done it.'}</span>`}}
 
 function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
  const head=(t,sub,tabs)=>`<div class="top" style="padding-bottom:22px">${PITCH}<div class="row" style="gap:12px"><button data-act="welcome" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Mine Ball</div></div>
@@ -841,7 +964,7 @@ function render(){
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
- $('#app').innerHTML=v();markGlitch();
+ $('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();
 }
 
 // ---------- Actions ----------
@@ -893,7 +1016,7 @@ const ACT={
  checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null}}),
  res:d=>{UI.ci.res[+d.i]=d.r;render()},
  feel:d=>{UI.ci.feel=+d.i;render()},
- finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r});confetti()},
+ finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r})},
  digit:d=>{const p=UI.pin;if(p.v.length>=4)return;p.v+=d.d;p.err=null;
   if(p.v.length<4){render();return}
   if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
@@ -914,6 +1037,7 @@ const ACT={
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
  reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null};save();go('welcome')},
  welcome:()=>go('welcome'),
+ wtick:(d,el)=>wTick(d,el),
  auth:d=>{const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
   if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
@@ -951,7 +1075,7 @@ const ACT={
    if(DB.pin){o.step=6;obAnim(1);return}
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
- obdone:()=>{confetti();go('home')},
+ obdone:()=>{go('home')},
  signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
   if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
@@ -970,7 +1094,7 @@ const ACT={
   abusy(true,'Processing');await new Promise(r=>setTimeout(r,900));
   if(num==='4000000000000002'){abusy(false);aerr('Your card was declined. This is the test card for a decline.');return}
   const iv=UI.co.iv;DB.plan={tier:'premium',interval:iv,since:Date.now(),renews:Date.now()+(iv==='year'?365:30)*864e5,source:'test'};save();
-  go('paid');confetti()},
+  go('paid')},
  cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
   DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
@@ -983,9 +1107,9 @@ const ACT={
   DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad'};save();if(!PREVIEW)toast('Demo player added');go('home')}
 };
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Cloud.init();
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
-  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');confetti();return}}
+  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
 }
 </script>

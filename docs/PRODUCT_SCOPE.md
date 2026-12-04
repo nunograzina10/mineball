@@ -11,7 +11,7 @@ Kids aged 5 to 12 at local clubs often get little individual coaching or feedbac
 1. **Before a session:** pick Training, Game or Tournament. The app suggests 3 bite-sized goals matched to the kid's age band (5-7, 8-10, 11-12). The kid can swap a goal they don't like.
 2. **During:** goals are short enough to remember ("Call for the ball once by shouting the name of your teammate").
 3. **After:** kid and parent check in on each goal: Did it / Almost / Not yet, and how it felt. Stars are earned for effort too, never only for success.
-4. **Rewards:** stars, level-ups with football titles, badges, a streak, confetti, and real-life rewards the parent sets ("50 stars = pick dinner").
+4. **Rewards:** stars, level-ups with football titles, badges, a streak, a celebration screen, and real-life rewards the parent sets ("50 stars = pick dinner").
 5. **Parent area (PIN):** progress by skill, completion rate, session history, add an encouragement note the kid sees, manage rewards.
 
 ## MVP features
