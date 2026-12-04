@@ -114,8 +114,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--mut);background:var(--field)}
 .opt.on{border-color:var(--g);background:var(--g);color:var(--cream)}
 .opt .dots{display:flex;gap:3px}.opt .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}.opt .dots i.f{opacity:1}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.type{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:16px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--line);font-weight:600;text-align:left}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.type{display:flex;align-items:flex-end;min-height:84px;padding:16px;border-radius:16px;background:var(--sf);border:1px solid var(--line);font-family:var(--disp);font-weight:700;font-size:28px;line-height:1;text-align:left}
 .type svg.i{width:26px;height:26px;color:var(--g)}
 .type.on{background:var(--g);color:var(--cream);border-color:var(--g)}.type.on svg.i{color:var(--gold)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -550,7 +550,9 @@ const GOALS=[
 
 const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
 const POSITIONS=['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'];
-const TYPES={train:{n:'Training',i:'cone'},game:{n:'Game',i:'ball'},tour:{n:'Tournament',i:'trophy'}};
+const TYPES={train:{n:'Training',i:'cone'},game:{n:'Game',i:'ball'}};
+// Tournaments were folded into Game. Older or synced data that still says 'tour' reads as a game.
+const typeOf=t=>TYPES[t]||TYPES.game;
 const RESULTS={did:{n:'Did it',i:'check',s:3},almost:{n:'Almost',i:'up',s:2},not:{n:'Not yet',i:'clock',s:1}};
 const FEEL=['Loved it','Good','Okay','Tough'];
 const LEVELS=[[0,'Rookie'],[10,'Ball Buddy'],[25,'Team Player'],[45,'Playmaker'],[70,'Captain'],[100,'Rising Star'],[140,'Club Hero'],[190,'Superstar'],[250,'Legend'],[320,'Hall of Fame']];
@@ -562,7 +564,7 @@ const BADGES=[
  {id:'perfect',i:'star',n:'Perfect Day',d:'All 3 goals in one session',f:k=>k.sessions.some(s=>s.goals.every(g=>g.result==='did'))},
  {id:'fire',i:'flame',n:'On Fire',d:'3 sessions in a row with a goal done',f:k=>streak(k)>=3},
  {id:'match',i:'stadium',n:'Match Day',d:'Finish a Game session',f:k=>k.sessions.some(s=>s.type==='game')},
- {id:'tour',i:'trophy',n:'Tournament Hero',d:'Finish a Tournament session',f:k=>k.sessions.some(s=>s.type==='tour')},
+ {id:'tour',i:'trophy',n:'Matchday Regular',d:'Finish 5 games',f:k=>k.sessions.filter(s=>s.type==='game').length>=5},
  {id:'pass',i:'target',n:'Pass Master',d:'5 passing goals',f:k=>done(k,'pass')>=5},
  {id:'drib',i:'wand',n:'Dribble Wizard',d:'5 dribbling goals',f:k=>done(k,'drib')>=5},
  {id:'shoot',i:'rocket',n:'Sharpshooter',d:'5 shooting goals',f:k=>done(k,'shoot')>=5},
@@ -660,7 +662,7 @@ function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
 let save=function(){saveLocal();Cloud.push()}
 const kid=()=>DB.kids.find(k=>k.id===DB.cur);
 const signedIn=()=>!!(Cloud.user||(DB.account&&!DB.account.demo));
-DB.kids.forEach(k=>{if(!k.kit)k.kit=KITS[0];if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
+DB.kids.forEach(k=>{(k.sessions||[]).forEach(x=>{if(x.type==='tour')x.type='game'});if(k.active&&k.active.type==='tour')k.active.type='game';if(!k.kit)k.kit=KITS[0];if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
 function strip(s){return String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim()}
 if(!DB.account&&DB.kids.length)DB.account={name:'',email:'',role:''};
 const SKINS=[
@@ -748,7 +750,7 @@ let WS={on:[false,false,false]};
 const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
 let PREVSCR=null;
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
- const medals=[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Tournament Hero']];
+ const medals=[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Matchday Regular']];
  return `<div class="${fresh?'win':''}">
  <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse"><rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/></pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
   <div class="wplay" aria-hidden="true"><svg viewBox="0 0 390 560" preserveAspectRatio="xMaxYMin slice">
@@ -894,13 +896,13 @@ function endDrag(){if(!DRAG)return;const d=DRAG,st=UI.ob.step;DRAG=null;if(!d.on
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 
 function vPick(){return `<div class="top">${PITCH}<div class="lab blab">${BADGE()}Mine Ball</div><h1 style="margin-top:6px">Who's playing?</h1></div><div class="kids">
- ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}">${kitBadge(k,52)}<div><b style="font-size:17px">${esc(k.name)}</b><div class="mut sm">Level ${l.n} · ${l.title} · ${k.stars} stars</div></div><span class="go">${I('chev')}</span></button>`}).join('')}
- </div><button class="btn out" data-act="addkid">${I('plus')} Add another player</button>`}
+ ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}">${kitBadge(k,52)}<div><b style="font-size:17px">${esc(k.name)}</b><div class="mut sm">Level ${l.n} · ${l.title} · ${k.stars} stars</div></div></button>`}).join('')}
+ </div><button class="btn out" data-act="addkid">Add another player</button>`}
 
 function vNewKid(){const e=UI.edit?kid():null;const fo=UI.focus??(e?.focus||[]);
  return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Build your kit'}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
  ${kidFields(e)}${e?`<div class="card"><h2>Focus skills</h2><p class="mut sm" style="margin:-4px 0 12px">Up to two. Goals in these skills come up more often.</p><div class="chips">${CATS.map(c=>`<button class="chip ${fo.includes(c.id)?'on':''}" data-act="efocus" data-c="${c.id}">${c.name}</button>`).join('')}</div></div>`:''}
- <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"} ${I('arrow')}</button><div class="gap"></div>
+ <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"}</button><div class="gap"></div>
  <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
 function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
  return `<div class="${bare?'':'card'}"><div class="preview">${kitBadge({kit,num},120)}</div>
@@ -912,40 +914,40 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
- return `<div class="top home-top">${PITCH}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">${I('crown')}Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
+ return `<div class="top home-top">${PITCH}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
- ${a?`<section class="next"><div class="whenr"><div class="lab">${I(TYPES[a.type].i)}Next ${TYPES[a.type].n.toLowerCase()}</div><span class="mut sm">${esc(a.when)}</span></div><h2>Your three goals</h2>
-   ${a.goals.map(g=>`<div class="goal">${catIc(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}</div></div>`).join('')}
-   <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go? ${I('arrow')}</button>
+ ${a?`<section class="next"><div class="whenr"><div class="lab">Next ${typeOf(a.type).n.toLowerCase()}</div><span class="mut sm">${esc(a.when)}</span></div><h2>Your three goals</h2>
+   ${a.goals.map(g=>`<div class="goal"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}</div></div>`).join('')}
+   <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button>
    <div class="center"><button class="link" data-act="replan">Change goals</button></div></section>`
- :`<section class="next"><div class="lab">${I('cal2')}${k.sessions.length?'Next session':'First session'}</div><h2>Set your next three goals</h2><p>Training, match or tournament coming up? Pick it and get three things to try when you play.</p>
+ :`<section class="next"><div class="lab">${k.sessions.length?'Next session':'First session'}</div><h2>Set your next three goals</h2><p>Training or a game coming up? Pick it and get three things to try when you play.</p>
    <div class="slots">${previewGoals(k).map((g,i)=>`<button class="slot" data-act="plan" aria-label="Goal ${i+1}, ${CAT[g.cat].name}: ${esc(g.t)}. Set my goals">${i+1}<span><small style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</small>${esc(g.t)}</span></button>`).join('')}</div>
-   <button class="btn" data-act="plan">Set my goals ${I('arrow')}</button></section>`}
- ${k.note&&k.note.text?`<div class="note">${I('msg')}<div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
+   <button class="btn" data-act="plan">Set my goals</button></section>`}
+ ${k.note&&k.note.text?`<div class="note"><div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
  <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b style="display:flex;align-items:center;gap:4px">${st}${st>=2?`<span style="color:#d9661c">${I('flame')}</span>`:''}</b><span>Streak</span></div></div>
- ${nextR?`<div class="reward-row"><div class="rico u">${I('gift')}</div><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
+ ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
   <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}
  ${nav('home')}`}
 
 function vPlan(){const k=kid();const p=UI.plan;
  if(!p.goals){return `<div class="top">${PITCH}<div class="lab">Plan</div><h1 style="margin-top:6px">What's next?</h1><p>Choose your next session.</p></div>
- <div class="types">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}">${I(t.i)}${t.n}</button>`).join('')}</div>
+ <div class="types">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}">${t.n}</button>`).join('')}</div>
  <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When</div><div class="chips">${['Today','Tomorrow','This week','Weekend'].map(w=>`<button class="chip ${p.when===w?'on':''}" data-act="pwhen" data-w="${w}">${w}</button>`).join('')}</div></div>
- <button class="btn" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back</button>`}
- return `<div class="top">${PITCH}<div class="lab" style="display:flex;gap:6px;align-items:center">${I(TYPES[p.type].i)}${TYPES[p.type].n} · ${esc(p.when)}</div><h1 style="margin-top:6px">Your three goals</h1><p>Not feeling one? Swap it.</p></div>
- <div class="card">${p.goals.map((g,i)=>`<div class="goal">${catIc(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
+ <button class="btn" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back</button>`}
+ return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.when)}</div><h1 style="margin-top:6px">Your three goals</h1><p>Not feeling one? Swap it.</p></div>
+ <div class="card">${p.goals.map((g,i)=>`<div class="goal"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
   ${UI.tips&&g.tip?`<div class="tip">${esc(g.tip)}</div>`:''}</div><button class="swap" data-act="swap" data-i="${i}" aria-label="Swap goal">${I('swap')}</button></div>`).join('')}</div>
- <div class="center" style="margin:0 0 18px"><button class="link" data-act="tips">${I('bulb')}${UI.tips?'Hide':'Show'} tips for grown-ups</button></div>
- <button class="btn" data-act="lock">Lock in my goals ${I('lock')}</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
+ <div class="center" style="margin:0 0 18px"><button class="link" data-act="tips">${UI.tips?'Hide':'Show'} tips for grown-ups</button></div>
+ <button class="btn" data-act="lock">Lock in my goals</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
 
 function vCheckin(){const a=kid().active;const c=UI.ci;const ready=c.res.every(Boolean)&&c.feel!=null;
  return `<div class="top">${PITCH}<div class="lab">Check in</div><h1 style="margin-top:6px">How did it go?</h1><p>Be honest. Trying earns stars too.</p></div>
- ${a.goals.map((g,i)=>`<div class="card"><div class="goal" style="padding:0">${catIc(g.cat)}<div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</div>${esc(g.t)}</div></div>
-  <div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(RESULTS).map(([r,v])=>`<button class="opt ${c.res[i]===r?'on':''}" data-act="res" data-i="${i}" data-r="${r}">${I(v.i)}${v.n}</button>`).join('')}</div></div>`).join('')}
+ ${a.goals.map((g,i)=>`<div class="card"><div class="goal" style="padding:0"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</div>${esc(g.t)}</div></div>
+  <div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(RESULTS).map(([r,v])=>`<button class="opt ${c.res[i]===r?'on':''}" data-act="res" data-i="${i}" data-r="${r}">${v.n}</button>`).join('')}</div></div>`).join('')}
  <div class="card"><h2>How did you feel?</h2><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0">${FEEL.map((f,i)=>`<button class="opt ${c.feel===i?'on':''}" data-act="feel" data-i="${i}"><span class="dots">${[0,1,2,3].map(j=>`<i class="${j<4-i?'f':''}"></i>`).join('')}</span>${f}</button>`).join('')}</div></div>
- <button class="btn gold" data-act="finish" ${ready?'':'disabled'}>Collect my stars ${I('star')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Not yet</button>`}
+ <button class="btn gold" data-act="finish" ${ready?'':'disabled'}>Collect my stars</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Not yet</button>`}
 
 function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);
  return `<div class="cele"><div class="big pop">+${r.stars}<small>Stars earned</small></div>
@@ -953,8 +955,8 @@ function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);
  <p class="mut" style="margin:0 0 26px">${r.did?`You did ${r.did} of ${r.total} goals${r.bonus?`, plus a ${r.bonus}-star perfect-day bonus`:''}.`:'Every try makes you better. Next time.'}</p></div>
  ${r.levelUp?`<div class="card lvlcard pop feat"><div class="medal">${I('crown')}</div><div><div class="lab">Level up</div><h2 style="margin:4px 0 0;color:var(--cream)">Level ${l.n} · ${l.title}</h2></div></div>`:''}
  ${r.badges.map(b=>`<div class="card pop feat"><div class="medal">${I(b.i)}</div><div><div class="lab">New badge</div><h2 style="margin:4px 0 2px">${b.n}</h2><div class="mut sm">${b.d}</div></div></div>`).join('')}
- ${r.rewards.map(x=>`<div class="card pop feat rw"><div class="rico u">${I('gift')}</div><div><div class="lab" style="color:var(--accd)">Reward unlocked</div><h2 style="margin:4px 0 2px">${esc(x.name)}</h2><div class="mut sm">Show this to your grown-up.</div></div></div>`).join('')}
- <div class="gap"></div><button class="btn" data-act="plan">Set my next goals ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back to home</button>`}
+ ${r.rewards.map(x=>`<div class="card pop feat rw"><div><div class="lab" style="color:var(--accd)">Reward unlocked</div><h2 style="margin:4px 0 2px">${esc(x.name)}</h2><div class="mut sm">Show this to your grown-up.</div></div></div>`).join('')}
+ <div class="gap"></div><button class="btn" data-act="plan">Set my next goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back to home</button>`}
 
 function vTrophies(){const k=kid();const got=k.badges||{};
  return `<div class="top">${PITCH}<div class="lab">Trophy room</div><h1 style="margin-top:6px">${Object.keys(got).length} of ${BADGES.length} badges</h1></div>
@@ -978,52 +980,52 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
   body=`<div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${rate}%</b><span>Goals done</span></div><div class="stat"><b>${k.stars}</b><span>Stars · Lv ${level(k.stars).n}</span></div></div>
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
-   return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${TYPES[x.active.type].n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div><span class="mut">${I('chev')}</span></button>`}).join('')}</div>`:''}
+   return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${typeOf(x.active.type).n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div></button>`}).join('')}</div>`:''}
   ${k.sessions.length&&pm?`<div class="card"><h2>At a glance</h2>
-   <div class="row" style="padding:8px 0"><div class="ic" style="background:${strong.c.c};color:${strong.c.t};width:34px;height:34px">${I(strong.c.i)}</div><div><div class="lab">Strongest skill</div><b>${strong.c.name}</b> <span class="mut sm">· ${strong.s.did} goals done</span></div></div>
-   <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div class="ic" style="background:${focus.c.c};color:${focus.c.t};width:34px;height:34px">${I(focus.c.i)}</div><div><div class="lab">Room to grow</div><b>${focus.c.name}</b> <span class="mut sm">· suggested more often</span></div></div>
-   <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div class="ic" style="background:#f3e6da;color:#d9661c;width:34px;height:34px">${I('flame')}</div><div><div class="lab">Streak and mood</div><b>${streak(k)} session${streak(k)===1?'':'s'}</b> <span class="mut sm">· usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}"</span></div></div></div>`:''}
-  ${pm?`<div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span class="row" style="gap:8px"><span class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</span>${c.name}</span><span class="sm mut" style="font-weight:400">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>`:''}
-  <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b style="display:flex;gap:8px;align-items:center">${I(TYPES[s.type].i)}${TYPES[s.type].n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
+   <div class="row" style="padding:8px 0"><div><div class="lab">Strongest skill</div><b>${strong.c.name}</b> <span class="mut sm">· ${strong.s.did} goals done</span></div></div>
+   <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div><div class="lab">Room to grow</div><b>${focus.c.name}</b> <span class="mut sm">· suggested more often</span></div></div>
+   <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div><div class="lab">Streak and mood</div><b>${streak(k)} session${streak(k)===1?'':'s'}</b> <span class="mut sm">· usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}"</span></div></div></div>`:''}
+  ${pm?`<div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span>${c.name}</span><span class="sm mut" style="font-weight:400">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>`:''}
+  <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b>${typeOf(s.type).n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
    ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}
    ${!pm&&k.sessions.length?lockRow(k.sessions.length>FREE.history?`${k.sessions.length-FREE.history} older sessions and the breakdown by skill come with a Season Ticket.`:'The breakdown by skill comes with a Season Ticket.','reports'):''}</div>`}
  if(tab==='rewards'){body=`<div class="card"><h2>Real-life rewards</h2><p class="mut sm" style="margin:-4px 0 14px">Prizes unlock at a star total. Stars are never spent, so levels never go down.</p>
-  ${(k.rewards||[]).length?[...k.rewards].sort((a,b)=>a.stars-b.stars).map(r=>{const u=k.stars>=r.stars;return `<div class="reward"><div class="rico ${r.given?'d':u?'u':''}">${I(r.given?'check':u?'gift':'lock')}</div><div style="flex:1"><b>${esc(r.name)}</b><div class="sm mut">${r.stars} stars · ${r.given?'Given':u?'Unlocked, ready to give':`${r.stars-k.stars} to go`}</div>
+  ${(k.rewards||[]).length?[...k.rewards].sort((a,b)=>a.stars-b.stars).map(r=>{const u=k.stars>=r.stars;return `<div class="reward"><div style="flex:1"><b>${esc(r.name)}</b><div class="sm mut">${r.stars} stars · ${r.given?'Given':u?'Unlocked, ready to give':`${r.stars-k.stars} to go`}</div>
    ${!r.given&&u?`<button class="btn sm" style="margin-top:10px" data-act="given" data-id="${r.id}">Mark as given</button>`:''}</div><button class="x" data-act="delr" data-id="${r.id}" aria-label="Delete reward">${I('x')}</button></div>`}).join(''):'<p class="mut" style="margin:0">No rewards yet.</p>'}</div>
   ${canAddReward(k)?`<div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" inputmode="numeric" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
   <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time','A new football','Watch a pro match','Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="gap"></div><div class="gap"></div>
-  <button class="btn" data-act="addr">${I('plus')} Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('A Season Ticket lets you line up several.','rewards')}</div>`}`}
+  <button class="btn" data-act="addr">Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('A Season Ticket lets you line up several.','rewards')}</div>`}`}
  if(tab==='goals'){body=`<div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
   <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="gap"></div>
   <textarea class="in" id="nt" rows="2" maxlength="140" placeholder="So proud of how you kept trying today.">${esc(k.note?.text||'')}</textarea><div class="gap"></div>
   <button class="btn" data-act="savenote">Save message</button></div>
   <div class="card"><h2>Your own goals</h2><p class="mut sm" style="margin:-4px 0 12px">Something the coach asked for, or something you noticed. One is suggested in upcoming sessions.</p>
-  ${(k.customGoals||[]).map(g=>`<div class="goal">${catIc(g.cat)}<div class="tx">${esc(g.t)}</div><button class="x" data-act="delg" data-id="${g.id}" aria-label="Delete goal">${I('x')}</button></div>`).join('')}
+  ${(k.customGoals||[]).map(g=>`<div class="goal"><div class="tx">${esc(g.t)}</div><button class="x" data-act="delg" data-id="${g.id}" aria-label="Delete goal">${I('x')}</button></div>`).join('')}
   ${isPremium()?`<input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms for balance when shooting"><label class="f">Skill</label>
   <select class="in" id="gc">${CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><div class="gap"></div>
-  <button class="btn" data-act="addg">${I('plus')} Add goal</button>`:lockRow('Adding your own goals comes with a Season Ticket.','goals')}</div>
+  <button class="btn" data-act="addg">Add goal</button>`:lockRow('Adding your own goals comes with a Season Ticket.','goals')}</div>
   <div class="card"><h2>Goal library, age ${k.age}</h2><p class="mut sm" style="margin:-4px 0 12px">Each goal comes with a tip, so you can help even if you're not a coach.</p>
-  ${CATS.map(c=>`<details><summary><span class="ic" style="background:${c.c};color:${c.t};width:26px;height:26px;border-radius:8px">${I(c.i)}</span>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
+  ${CATS.map(c=>`<details><summary>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
-  <button class="btn out" data-act="addkid">${I('plus')} Add another player</button></div>
+  <button class="btn out" data-act="addkid">Add another player</button></div>
   <div class="card"><h2>Look</h2><p class="mut sm" style="margin:-4px 0 12px">Choose the app's style. <a class="link" href="styles.html">Compare side by side</a></p>
   ${SKINS.map(x=>`<button class="pick ${((DB.skin||DEF_SKIN)===x.id)?'on':''}" data-act="skin" data-k="${x.id}"><span style="display:flex">${x.c.map((c,i)=>`<i style="width:22px;height:22px;border-radius:50%;background:${c};margin-left:${i?-6:0}px;box-shadow:0 0 0 2px var(--sf)"></i>`).join('')}</span><span>${x.n}<small>${x.d}</small></span><span class="ck">${I('check')}</span></button>`).join('')}</div>
   <div class="card"><h2>Plan</h2>${planBlock()}</div>
-  <div class="card"><h2>Account</h2><div class="acct"><span class="rico">${I('user')}</span><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
+  <div class="card"><h2>Account</h2><div class="acct"><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
   <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button><div class="gap"></div><button class="btn danger" data-act="delacct">${UI.confirm==='delacct'?'Tap again to delete for good':'Delete account and all data'}</button></div>`}
- return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">${I('lock')}Lock</button></div>
+ return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
- <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">${I('plus')}Add player</button></div>
+ <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">Add player</button></div>
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
 
 // ---------- Season Ticket ----------
 function planBlock(){const p=DB.plan;
  if(!isPremium())return `<div style="margin-bottom:12px"><span class="tier">Free</span></div>
   <p class="mut sm" style="margin:0 0 14px">One player, one reward at a time and the last ${FREE.history} sessions. A Season Ticket is ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p>
-  <button class="btn gold" data-act="premium">See the Season Ticket ${I('arrow')}</button>`;
+  <button class="btn gold" data-act="premium">See the Season Ticket</button>`;
  return `<div class="row between" style="margin-bottom:12px"><span class="tier pm">${I('crown')}Season Ticket</span><span class="sm mut">${p.interval==='year'?'Yearly':'Monthly'}${p.source==='test'?', test mode':''}</span></div>
   <p class="mut sm" style="margin:0 0 14px">${p.renews?`Renews on ${fmtDay(p.renews)}.`:'Active.'} ${p.source==='test'?'No real payment was taken.':''}</p>
   <button class="btn out" data-act="cancelplan">${UI.confirm==='cancelplan'?'Tap again to go back to Free':p.source==='stripe'?'Manage billing':'Cancel the Season Ticket'}</button>`}
@@ -1042,12 +1044,12 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  <div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year">Yearly</button></div>
  <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
  <p class="mut sm" style="margin:0 0 20px">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month, about a third less than monthly.`:'Billed every month. Cancel whenever you like.'}</p>
- <button class="btn gold" data-act="checkout">Continue to checkout ${I('arrow')}</button>
+ <button class="btn gold" data-act="checkout">Continue to checkout</button>
  <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>`}`}
 function vCheckout(){const iv=UI.co.iv;
  return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="premium" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
  <h1 style="margin-top:16px">Buy a Season Ticket</h1><p>${esc(DB.account?.email||'')}</p></div>
- <div class="testband">${I('bulb')}<div><b>Test mode.</b> No money moves. Use card <code>4242 4242 4242 4242</code>, any future date and any CVC. <code>4000 0000 0000 0002</code> shows a decline.</div></div>
+ <div class="testband"><div><b>Test mode.</b> No money moves. Use card <code>4242 4242 4242 4242</code>, any future date and any CVC. <code>4000 0000 0000 0002</code> shows a decline.</div></div>
  <div class="card"><div class="sum"><span>Season Ticket, ${iv==='year'?'yearly':'monthly'}</span><b>${euro(PRICE[iv])}</b></div>
   <label class="f" for="ccn">Card number</label><input class="in" id="ccn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23">
   <div class="cc"><div><label class="f" for="cce">Expiry</label><input class="in" id="cce" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
@@ -1060,8 +1062,8 @@ function vPaid(){const p=DB.plan||{};
  <h1>Your Season Ticket is active</h1><p class="mut" style="margin:0 0 26px">${p.interval==='year'?'Yearly':'Monthly'} plan. Next payment ${p.renews?fmtDay(p.renews):''}.</p></div>
  <div class="card"><h2>What's new for you</h2>
   ${[['people','Add every player in the family','Settings, Add another player'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
-   .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="rico u">${I(i)}</span><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
- <button class="btn" data-act="parentBack">Back to grown-ups ${I('arrow')}</button>`}
+   .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
+ <button class="btn" data-act="parentBack">Back to grown-ups</button>`}
 const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See the Season Ticket</button></div>`;
 
 function render(){
@@ -1208,7 +1210,7 @@ const ACT={
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
   const k={id:uid(),demo:true,name:'Leo',age:8,pos:'Midfielder',kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
-  const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['tour',['did','did','not']]];
+  const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['game',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
