@@ -847,15 +847,27 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
  if(st===5){const p=UI.pin;return h(p.first?'Confirm your PIN':'Create a parent PIN','Keeps progress, rewards and settings for grown-ups only.')+
   `<div class="pin" style="margin:18px 0 22px">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
+ if(st===7)return obTicket();
  const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s kit is ready.</h2>
-  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">Hand the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
+  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
   ${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
-  <div class="ofoot"><button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
+  <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
+const obOffer=()=>!UI.ob.add&&!isPremium();
+function obTicket(){const iv=UI.iv||'year';const k=kid();const Y=I('check'),N='<span aria-label="Not included">-</span>';
+ const rows=[['Players','1','Any'],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Progress by skill',N,Y]];
+ return `<div class="lab" style="color:var(--gold)">Last card, for grown-ups</div><h2 class="oh">Following more than one player?</h2>
+  <p class="mut osub">Free covers ${esc(k.name)} with one reward at a time. A Season Ticket adds every player you follow and the full skill breakdown. ${esc(k.name)} never sees prices or this card.</p>
+  <table class="cmp" style="margin-top:4px"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Season Ticket</th></tr></thead><tbody>
+  ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>
+  <div class="tabs" role="group" aria-label="Billing" style="margin-top:18px"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year">Yearly</button></div>
+  <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
+  <p class="mut sm" style="margin:0">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month. Cancel in Settings at any time.`:'Billed every month. Cancel in Settings at any time.'}</p>
+  <div class="ofoot"><button class="btn gold" data-act="checkout" data-from="ob">Continue to checkout</button><div class="gap"></div><button class="btn out" data-act="obdone">Start with Free</button></div>`}
 function vOb(){const st=UI.ob.step;const ghosts=st>OB_STEPS?0:Math.max(0,Math.min(2,obTot()-obIdx()));
- return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st>OB_STEPS?'hidden':'visible'}">${I('back')}</button>
+ return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st===6?'hidden':'visible'}">${I('back')}</button>
  <div class="steps-bar">${Array.from({length:obTot()},(_,i)=>`<i class="${i<(st>OB_STEPS?99:obIdx())?'on':''}"></i>`).join('')}</div></div>
  <div class="deck">${ghosts>1?'<div class="ghost g2"></div>':''}${ghosts>0?'<div class="ghost g1"></div>':''}<div class="ocard" id="ocard">${obCard()}</div></div>
- <p class="hint">${st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':''}</p></div>`}
+ <p class="hint">${st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':st===7?'You can buy it later in the grown-ups area':''}</p></div>`}
 // ---------- Card deck motion ----------
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
@@ -1039,7 +1051,7 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  <button class="btn gold" data-act="checkout">Continue to checkout</button>
  <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>`}`}
 function vCheckout(){const iv=UI.co.iv;
- return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="premium" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
+ return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="${UI.coFrom==='ob'?'obticket':'premium'}" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
  <h1 style="margin-top:16px">Buy a Season Ticket</h1><p>${esc(DB.account?.email||'')}</p></div>
  <div class="testband"><div><b>Test mode.</b> No money moves. Use card <code>4242 4242 4242 4242</code>, any future date and any CVC. <code>4000 0000 0000 0002</code> shows a decline.</div></div>
  <div class="card"><div class="sum"><span>Season Ticket, ${iv==='year'?'yearly':'monthly'}</span><b>${euro(PRICE[iv])}</b></div>
@@ -1055,7 +1067,7 @@ function vPaid(){const p=DB.plan||{};
  <div class="card"><h2>What's new for you</h2>
   ${[['people','Add every player in the family','Settings, Add another player'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
    .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
- <button class="btn" data-act="parentBack">Back to grown-ups</button>`}
+ ${UI.coFrom==='ob'?`<button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button>`:`<button class="btn" data-act="parentBack">Back to grown-ups</button>`}`}
 const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See the Season Ticket</button></div>`;
 
 function render(){
@@ -1157,13 +1169,14 @@ const ACT={
  sso:async d=>{try{await Cloud.sso(d.p)}catch(e){aerr(e.message)}},
  setpw:async()=>{const pw=$('#ap').value;if(pw.length<8){aerr('Use at least 8 characters for the password.');return}
   abusy(true,'Saving');try{await Cloud.newPassword(pw);toast('Password changed');go(DB.kids.length?(kid()?'home':'pick'):'welcome')}catch(e){abusy(false);aerr(e.message)}},
- obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
+ obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.step===7){o.step=6;obAnim(-1);return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
   if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;obAnim(-1)},
  obrole:d=>{UI.ob.role=d.r;render()},
  obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render()},
  obrs:d=>{UI.ob.rn=$('#rn').value;UI.ob.rs=+d.n;render()},
  obskip:()=>{UI.ob.rn='';UI.ob.skipR=true;ACT.obnext()},
  obnext:()=>{const o=UI.ob;
+  if(o.step===6){if(obOffer()){o.step=7;obAnim(1)}else ACT.obdone();return}
   if(o.step===1){if(!o.role){toast('Pick one to continue');return}DB.account.role=o.role;save()}
   if(o.step===2){const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
    o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0]}}
@@ -1175,16 +1188,17 @@ const ACT={
    if(DB.pin){o.step=6;obAnim(1);return}
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
- obdone:()=>{go('home')},
+ obticket:()=>go('ob'),
+ obdone:()=>{go('home',{coFrom:null})},
  signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
   if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
  delacct:async()=>{if(UI.confirm!=='delacct'){UI.confirm='delacct';render();return}
   try{await Auth.remove()}catch(e){toast(e.message);return}
   DB={pin:null,kids:[],cur:null};go('welcome');toast('Account and data deleted')},
- premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year'}),
+ premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year',coFrom:null}),
  iv:d=>{UI.iv=d.v;render()},
- checkout:()=>{const iv=UI.iv||'year';const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
+ checkout:d=>{const iv=UI.iv||'year';UI.coFrom=d?.from||null;const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
   if(link&&Cloud.user){location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(Cloud.user.id)+'&prefilled_email='+encodeURIComponent(Cloud.user.email);return}
   go('checkout',{co:{iv}})},
  pay:async()=>{const num=$('#ccn').value.replace(/\D/g,''),exp=$('#cce').value.trim(),cvc=$('#ccc').value.trim();
