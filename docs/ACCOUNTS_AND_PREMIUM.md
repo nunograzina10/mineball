@@ -22,7 +22,7 @@ The paid plan is called the Season Ticket. Price: €4.99 a month or €39.99 a 
 
 Rules the code follows:
 
-- Kids never see a price or a paywall. Every upgrade prompt sits behind the parent PIN. Players get the same goals on both plans.
+- Kids never see a price or a paywall. Every upgrade prompt sits behind the parent PIN, apart from the last onboarding card, which a free parent sees once, right after creating the PIN and before handing the phone over. Players get the same goals on both plans.
 - Going back to Free removes nothing. Extra players, rewards and custom goals already added keep working. Only adding new ones is blocked.
 - Families who already used the app with more than one player keep them.
 
