@@ -247,6 +247,9 @@ details[open] summary .chev{transform:rotate(90deg)}
 .tier{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:7px;font-weight:600;font-size:13px;background:var(--track);color:var(--mut)}
 .tier svg.i{width:16px;height:16px}
 .tier.pm{background:var(--gold2);color:var(--accd)}
+.acode{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}
+.acrow{display:flex;gap:8px;align-items:stretch}.acrow .in{flex:1;min-width:0;text-transform:uppercase;font-variant-numeric:tabular-nums}.acrow .in::placeholder{text-transform:none}
+.acrow .btn{min-height:0;flex:none}
 [data-skin=midnight] .tier.pm{background:transparent;color:var(--gold);box-shadow:0 0 0 1px rgba(232,194,106,.65),0 0 14px rgba(232,194,106,.35)}
 .testband{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;padding:10px 12px;border:1px dashed var(--gold);border-radius:10px;margin-bottom:14px}
 .testband svg.i{color:var(--gold);width:18px;height:18px;margin-top:1px}
@@ -604,7 +607,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
  async adopt(user){this.user=user;const m=user.user_metadata||{};
   DB.account={name:m.name||m.full_name||DB.account?.name||'',email:user.email,role:DB.account?.role||m.role||'',cloud:true};
   await this.pull();await this.refreshPlan();saveLocal()},
- payload(){const{account,...rest}=DB;if(rest.plan&&rest.plan.source==='stripe')delete rest.plan;return rest},
+ payload(){const{account,...rest}=DB;if(rest.plan&&['stripe','comp'].includes(rest.plan.source))delete rest.plan;return rest},
  async pull(){const{data,error}=await this.sb.from('families').select('data').eq('user_id',this.user.id).maybeSingle();if(error)throw error;
   const r=data&&data.data;
   if(r&&Array.isArray(r.kids)){const ids=new Set(r.kids.map(k=>k.id));const merged=r.kids.concat(DB.kids.filter(k=>!ids.has(k.id)));
@@ -614,8 +617,14 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
   const run=()=>this.sb.from('families').upsert({user_id:this.user.id,data:this.payload(),updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast("Couldn't sync. Changes are kept on this device.")});
   if(now)return run();this.timer=setTimeout(run,800)},
  async refreshPlan(){if(!this.user)return;const{data}=await this.sb.from('subscriptions').select('tier,status,interval,current_period_end').eq('user_id',this.user.id).maybeSingle();
-  if(data&&data.tier==='premium'&&['active','trialing','past_due'].includes(data.status))DB.plan={tier:'premium',interval:data.interval,renews:Date.parse(data.current_period_end)||null,source:'stripe'};
-  else if(DB.plan&&DB.plan.source==='stripe')DB.plan=null},
+  if(data&&data.tier==='premium'&&['active','trialing','past_due'].includes(data.status)){DB.plan={tier:'premium',interval:data.interval,renews:Date.parse(data.current_period_end)||null,source:'stripe'};return}
+  // A Season Ticket given without checkout (supabase/comped-access.sql). A paid one above always wins.
+  const c=await this.sb.rpc('my_comp');const row=!c.error&&Array.isArray(c.data)&&c.data[0];
+  if(row)DB.plan={tier:'premium',source:'comp',until:row.until?Date.parse(row.until):null};
+  else if(DB.plan&&(DB.plan.source==='stripe'||(DB.plan.source==='comp'&&!c.error)))DB.plan=null},
+ async redeem(code){this.need();if(!this.user)throw new Error('Sign in to use a code.');const{data,error}=await this.sb.rpc('redeem_code',{p_code:code});
+  if(error)throw new Error(error.code==='P0001'&&error.message?error.message.replace(/\.?$/,'.'):"Couldn't check the code. Try again in a minute.");
+  DB.plan={tier:'premium',source:'comp',until:data?Date.parse(data):null};saveLocal()},
  redirect(){return location.origin+location.pathname},
  async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,consent_at:new Date().toISOString()},emailRedirectTo:this.redirect()}});
   if(error)throw error;if(!data.session)return 'confirm';await this.adopt(data.user)},
@@ -648,7 +657,8 @@ const Auth={
 };
 
 // ---------- Plan ----------
-const isPremium=()=>DB.plan?.tier==='premium';
+const isPremium=()=>{const p=DB.plan;return p?.tier==='premium'&&!(p.source==='comp'&&p.until&&p.until<Date.now())};
+const compLine=p=>p.until?`Free until ${fmtDay(p.until)}. Nothing renews and no card is on file.`:'Free, with no end date. No card is on file.';
 const canAddKid=()=>isPremium()||DB.kids.length<FREE.kids;
 const openRewards=k=>(k.rewards||[]).filter(r=>!r.given).length;
 const canAddReward=k=>isPremium()||openRewards(k)<FREE.rewards;
@@ -1034,6 +1044,8 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
 
 // ---------- Season Ticket ----------
 function planBlock(){const p=DB.plan;
+ if(isPremium()&&p.source==='comp')return `<div class="row between" style="margin-bottom:12px"><span class="tier pm">${I('crown')}Season Ticket</span><span class="sm mut">On the house</span></div>
+  <p class="mut sm" style="margin:0">${compLine(p)}</p>`;
  if(!isPremium())return `<div style="margin-bottom:12px"><span class="tier">Free</span></div>
   <p class="mut sm" style="margin:0 0 14px">One player, one reward at a time and the last ${FREE.history} sessions. A Season Ticket is ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p>
   <button class="btn gold" data-act="premium">See the Season Ticket</button>`;
@@ -1048,7 +1060,7 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  const Y=I('check'),N='<span aria-label="Not included">-</span>';
  const rows=[['Players','1','Any'],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Session history',`Last ${FREE.history}`,'All'],['Progress by skill',N,Y],['Messages to your player',Y,Y]];
  return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="parentBack" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Grown-ups</div></div>
- <h1 style="margin-top:16px">Mine Ball Season Ticket</h1><p>${pm?'You have a Season Ticket. Thanks for backing Mine Ball.':WHY[UI.why]||'One subscription for every player you follow. Players never see prices or this screen.'}</p></div>
+ <h1 style="margin-top:16px">Mine Ball Season Ticket</h1><p>${pm?(DB.plan.source==='comp'?`Your Season Ticket is on the house. ${compLine(DB.plan)}`:'You have a Season Ticket. Thanks for backing Mine Ball.'):WHY[UI.why]||'One subscription for every player you follow. Players never see prices or this screen.'}</p></div>
  <div class="card"><table class="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Season Ticket</th></tr></thead><tbody>
   ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
  ${pm?`<button class="btn out" data-act="parentBack">Back to grown-ups</button>`:`
@@ -1056,7 +1068,10 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
  <p class="mut sm" style="margin:0 0 20px">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month, about a third less than monthly.`:'Billed every month. Cancel whenever you like.'}</p>
  <button class="btn gold" data-act="checkout">Continue to checkout</button>
- <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>`}`}
+ <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>
+ ${Cloud.user?`<div class="acode"><label class="f" for="acode">Got an access code from your club or from us?</label>
+  <div class="acrow"><input class="in" id="acode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="MB7F3A91C2"><button class="btn out sm" data-act="redeem" id="ago">Use code</button></div>
+  <p class="err" id="aerr" role="alert" hidden></p></div>`:''}`}`}
 function vCheckout(){const iv=UI.co.iv;
  return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="${UI.coFrom==='ob'?'obticket':'premium'}" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Checkout</div></div>
  <h1 style="margin-top:16px">Buy a Season Ticket</h1><p>${esc(DB.account?.email||'')}</p></div>
@@ -1070,7 +1085,7 @@ function vCheckout(){const iv=UI.co.iv;
  <p class="fine">Renews ${iv==='year'?'every year':'every month'} until you cancel. Card details in test mode are checked on this phone and never stored.</p>`}
 function vPaid(){const p=DB.plan||{};
  return `<div class="cele"><div class="pop" style="display:inline-grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--gold);color:var(--acci)">${I('crown','big-i')}</div>
- <h1>Your Season Ticket is active</h1><p class="mut" style="margin:0 0 26px">${p.interval==='year'?'Yearly':'Monthly'} plan. Next payment ${p.renews?fmtDay(p.renews):''}.</p></div>
+ <h1>Your Season Ticket is active</h1><p class="mut" style="margin:0 0 26px">${p.source==='comp'?compLine(p):`${p.interval==='year'?'Yearly':'Monthly'} plan. Next payment ${p.renews?fmtDay(p.renews):''}.`}</p></div>
  <div class="card"><h2>What's new for you</h2>
   ${[['people','Add every player in the family','Settings, Add another player'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
    .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
@@ -1226,6 +1241,8 @@ const ACT={
  cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
   DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
+ redeem:async()=>{const v=$('#acode').value.trim();if(!v){aerr('Type the code first.');$('#acode').focus();return}
+  abusy(true,'Checking');try{await Cloud.redeem(v);go('paid')}catch(e){abusy(false);aerr(e.message)}},
  leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;

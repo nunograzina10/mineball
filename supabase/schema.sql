@@ -51,3 +51,5 @@ end;
 $$;
 revoke all on function public.delete_account() from public, anon;
 grant execute on function public.delete_account() to authenticated;
+
+-- Season Tickets given without checkout (grants and access codes) live in comped-access.sql. Run it after this file.
