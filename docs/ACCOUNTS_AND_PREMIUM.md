@@ -51,6 +51,41 @@ Never paste the `service_role` key into `index.html`. It bypasses row-level secu
 
 Secret keys only go in Supabase secrets. The webhook is the only thing that can switch a parent to the Season Ticket.
 
+## Giving a Season Ticket without checkout
+
+Some families should get the Season Ticket for free, such as coaches, clubs, testers or friends. There are two ways, and neither goes through Stripe. Run [`supabase/comped-access.sql`](../supabase/comped-access.sql) once in the SQL editor to set them up.
+
+**Grant it to an email.** In the Supabase SQL editor:
+
+```sql
+select grant_season_ticket('coach@club.pt', '2027-06-30', 'Coach, U10');   -- until a date
+select grant_season_ticket('tester@mail.pt', now() + interval '3 months');  -- for a while
+select grant_season_ticket('family@mail.pt');                                -- no end date
+select revoke_season_ticket('coach@club.pt');                               -- take it back
+select * from comps order by granted_at desc;                               -- who has one
+```
+
+It works before the person signs up. The app picks it up the next time they open it signed in, as long as their email is confirmed. Granting again to the same email replaces the end date.
+
+**Hand out an access code.** Good for a whole club or team:
+
+```sql
+select create_access_code(90, 25, 'FC Foz U10 parents');      -- 90 days, up to 25 families
+select create_access_code(365, null, 'Testers', '2027-01-31'); -- no use limit, stops working after January
+update access_codes set expires_at = now() where code = 'MB7F3A91C2';  -- switch a code off
+select * from access_codes order by created_at desc;            -- how many times each was used
+```
+
+Parents type the code on the Season Ticket screen, under checkout. The field only shows when they're signed in. Each family can use a code once, and the days are added on top of any time they already have.
+
+How the app treats it:
+
+- It counts as the Season Ticket everywhere, so the onboarding Season Ticket card and every upgrade prompt are skipped.
+- Settings shows "On the house" with the end date, and there's nothing to cancel or bill.
+- When the end date passes the account goes back to Free. As with cancelling, nothing they added is removed.
+- If the family also pays through Stripe, the paid subscription is the one shown.
+- Deleting the account also deletes its grant.
+
 ## Still to do before charging real money
 
 - A privacy policy and terms written for children's data, reviewed by a lawyer. Sign-up already asks the parent to confirm they're the parent or guardian, and Settings has "Delete account and all data".
