@@ -320,6 +320,12 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wend h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 16px}
 .whero .btn{margin-top:26px}
 .whero .btn.out{margin-top:10px;color:var(--cream);border-color:rgba(var(--cr),.25)}.whero .btn.out:hover{background:rgba(var(--cr),.06)}
+.whero p.wkid{margin:18px 0 0;font-size:14px;color:rgba(var(--cr),.6);max-width:none;text-align:center}
+.hello{padding-bottom:4px}
+.hello h1{font-size:44px;max-width:8em;margin-left:auto;margin-right:auto}
+.hello+.hfirst{margin:6px 0 26px;padding:16px 0 4px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.hfirst h2{font-family:var(--disp);font-size:28px;line-height:1;margin:6px 0 12px}
+.hfirst .bar{margin:0 0 8px}
 /* entrance, plays once when the welcome screen opens */
 .win .wbrand .wball{animation:wbadge .34s cubic-bezier(.2,.8,.2,1) both}
 @keyframes wbadge{from{transform:translateY(-10px) scale(.86);opacity:0}to{transform:none;opacity:1}}
@@ -752,9 +758,10 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
    <circle class="bl" r="4.5"/></svg></div>
   <div class="wbrand"><span class="wball">${BADGE()}</span>Mine Ball<small>For players aged 5 to 12</small></div>
   <h1>Three goals before every kick-off.</h1>
-  <p>Your player gets three small goals before each training or match. After the final whistle they tell you how it went and earn stars towards a reward you pick.</p>
+  <p>You set it up and pick the rewards. Your player gets three small goals before each training or match, and earns stars after the final whistle.</p>
   <button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
+  <p class="wkid">Are you the player? Ask a grown-up to set this up.</p>
  </div>
  <div class="wdemo" aria-label="Try it with a sample player">
   <div class="wdh">${kitBadge({kit,num:8},44)}<div><b>Leo, 8</b><span>Saturday's match</span></div>
@@ -851,7 +858,7 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
  const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s kit is ready.</h2>
   <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
   ${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
-  <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
+  <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
 function obTicket(){const iv=UI.iv||'year';const k=kid();const Y=I('check'),N='<span aria-label="Not included">-</span>';
  const rows=[['Players','1','Any'],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Progress by skill',N,Y]];
@@ -1067,7 +1074,14 @@ function vPaid(){const p=DB.plan||{};
  <div class="card"><h2>What's new for you</h2>
   ${[['people','Add every player in the family','Settings, Add another player'],['chart','Full progress','Every past session, broken down by skill'],['gift','Any number of rewards','Line up the next few'],['plus','Your own goals','Add what the coach asked for']]
    .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
- ${UI.coFrom==='ob'?`<button class="btn gold" data-act="obdone">Let's play ${I('arrow')}</button>`:`<button class="btn" data-act="parentBack">Back to grown-ups</button>`}`}
+ ${UI.coFrom==='ob'&&kid()?`<button class="btn gold" data-act="obdone">Hand it to ${esc(kid().name)} ${I('arrow')}</button>`:`<button class="btn" data-act="parentBack">Back to grown-ups</button>`}`}
+// First screen after the grown-up hands the phone over. Everything before this talks to the parent.
+function vHello(){const k=kid();const r=(k.rewards||[]).filter(x=>!x.given).sort((a,b)=>a.stars-b.stars)[0];
+ return `<div class="cele hello"><div class="pop" style="display:inline-block">${kitBadge(k,120)}</div>
+ <h1>This is your app, ${esc(k.name)}.</h1>
+ <p class="mut" style="margin:0 auto 22px;max-width:30ch">Before every training or game you get three goals to try. Afterwards, tick off what you did and collect stars.</p></div>
+ ${r?`<section class="hfirst"><div class="lab" style="color:var(--gold)">Your first reward</div><h2>${esc(r.name)}</h2><div class="bar"><i style="width:0%"></i></div><p class="mut sm" style="margin:0 0 12px">0 of ${r.stars} stars. One session can earn you up to 12.</p></section>`:''}
+ <button class="btn gold" data-act="plan">Get my first goals ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Look around first</button>`}
 const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See the Season Ticket</button></div>`;
 
 function render(){
@@ -1075,7 +1089,7 @@ function render(){
  else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
  $('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
 }
 
@@ -1189,7 +1203,7 @@ const ACT={
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
  obticket:()=>go('ob'),
- obdone:()=>{go('home',{coFrom:null})},
+ obdone:()=>{go(kid()?'hello':'home',{coFrom:null})},
  signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
   if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
