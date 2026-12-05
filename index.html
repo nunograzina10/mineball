@@ -1199,8 +1199,6 @@ const ACT={
   DB={pin:null,kids:[],cur:null};go('welcome');toast('Account and data deleted')},
  premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year'}),
  iv:d=>{UI.iv=d.v;render()},
- redeem:async()=>{const v=$('#acode').value.trim();if(!v){aerr('Type the code first.');$('#acode').focus();return}
-  abusy(true,'Checking');try{await Cloud.redeem(v);go('paid')}catch(e){abusy(false);aerr(e.message)}},
  checkout:()=>{const iv=UI.iv||'year';const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
   if(link&&Cloud.user){location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(Cloud.user.id)+'&prefilled_email='+encodeURIComponent(Cloud.user.email);return}
   go('checkout',{co:{iv}})},
@@ -1215,6 +1213,8 @@ const ACT={
  cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
   DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
+ redeem:async()=>{const v=$('#acode').value.trim();if(!v){aerr('Type the code first.');$('#acode').focus();return}
+  abusy(true,'Checking');try{await Cloud.redeem(v);go('paid')}catch(e){abusy(false);aerr(e.message)}},
  leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
