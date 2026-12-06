@@ -444,20 +444,20 @@ details[open] summary .chev{transform:rotate(90deg)}
 .sheet .srow:first-child{border-top:0}
 .sheet .wnum{width:28px;font-size:42px}
 .sheet .tx{flex:1}
-.warm{margin:20px 0 4px;padding:18px 0 4px;border-top:1px dashed var(--line)}
-.warm h3{font-family:var(--disp);font-weight:700;font-size:24px;line-height:1;margin:0 0 6px}
-.warm>p{margin:0 0 8px;color:var(--mut);font-size:14px;max-width:44ch}
-.drill{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 0;font-size:15px;line-height:1.35}
-.drill .tx{flex:1}.drill small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:1px}
-.drill .tick{width:28px;height:28px;flex:none;margin-top:2px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:background .15s,border-color .15s,transform .12s}
-.drill .tick svg.i{width:16px;height:16px;stroke-width:2.6;opacity:0;transition:opacity .15s}
+.next .wnote{margin:0 0 6px;font-size:14px;color:var(--mut);max-width:44ch}
+.next.after .btn{margin:4px 0 14px}
+.drill{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin-top:10px;padding:2px 0;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink)}
+.drill .dtx{flex:1}.drill small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:1px}
+.drill .tick{width:26px;height:26px;flex:none;margin-top:1px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:background .15s,border-color .15s,transform .12s}
+.drill .tick svg.i{width:15px;height:15px;stroke-width:2.6;opacity:0;transition:opacity .15s}
 .drill:active .tick{transform:scale(.88)}
 .drill.on .tick{background:var(--g);border-color:var(--g)}.drill.on .tick svg.i{opacity:1}
-.drill.on .tx{color:var(--mut)}
-.wsum{padding:8px 0 0;font-size:13px;font-weight:600;color:var(--mut)}
+.drill.on .dtx{color:var(--mut)}
+.wsum{padding:12px 0 0;border-top:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--mut)}
+.next .back{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}.next .back .link{margin-top:0;min-height:40px}
 [data-skin=midnight] .drill .tick{border-color:#3a2f5c}
 [data-skin=midnight] .drill.on .tick{border-color:var(--neon);box-shadow:0 0 10px rgba(176,107,255,.5)}
-[data-skin=midnight] .warm{border-color:#3a2f5c}
+[data-skin=midnight] .wsum{border-color:#3a2f5c}
 .dt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
 .nxset{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .in.tm{max-width:160px}
@@ -1129,14 +1129,20 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  if(!a)return `<section class="next${cd?' has-cd':''}">${head||`<div class="lab">${k.sessions.length?'Next session':'First session'}</div>`}<h2>Set your next three goals</h2><p>${nx?`Pick them now and you get a short warm-up for each one to do at home first.`:'Training or a game coming up? Pick which, and you get three things to try while you play.'}</p>
    <div class="offer"><b>${I('star')}12</b><span>stars to play for. 3 for each goal you do, and 3 more if you do all three.</span></div>
    <button class="btn" data-act="plan">Set my goals</button></section>`;
- const pre=!a.at||a.at>Date.now();const w=a.warm||[];const nw=a.goals.filter((_,i)=>w[i]).length;const place=a.type==='game'?`the ${SPORT.t.match}`:'training';
- return `<section class="next${cd?' has-cd':''}">${head}<h2>Your three goals</h2>
-   <div class="sheet">${a.goals.map((g,i)=>`<div class="srow"><span class="wnum">${i+1}</span><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}</div></div>`).join('')}</div>
-   ${pre?`<div class="warm"><h3>Warm up at home</h3><p>One short drill for each goal. They get you ready. The goals still happen at ${place}.</p>
-    ${a.goals.map((g,i)=>`<button class="drill${w[i]?' on':''}" data-act="warm" data-i="${i}" aria-pressed="${!!w[i]}"><span class="tick">${I('check')}</span><span class="tx"><small>For goal ${i+1}</small>${esc(warmFor(k,g))}</span></button>`).join('')}
-    <div class="wsum">${nw===a.goals.length?`Warmed up. Ready for ${a.type==='game'?SPORT.t.kickoff:'training'}.`:`${nw} of ${a.goals.length} done`}</div></div>`:''}
-   <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button>
-   <div class="center"><button class="link" data-act="replan">Change goals</button></div></section>`}
+ const pre=!a.at||a.at>Date.now();const w=a.warm||[];const nw=a.goals.filter((_,i)=>w[i]).length;const tn=typeOf(a.type).n.toLowerCase();
+ const kick=a.type==='game'?SPORT.t.kickoff:'training';const place=a.type==='game'?`the ${SPORT.t.match}`:'training';
+ const row=(g,i,drill)=>`<div class="srow"><span class="wnum">${i+1}</span><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
+   ${drill?`<button class="drill${w[i]?' on':''}" data-act="warm" data-i="${i}" aria-pressed="${!!w[i]}"><span class="tick">${I('check')}</span><span class="dtx"><small>Warm-up at home</small>${esc(warmFor(k,g))}</span></button>`:''}</div></div>`;
+ // Once the session time has passed, home stops counting down and asks how it went.
+ if(!pre)return `<section class="next after"><div class="whenr"><div class="lab">${dayDiff(a.at)===0?`Today's ${tn}`:`Your ${tn}`}</div><span class="mut sm">${esc(fmtWhen(a.at))}</span></div>
+   <h2>How did ${a.type==='game'?`the ${SPORT.t.match}`:'training'} go?</h2><p>Tell us about your three goals and collect your stars.</p>
+   <button class="btn gold" data-act="checkin">Check in my goals</button>
+   <div class="sheet">${a.goals.map((g,i)=>row(g,i,false)).join('')}</div></section>`;
+ return `<section class="next${cd?' has-cd':''}">${head}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
+   <div class="sheet">${a.goals.map((g,i)=>row(g,i,true)).join('')}</div>
+   <div class="wsum">${nw===a.goals.length?`Warmed up. Ready for ${kick}.`:`${nw} of ${a.goals.length} warm-ups done`}</div>
+   ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
+   :`<div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button><div class="center"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
