@@ -722,7 +722,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
   this.sb.auth.onAuthStateChange((ev,ses)=>{
    if(ev==='PASSWORD_RECOVERY'){setTimeout(()=>go('auth',{auth:'newpw'}),0);return}
    if(ev==='INITIAL_SESSION'&&!ses&&DB.account){DB.prev={name:DB.account.name,email:DB.account.email,role:DB.account.role};DB.account=null;saveLocal();setTimeout(render,0);return}
-   if(ses&&(!this.user||this.user.id!==ses.user.id)&&['SIGNED_IN','INITIAL_SESSION'].includes(ev))setTimeout(()=>this.adopt(ses.user).then(()=>{if(['welcome','auth'].includes(UI.screen)&&UI.auth!=='newpw')go(DB.kids.length?(kid()?'home':'pick'):'welcome');else render()}).catch(()=>{}),0)})},
+   if(ses&&(!this.user||this.user.id!==ses.user.id)&&['SIGNED_IN','INITIAL_SESSION'].includes(ev))setTimeout(()=>this.adopt(ses.user).then(()=>{if(['welcome','auth'].includes(UI.screen)&&UI.auth!=='newpw'){if(DB.kids.length)go(kid()?'home':'pick');else startOb()}else render()}).catch(()=>{}),0)})},
  need(){if(!this.sb)throw new Error("Can't reach the account service. Check your connection.")},
  async adopt(user){this.user=user;const m=user.user_metadata||{};
   DB.account={name:m.name||m.full_name||DB.account?.name||'',email:user.email,role:DB.account?.role||m.role||'',cloud:true};
@@ -731,7 +731,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
  async pull(){const{data,error}=await this.sb.from('families').select('data').eq('user_id',this.user.id).maybeSingle();if(error)throw error;
   const r=data&&data.data;
   if(r&&Array.isArray(r.kids)){const ids=new Set(r.kids.map(k=>k.id));const merged=r.kids.concat(DB.kids.filter(k=>!ids.has(k.id)));
-   const acc=DB.account,plan=DB.plan;DB={...r,kids:merged,account:acc,plan:r.plan||plan,skin:r.skin||DB.skin};if(merged.length>r.kids.length)this.push(true)}
+   const acc=DB.account,plan=DB.plan;const due=r.ticketDue||DB.ticketDue;DB={...r,kids:merged,account:acc,plan:r.plan||plan,skin:r.skin||DB.skin};if(due&&DB.kids.some(k=>k.id===due))DB.ticketDue=due;else delete DB.ticketDue;if(merged.length>r.kids.length)this.push(true)}
   else await this.push(true)},
  push(now){if(!this.sb||!this.user||PREVIEW)return;clearTimeout(this.timer);
   const run=()=>this.sb.from('families').upsert({user_id:this.user.id,data:this.payload(),updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast("Couldn't sync. Changes are kept on this device.")});
@@ -1003,10 +1003,10 @@ function obTicket(){const iv=UI.iv||'year';const k=kid();const Y=I('check'),N='<
   <p class="mut sm" style="margin:0">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month. Cancel in Settings at any time.`:'Billed every month. Cancel in Settings at any time.'}</p>
   <div class="ofoot"><button class="btn gold" data-act="checkout" data-from="ob">Continue to checkout</button><div class="gap"></div><button class="btn out" data-act="obdone">Start with Free</button></div>`}
 function vOb(){const st=UI.ob.step;const ghosts=st>OB_STEPS?0:Math.max(0,Math.min(2,obTot()-obIdx()));
- return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st===6?'hidden':'visible'}">${I('back')}</button>
+ return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st===6||(UI.ob.resumed&&st===5&&!UI.pin.first)?'hidden':'visible'}">${I('back')}</button>
  <div class="steps-bar">${Array.from({length:obTot()},(_,i)=>`<i class="${i<(st>OB_STEPS?99:obIdx())?'on':''}"></i>`).join('')}</div></div>
  <div class="deck">${ghosts>1?'<div class="ghost g2"></div>':''}${ghosts>0?'<div class="ghost g1"></div>':''}<div class="ocard" id="ocard">${obCard()}</div></div>
- <p class="hint">${st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':st===7?'You can buy it later in the grown-ups area':''}</p></div>`}
+ <p class="hint">${UI.ob.resumed&&st===5?'':st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':st===7?'You can buy it later in the grown-ups area':''}</p></div>`}
 // ---------- Card deck motion ----------
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
@@ -1229,6 +1229,7 @@ function render(){
  else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
+ if(ticketGate())return;
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
  useSport(sportNow());$('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
 }
@@ -1247,6 +1248,17 @@ function finishSession(k){
  save();
  return{stars,bonus,did,total:a.goals.length,all:!!bonus,levelUp:level(k.stars).n>before,badges:nb,rewards:rw};
 }
+// A first-time grown-up sees the Season Ticket card before the main screen. DB.ticketDue holds the new player's id from the
+// moment onboarding saves them until the card is answered, so a reload, a sign-out or a second phone lands back on it.
+// Anyone who already has a Season Ticket, paid or on the house, skips it.
+function ticketGate(){const due=DB.ticketDue;if(!due||!DB.account||DB.account.demo||PREVIEW)return false;
+ const k=DB.kids.find(x=>x.id===due);
+ if(!k||isPremium()){delete DB.ticketDue;saveLocal();Cloud.push(true);if(UI.screen==='ob'&&UI.ob?.step===7)UI.ob.step=6;return false}
+ if(['ob','checkout','paid','premium','auth','welcome'].includes(UI.screen)&&(UI.screen!=='ob'||UI.ob))return false;
+ resumeTicket();return true}
+function resumeTicket(){const k=DB.kids.find(x=>x.id===DB.ticketDue)||kid();if(!k){go('home');return}DB.cur=k.id;saveLocal();
+ const step=DB.pin?7:5;
+ go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,focus:k.focus||[],kidId:k.id,kid:{name:k.name,age:k.age,pos:k.pos,num:k.num,kit:k.kit,sport:sportOf(k)}},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
 function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
 const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
 const ACT={
@@ -1306,7 +1318,7 @@ const ACT={
  reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null};save();go('welcome')},
  welcome:()=>go('welcome'),
  wtick:(d,el)=>wTick(d,el),
- auth:d=>{const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
+ auth:d=>{if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
   if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
   if(!/^\S+@\S+\.\S+$/.test(email)){aerr('Enter your email above first.');return}
@@ -1325,7 +1337,7 @@ const ACT={
  sso:async d=>{try{await Cloud.sso(d.p)}catch(e){aerr(e.message)}},
  setpw:async()=>{const pw=$('#ap').value;if(pw.length<8){aerr('Use at least 8 characters for the password.');return}
   abusy(true,'Saving');try{await Cloud.newPassword(pw);toast('Password changed');go(DB.kids.length?(kid()?'home':'pick'):'welcome')}catch(e){abusy(false);aerr(e.message)}},
- obback:()=>{const o=UI.ob;if(o.step===1){go('auth');return}if(o.step===7){o.step=6;obAnim(-1);return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
+ obback:()=>{const o=UI.ob;if(o.resumed&&o.step===5&&!UI.pin.first){snapBack($('#ocard'));return}if(o.step===1){go('auth');return}if(o.step===7){o.step=6;obAnim(-1);return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
   if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;obAnim(-1)},
  obrole:d=>{UI.ob.role=d.r;render()},
  obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render()},
@@ -1340,12 +1352,12 @@ const ACT={
   if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
    if(o.role)k.note={from:o.role,text:`Welcome to Mine Ball, ${o.kid.name}. Let's have fun and get better together.`,date:Date.now()};
-   DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;save();
+   DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
    if(DB.pin){o.step=6;obAnim(1);return}
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
- obticket:()=>go('ob'),
- obdone:()=>{go(kid()?'hello':'home',{coFrom:null})},
+ obticket:()=>{if(UI.ob)go('ob');else resumeTicket()},
+ obdone:()=>{if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go(kid()?'hello':'home',{coFrom:null})},
  signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
   if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
@@ -1354,7 +1366,7 @@ const ACT={
   DB={pin:null,kids:[],cur:null};go('welcome');toast('Account and data deleted')},
  premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year',coFrom:null}),
  iv:d=>{UI.iv=d.v;render()},
- checkout:d=>{const iv=UI.iv||'year';UI.coFrom=d?.from||null;const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
+ checkout:d=>{const iv=UI.iv||'year';UI.coFrom=d?.from||(DB.ticketDue?'ob':null);const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
   if(link&&Cloud.user){location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(Cloud.user.id)+'&prefilled_email='+encodeURIComponent(Cloud.user.email);return}
   go('checkout',{co:{iv}})},
  pay:async()=>{const num=$('#ccn').value.replace(/\D/g,''),exp=$('#cce').value.trim(),cvc=$('#ccc').value.trim();
@@ -1384,7 +1396,7 @@ const ACT={
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();twitchLoop();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
-  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid');return}}
+  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid',{coFrom:DB.ticketDue?'ob':null});return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
 }
 </script>
