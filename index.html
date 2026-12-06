@@ -215,7 +215,8 @@ details[open] summary .chev{transform:rotate(90deg)}
 .oh{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;margin:8px 0 8px}
 .osub{margin:0 0 20px;font-size:15px}
 .ofoot{margin-top:auto;padding-top:18px}
-.pick.slim{padding:11px 14px;margin-bottom:8px}.pick.slim .ic{width:36px;height:36px}
+.pick.slim{padding:11px 16px;margin-bottom:8px}
+.pick .pname{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
 .ocard .pad{width:100%;align-self:center}
 .sibs{display:flex;gap:6px;align-items:center}.sibs .kit{box-shadow:0 0 0 2px var(--g)}.sibs button{border-radius:50%}
 .kidbar{display:flex;gap:8px;overflow-x:auto;margin:-6px -18px 14px;padding:2px 18px;scrollbar-width:none}.kidbar::-webkit-scrollbar{display:none}
@@ -854,10 +855,10 @@ const obTot=()=>UI.ob.add?3:OB_STEPS,obIdx=()=>UI.ob.add?UI.ob.step-1:UI.ob.step
 function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?(o.add?'New player · ':'')+'Card '+obIdx()+' of '+obTot():'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
  const next=(lbl,dis)=>`<div class="ofoot"><button class="btn" data-act="obnext" ${dis?'disabled':''}>${lbl} ${I('arrow')}</button></div>`;
  if(st===1)return h(`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
-  ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><span class="rico">${I('user')}</span>${r}<span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
+  ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><b class="pname">${r}</b><span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
  if(st===2)return h(o.add?'Add another player':'Add your player','Build their kit. Goals are matched to their age.')+kidFields(null,true)+next('Continue');
  if(st===3){const fo=o.focus||[];return h(`What should ${esc(o.kid.name)} work on?`,'Pick up to two. Goals in these skills come up more often.')+
-  CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}">${catIc(c.id)}<span>${c.name}<small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
+  CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}"><span><b class="pname">${c.name}</b><small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
  if(st===4)return h('Set a first reward','Something real to work towards. It unlocks at a star total.')+
   `<label class="f" style="margin-top:0">Reward</label><input class="in" id="rn" maxlength="50" placeholder="e.g. Ice cream after training" value="${esc(o.rn||'')}">
   <div class="chips" style="margin-top:10px">${['Ice cream after training','Extra game time','A new football','Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div>
@@ -870,7 +871,7 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
  if(st===7)return obTicket();
  const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s kit is ready.</h2>
   <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
-  ${[['target','Three goals before each session','Tap Get my goals before training'],['star','Check in afterwards','Stars for trying, bonus for a perfect day'],['lock','Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div class="rico u">${I(i)}</div><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
+  ${[[0,'Three goals before each session','Tap Get my goals before training'],[0,'Check in afterwards','Stars for trying, bonus for a perfect day'],[0,'Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="wnum">${j+1}</span><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
   <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
 function obTicket(){const iv=UI.iv||'year';const k=kid();const Y=I('check'),N='<span aria-label="Not included">-</span>';
