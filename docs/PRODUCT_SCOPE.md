@@ -16,7 +16,7 @@ Kids aged 5 to 12 at local clubs often get little individual coaching or feedbac
 
 ## MVP features
 - Player profiles (several kids per device), emoji avatar, age, position
-- Goal library of ~60 goals across 6 skills: Passing, Dribbling, Shooting, Defending, Teamwork, Mindset
+- Goal library of ~60 goals per sport across 6 skills: Passing, Dribbling, Shooting, Defending, Teamwork, Mindset
 - Session planner with 3 age-matched goals + swap
 - Post-session check-in with stars
 - Levels, badges, streak, celebration animation
