@@ -435,6 +435,34 @@ details[open] summary .chev{transform:rotate(90deg)}
 .offer b svg.i{width:26px;height:26px;stroke-width:1.6}
 .offer span{font-size:14px;line-height:1.4;color:var(--mut);max-width:34ch}
 [data-skin=midnight] .offer{border-color:#3a2f5c}
+/* Countdown and team sheet on home */
+.cd{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
+.cd b{font-family:var(--disp);font-weight:700;font-size:76px;line-height:.82;font-variant-numeric:tabular-nums}
+.cd span{font-family:var(--disp);font-weight:600;font-size:24px;line-height:1;color:var(--mut)}
+.next.has-cd h2{font-size:28px;margin:26px 0 4px}
+.sheet .srow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);font-weight:600;font-size:16px;line-height:1.35}
+.sheet .srow:first-child{border-top:0}
+.sheet .wnum{width:28px;font-size:42px}
+.sheet .tx{flex:1}
+.next .wnote{margin:0 0 6px;font-size:14px;color:var(--mut);max-width:44ch}
+.next.after .btn{margin:4px 0 14px}
+.drill{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin-top:10px;padding:2px 0;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink)}
+.drill .dtx{flex:1}.drill small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:1px}
+.drill .tick{width:26px;height:26px;flex:none;margin-top:1px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:background .15s,border-color .15s,transform .12s}
+.drill .tick svg.i{width:15px;height:15px;stroke-width:2.6;opacity:0;transition:opacity .15s}
+.drill:active .tick{transform:scale(.88)}
+.drill.on .tick{background:var(--g);border-color:var(--g)}.drill.on .tick svg.i{opacity:1}
+.drill.on .dtx{color:var(--mut)}
+.wsum{padding:12px 0 0;border-top:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--mut)}
+.next .back{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}.next .back .link{margin-top:0;min-height:40px}
+[data-skin=midnight] .drill .tick{border-color:#3a2f5c}
+[data-skin=midnight] .drill.on .tick{border-color:var(--neon);box-shadow:0 0 10px rgba(176,107,255,.5)}
+[data-skin=midnight] .wsum{border-color:#3a2f5c}
+.dt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.nxset{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.in.tm{max-width:160px}
+input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;appearance:none}
+[data-skin=midnight] input[type=date].in,[data-skin=midnight] input[type=time].in{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -669,6 +697,24 @@ const SPORTS={
   t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",pos:'Guard',fan:'young basketball players'}}
 };
 const sportOf=k=>SPORTS[k?.sport]?k.sport:'football';
+// Pre-game routine: one short drill per skill to do at home before a session. The first line is for ages 5 to 8, the second for 9 to 12.
+// Ticking one off is a warm-up only. It never counts as doing the goal and earns no stars.
+const WARM={
+ football:{
+  pass:['Pass the ball against a wall 10 times with the inside of your foot.','Pass against a wall 20 times. 10 with your right foot and 10 with your left.'],
+  drib:['Dribble around 4 shoes and back, keeping the ball close to your feet.','Dribble a figure of eight round two shoes for 30 touches, using both feet.'],
+  shoot:['Kick the ball at a target 10 times, like a box or the leg of a chair.','Take 10 shots at a target with your laces, then 5 with your other foot.'],
+  def:["Copy a grown-up's side steps for 1 minute. Stay on your toes.","Shuffle sideways between two shoes 10 times. Stay low and don't cross your feet."],
+  team:['Pass with a grown-up and shout their name every time before you pass.','Pass with a grown-up for 2 minutes. Call their name before every pass.'],
+  mind:['Take 3 big belly breaths, then say one thing you are good at.','Take 5 slow breaths. Then pick a word to say after a mistake, like "next one".']},
+ basketball:{
+  pass:['Throw a chest pass against a wall 10 times and catch it with two hands.','Throw 20 chest passes and 10 bounce passes against a wall.'],
+  drib:['Bounce the ball 20 times with your right hand, then 20 with your left.','Dribble 30 times with your weaker hand, looking at a spot on the wall and not the ball.'],
+  shoot:['Shoot 10 times at a target, like a basket or a box. Bend your knees each time.','Take 10 one-hand shots close up. Elbow under the ball, and hold your follow-through.'],
+  def:['Stand low with your hands up for 20 seconds. Rest, then do it twice more.','Slide across the room and back 10 times without crossing your feet.'],
+  team:['Pass with a grown-up and say their name each time you throw.','Throw 10 passes to a grown-up. Call their name, then show your hands for the ball back.'],
+  mind:['Take 3 big belly breaths, then say one thing you are good at.','Take 5 slow breaths. Then pick a word to say after a missed shot, like "next play".']}};
+const warmFor=(k,g)=>{const w=WARM[sportOf(k)][g.cat]||WARM[sportOf(k)].mind;return w[k.age<=8?0:1]};
 let SPORT,CATS,CAT,GOALS,POSITIONS,TYPES,LEVELS,BADGES,FOCUS_SUB,PITCH;
 const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
 // Tournaments were folded into Game. Older or synced data that still says 'tour' reads as a game.
@@ -818,6 +864,26 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,10);
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 const fmtDate=d=>new Date(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+// ---------- Next session and countdown ----------
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const dayDiff=t=>Math.round((dayStart(t)-dayStart(Date.now()))/864e5);
+const pad2=n=>String(n).padStart(2,'0');
+const fmtTime=t=>new Date(t).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+const hhmm=t=>{const d=new Date(t);return pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+function fmtWhen(t){const n=dayDiff(t);const day=n===0?'Today':n===1?'Tomorrow':new Date(t).toLocaleDateString(undefined,n>1&&n<7?{weekday:'long'}:{weekday:'long',day:'numeric',month:'short'});return `${day}, ${fmtTime(t)}`}
+// A day offset from today plus "HH:MM" as a timestamp, or null when there's no day.
+function atFrom(day,time){if(day==null)return null;const d=new Date(dayStart(Date.now())+day*864e5+36e5*2);const [h,m]=(time||'10:00').split(':').map(Number);d.setHours(h||0,m||0,0,0);return d.getTime()}
+// The session the home screen counts down to: the goals already set, or the date a grown-up added. Kept for 6 hours after it starts.
+function nextOf(k){const a=k.active;if(a)return{type:a.type,at:a.at||null,when:a.at?fmtWhen(a.at):a.when};
+ const n=k.next;if(n&&n.at>Date.now()-6*36e5)return{type:n.type,at:n.at,when:fmtWhen(n.at)};return null}
+// Younger players count sleeps, older ones count days. Null once the session has started.
+function countdown(at,type,age){const ms=at-Date.now();if(!at||ms<=0)return null;const w=type==='game'?SPORT.t.kickoff:'training';const n=dayDiff(at);
+ if(n>=1){const u=age<=8?'sleep':'day';return{b:n,s:`${u}${n>1?'s':''} to ${w}`}}
+ const h=Math.floor(ms/36e5);if(h>=1)return{b:h,s:`hour${h>1?'s':''} to ${w}`};
+ const m=Math.max(1,Math.ceil(ms/6e4));return{b:m,s:`minute${m>1?'s':''} to ${w}`}}
+const dayChip=d=>{const t=new Date(Date.now()+d*864e5);return t.toLocaleDateString(undefined,{weekday:'short'})+' '+t.getDate()};
+const cdHTML=c=>`<b>${c.b}</b><span>${c.s}</span>`;
 function weighted(items,w){const t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<items.length;i++){r-=w[i];if(r<=0)return items[i]}return items[items.length-1]}
 function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const cur=LEVELS[i],nxt=LEVELS[i+1];return{n:i+1,title:cur[1],from:cur[0],to:nxt?nxt[0]:null,pct:nxt?Math.round((stars-cur[0])/(nxt[0]-cur[0])*100):100}}
 function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
@@ -1056,19 +1122,35 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
  <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select>
  <label class="f">Sport</label><div class="chips" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button class="chip ${x===SPORT?'on':''}" data-act="ksport" data-v="${x.id}" aria-pressed="${x===SPORT}">${x.n}</button>`).join('')}</div></div>`}
 
+// Home leads with the next session: the countdown, the three goals as a team sheet, and a warm-up for each goal.
+function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown(nx.at,nx.type,k.age);
+ const head=nx?`<div class="whenr"><div class="lab">Next ${typeOf(nx.type).n.toLowerCase()}</div><span class="mut sm">${esc(nx.when||'')}</span></div>
+  ${cd?`<div class="cd" data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:''}`:'';
+ if(!a)return `<section class="next${cd?' has-cd':''}">${head||`<div class="lab">${k.sessions.length?'Next session':'First session'}</div>`}<h2>Set your next three goals</h2><p>${nx?`Pick them now and you get a short warm-up for each one to do at home first.`:'Training or a game coming up? Pick which, and you get three things to try while you play.'}</p>
+   <div class="offer"><b>${I('star')}12</b><span>stars to play for. 3 for each goal you do, and 3 more if you do all three.</span></div>
+   <button class="btn" data-act="plan">Set my goals</button></section>`;
+ const pre=!a.at||a.at>Date.now();const w=a.warm||[];const nw=a.goals.filter((_,i)=>w[i]).length;const tn=typeOf(a.type).n.toLowerCase();
+ const kick=a.type==='game'?SPORT.t.kickoff:'training';const place=a.type==='game'?`the ${SPORT.t.match}`:'training';
+ const row=(g,i,drill)=>`<div class="srow"><span class="wnum">${i+1}</span><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
+   ${drill?`<button class="drill${w[i]?' on':''}" data-act="warm" data-i="${i}" aria-pressed="${!!w[i]}"><span class="tick">${I('check')}</span><span class="dtx"><small>Warm-up at home</small>${esc(warmFor(k,g))}</span></button>`:''}</div></div>`;
+ // Once the session time has passed, home stops counting down and asks how it went.
+ if(!pre)return `<section class="next after"><div class="whenr"><div class="lab">${dayDiff(a.at)===0?`Today's ${tn}`:`Your ${tn}`}</div><span class="mut sm">${esc(fmtWhen(a.at))}</span></div>
+   <h2>How did ${a.type==='game'?`the ${SPORT.t.match}`:'training'} go?</h2><p>Tell us about your three goals and collect your stars.</p>
+   <button class="btn gold" data-act="checkin">Check in my goals</button>
+   <div class="sheet">${a.goals.map((g,i)=>row(g,i,false)).join('')}</div></section>`;
+ return `<section class="next${cd?' has-cd':''}">${head}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
+   <div class="sheet">${a.goals.map((g,i)=>row(g,i,true)).join('')}</div>
+   <div class="wsum">${nw===a.goals.length?`Warmed up. Ready for ${kick}.`:`${nw} of ${a.goals.length} warm-ups done`}</div>
+   ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
+   :`<div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button><div class="center"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
+
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
  return `<div class="top home-top">${PITCH}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
- ${a?`<section class="next"><div class="whenr"><div class="lab">Next ${typeOf(a.type).n.toLowerCase()}</div><span class="mut sm">${esc(a.when)}</span></div><h2>Your three goals</h2>
-   ${a.goals.map(g=>`<div class="goal"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}</div></div>`).join('')}
-   <div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button>
-   <div class="center"><button class="link" data-act="replan">Change goals</button></div></section>`
- :`<section class="next"><div class="lab">${k.sessions.length?'Next session':'First session'}</div><h2>Set your next three goals</h2><p>Training or a game coming up? Pick which, and you get three things to try while you play.</p>
-   <div class="offer"><b>${I('star')}12</b><span>stars to play for. 3 for each goal you do, and 3 more if you do all three.</span></div>
-   <button class="btn" data-act="plan">Set my goals</button></section>`}
+ ${nextBlock(k)}
  ${k.note&&k.note.text?`<div class="note"><div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
  <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b style="display:flex;align-items:center;gap:4px">${st}${st>=2?`<span style="color:#d9661c">${I('flame')}</span>`:''}</b><span>Streak</span></div></div>
  ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
@@ -1078,9 +1160,10 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
 function vPlan(){const k=kid();const p=UI.plan;
  if(!p.goals){return `<div class="top">${PITCH}<div class="lab">Plan</div><h1 style="margin-top:6px">What's next?</h1><p>Choose your next session.</p></div>
  <div class="types">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}">${t.n}</button>`).join('')}</div>
- <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When</div><div class="chips">${['Today','Tomorrow','This week','Weekend'].map(w=>`<button class="chip ${p.when===w?'on':''}" data-act="pwhen" data-w="${w}">${w}</button>`).join('')}</div></div>
+ <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When is it?</div><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${p.day===d?'on':''}" data-act="pday" data-d="${d}">${d===0?'Today':d===1?'Tomorrow':dayChip(d)}</button>`).join('')}<button class="chip ${p.day==null?'on':''}" data-act="pday" data-d="">Not sure yet</button></div>
+  ${p.day!=null?`<label class="f" for="ptime">${p.type==='game'?SPORT.t.kickoff[0].toUpperCase()+SPORT.t.kickoff.slice(1):'Start'} time</label><input class="in tm" id="ptime" type="time" value="${esc(p.time||'10:00')}">`:''}</div>
  <button class="btn" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back</button>`}
- return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.when)}</div><h1 style="margin-top:6px">Your three goals</h1><p>Not feeling one? Swap it.</p></div>
+ return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'Day to come':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Not feeling one? Swap it.</p></div>
  <div class="card">${p.goals.map((g,i)=>`<div class="goal"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
   ${UI.tips&&g.tip?`<div class="tip">${esc(g.tip)}</div>`:''}</div><button class="swap" data-act="swap" data-i="${i}" aria-label="Swap goal">${I('swap')}</button></div>`).join('')}</div>
  <div class="center" style="margin:0 0 18px"><button class="link" data-act="tips">${UI.tips?'Hide':'Show'} tips for grown-ups</button></div>
@@ -1139,7 +1222,13 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${canAddReward(k)?`<div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" inputmode="numeric" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
   <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time',SPORT.t.ball,SPORT.t.pro,'Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="gap"></div><div class="gap"></div>
   <button class="btn" data-act="addr">Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('A Season Ticket lets you line up several.','rewards')}</div>`}`}
- if(tab==='goals'){body=`<div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
+ if(tab==='goals'){const nx=k.next&&k.next.at>Date.now()?k.next:null;const nf=UI.nx||{type:nx?.type||'train',date:nx?ymd(nx.at):'',time:nx?hhmm(nx.at):''};
+  body=`<div class="card"><h2>Next training or game</h2><p class="mut sm" style="margin:-4px 0 12px">${esc(k.name)} sees a countdown on their home screen, and a short warm-up at home for each goal.</p>
+  ${nx?`<div class="nxset"><div><b>${esc(fmtWhen(nx.at))}</b><div class="sm mut">${typeOf(nx.type).n}</div></div><button class="link" data-act="clearnext">Clear</button></div>`:''}
+  <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 4px">${Object.entries(TYPES).map(([id,t])=>`<button class="opt ${nf.type===id?'on':''}" data-act="ntype" data-t="${id}" aria-pressed="${nf.type===id}">${t.n}</button>`).join('')}</div>
+  <div class="dt"><div><label class="f" for="ndate">Day</label><input class="in" id="ndate" type="date" min="${ymd(Date.now())}" value="${esc(nf.date)}"></div><div><label class="f" for="ntime">Time</label><input class="in" id="ntime" type="time" value="${esc(nf.time)}"></div></div><div class="gap"></div>
+  <button class="btn" data-act="savenext">${nx?'Update':'Save'}</button></div>
+  <div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
   <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="gap"></div>
   <textarea class="in" id="nt" rows="2" maxlength="140" placeholder="So proud of how you kept trying today.">${esc(k.note?.text||'')}</textarea><div class="gap"></div>
   <button class="btn" data-act="savenote">Save message</button></div>
@@ -1242,7 +1331,7 @@ function finishSession(k){
  let stars=a.goals.reduce((n,g)=>n+RESULTS[g.result].s,0);const bonus=did===a.goals.length?3:0;stars+=bonus;
  const prev=k.stars;
  k.sessions.push({id:a.id,type:a.type,date:Date.now(),goals:a.goals.map(({tip,...g})=>g),feel:UI.ci.feel,stars});
- k.stars+=stars;k.active=null;k.badges=k.badges||{};
+ k.stars+=stars;k.active=null;k.badges=k.badges||{};if(k.next&&(k.next.at===a.at||k.next.at<=Date.now()))k.next=null;
  const nb=BADGES.filter(b=>!hadB[b.id]&&b.f(k));nb.forEach(b=>k.badges[b.id]=Date.now());
  const rw=(k.rewards||[]).filter(r=>!r.given&&prev<r.stars&&k.stars>=r.stars);
  save();
@@ -1260,6 +1349,8 @@ function resumeTicket(){const k=DB.kids.find(x=>x.id===DB.ticketDue)||kid();if(!
  const step=DB.pin?7:5;
  go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,focus:k.focus||[],kidId:k.id,kid:{name:k.name,age:k.age,pos:k.pos,num:k.num,kit:k.kit,sport:sportOf(k)}},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
 function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
+const readNext=()=>({type:UI.nx?.type||kid().next?.type||'train',date:$('#ndate')?.value||'',time:$('#ntime')?.value||''});
+const readPlanTime=()=>{const t=$('#ptime');if(t&&UI.plan&&t.value)UI.plan.time=t.value};
 const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
 const ACT={
  nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
@@ -1270,7 +1361,7 @@ const ACT={
  addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
   go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
  skin:d=>{DB.skin=d.k;save();applySkin();render();screenGlitch()},
- pkid:d=>{DB.cur=d.id;save();UI.confirm=null;render();window.scrollTo(0,0)},
+ pkid:d=>{DB.cur=d.id;save();UI.confirm=null;UI.nx=null;render();window.scrollTo(0,0)},
  obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
  kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
@@ -1284,15 +1375,19 @@ const ACT={
   DB.kids.push(k);DB.cur=k.id;save();go('home')},
  pick:d=>{DB.cur=d.id;save();go('home')},
  switch:()=>{DB.cur=null;save();go('pick')},
- plan:()=>go('plan',{plan:{type:null,when:'Today',goals:null},tips:false}),
- replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,when:a.when,goals:a.goals},tips:false})},
- ptype:d=>{UI.plan.type=d.t;render()},
- pwhen:d=>{UI.plan.when=d.w;render()},
- pgoals:()=>{if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);render();window.scrollTo(0,0)},
+ plan:()=>{const n=kid().next;const up=n&&n.at>Date.now();
+  go('plan',{plan:up?{type:n.type,day:dayDiff(n.at),time:hhmm(n.at),goals:null}:{type:null,day:0,time:pad2(Math.min(20,new Date().getHours()+1))+':00',goals:null},tips:false})},
+ replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,day:a.at?Math.max(0,dayDiff(a.at)):null,time:a.at?hhmm(a.at):'10:00',goals:a.goals},tips:false})},
+ ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
+ pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
+ warm:d=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];a.warm[+d.i]=!a.warm[+d.i];save();render()},
+ pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);render();window.scrollTo(0,0)},
  pback:()=>{UI.plan.goals=null;render()},
  swap:d=>{swapGoal(kid(),UI.plan.goals,+d.i);render()},
  tips:()=>{UI.tips=!UI.tips;render()},
- lock:()=>{const k=kid();k.active={id:uid(),type:UI.plan.type,when:UI.plan.when,goals:UI.plan.goals,created:Date.now()};save();toast('Goals locked in. Good luck.');go('home')},
+ lock:()=>{const k=kid();const p=UI.plan;const at=atFrom(p.day,p.time);const old=k.active;
+  const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
+  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'Day to come',goals:p.goals,warm,created:Date.now()};k.next=at?{type:p.type,at}:null;save();toast('Goals locked in. Good luck.');go('home')},
  checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null}}),
  res:d=>{UI.ci.res[+d.i]=d.r;render()},
  feel:d=>{UI.ci.feel=+d.i;render()},
@@ -1304,12 +1399,17 @@ const ACT={
   if(p.first===p.v){DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;obAnim(1);return}toast('PIN saved');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
  del:()=>{UI.pin.v=UI.pin.v.slice(0,-1);render()},
  lockp:()=>go('home'),
- ptab:d=>{UI.ptab=d.t;UI.confirm=null;render()},
+ ptab:d=>{UI.ptab=d.t;UI.confirm=null;UI.nx=null;render()},
  rsug:d=>{$('#rn').value=d.v},
  addr:()=>{if(!canAddReward(kid())){go('premium',{why:'rewards'});return}const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and a star total');return}
   const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();toast('Reward added');render()},
  delr:d=>{const k=kid();k.rewards=k.rewards.filter(r=>r.id!==d.id);save();render()},
  given:d=>{const r=kid().rewards.find(r=>r.id===d.id);r.given=true;save();toast('Marked as given');render()},
+ ntype:d=>{UI.nx={...readNext(),type:d.t};render()},
+ savenext:()=>{const f=readNext();if(!f.date||!f.time){toast('Add the day and the time');return}
+  const at=new Date(f.date+'T'+f.time).getTime();if(!(at>Date.now())){toast('Pick a time that is still to come');return}
+  const k=kid();k.next={type:f.type,at};const a=k.active;if(a){a.type=f.type;a.at=at;a.when=fmtWhen(at)}UI.nx=null;save();toast(`Countdown set for ${fmtWhen(at)}`);render()},
+ clearnext:()=>{const k=kid();if(k.active&&k.next&&k.active.at===k.next.at){k.active.at=null;k.active.when='Day to come'}k.next=null;UI.nx=null;save();toast('Next session cleared');render()},
  savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();toast('Message saved')},
  addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();toast('Goal added');render()},
  delg:d=>{const k=kid();k.customGoals=k.customGoals.filter(g=>g.id!==d.id);save();render()},
@@ -1391,8 +1491,13 @@ const ACT={
   plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
+  k.next={type:'game',at:atFrom((6-new Date().getDay()+7)%7||7,'10:00')};
   if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null};DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();if(!PREVIEW)toast('Demo player added');go('home')}
 };
+document.addEventListener('change',e=>{if(e.target.id==='ptime'&&UI.plan)UI.plan.time=e.target.value});
+// The countdown's words change once a minute or so. Only the text is swapped, nothing animates. When the session starts, home re-renders.
+setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
+ for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();twitchLoop();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
