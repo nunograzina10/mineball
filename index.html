@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f3d2c">
 <title>Mine Ball</title>
 <meta name="description" content="Three small, age-matched goals for every training and match. Kids aged 5 to 12 check in afterwards, earn stars and unlock rewards their parents set.">
-<meta property="og:title" content="Mine Ball"><meta property="og:description" content="Small goals for young footballers, with progress parents can follow.">
+<meta property="og:title" content="Mine Ball"><meta property="og:description" content="Small goals for young football and basketball players, with progress parents can follow.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://nunograzina10.github.io/mineball/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Mine Ball badge: a kid with both arms raised inside a round badge, with three gold stars above it">
@@ -272,6 +272,13 @@ details[open] summary .chev{transform:rotate(90deg)}
 .blab{display:flex;align-items:center;gap:8px}.blab .badge{width:24px;height:24px;flex:none}
 .wbrand small{margin-left:auto;font:500 13px var(--body);color:rgba(var(--cr),.6)}
 .whero h1{font-family:var(--disp);font-weight:700;font-size:58px;line-height:.9;margin:34px 0 16px;max-width:7.5em}
+.wsport{display:inline-flex;gap:2px;margin-top:22px;padding:3px;border-radius:12px 12px 12px 4px;background:rgba(var(--cr),.1)}
+.wsport button{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 14px 0 10px;border-radius:9px 9px 9px 3px;font-weight:600;font-size:14px;color:rgba(var(--cr),.7);transition:background .15s,color .15s}
+.wsport button svg.i{width:18px;height:18px;stroke-width:1.7}
+.wsport button:active{transform:scale(.96)}
+.wsport button.on{background:var(--cream);color:var(--ink)}
+.wsport+h1{margin-top:26px}
+[data-skin=midnight] .wsport button.on{background:var(--g);color:#fff;box-shadow:0 0 14px rgba(176,107,255,.55)}
 .whero p{margin:0;font-size:17px;line-height:1.45;color:rgba(var(--cr),.78);max-width:31ch}
 .wdemo{position:relative;z-index:1;background:var(--sf);border:1px solid var(--line);border-radius:24px 24px 24px 10px;padding:16px 16px 14px;margin:-70px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.22)}
 .wdh{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -487,22 +494,15 @@ const P={
  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
- whistle:'<circle cx="9" cy="14" r="5"/><path d="M13 11h8v4h-4M9 9V5"/>'
+ whistle:'<circle cx="9" cy="14" r="5"/><path d="M13 11h8v4h-4M9 9V5"/>',
+ bball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c2.6 2.4 2.6 10.4 0 12.8M18.4 5.6c-2.6 2.4-2.6 10.4 0 12.8"/>',
+ hoop:'<path d="M4 3h16v8H4zM9 7.5h6"/><path d="M7.5 11h9M8 11l1.6 9h4.8L16 11M9 14.5h6M9.6 18l4.8-4.5M14.4 18l-4.8-4.5"/>',
+ arc:'<path d="M3 4h18M5 4v4a7 7 0 0 0 14 0V4M9.5 4v4h5V4"/><circle cx="12" cy="19" r="2"/>',
+ court:'<rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M12 5v14M2.5 9.5h3.5v5H2.5M21.5 9.5H18v5h3.5"/><circle cx="12" cy="12" r="2.2"/>'
 };
 const I=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
-const PITCH=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><circle cx="330" cy="110" r="70"/><circle cx="330" cy="110" r="3" style="fill:var(--cream)"/><path d="M330 -10v240M400 40h-30v140h30"/></svg>`;
-
-// ---------- Content ----------
-const CATS=[
- {id:'pass',name:'Passing',i:'pass',c:'#e6eef6',t:'#2f5d8a'},
- {id:'drib',name:'Dribbling',i:'drib',c:'#eee8f4',t:'#6a4c93'},
- {id:'shoot',name:'Shooting',i:'goal',c:'#f6e7e4',t:'#a63d32'},
- {id:'def',name:'Defending',i:'shield',c:'#e9ecee',t:'#4a5560'},
- {id:'team',name:'Teamwork',i:'people',c:'#f5ecdc',t:'#a26f22'},
- {id:'mind',name:'Mindset',i:'bolt',c:'#e3efe9',t:'#2f7a5f'}
-];
-const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const GOALS=[
+const PITCH_FB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><circle cx="330" cy="110" r="70"/><circle cx="330" cy="110" r="3" style="fill:var(--cream)"/><path d="M330 -10v240M400 40h-30v140h30"/></svg>`;
+const GOALS_FB=[
  ['p1','pass',5,7,'Pass the ball to a teammate 3 times','Inside of the foot, like a golf putter. Praise the pass, not where it ends up.'],
  ['p2','pass',5,8,"Say your teammate's name before you pass",'Talking makes kids look up and notice teammates. Practise at home: say a name, then pass to you.'],
  ['p3','pass',5,8,'Look up once before you kick the ball','Looking up is the first step to good decisions. Ask afterwards: who did you see?'],
@@ -554,18 +554,114 @@ const GOALS=[
  ['m7','mind',10,12,'After the game, tell your parent one thing you did well','Self-reflection. Listen, and do not add a "but".'],
  ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials.'],
  ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Emotional control wins games. Practise a calm-down word together.']
-].map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
+];
+// Court lines for basketball, drawn on the same grid as the pitch so headers keep their layout.
+const PITCH_BB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><path d="M400 22H383A88 88 0 0 0 383 198H400M400 80h-72v60h72M393 96v28"/><circle cx="328" cy="110" r="30"/><circle cx="385" cy="110" r="6"/></svg>`;
 
+// ---------- Content ----------
+// Each sport brings its own words, skills, goals, levels and medal names. Skill ids are shared, so badges and stats work the same way.
+const mkGoals=a=>a.map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
+const SPORTS={
+ football:{id:'football',n:'Football',ball:'ball',pitch:PITCH_FB,
+  cats:[
+   {id:'pass',name:'Passing',i:'pass',c:'#e6eef6',t:'#2f5d8a'},
+   {id:'drib',name:'Dribbling',i:'drib',c:'#eee8f4',t:'#6a4c93'},
+   {id:'shoot',name:'Shooting',i:'goal',c:'#f6e7e4',t:'#a63d32'},
+   {id:'def',name:'Defending',i:'shield',c:'#e9ecee',t:'#4a5560'},
+   {id:'team',name:'Teamwork',i:'people',c:'#f5ecdc',t:'#a26f22'},
+   {id:'mind',name:'Mindset',i:'bolt',c:'#e3efe9',t:'#2f7a5f'}],
+  focus:{pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'},
+  goals:mkGoals(GOALS_FB),
+  positions:['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'],
+  types:{train:{n:'Training',i:'cone'},game:{n:'Game',i:'ball'}},
+  levels:[[0,'Rookie'],[10,'Ball Buddy'],[25,'Team Player'],[45,'Playmaker'],[70,'Captain'],[100,'Rising Star'],[140,'Club Hero'],[190,'Superstar'],[250,'Legend'],[320,'Hall of Fame']],
+  badges:{},
+  demo:[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}],
+  skills:[['pass','Passing',52],['drib','Dribbling',38],['shoot','Shooting',61],['mind','Mindset',70]],
+  shelf:[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Matchday Regular']],
+  t:{kickoff:'kick-off',end:'final whistle',field:'pitch',match:'match',kit:'kit',kitC:'Kit colour',num:'Shirt number',ball:'A new football',pro:'Watch a pro match',when:"Saturday's match",pos:'Midfielder',fan:'young footballers'}},
+ basketball:{id:'basketball',n:'Basketball',ball:'bball',pitch:PITCH_BB,
+  cats:[
+   {id:'pass',name:'Passing',i:'pass',c:'#e6eef6',t:'#2f5d8a'},
+   {id:'drib',name:'Ball handling',i:'drib',c:'#eee8f4',t:'#6a4c93'},
+   {id:'shoot',name:'Shooting',i:'hoop',c:'#f6e7e4',t:'#a63d32'},
+   {id:'def',name:'Defence',i:'shield',c:'#e9ecee',t:'#4a5560'},
+   {id:'team',name:'Teamwork',i:'people',c:'#f5ecdc',t:'#a26f22'},
+   {id:'mind',name:'Mindset',i:'bolt',c:'#e3efe9',t:'#2f7a5f'}],
+  focus:{pass:'Chest and bounce passes, catching',drib:'Both hands, eyes up, keeping it low',shoot:'Layups and good shooting form',def:'Staying in front, rebounds',team:'Spacing, talking, helping others',mind:'Confidence, effort, bouncing back'},
+  goals:mkGoals([
+   ['bp1','pass',5,7,'Pass the ball to a teammate 3 times','Two hands on the ball, step towards your teammate and push. Praise the pass, not the catch.'],
+   ['bp2','pass',5,8,"Say your teammate's name before you pass",'Talking makes kids look up and notice teammates. Practise at home: say a name, then pass to you.'],
+   ['bp3','pass',5,8,'Show two hands ready to catch the ball','Hands up, fingers spread, thumbs nearly touching. Play catch at home with a soft ball.'],
+   ['bp4','pass',8,10,'Make 3 bounce passes','Bounce it about two thirds of the way, so it comes up at your teammate\'s waist.'],
+   ['bp5','pass',8,12,'Pass to a teammate who is cutting to the basket','Watch the teammate who is moving, not the one standing still.'],
+   ['bp6','pass',8,12,'After you pass, cut to the basket or find space','"Pass and cut" is one of the first habits coaches teach. Ask: where did you go after passing?'],
+   ['bp7','pass',10,12,'Pass with one hand straight off the dribble once','A one-hand push pass saves a second. Practise it against a wall at home.'],
+   ['bp8','pass',10,12,'Fake a pass one way, then pass the other way','Pass fakes move defenders. Make the fake big with the arms.'],
+   ['bp9','pass',11,12,'Throw a skip pass across to the open side','Skip passes beat a defence that has moved over to the ball.'],
+   ['bd1','drib',5,7,'Bounce the ball with your fingertips, not your palm','Fingertips give control. At home: 30 bounces a day, counting out loud.'],
+   ['bd2','drib',5,8,'Dribble with your left hand and your right hand','Both hands, even if one is slow. It is fine to stop and start.'],
+   ['bd3','drib',5,7,'Keep your bounce below your waist','A low bounce is harder to steal. Make it a game: dribble under a table edge.'],
+   ['bd4','drib',8,10,'Dribble with your eyes up 3 times','Head up means seeing teammates. Hold up fingers for them to count while they dribble.'],
+   ['bd5','drib',8,12,'Try a crossover in training','Low and quick from one hand to the other. Training is the place to try. Mistakes here are good.'],
+   ['bd6','drib',8,12,'Beat a defender by changing speed','Slow, slow... then go. Speed changes beat defenders more than tricks.'],
+   ['bd7','drib',10,12,'Use your weaker hand to drive past someone','Brave goal. Praise the try loudly.'],
+   ['bd8','drib',10,12,'Keep your body between the ball and the defender','Off arm up as a bar, no pushing. Knees bent, ball on the far side.'],
+   ['bd9','drib',5,9,'Finish your dribble with a jump stop, both feet landing together','A jump stop avoids travelling and lets them pivot either way.'],
+   ['bs1','shoot',5,7,'Take 2 shots at the basket','Shooting needs courage. Celebrate every shot, in or not.'],
+   ['bs2','shoot',5,8,'Bend your knees before you shoot','The power comes from the legs, not the arms.'],
+   ['bs3','shoot',7,10,'Hold your follow-through until the ball lands','Wrist snapped, fingers pointing at the rim, like reaching into a biscuit tin on a high shelf.'],
+   ['bs4','shoot',8,12,'Use the backboard on a layup','Aim for the top corner of the small square on the board.'],
+   ['bs5','shoot',8,12,'Do a layup with your weaker hand once','Left side, left hand. It feels odd, and that is the point.'],
+   ['bs6','shoot',8,12,'Follow your shot in case it misses','Players who follow their shot get easy second chances.'],
+   ['bs7','shoot',10,12,'Shoot when you are open, without waiting','Catch and shoot. Waiting lets the defence close the gap.'],
+   ['bs8','shoot',10,12,'Use the same routine before every free throw','Same bounces, same breath, every time. The routine calms nerves.'],
+   ['bs9','shoot',9,12,'Keep your shooting elbow under the ball','Elbow in, not flying out to the side. Practise close to the basket first.'],
+   ['bf1','def',5,8,'Sprint back to defend when the other team has the ball','Everyone defends. Praise the run back.'],
+   ['bf2','def',5,9,'Stay in your stance: knees bent, hands up','Low like sitting on a chair. Hold it for 10 seconds at home, then 20.'],
+   ['bf3','def',8,12,'Stay between your player and the basket','Ball, you, basket. The first rule of defence.'],
+   ['bf4','def',8,12,'Grab 2 rebounds','Rebounds at either end count. Two hands, and bring the ball under the chin.'],
+   ['bf5','def',9,12,'Box out once before going for a rebound','Turn, find your player, back into them and hold your spot.'],
+   ['bf6','def',10,12,'Shout "Ball!" when you guard the player with the ball','Talking on defence helps the team organise.'],
+   ['bf7','def',8,12,'Slide your feet instead of crossing them','Shuffle, don\'t cross. Slides keep you in front of your player.'],
+   ['bf8','def',10,12,'Get a hand up when someone shoots, without fouling','Hand straight up, no swiping. Contest the shot and stay on the floor.'],
+   ['bf9','def',9,12,'Get a steal or tip a pass away','Active hands. A tipped pass counts as much as a steal.'],
+   ['bt1','team',5,8,'High-five a teammate after a good play','Celebrating others builds a team, and makes kids want to pass to yours.'],
+   ['bt2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the court. Great for the big kids who never pass.'],
+   ['bt3','team',5,8,'Spread out, away from the crowd around the ball','Little kids swarm the ball. Space means time, and time means getting the ball.'],
+   ['bt4','team',7,12,'Cheer up a teammate who missed a shot','"Next one!" is the best thing to say on a court.'],
+   ['bt5','team',7,12,'Show your hands and call for the ball','Hands up and a loud name. Kids who ask, get the ball.'],
+   ['bt6','team',8,12,'Make an assist (the pass right before a basket)','Count assists like points at home.'],
+   ['bt7','team',10,12,'Set a screen for a teammate','Stand still, feet wide, arms in. The screen frees a teammate for a shot or a drive.'],
+   ['bt8','team',9,12,'Pass when a teammate has a better shot','The unselfish pass. Praise it more than a basket.'],
+   ['bt9','team',5,12,'Cheer for your team when you are on the bench','Bench energy counts, and coaches notice it.'],
+   ['bm1','mind',5,8,'Try your best until the final buzzer','Effort is the thing kids can always control.'],
+   ['bm2','mind',5,12,'Say thank you to your coach at the end','Respect, and coaches notice kids who connect.'],
+   ['bm3','mind',5,8,'If you fall, get up fast like a superhero','Resilience in a fun way.'],
+   ['bm4','mind',8,12,'After a missed shot, take a big breath and get back on defence','Misses are part of learning. Ask later: what did you do after your miss?'],
+   ['bm5','mind',8,12,'Ask your coach one question','Builds confidence and gets them more coaching attention.'],
+   ['bm6','mind',7,12,'Be the first one ready for each drill','Hunger and focus. Coaches remember it.'],
+   ['bm7','mind',10,12,'After the game, tell your parent one thing you did well','Self-reflection. Listen, and do not add a "but".'],
+   ['bm8','mind',9,12,'Shake hands with the other team and the referees','Respect for opponents and officials.'],
+   ['bm9','mind',10,12,"Stay calm if the referee calls a foul you don't agree with",'Emotional control wins games. Practise a calm-down word together.']]),
+  positions:['Not sure yet','Guard','Forward','Centre'],
+  types:{train:{n:'Training',i:'cone'},game:{n:'Game',i:'bball'}},
+  levels:[[0,'Rookie'],[10,'Ball Handler'],[25,'Team Player'],[45,'Playmaker'],[70,'Starter'],[100,'Captain'],[140,'Rising Star'],[190,'All-Star'],[250,'MVP'],[320,'Hall of Fame']],
+  badges:{first:['bball','Tip-Off'],hat:['arc','Three-Pointer'],match:['court','Game Day'],tour:['trophy','Starting Five'],pass:['target','Dime Dropper'],drib:['shoe','Ankle Breaker','5 ball-handling goals'],shoot:['hoop','Nothing but Net'],def:['lock','Lockdown','5 defence goals']},
+  demo:[{cat:'drib',sk:'Ball handling',t:'Dribble with your eyes up 3 times'},{cat:'shoot',sk:'Shooting',t:'Use the backboard on a layup'},{cat:'mind',sk:'Mindset',t:'After a missed shot, take a big breath and get back on defence'}],
+  skills:[['pass','Passing',52],['drib','Ball handling',38],['shoot','Shooting',61],['mind','Mindset',70]],
+  shelf:[['bball','Tip-Off'],['shoe','Ankle Breaker'],['lock','Lockdown'],['hoop','Nothing but Net'],['trophy','Starting Five']],
+  t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",pos:'Guard',fan:'young basketball players'}}
+};
+const sportOf=k=>SPORTS[k?.sport]?k.sport:'football';
+let SPORT,CATS,CAT,GOALS,POSITIONS,TYPES,LEVELS,BADGES,FOCUS_SUB,PITCH;
 const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
-const POSITIONS=['Not sure yet','Goalkeeper','Defender','Midfielder','Forward'];
-const TYPES={train:{n:'Training',i:'cone'},game:{n:'Game',i:'ball'}};
 // Tournaments were folded into Game. Older or synced data that still says 'tour' reads as a game.
 const typeOf=t=>TYPES[t]||TYPES.game;
 const RESULTS={did:{n:'Did it',i:'check',s:3},almost:{n:'Almost',i:'up',s:2},not:{n:'Not yet',i:'clock',s:1}};
 const FEEL=['Loved it','Good','Okay','Tough'];
-const LEVELS=[[0,'Rookie'],[10,'Ball Buddy'],[25,'Team Player'],[45,'Playmaker'],[70,'Captain'],[100,'Rising Star'],[140,'Club Hero'],[190,'Superstar'],[250,'Legend'],[320,'Hall of Fame']];
 const done=(k,cat)=>k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.result==='did'&&(!cat||g.cat===cat)).length,0);
-const BADGES=[
+const BADGE_BASE=[
  {id:'first',i:'whistle',n:'First Whistle',d:'Finish your first session',f:k=>k.sessions.length>=1},
  {id:'hat',i:'cap',n:'Hat-trick',d:'Finish 3 sessions',f:k=>k.sessions.length>=3},
  {id:'season',i:'cal2',n:'Season Regular',d:'Finish 10 sessions',f:k=>k.sessions.length>=10},
@@ -582,6 +678,11 @@ const BADGES=[
  {id:'all',i:'rainbow',n:'All-Rounder',d:'A goal in every skill',f:k=>CATS.every(c=>done(k,c.id)>0)},
  {id:'brave',i:'shield',n:'Brave Try',d:'Kept going after 3 "not yet"s',f:k=>k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.result==='not').length,0)>=3&&k.sessions.length>=4}
 ];
+// Points the shared names (CATS, GOALS, BADGES and the rest) at one sport. Called before every render and before scoring a session.
+function useSport(id){const sp=SPORTS[id]||SPORTS.football;if(SPORT===sp)return sp;SPORT=sp;
+ CATS=sp.cats;CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));GOALS=sp.goals;POSITIONS=sp.positions;TYPES=sp.types;LEVELS=sp.levels;FOCUS_SUB=sp.focus;PITCH=sp.pitch;
+ BADGES=BADGE_BASE.map(b=>{const o=sp.badges[b.id];return o?{...b,i:o[0],n:o[1],d:o[2]||b.d}:b});return sp}
+useSport('football');
 
 // ---------- Config ----------
 // Public values only. Never put a Stripe secret key or the Supabase service key here: this file is served to everyone.
@@ -677,7 +778,7 @@ function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
 let save=function(){saveLocal();Cloud.push()}
 const kid=()=>DB.kids.find(k=>k.id===DB.cur);
 const signedIn=()=>!!(Cloud.user||(DB.account&&!DB.account.demo));
-DB.kids.forEach(k=>{(k.sessions||[]).forEach(x=>{if(x.type==='tour')x.type='game'});if(k.active&&k.active.type==='tour')k.active.type='game';if(!k.kit)k.kit=KITS[0];if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
+DB.kids.forEach(k=>{(k.sessions||[]).forEach(x=>{if(x.type==='tour')x.type='game'});if(k.active&&k.active.type==='tour')k.active.type='game';if(!k.kit)k.kit=KITS[0];if(!k.sport)k.sport='football';if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
 function strip(s){return String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim()}
 if(!DB.account&&DB.kids.length)DB.account={name:'',email:'',role:''};
 const SKINS=[
@@ -688,6 +789,7 @@ const SKINS=[
  {id:'midnight',n:'Midnight',d:'Dark mode, violet and gold',c:['#6b3df0','#e8c26a','#0f0b1a']}];
 const QS=new URLSearchParams(location.search);const PREVIEW=QS.has('preview');
 if(PREVIEW){DB={pin:'0000',kids:[],cur:null,account:{name:'',email:'',role:'Dad'},plan:{tier:'premium',interval:'year',source:'test'}};save=()=>{}}
+if(SPORTS[QS.get('sport')])DB.sport=QS.get('sport');
 if(QS.get('skin')&&SKINS.some(x=>x.id===QS.get('skin'))){DB.skin=QS.get('skin');save()}
 const DEF_SKIN='midnight';const curSkin=()=>SKINS.find(x=>x.id===(DB.skin||DEF_SKIN))||SKINS[0];
 function applySkin(){const sk=curSkin();if(sk.id==='pitch')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=sk.id;
@@ -705,9 +807,9 @@ function weighted(items,w){const t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;
 function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const cur=LEVELS[i],nxt=LEVELS[i+1];return{n:i+1,title:cur[1],from:cur[0],to:nxt?nxt[0]:null,pct:nxt?Math.round((stars-cur[0])/(nxt[0]-cur[0])*100):100}}
 function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
 function catStats(k){const s={};CATS.forEach(c=>s[c.id]={did:0,almost:0,not:0,tried:0});k.sessions.forEach(se=>se.goals.forEach(g=>{if(!s[g.cat])return;s[g.cat].tried++;s[g.cat][g.result]++}));return s}
-const ageGoals=k=>GOALS.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
+const ageGoals=k=>SPORTS[sportOf(k)].goals.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
 function pool(k){return ageGoals(k).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
-function findGoal(k,id){return GOALS.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
+function findGoal(k,id){return SPORTS[sportOf(k)].goals.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
 function suggest(k){
  const picked=[],used=new Set(),recent=new Set();
@@ -744,9 +846,11 @@ function twitchLoop(){clearTimeout(TWT);TWT=setTimeout(()=>{if(NEON()&&!document
 function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.wsec h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
-function shirt(color,num,size=56){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
- return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-.8 1.6-2.2 2.5-3.8 2.5S9 4.6 8.2 3z" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
-const kitBadge=(k,size=64)=>`<div class="kit" style="width:${size}px;height:${size}px">${shirt(k.kit,k.num,size*.72)}</div>`;
+// Football gets a short-sleeved shirt, basketball a sleeveless jersey.
+const SHIRT={football:'M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-.8 1.6-2.2 2.5-3.8 2.5S9 4.6 8.2 3z',basketball:'M8.3 2.6H10c.3 2 1 3.1 2 3.1s1.7-1.1 2-3.1h1.7c0 2.7.9 4.4 2.5 5.3V21H5.8V7.9c1.6-.9 2.5-2.6 2.5-5.3z'};
+function shirt(color,num,size=56,sport){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SHIRT[sport]||SHIRT.football}" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
+const kitBadge=(k,size=64)=>`<div class="kit" style="width:${size}px;height:${size}px">${shirt(k.kit,k.num,size*.72,sportOf(k))}</div>`;
 const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}`;
 
 // ---------- Screens ----------
@@ -756,45 +860,45 @@ function nav(a){return `<nav class="nav"><div>
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${I('lock')}Grown-ups</button>
 </div></nav>`}
 
-const WDEMO=[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}];
-const WSK=[['pass','Passing',52],['drib','Dribbling',38],['shoot','Shooting',61],['mind','Mindset',70]];
+const WDEMO=()=>SPORT.demo,WSK=()=>SPORT.skills;
 let WS={on:[false,false,false]};
 const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
 let PREVSCR=null;
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
- const medals=[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Matchday Regular']];
+ const medals=SPORT.shelf;const T=SPORT.t;
  return `<div class="${fresh?'win':''}">
- <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse"><rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/></pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
+ <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse">${SPORT.id==='basketball'?[0,22,44,66].map(x=>`<rect x="${x}" width="1.5" height="10" style="fill:rgba(var(--cr),.07)"/>`).join(''):'<rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/>'}</pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
   <div class="wplay" aria-hidden="true"><svg viewBox="0 0 390 560" preserveAspectRatio="xMaxYMin slice">
    <path class="ln l1" pathLength="1" d="M318 70 Q252 120 236 214"/><path class="ln l2" pathLength="1" d="M236 214 Q262 318 334 352"/>
    <circle class="pl" cx="318" cy="70" r="9"/><circle class="pl" cx="236" cy="214" r="9"/><circle class="pl" cx="334" cy="352" r="9"/>
    <path class="op" d="M262 126l12 12M274 126l-12 12M290 282l12 12M302 282l-12 12"/>
    <circle class="bl" r="4.5"/></svg></div>
   <div class="wbrand"><span class="wball">${BADGE()}</span>Mine Ball<small>For players aged 5 to 12</small></div>
-  <h1>Three goals before every kick-off.</h1>
-  <p>You set it up and pick the rewards. Your player gets three small goals before each training or match, and earns stars after the final whistle.</p>
+  <div class="wsport" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button data-act="wsport" data-v="${x.id}" class="${x===SPORT?'on':''}" aria-pressed="${x===SPORT}">${I(x.ball)}${x.n}</button>`).join('')}</div>
+  <h1>Three goals before every ${T.kickoff}.</h1>
+  <p>You set it up and pick the rewards. Your player gets three small goals before each training or ${T.match}, and earns stars after the ${T.end}.</p>
   <button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p>
  </div>
  <div class="wdemo" aria-label="Try it with a sample player">
-  <div class="wdh">${kitBadge({kit,num:8},44)}<div><b>Leo, 8</b><span>Saturday's match</span></div>
+  <div class="wdh">${kitBadge({kit,num:8,sport:SPORT.id},44)}<div><b>Leo, 8</b><span>${T.when}</span></div>
    <div class="wstars" id="wst" aria-live="polite"><b>${I('star')}<span id="wsn">0</span></b><span>stars</span></div></div>
-  ${WDEMO.map((g,i)=>`<button class="wgoal" data-act="wtick" data-i="${i}" role="checkbox" aria-checked="false"><span class="wnum" aria-hidden="true">${i+1}</span><div class="tx"><small>${g.sk}</small><span>${g.t}</span></div><span class="wck">${I('check')}</span></button>`).join('')}
+  ${WDEMO().map((g,i)=>`<button class="wgoal" data-act="wtick" data-i="${i}" role="checkbox" aria-checked="false"><span class="wnum" aria-hidden="true">${i+1}</span><div class="tx"><small>${g.sk}</small><span>${g.t}</span></div><span class="wck">${I('check')}</span></button>`).join('')}
   <div class="wfoot" id="wft"><span>Try it. Tap a goal once Leo has done it.</span></div>
  </div>
- <div class="wsec"><h2>For your player</h2><p>The goals are for the pitch. The stars are for later.</p>
+ <div class="wsec"><h2>For your player</h2><p>The goals are for the ${T.field}. The stars are for later.</p>
   <div class="wrow"><div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
   <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns 3 stars, Almost earns 2, and Not yet still earns 1. All three done adds a bonus 3.</span></div></div>
-  <div class="wrow"><div><b>Ten levels and fourteen medals</b><span>From Rookie up to Hall of Fame, with medals like these on the way.</span></div></div>
+  <div class="wrow"><div><b>Ten levels and fifteen medals</b><span>From Rookie up to Hall of Fame, with medals like these on the way.</span></div></div>
   <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div>
  </div>
  <div class="wsec"><h2>For you</h2><p>You don't need to be a coach to help.</p>
   <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
-   ${WSK.map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
+   ${WSK().map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
   <div class="wrow"><div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
   <div class="wrow"><div><b>One tip with every goal</b><span>A line on how to help at home, written for parents rather than coaches.</span></div></div>
-  <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, a new football at 60. They watch the bar fill up.</span></div></div>
+  <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, ${T.ball.toLowerCase()} at 60. They watch the bar fill up.</span></div></div>
   <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div>
  </div>
  <div class="wprice"><span><b>Free for one player.</b> The Season Ticket covers every player you follow for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</span></div>
@@ -818,7 +922,7 @@ function wTick(d,el,auto){if(!auto){WPLAYED=true;wStop()}const i=+d.i;const was=
  el.classList.toggle('on',on);el.setAttribute('aria-checked',on);
  if(on&&!RM()){const f=document.createElement('span');f.className='wplus';f.textContent='+3';el.appendChild(f);setTimeout(()=>f.remove(),600)}
  const st=$('#wst');$('#wsn').textContent=wStars();st.classList.toggle('lit',wStars()>0);st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump');
- const sk=document.querySelector(`.wsk[data-sk="${WDEMO[i].cat}"]`);if(sk){const base=WSK.find(x=>x[0]===WDEMO[i].cat)[2];const v=on?base+8:base;sk.querySelector('i').style.transform=`scaleX(${v/100})`;sk.querySelector('em').textContent=v+'%';sk.classList.toggle('up',on)}
+ const sk=document.querySelector(`.wsk[data-sk="${WDEMO()[i].cat}"]`);if(sk){const base=WSK().find(x=>x[0]===WDEMO()[i].cat)[2];const v=on?base+8:base;sk.querySelector('i').style.transform=`scaleX(${v/100})`;sk.querySelector('em').textContent=v+'%';sk.classList.toggle('up',on)}
  const ft=$('#wft');
  const demo=$('.wdemo');demo.classList.remove('wthud');
  if(all&&!was){ft.className='wfoot m-stamp';ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus 3 bonus stars. Leo's skill bars just moved too.</div>`;
@@ -850,18 +954,17 @@ function aerr(msg){const e=$('#aerr');if(e){e.textContent=msg;e.hidden=false}els
 function abusy(on,lbl){const b=$('#ago');if(!b)return;if(on){b.dataset.lbl=b.innerHTML;b.disabled=true;b.textContent=lbl}else if(b.dataset.lbl){b.disabled=false;b.innerHTML=b.dataset.lbl}}
 
 const OB_STEPS=5;
-const FOCUS_SUB={pass:'Finding teammates, both feet',drib:'Close control, beating a player',shoot:'Shooting with confidence',def:'Winning the ball back',team:'Passing, talking, helping others',mind:'Confidence, effort, bouncing back'};
 const obTot=()=>UI.ob.add?3:OB_STEPS,obIdx=()=>UI.ob.add?UI.ob.step-1:UI.ob.step;
 function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?(o.add?'New player · ':'')+'Card '+obIdx()+' of '+obTot():'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
  const next=(lbl,dis)=>`<div class="ofoot"><button class="btn" data-act="obnext" ${dis?'disabled':''}>${lbl} ${I('arrow')}</button></div>`;
  if(st===1)return h(`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
   ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><b class="pname">${r}</b><span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
- if(st===2)return h(o.add?'Add another player':'Add your player','Build their kit. Goals are matched to their age.')+kidFields(null,true)+next('Continue');
+ if(st===2)return h(o.add?'Add another player':'Add your player',`Build their ${SPORT.t.kit}. Goals are matched to their age.`)+kidFields(null,true)+next('Continue');
  if(st===3){const fo=o.focus||[];return h(`What should ${esc(o.kid.name)} work on?`,'Pick up to two. Goals in these skills come up more often.')+
   CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}"><span><b class="pname">${c.name}</b><small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
  if(st===4)return h('Set a first reward','Something real to work towards. It unlocks at a star total.')+
   `<label class="f" style="margin-top:0">Reward</label><input class="in" id="rn" maxlength="50" placeholder="e.g. Ice cream after training" value="${esc(o.rn||'')}">
-  <div class="chips" style="margin-top:10px">${['Ice cream after training','Extra game time','A new football','Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:10px">${['Ice cream after training','Extra game time',SPORT.t.ball,'Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div>
   <label class="f">Unlocks at</label><div class="chips">${[20,30,50].map(n=>`<button class="chip ${(o.rs||30)===n?'on':''}" data-act="obrs" data-n="${n}">${n} stars</button>`).join('')}</div>
   <p class="mut sm" style="margin:10px 0 0">About ${Math.round((o.rs||30)/9)} sessions of good effort.</p>
   <div class="ofoot"><button class="btn" data-act="obnext">Continue ${I('arrow')}</button><div class="center" style="margin-top:12px"><button class="link" data-act="obskip">Skip for now</button></div></div>`;
@@ -869,8 +972,8 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
   `<div class="pin" style="margin:18px 0 22px">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
  if(st===7)return obTicket();
- const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s kit is ready.</h2>
-  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or match.</p></div>
+ const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s ${SPORT.t.kit} is ready.</h2>
+  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or ${SPORT.t.match}.</p></div>
   ${[[0,'Three goals before each session','Tap Get my goals before training'],[0,'Check in afterwards','Stars for trying, bonus for a perfect day'],[0,'Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="wnum">${j+1}</span><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
   <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
@@ -925,17 +1028,18 @@ function vPick(){return `<div class="top">${PITCH}<div class="lab blab">${BADGE(
  </div><button class="btn out" data-act="addkid">Add another player</button>`}
 
 function vNewKid(){const e=UI.edit?kid():null;const fo=UI.focus??(e?.focus||[]);
- return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Build your kit'}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
+ return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Build your '+SPORT.t.kit}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
  ${kidFields(e)}${e?`<div class="card"><h2>Focus skills</h2><p class="mut sm" style="margin:-4px 0 12px">Up to two. Goals in these skills come up more often.</p><div class="chips">${CATS.map(c=>`<button class="chip ${fo.includes(c.id)?'on':''}" data-act="efocus" data-c="${c.id}">${c.name}</button>`).join('')}</div></div>`:''}
  <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"}</button><div class="gap"></div>
  <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
-function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);
- return `<div class="${bare?'':'card'}"><div class="preview">${kitBadge({kit,num},120)}</div>
- <label class="f">Kit colour</label><div class="kits">${KITS.map(c=>`<button class="sw ${c===kit?'on':''}" style="background:${c}" data-act="kit" data-c="${c}" aria-label="Kit colour"></button>`).join('')}</div>
- <label class="f">Shirt number</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
+function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);const T=SPORT.t;
+ return `<div class="${bare?'':'card'}"><div class="preview">${kitBadge({kit,num,sport:SPORT.id},120)}</div>
+ <label class="f">${T.kitC}</label><div class="kits">${KITS.map(c=>`<button class="sw ${c===kit?'on':''}" style="background:${c}" data-act="kit" data-c="${c}" aria-label="${T.kitC}"></button>`).join('')}</div>
+ <label class="f">${T.num}</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
  <label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(UI.nm??(e?e.name:''))}">
  <label class="f">Age</label><select class="in" id="age">${[5,6,7,8,9,10,11,12].map(a=>`<option ${(UI.age??(e?e.age:8))==a?'selected':''}>${a}</option>`).join('')}</select>
- <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select></div>`}
+ <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select>
+ <label class="f">Sport</label><div class="chips" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button class="chip ${x===SPORT?'on':''}" data-act="ksport" data-v="${x.id}" aria-pressed="${x===SPORT}">${x.n}</button>`).join('')}</div></div>`}
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
@@ -1018,7 +1122,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${(k.rewards||[]).length?[...k.rewards].sort((a,b)=>a.stars-b.stars).map(r=>{const u=k.stars>=r.stars;return `<div class="reward"><div style="flex:1"><b>${esc(r.name)}</b><div class="sm mut">${r.stars} stars · ${r.given?'Given':u?'Unlocked, ready to give':`${r.stars-k.stars} to go`}</div>
    ${!r.given&&u?`<button class="btn sm" style="margin-top:10px" data-act="given" data-id="${r.id}">Mark as given</button>`:''}</div><button class="x" data-act="delr" data-id="${r.id}" aria-label="Delete reward">${I('x')}</button></div>`}).join(''):'<p class="mut" style="margin:0">No rewards yet.</p>'}</div>
   ${canAddReward(k)?`<div class="card"><h2>Add a reward</h2><input class="in" id="rn" maxlength="50" placeholder="e.g. Pick Friday's dinner"><label class="f">Unlocks at (total stars)</label><input class="in" id="rs" type="number" min="1" inputmode="numeric" value="${Math.max(10,Math.ceil((k.stars+20)/5)*5)}">
-  <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time','A new football','Watch a pro match','Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="gap"></div><div class="gap"></div>
+  <div class="lab" style="margin:16px 0 8px">Ideas</div><div class="chips">${['Ice cream after training','Extra game time',SPORT.t.ball,SPORT.t.pro,'Pick dinner'].map(s=>`<button class="chip" data-act="rsug" data-v="${s}">${s}</button>`).join('')}</div><div class="gap"></div><div class="gap"></div>
   <button class="btn" data-act="addr">Add reward</button></div>`:`<div class="card"><h2>Add a reward</h2><p class="mut sm" style="margin:0">On the free plan, one reward is on the go at a time. Once it's given, you can set the next one.</p>${lockRow('A Season Ticket lets you line up several.','rewards')}</div>`}`}
  if(tab==='goals'){body=`<div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
   <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="gap"></div>
@@ -1103,18 +1207,20 @@ function vHello(){const k=kid();const r=(k.rewards||[]).filter(x=>!x.given).sort
  <button class="btn gold" data-act="plan">Get my first goals ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Look around first</button>`}
 const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See the Season Ticket</button></div>`;
 
+// Which sport the screen speaks: the sport being set up in a form, the homepage choice before sign-in, otherwise the current player's.
+function sportNow(){const s=UI.screen;if((s==='ob'||s==='newkid')&&UI.sport)return UI.sport;if(['welcome','auth'].includes(s)||!kid())return DB.sport||'football';return sportOf(kid())}
 function render(){
  if(!DB.account&&!['auth','welcome'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
- $('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
+ useSport(sportNow());$('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
 }
 
 // ---------- Actions ----------
 function finishSession(k){
- const a=k.active;const before=level(k.stars).n;const hadB={...(k.badges||{})};
+ useSport(sportOf(k));const a=k.active;const before=level(k.stars).n;const hadB={...(k.badges||{})};
  a.goals.forEach((g,i)=>g.result=UI.ci.res[i]);
  const did=a.goals.filter(g=>g.result==='did').length;
  let stars=a.goals.reduce((n,g)=>n+RESULTS[g.result].s,0);const bonus=did===a.goals.length?3:0;stars+=bonus;
@@ -1126,24 +1232,26 @@ function finishSession(k){
  save();
  return{stars,bonus,did,total:a.goals.length,all:!!bonus,levelUp:level(k.stars).n>before,badges:nb,rewards:rw};
 }
-function startOb(){go('ob',{ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
+function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
 const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
 const ACT={
  nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
  back:()=>go(DB.kids.length?(kid()?'home':'pick'):'welcome'),
- newkid:()=>go('newkid',{edit:false,kit:null,num:null,nm:null,age:null,pos:null}),
- editkid:()=>go('newkid',{edit:true,kit:null,num:null,nm:null,age:null,pos:null,focus:null}),
+ newkid:()=>go('newkid',{sport:DB.sport||'football',edit:false,kit:null,num:null,nm:null,age:null,pos:null}),
+ editkid:()=>go('newkid',{sport:sportOf(kid()),edit:true,kit:null,num:null,nm:null,age:null,pos:null,focus:null}),
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
  addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
-  go('ob',{ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
+  go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
  skin:d=>{DB.skin=d.k;save();applySkin();render();screenGlitch()},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;render();window.scrollTo(0,0)},
- obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
+ obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
  kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
+ ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
+ wsport:d=>{if(DB.sport===d.v||(!DB.sport&&d.v==='football'))return;DB.sport=d.v;save();render();const h=$('.whero h1');if(h&&NEON())glitch(h)},
  savekid:()=>{const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
   const n=Math.max(1,Math.min(99,parseInt($('#num').value,10)||10));
-  const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0])};
+  const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0]),sport:UI.sport||'football'};
   if(UI.edit){Object.assign(kid(),f,{focus:UI.focus??(kid().focus||[])});save();toast('Saved');go('parent');return}
   const k={id:uid(),...f,stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
   DB.kids.push(k);DB.cur=k.id;save();go('home')},
@@ -1212,7 +1320,7 @@ const ACT={
   if(o.step===6){if(obOffer()){o.step=7;obAnim(1)}else ACT.obdone();return}
   if(o.step===1){if(!o.role){toast('Pick one to continue');return}DB.account.role=o.role;save()}
   if(o.step===2){const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
-   o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0]}}
+   o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0],sport:UI.sport||'football'}}
   if(o.step===4&&!o.skipR){o.rn=$('#rn').value.trim()}
   if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
@@ -1250,7 +1358,8 @@ const ACT={
  leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
-  const k={id:uid(),demo:true,name:'Leo',age:8,pos:'Midfielder',kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:'A new football',stars:60,given:false},{id:uid(),name:'Watch a pro match',stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
+  const sp=useSport(DB.sport||'football');
+  const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['game',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;

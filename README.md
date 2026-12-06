@@ -1,6 +1,6 @@
 # Mine Ball
 
-Gamified goals for young football players (ages 5 to 12) and their parents. MVP.
+Gamified goals for young football and basketball players (ages 5 to 12) and their parents. MVP. The sport is picked on the homepage and set per player.
 
 **Live:** https://nunograzina10.github.io/mineball/
 
