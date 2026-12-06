@@ -17,6 +17,7 @@ Once the values in `MB_CONFIG` at the top of the script in `index.html` are fill
 | Session history | Last 3 | All |
 | Progress by skill | No | Yes |
 | Messages to your player | Yes | Yes |
+| Countdown to the next session and warm-ups at home | Yes | Yes |
 
 The paid plan is called the Season Ticket. Price: €4.99 a month or €39.99 a year. The limits live in `FREE` and `PRICE`. The whole goal library is free for everyone.
 
