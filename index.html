@@ -512,7 +512,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .mcard span[data-mc]{font-size:13px;color:rgba(var(--cr),.7)}
 .mcard>*{position:relative}.mcard>.pc-num,.mcard>.foil{position:absolute}
 .mcard.big{padding:22px 18px;margin:6px 0 14px}.mcard.big b{font-size:46px}
-/* Home: the header carries the card's number, the countdown sits in a ring */
+/* Home: the header carries the card's number. The ring counts warm-ups and the day strip counts down */
 .top>.pc-num{position:absolute}
 .home-top .pc-num{top:6px;right:-4px;font-size:150px;-webkit-text-stroke-color:rgba(var(--cr),.13)}
 .home-top .hstars{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;color:var(--gold)}
@@ -525,6 +525,12 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .ring .rc b{display:block;font-family:var(--disp);font-weight:700;font-size:60px;line-height:.85;font-variant-numeric:tabular-nums}
 .ring .rc span{display:block;margin-top:4px;font-size:12px;line-height:1.2;color:var(--mut)}
 .ringw .rmsg{font-family:var(--disp);font-weight:600;font-size:25px;line-height:1.05;margin-top:4px}
+.ring .rc b small{font-size:28px;color:var(--mut)}
+.ringw .rmsg b{font-weight:700}.ringw .rmsg span{margin-left:.25em}
+.days{display:flex;gap:6px;margin:8px 0 4px}.dc{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.dc i{display:block;height:10px;border-radius:3px;background:var(--track);margin-bottom:6px}
+.dc.now i{background:var(--g)}.dc.kick i{background:none;border:2px solid var(--gold)}.dc.kick span{color:var(--gold);font-weight:600}
+[data-skin=midnight] .dc.now i{box-shadow:0 0 8px rgba(176,107,255,.6)}
 .vs{display:flex;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vs>div{flex:1;padding:14px 0 14px 16px}.vs>div:first-child{padding-left:0}.vs>div+div{border-left:1px solid var(--line)}
 .vs b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;line-height:1}
@@ -1360,7 +1366,7 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
  <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select>
  <label class="f">Sport</label><div class="chips" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button class="chip ${x===SPORT?'on':''}" data-act="ksport" data-v="${x.id}" aria-pressed="${x===SPORT}">${x.n}</button>`).join('')}</div></div>`}
 
-// The countdown ring: one arc per goal, lit gold once that goal's warm-up is done at home.
+// The warm-up ring: one arc per goal, lit gold once that goal's warm-up is done at home.
 function ringSVG(w,n){const r=62,C=2*Math.PI*r,seg=C/n,gap=12;
  return `<svg viewBox="0 0 146 146" aria-hidden="true"><circle class="rt" cx="73" cy="73" r="${r}"/>${Array.from({length:n},(_,i)=>`<circle class="ra${w[i]?' on':''}" cx="73" cy="73" r="${r}" stroke-dasharray="${(seg-gap).toFixed(1)} ${(C-seg+gap).toFixed(1)}" stroke-dashoffset="${(-i*seg).toFixed(1)}"/>`).join('')}</svg>`}
 // This week against the week before: the player measured against their own past, never against other players.
@@ -1386,8 +1392,11 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
    <button class="btn gold" data-act="checkin">Check in my goals</button>
    <div class="sheet">${a.goals.map((g,i)=>row(g,i,false)).join('')}</div></section>`;
  const msg=nw===a.goals.length?`Warmed up. Ready for ${kick}.`:nw?`${nw} of ${a.goals.length} warm-ups done`:'Warm up at home to light the ring';
- const ring=`<div class="ringw"><div class="ring">${ringSVG(w,a.goals.length)}<div class="rc">${cd?`<div data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:`<div><b>${nw}</b><span>of ${a.goals.length} warm-ups</span></div>`}</div></div>
-  <div><div class="lab">${nx?`Next ${typeOf(nx.type).n.toLowerCase()}`:`Your ${tn}`}</div><div class="mut sm">${esc(nx?.when||a.when||'')}</div><div class="rmsg" aria-live="polite">${msg}</div></div></div>`;
+ // Two progresses: the ring counts warm-ups done, the strip under it counts the days left to the session.
+ const days=cd&&nx.at?Math.min(dayDiff(nx.at),6):0;const kw=a.type==='game'?SPORT.t.kickoff:'training';
+ const strip=days>0?`<div class="days" aria-hidden="true">${Array.from({length:days+1},(_,i)=>`<div class="dc${i===0?' now':''}${i===days?' kick':''}"><i></i><span>${i===days?kw[0].toUpperCase()+kw.slice(1):i===0?'Today':new Date(Date.now()+i*864e5).toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('')}</div>`:'';
+ const ring=`<div class="ringw"><div class="ring">${ringSVG(w,a.goals.length)}<div class="rc"><div><b>${nw}<small>/${a.goals.length}</small></b><span>warm-ups done</span></div></div></div>
+  <div><div class="lab">${nx?`Next ${typeOf(nx.type).n.toLowerCase()}`:`Your ${tn}`}</div><div class="mut sm">${esc(nx?.when||a.when||'')}</div>${cd?`<div class="rmsg" data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:`<div class="rmsg">${msg}</div>`}</div></div>${strip}`;
  return `<section class="next has-cd">${ring}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
    <div class="sheet">${a.goals.map((g,i)=>row(g,i,true)).join('')}</div>
    ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
