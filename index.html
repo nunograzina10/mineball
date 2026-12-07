@@ -717,39 +717,39 @@ const P={
 const I=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 const PITCH_FB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><circle cx="330" cy="110" r="70"/><circle cx="330" cy="110" r="3" style="fill:var(--cream)"/><path d="M330 -10v240M400 40h-30v140h30"/></svg>`;
 const GOALS_FB=[
- ['p1','pass',5,7,'Pass the ball to a teammate 3 times','Inside of the foot, like a golf putter. Praise the pass, not where it ends up.'],
- ['p2','pass',5,8,"Say your teammate's name before you pass",'Talking makes kids look up and notice teammates. Practise at home: say a name, then pass to you.'],
- ['p3','pass',5,8,'Look up once before you kick the ball','Looking up is the first step to good decisions. Ask afterwards: who did you see?'],
+ ['p1','pass',5,7,'Pass the ball to a teammate 3 times','Inside of the foot, like a putter in mini golf. Praise the pass, not where it ends up.'],
+ ['p2','pass',5,8,"Say your teammate's name before you pass",'Saying a name makes kids look up and find the teammate first. Practise at home: they say your name, then pass to you.'],
+ ['p3','pass',5,8,'Look up before you kick the ball','Looking up is the first step to good decisions. Ask afterwards: who did you see?'],
  ['p4','pass',8,10,'Make 5 passes with the inside of your foot','Standing foot next to the ball, toes pointing at the target.'],
- ['p5','pass',8,12,'Pass with your weaker foot at least 2 times','Both feet is a superpower. At home, 20 wall passes a day with the weaker foot works wonders.'],
- ['p6','pass',8,12,'After you pass, move to a new space','"Pass and move" is the habit coaches love. Ask: where did you run after passing?'],
- ['p7','pass',10,12,'Play a one-two (pass and get it back) once','Needs a teammate. Your kid should pass, sprint past the defender and call for it back.'],
- ['p8','pass',10,12,'Check over your shoulder 5 times before getting the ball','Scanning is what top players do most. A quick head turn before the ball arrives.'],
- ['p9','pass',11,12,'Make a pass that gets past a defender','Forward passes between or past opponents. Celebrate the attempt even if it is cut out.'],
+ ['p5','pass',8,12,'Pass with your weaker foot at least 2 times','A player who uses both feet is much harder to defend. At home, 20 wall passes a day with the weaker foot.'],
+ ['p6','pass',8,12,'After you pass, move to a new space','"Pass and move" is the habit coaches ask for most. Ask: where did you run after passing?'],
+ ['p7','pass',10,12,'Play a one-two (pass and get it back) once','Pass, sprint past the defender and call for it straight back. Ask which teammate they played it with.'],
+ ['p8','pass',10,12,'Check over your shoulder 5 times before getting the ball','A quick head turn before the ball arrives, so they already know where to go next. Watch for it and count with them.'],
+ ['p9','pass',11,12,'Make a pass that gets past a defender','Forward passes between or past opponents. Praise the attempt even if it is cut out.'],
  ['d1','drib',5,7,'Keep the ball close with tiny touches, like a mouse','Small, soft touches. At home: dribble around cushions in the living room.'],
  ['d2','drib',5,8,'Dribble using both feet','Left and right, left and right. It is fine if it is slow.'],
- ['d3','drib',5,7,'Stop the ball with the bottom of your foot 3 times','Sole-of-the-foot stops build control. Make it a game: run, freeze, stop!'],
- ['d4','drib',8,10,'Try one skill move (like a step-over) in training','Training is the place to try. Mistakes here are good. Watch one skill video together before.'],
- ['d5','drib',8,12,'Beat a player by changing speed','Slow, slow... then BURST. Speed changes beat players more than tricks.'],
- ['d6','drib',8,10,'Look up while dribbling 3 times','Head up = seeing teammates. Practise by holding up fingers for them to count while they dribble.'],
- ['d7','drib',10,12,'Use your weaker foot to get past someone','Brave goal. Praise the try loudly.'],
+ ['d3','drib',5,7,'Stop the ball with the bottom of your foot 3 times','Stopping with the sole builds control. Make it a game: run, freeze, stop.'],
+ ['d4','drib',8,10,'Try one skill move (like a step-over) in training','Training is the place to try, and mistakes there are fine. Watch one skill video together beforehand.','train'],
+ ['d5','drib',8,12,'Beat a player by changing speed','Slow, slow, then burst. A change of speed beats players more often than a trick.'],
+ ['d6','drib',8,10,'Look up while dribbling 3 times','Head up means seeing teammates. Practise by holding up fingers for them to count while they dribble.'],
+ ['d7','drib',10,12,'Use your weaker foot to get past someone','A brave goal. Praise the try loudly, even if the ball is lost.'],
  ['d8','drib',10,12,'Protect the ball with your body when someone is close','Arm out, body between the ball and the defender, knees bent.'],
  ['d9','drib',11,12,'Turn away from pressure with the outside of your foot','Drag or hook the ball away from the defender into space.'],
  ['s1','shoot',5,7,'Have 2 shots at goal','Shooting needs courage. Celebrate every shot, goal or not.'],
- ['s2','shoot',6,9,'Kick with your laces, toes pointing down','Laces = power. Ankle locked, toe down, land on the kicking foot.'],
- ['s3','shoot',8,12,'Aim for the corners, not the goalkeeper','Pick a corner BEFORE shooting. Placement beats power.'],
+ ['s2','shoot',6,9,'Kick with your laces, toes pointing down','Laces for power. Ankle locked, toe down, land on the kicking foot.'],
+ ['s3','shoot',8,12,'Aim for the corners, not the goalkeeper','Pick a corner before shooting. Placement beats power.'],
  ['s4','shoot',8,12,'Shoot with your weaker foot once','Even a soft shot counts. It builds confidence for later.'],
  ['s5','shoot',8,12,'Follow your shot in case the keeper drops it','Strikers who follow in score lots of "easy" goals.'],
- ['s6','shoot',10,12,'Shoot first time (no extra touch) once','Quick shots surprise goalkeepers.'],
- ['s7','shoot',10,12,'Look at the goal, then at the ball, then shoot','A quick look at the target before striking.'],
- ['f1','def',5,8,'Run back to help when the other team has the ball','Everyone defends! Praise the effort of running back.'],
+ ['s6','shoot',10,12,'Shoot first time (no extra touch) once','Quick shots catch goalkeepers before they are set.'],
+ ['s7','shoot',10,12,'Look at the goal, then at the ball, then shoot','A quick look at the target, then eyes on the ball as they strike it.'],
+ ['f1','def',5,8,'Run back to help when the other team has the ball','Everyone defends. Praise the effort of running back.'],
  ['f2','def',5,9,"Stay on your feet, don't dive in",'Patience. Stay close and wait for the attacker to make a mistake.'],
- ['f3','def',8,12,'Stand between the attacker and your goal','Goal-side is the first rule of defending.'],
+ ['f3','def',8,12,'Stand between the attacker and your goal','Being goal-side, between the attacker and the goal, is the first rule of defending.'],
  ['f4','def',8,12,'Win the ball back 2 times','Tackles, interceptions and blocks all count.'],
- ['f5','def',9,12,'Stand side-on and push the attacker to the outside','Sideways stance, push them toward the touchline, away from goal.'],
- ['f6','def',10,12,'Shout "I\'ve got this one!" when you mark someone','Communicating helps the team organise.'],
+ ['f5','def',9,12,'Stand side-on and push the attacker to the outside','Sideways stance, steering the attacker towards the touchline and away from goal.'],
+ ['f6','def',10,12,'Shout "I\'ve got this one!" when you mark someone','Talking tells teammates who is covered, so two players don\'t chase the same attacker.'],
  ['f7','def',10,12,'Chase the ball quickly right after losing it','The best time to win the ball back is the first few seconds.'],
- ['f8','def',8,12,'Block a shot or a pass','Body in the way, eyes open, brave!'],
+ ['f8','def',8,12,'Block a shot or a pass','Body in the way, eyes open. Praise the courage.'],
  ['f9','def',5,7,'Stay close to the ball like a shadow when the other team has it','Little defenders learn by staying near. Play shadow at home: they copy every move you make.'],
  ['f10','def',6,9,'Bend your knees and stay on your toes when an attacker comes','Flat feet get beaten. On their toes, they can move whichever way the attacker goes.'],
  ['f11','def',8,12,"Watch the ball, not the attacker's feet",'Step-overs fool the eyes, but the ball always shows where it is going. Ask afterwards: what were you watching?'],
@@ -759,30 +759,31 @@ const GOALS_FB=[
  ['f15','def',10,12,'Find your player and stay with them at a corner or free kick','Pick them out before the kick, stay goal-side and close enough to touch.'],
  ['f16','def',11,12,'Close down fast, then slow down with small steps as you arrive','Sprint, then short steps. Arriving slow and low stops the attacker going straight past.'],
  ['t1','team',5,8,'High-five a teammate after a good play','Celebrating others builds a team, and makes kids want to pass to yours.'],
- ['t2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the pitch. Great for the big kids who never pass.'],
- ['t3','team',5,8,'Find empty space away from the crowd','Little kids swarm the ball. Space = time = getting the ball.'],
+ ['t2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the pitch, and a good goal for kids who tend to keep the ball.'],
+ ['t3','team',5,8,'Find empty space away from the crowd','Little kids swarm the ball. Space means time, and time means getting the ball.'],
  ['t4','team',7,12,"Cheer up a teammate who made a mistake",'"Next one!" is the best thing to say on a pitch.'],
- ['t5','team',7,12,'Call for the ball: "Here! Pass!"','Loud and clear. Kids who ask, get the ball.'],
+ ['t5','team',7,12,'Call for the ball: "Here! Pass!"','Loud and clear. Kids who ask get the ball.'],
  ['t6','team',8,12,'Give an assist (the pass before a goal)','Count assists like goals at home.'],
- ['t7','team',10,12,'Tell a teammate where to stand','Leadership grows from small helpful talk.'],
+ ['t7','team',10,12,'Tell a teammate where to stand','Short, helpful talk like "drop back" or "go wide" is where leading starts.'],
  ['t8','team',9,12,'Pass when a teammate has a better chance to score','The unselfish pass. Praise it more than a goal.'],
- ['t9','team',5,12,"Celebrate a teammate's goal like it was yours",'Joy for others makes a great teammate.'],
+ ['t9','team',5,12,"Celebrate a teammate's goal like it was yours",'Kids remember who was happy for them, and pass to them more.'],
  ['m1','mind',5,8,'Try your best until the very last whistle','Effort is the thing kids can always control.'],
- ['m2','mind',5,12,'Say thank you to your coach at the end','Respect, and coaches notice kids who connect.'],
- ['m3','mind',5,8,'If you fall, get up fast like a superhero','Resilience in a fun way.'],
+ ['m2','mind',5,12,'Say thank you to your coach at the end','Coaches give up a lot of their time. A thank-you shows it is noticed.'],
+ ['m3','mind',5,8,'If you fall, get up fast like a superhero','Falling is part of football. A fast, proud get-up stops a fall turning into tears.'],
  ['m4','mind',8,12,'After a mistake, take a big breath and try again','Mistakes are part of learning. Ask later: what did you do after your mistake?'],
- ['m5','mind',8,12,'Ask your coach one question','Builds confidence and gets them more coaching attention.'],
- ['m6','mind',7,12,'Be the first one ready for each drill','Hunger and focus. Coaches remember it.'],
- ['m7','mind',10,12,'After the game, tell your parent one thing you did well','Self-reflection. Listen, and do not add a "but".'],
- ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials.'],
- ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Emotional control wins games. Practise a calm-down word together.']
+ ['m5','mind',8,12,'Ask your coach one question','Builds confidence, and coaches give more to kids who ask.'],
+ ['m6','mind',7,12,'Be the first one ready for each drill','First to the cone and listening. It means more turns and more time on the ball.','train'],
+ ['m7','mind',10,12,'After you play, tell a grown-up one thing you did well','Self-reflection. Listen, and do not add a "but".'],
+ ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials, win or lose.','game'],
+ ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Arguing never changes the call. Practise a calm-down word together.','game']
 ];
 // Court lines for basketball, drawn on the same grid as the pitch so headers keep their layout.
 const PITCH_BB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><path d="M400 22H383A88 88 0 0 0 383 198H400M400 80h-72v60h72M393 96v28"/><circle cx="328" cy="110" r="30"/><circle cx="385" cy="110" r="6"/></svg>`;
 
 // ---------- Content ----------
 // Each sport brings its own words, skills, goals, levels and medal names. Skill ids are shared, so badges and stats work the same way.
-const mkGoals=a=>a.map(([id,cat,a0,a1,t,tip])=>({id,cat,a:[a0,a1],t,tip}));
+// An optional seventh entry, 'game' or 'train', keeps a goal to that kind of session, such as shaking hands with the other team.
+const mkGoals=a=>a.map(([id,cat,a0,a1,t,tip,only])=>({id,cat,a:[a0,a1],t,tip,only}));
 const SPORTS={
  football:{id:'football',n:'Football',ball:'ball',pitch:PITCH_FB,
   cats:[
@@ -812,29 +813,29 @@ const SPORTS={
    {id:'mind',name:'Mindset',i:'bolt',c:'#e3efe9',t:'#2f7a5f'}],
   focus:{pass:'Chest and bounce passes, catching',drib:'Both hands, eyes up, keeping it low',shoot:'Layups and good shooting form',def:'Staying in front, helping, rebounds',team:'Spacing, talking, helping others',mind:'Confidence, effort, bouncing back'},
   goals:mkGoals([
-   ['bp1','pass',5,7,'Pass the ball to a teammate 3 times','Two hands on the ball, step towards your teammate and push. Praise the pass, not the catch.'],
-   ['bp2','pass',5,8,"Say your teammate's name before you pass",'Talking makes kids look up and notice teammates. Practise at home: say a name, then pass to you.'],
+   ['bp1','pass',5,7,'Pass the ball to a teammate 3 times','Two hands on the ball, step towards the teammate and push from the chest. Praise the pass, not the catch.'],
+   ['bp2','pass',5,8,"Say your teammate's name before you pass",'Saying a name makes kids look up and find the teammate first. Practise at home: they say your name, then pass to you.'],
    ['bp3','pass',5,8,'Show two hands ready to catch the ball','Hands up, fingers spread, thumbs nearly touching. Play catch at home with a soft ball.'],
-   ['bp4','pass',8,10,'Make 3 bounce passes','Bounce it about two thirds of the way, so it comes up at your teammate\'s waist.'],
-   ['bp5','pass',8,12,'Pass to a teammate who is cutting to the basket','Watch the teammate who is moving, not the one standing still.'],
+   ['bp4','pass',8,10,'Make 3 bounce passes','Bounce it about two thirds of the way, so it comes up at the teammate\'s waist.'],
+   ['bp5','pass',8,12,'Pass to a teammate who is cutting to the basket','A cut is a sudden run towards the basket. Watch the teammate who is moving, not the one standing still.'],
    ['bp6','pass',8,12,'After you pass, cut to the basket or find space','"Pass and cut" is one of the first habits coaches teach. Ask: where did you go after passing?'],
    ['bp7','pass',10,12,'Pass with one hand straight off the dribble once','A one-hand push pass saves a second. Practise it against a wall at home.'],
    ['bp8','pass',10,12,'Fake a pass one way, then pass the other way','Pass fakes move defenders. Make the fake big with the arms.'],
-   ['bp9','pass',11,12,'Throw a skip pass across to the open side','Skip passes beat a defence that has moved over to the ball.'],
+   ['bp9','pass',11,12,'Throw a skip pass across to the open side','A skip pass goes over the defence to a teammate on the far side. It works when the defence has crowded towards the ball.'],
    ['bd1','drib',5,7,'Bounce the ball with your fingertips, not your palm','Fingertips give control. At home: 30 bounces a day, counting out loud.'],
    ['bd2','drib',5,8,'Dribble with your left hand and your right hand','Both hands, even if one is slow. It is fine to stop and start.'],
    ['bd3','drib',5,7,'Keep your bounce below your waist','A low bounce is harder to steal. Make it a game: dribble under a table edge.'],
    ['bd4','drib',8,10,'Dribble with your eyes up 3 times','Head up means seeing teammates. Hold up fingers for them to count while they dribble.'],
-   ['bd5','drib',8,12,'Try a crossover in training','Low and quick from one hand to the other. Training is the place to try. Mistakes here are good.'],
-   ['bd6','drib',8,12,'Beat a defender by changing speed','Slow, slow... then go. Speed changes beat defenders more than tricks.'],
-   ['bd7','drib',10,12,'Use your weaker hand to drive past someone','Brave goal. Praise the try loudly.'],
+   ['bd5','drib',8,12,'Try a crossover in training','Low and quick from one hand to the other. Training is the place to try, and mistakes there are fine.','train'],
+   ['bd6','drib',8,12,'Beat a defender by changing speed','Slow, slow, then go. A change of speed beats defenders more often than a trick.'],
+   ['bd7','drib',10,12,'Use your weaker hand to drive past someone','A brave goal. Praise the try loudly, even if the ball is lost.'],
    ['bd8','drib',10,12,'Keep your body between the ball and the defender','Off arm up as a bar, no pushing. Knees bent, ball on the far side.'],
    ['bd9','drib',5,9,'Finish your dribble with a jump stop, both feet landing together','A jump stop avoids travelling and lets them pivot either way.'],
    ['bs1','shoot',5,7,'Take 2 shots at the basket','Shooting needs courage. Celebrate every shot, in or not.'],
    ['bs2','shoot',5,8,'Bend your knees before you shoot','The power comes from the legs, not the arms.'],
    ['bs3','shoot',7,10,'Hold your follow-through until the ball lands','Wrist snapped, fingers pointing at the rim, like reaching into a biscuit tin on a high shelf.'],
-   ['bs4','shoot',8,12,'Use the backboard on a layup','Aim for the top corner of the small square on the board.'],
-   ['bs5','shoot',8,12,'Do a layup with your weaker hand once','Left side, left hand. It feels odd, and that is the point.'],
+   ['bs4','shoot',8,12,'Use the backboard on a layup','Aim for the top corner of the small square on the board, on the side they come in from.'],
+   ['bs5','shoot',8,12,'Do a layup with your weaker hand once','Come in from the weaker-hand side and finish with that hand. It feels odd, and that is the point.'],
    ['bs6','shoot',8,12,'Follow your shot in case it misses','Players who follow their shot get easy second chances.'],
    ['bs7','shoot',10,12,'Shoot when you are open, without waiting','Catch and shoot. Waiting lets the defence close the gap.'],
    ['bs8','shoot',10,12,'Use the same routine before every free throw','Same bounces, same breath, every time. The routine calms nerves.'],
@@ -843,37 +844,36 @@ const SPORTS={
    ['bf2','def',5,9,'Stay in your stance: knees bent, hands up','Low like sitting on a chair. Hold it for 10 seconds at home, then 20.'],
    ['bf3','def',8,12,'Stay between your player and the basket','Ball, you, basket. The first rule of defence.'],
    ['bf4','def',8,12,'Grab 2 rebounds','Rebounds at either end count. Two hands, and bring the ball under the chin.'],
-   ['bf5','def',9,12,'Box out once before going for a rebound','Turn, find your player, back into them and hold your spot.'],
-   ['bf6','def',10,12,'Shout "Ball!" when you guard the player with the ball','Talking on defence helps the team organise.'],
-   ['bf7','def',8,12,'Slide your feet instead of crossing them','Shuffle, don\'t cross. Slides keep you in front of your player.'],
+   ['bf5','def',9,12,'Box out once before going for a rebound','Turn, find their player, back into them and hold the spot. Then go for the ball.'],
+   ['bf6','def',10,12,'Shout "Ball!" when you guard the player with the ball','Talking on defence tells teammates who has the ball covered.'],
+   ['bf7','def',8,12,'Slide your feet instead of crossing them','Shuffle, don\'t cross. Sliding keeps a defender in front of their player.'],
    ['bf8','def',10,12,'Get a hand up when someone shoots, without fouling','Hand straight up, no swiping. Contest the shot and stay on the floor.'],
    ['bf9','def',9,12,'Get a steal or tip a pass away','Active hands. A tipped pass counts as much as a steal.'],
    ['bf10','def',5,8,'Point at the player you are guarding when the other team brings the ball up','Pointing helps young players remember who they have. Ask afterwards: who did you guard?'],
    ['bf11','def',5,8,'Stay with your player the whole time the other team has the ball','Like a shadow. It is fine to be slow, as long as they stay close.'],
-   ['bf12','def',8,12,'Finish a quarter without a foul','Good defence is feet first, hands second. Fewer fouls means more time on court.'],
-   ['bf13','def',9,12,'Take a step towards the ball when your player passes it','Jump to the ball. It stops the easy pass back and cut to the basket.'],
-   ['bf14','def',9,12,'Close out with short, quick steps and one hand high','Sprint, then stutter steps as you arrive. Running in fast and upright gets you beaten on the drive.'],
-   ['bf15','def',10,12,'Help a teammate who gets beaten, then get back to your player','Help and recover. Try to see the ball and your own player at the same time.'],
-   ['bf16','def',11,12,'Push your player towards their weaker hand','Stand a little to their strong side. Most players dribble worse with the other hand.'],
+   ['bf12','def',8,12,'Finish a quarter without a foul','Good defence is feet first, hands second. Fewer fouls means more time on court.','game'],
+   ['bf13','def',9,12,'Take a step towards the ball when your player passes it','Coaches call it "jump to the ball". It stops the easy pass back and the cut to the basket.'],
+   ['bf14','def',9,12,'Close out with short, quick steps and one hand high','A close-out is the run at a shooter. Sprint, then short quick steps as they arrive. Running in fast and upright gets beaten on the drive.'],
+   ['bf15','def',10,12,'Help a teammate who gets beaten, then get back to your player','Help and recover. The trick is to see the ball and their own player at the same time.'],
+   ['bf16','def',11,12,'Push your player towards their weaker hand','Standing a little to the dribbler\'s strong side forces the other hand, and most players dribble worse with it.'],
    ['bt1','team',5,8,'High-five a teammate after a good play','Celebrating others builds a team, and makes kids want to pass to yours.'],
-   ['bt2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the court. Great for the big kids who never pass.'],
+   ['bt2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the court, and a good goal for kids who tend to keep the ball.'],
    ['bt3','team',5,8,'Spread out, away from the crowd around the ball','Little kids swarm the ball. Space means time, and time means getting the ball.'],
    ['bt4','team',7,12,'Cheer up a teammate who missed a shot','"Next one!" is the best thing to say on a court.'],
-   ['bt5','team',7,12,'Show your hands and call for the ball','Hands up and a loud name. Kids who ask, get the ball.'],
+   ['bt5','team',7,12,'Show your hands and call for the ball','Hands up and a loud "Here!". Kids who ask get the ball.'],
    ['bt6','team',8,12,'Make an assist (the pass right before a basket)','Count assists like points at home.'],
    ['bt7','team',10,12,'Set a screen for a teammate','Stand still, feet wide, arms in. The screen frees a teammate for a shot or a drive.'],
    ['bt8','team',9,12,'Pass when a teammate has a better shot','The unselfish pass. Praise it more than a basket.'],
-   ['bt9','team',5,12,'Cheer for your team when you are on the bench','Bench energy counts, and coaches notice it.'],
-   ['bm1','mind',5,8,'Try your best until the final buzzer','Effort is the thing kids can always control.'],
-   ['bm2','mind',5,12,'Say thank you to your coach at the end','Respect, and coaches notice kids who connect.'],
-   ['bm3','mind',5,8,'If you fall, get up fast like a superhero','Resilience in a fun way.'],
+   ['bt9','team',5,12,'Cheer for your team when you are on the bench','Bench energy counts, and coaches notice it.','game'],
+   ['bm1','mind',5,8,'Try your best right to the end','Effort is the thing kids can always control.'],
+   ['bm2','mind',5,12,'Say thank you to your coach at the end','Coaches give up a lot of their time. A thank-you shows it is noticed.'],
+   ['bm3','mind',5,8,'If you fall, get up fast like a superhero','Falls happen on a hard court. A fast, proud get-up stops a fall turning into tears.'],
    ['bm4','mind',8,12,'After a missed shot, take a big breath and get back on defence','Misses are part of learning. Ask later: what did you do after your miss?'],
-   ['bm5','mind',8,12,'Ask your coach one question','Builds confidence and gets them more coaching attention.'],
-   ['bm6','mind',7,12,'Be the first one ready for each drill','Hunger and focus. Coaches remember it.'],
-   ['bm7','mind',10,12,'After the game, tell your parent one thing you did well','Self-reflection. Listen, and do not add a "but".'],
-   ['bm8','mind',9,12,'Shake hands with the other team and the referees','Respect for opponents and officials.'],
-   ['bm9','mind',10,12,"Stay calm if the referee calls a foul you don't agree with",'Emotional control wins games. Practise a calm-down word together.']]),
-  positions:['Not sure yet','Guard','Forward','Centre'],
+   ['bm5','mind',8,12,'Ask your coach one question','Builds confidence, and coaches give more to kids who ask.'],
+   ['bm6','mind',7,12,'Be the first one ready for each drill','First in line and listening. It means more turns and more time on the ball.','train'],
+   ['bm7','mind',10,12,'After you play, tell a grown-up one thing you did well','Self-reflection. Listen, and do not add a "but".'],
+   ['bm8','mind',9,12,'Shake hands with the other team and the referees','Respect for opponents and officials, win or lose.','game'],
+   ['bm9','mind',10,12,"Stay calm if the referee calls a foul you don't agree with",'Arguing never changes the call. Practise a calm-down word together.','game']]),  positions:['Not sure yet','Guard','Forward','Centre'],
   types:{train:{n:'Training',i:'cone'},game:{n:'Game',i:'bball'}},
   levels:[[0,'Rookie'],[10,'Ball Handler'],[25,'Team Player'],[45,'Playmaker'],[70,'Starter'],[100,'Captain'],[140,'Rising Star'],[190,'All-Star'],[250,'MVP'],[320,'Hall of Fame']],
   badges:{first:['bball','Tip-Off'],hat:['arc','Three-Pointer'],match:['court','Game Day'],tour:['trophy','Starting Five'],pass:['target','Dime Dropper'],drib:['shoe','Ankle Breaker','5 ball-handling goals'],shoot:['hoop','Nothing but Net'],def:['lock','Lockdown','5 defending goals']},
@@ -883,7 +883,7 @@ const SPORTS={
   t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",pos:'Guard',fan:'young basketball players'}}
 };
 const sportOf=k=>SPORTS[k?.sport]?k.sport:'football';
-// Pre-game routine: one short drill per skill to do at home before a session. The first line is for ages 5 to 8, the second for 9 to 12.
+// Fallback pre-game routine for goals a grown-up writes: one short drill per skill. The first line is for ages 5 to 8, the second for 9 to 12.
 // Ticking one off is a warm-up only. It never counts as doing the goal and earns no stars.
 const WARM={
  football:{
@@ -900,7 +900,129 @@ const WARM={
   def:['Stand low with your hands up for 20 seconds. Rest, then do it twice more.','Slide across the room and back 10 times without crossing your feet.'],
   team:['Pass with a grown-up and say their name each time you throw.','Throw 10 passes to a grown-up. Call their name, then show your hands for the ball back.'],
   mind:['Take 3 big belly breaths, then say one thing you are good at.','Take 5 slow breaths. Then pick a word to say after a missed shot, like "next play".']}};
-const warmFor=(k,g)=>{const w=WARM[sportOf(k)][g.cat]||WARM[sportOf(k)].mind;return w[k.age<=8?0:1]};
+// Each goal's own warm-up, so the drill at home practises the thing the player will try. Custom goals fall back to the skill's drill in WARM.
+const WARM_G={
+ p1:'Pass against a wall 10 times with the inside of your foot.',
+ p2:'Pass with a grown-up. Say their name every time, before the ball leaves your foot.',
+ p3:'A grown-up moves around and puts a hand up. Look up, find them, then pass to them. 10 times.',
+ p4:'Pass against a wall 20 times with the inside of your foot. Plant your other foot next to the ball, toes pointing at the wall.',
+ p5:'Pass against a wall 20 times with your weaker foot only. Slow and clean is better than hard and wild.',
+ p6:'Pass to a grown-up, then take 3 quick steps to a new spot before the ball comes back. 10 times.',
+ p7:'Pass against a wall, step forward and pass the rebound straight back without stopping it. 10 one-twos.',
+ p8:'Pass against a wall 10 times. Before each ball comes back, look over one shoulder, then the other.',
+ p9:'Put two shoes a small gap apart in front of a wall. Pass through the gap 15 times, using both feet.',
+ d1:'Dribble around 4 cushions or shoes and back, with tiny touches like a mouse.',
+ d2:'Dribble across the room touching the ball with your right foot, then your left, then your right. Go slowly.',
+ d3:'Dribble around, and every time a grown-up says "Freeze!", stop the ball with the bottom of your foot. 10 times.',
+ d4:'Pick one skill move, like a step-over. Do it slowly 10 times, then 5 times at full speed.',
+ d5:'Dribble slowly up to a shoe, then push the ball past it and sprint 5 steps. 10 times.',
+ d6:'Dribble while a grown-up holds up fingers. Call out the number without stopping. 10 times.',
+ d7:'Dribble at a shoe and go past it using only your weaker foot. 10 times, going both ways.',
+ d8:'A grown-up tries to touch the ball for 30 seconds. Keep your body between them and the ball. 3 goes.',
+ d9:'Dribble at a shoe, then hook the ball away with the outside of your foot and go the other way. 10 times with each foot.',
+ s1:'Kick the ball at a target 10 times, like a box or the leg of a chair.',
+ s2:'Kick the ball at a wall 10 times with your laces. Toes pointing down, ankle stiff.',
+ s3:'Pick two targets low on a wall, left and right. Call one out, then hit it. 10 shots.',
+ s4:'Take 10 shots at a wall with your weaker foot. Keep them low.',
+ s5:'Kick the ball at a wall, then run in and stop the rebound before it gets past you. 10 times.',
+ s6:'Pass against a wall and hit the rebound straight back with no extra touch. 10 times.',
+ s7:'Take 10 shots at a target. Before each one, look at the target, then the ball, then kick.',
+ f1:'When a grown-up shouts "Back!", sprint to a spot behind you, like the sofa. 5 times.',
+ f2:'A grown-up dribbles slowly at you. Stay on your feet, stay close, and only go for the ball when it gets away from them. 5 goes.',
+ f3:'Put a shoe behind you as your goal. A grown-up walks around, and you keep moving so you stay between them and the shoe. 1 minute.',
+ f4:'A grown-up dribbles slowly. Try to take the ball 5 times, going for the ball and not their legs.',
+ f5:'Stand side-on and shuffle backwards as a grown-up walks at you with the ball. Steer them towards one side of the room. 5 goes.',
+ f6:'Play shadow with a grown-up for 1 minute. Every time they change direction, call "I\'ve got this one!"',
+ f7:'Dribble, let a grown-up take the ball, then try to win it back straight away. 5 goes.',
+ f8:'A grown-up rolls the ball past you, left and right. Step across and block it with your foot or body. 10 times.',
+ f9:'Play shadow with a grown-up: copy every move they make for 1 minute.',
+ f10:'Bend your knees and bounce on your toes. When a grown-up points left or right, step that way fast. 1 minute.',
+ f11:'A grown-up does fakes and step-overs with the ball. Keep your eyes on the ball and call out which way it goes. 10 times.',
+ f12:'Put the inside of your foot against the ball while a grown-up pushes gently from the other side. Hold firm for 5 seconds. 5 times with each foot.',
+ f13:'A grown-up passes towards a wall. Step in and stop the ball before it gets there. 10 times.',
+ f14:'Put a cushion in the middle as your goal. Kick the ball away to the side of it 10 times, never through the middle.',
+ f15:'Put a shoe down as your goal and play shadow with a grown-up for 1 minute. Stay close enough to touch, and between them and the shoe.',
+ f16:'Sprint towards a grown-up with the ball, then switch to small steps for the last few metres and stop side-on. 8 times.',
+ t1:'Practise a team high-five with a grown-up. Do 5, and say "good pass" or "good run" with each one.',
+ t2:'Before you go, think of a teammate who does not get the ball much. They are the first one you look for.',
+ t3:'A grown-up stands with the ball. Run to a spot far away from them and call for it. They move, you move. 1 minute.',
+ t4:'Pick the words you will say to a teammate after a mistake, like "Next one!". Say them out loud 3 times.',
+ t5:'Pass with a grown-up. Before every pass back to you, call "Here! Pass!" loud enough to hear in the next room.',
+ t6:'Pass to a grown-up so they can shoot first time. 10 passes, right to their foot.',
+ t7:'Pass with a grown-up. Before each pass, tell them where to move: "Left", "Back" or "Wide".',
+ t8:'Dribble towards a box as the goal, with a grown-up to one side. When they call, pass to them instead of shooting. 10 goes.',
+ t9:'Make up a celebration to do with a teammate when they score. Practise it twice.',
+ m1:'Run on the spot while a grown-up counts down from 20. Keep going as hard as you can right to zero.',
+ m2:"Say your coach's name, then practise your thank-you with a grown-up.",
+ m3:'Lie down, then jump up as fast as you can into a superhero pose. 5 times.',
+ m4:'Take 5 slow breaths. Then pick a word to say after a mistake, like "next one".',
+ m5:'Think of one question for your coach, like "How do I get free from my defender?". Say it out loud once.',
+ m6:'Get your boots, shin pads and water ready by the door before anyone asks.',
+ m7:'Before you go, pick one thing you want to do well today. Tell a grown-up about it afterwards.',
+ m8:'Practise a firm handshake and a "well played" with a grown-up, 3 times.',
+ m9:'Pick a calm-down word, like "next one". Take 5 slow breaths and say it on the last one.',
+ bp1:'Throw a two-hand chest pass against a wall 10 times. Step forward as you throw.',
+ bp2:'Pass with a grown-up and say their name every time, before the ball leaves your hands.',
+ bp3:'Play catch with a grown-up. Show two hands, fingers spread, before every throw. 20 catches.',
+ bp4:'Bounce pass against a wall 15 times. Aim for a spot on the floor about two thirds of the way there.',
+ bp5:'A grown-up walks, then suddenly runs. Pass to them the moment they run. 10 passes.',
+ bp6:'Pass to a grown-up, then take 3 fast steps to a new spot and show your hands. 10 times.',
+ bp7:'Dribble twice, then push a one-hand pass at a wall without stopping. 10 times with each hand.',
+ bp8:'Pass against a wall 10 times. Before each pass, fake big one way, then throw the other way.',
+ bp9:'Throw 10 two-hand overhead passes to a grown-up standing as far away as you can reach. Aim for their chest.',
+ bd1:'Bounce the ball 20 times on your fingertips, not your palm. Count out loud.',
+ bd2:'Bounce the ball 20 times with your right hand, then 20 with your left.',
+ bd3:'Dribble next to a chair, keeping the ball lower than the seat. 20 bounces with each hand.',
+ bd4:'Dribble while a grown-up holds up fingers. Call out the number without looking at the ball. 10 times.',
+ bd5:'Do 20 crossovers standing still, low and quick from hand to hand.',
+ bd6:'Dribble slowly for 3 bounces, then fast for 3 bounces. 10 times.',
+ bd7:'Dribble past a chair using only your weaker hand. 10 times.',
+ bd8:'A grown-up reaches for the ball for 30 seconds. Keep your body between them and the ball, off arm up. 3 goes.',
+ bd9:'Dribble 5 bounces, then jump and land on both feet at once. Freeze. 10 times.',
+ bs1:'Shoot 10 times at a target, like a basket or a box. Bend your knees each time.',
+ bs2:'Take 10 shots at a basket or a box. Bend your knees, then push up and shoot in one move.',
+ bs3:'Lie on your back and shoot the ball straight up 15 times. Hold your follow-through until you catch it.',
+ bs4:'With a hoop, do 10 layups off the board. Without one, do 10 layup steps: big step, small step, jump and reach high.',
+ bs5:'Do 10 layups with your weaker hand, or 10 layup steps reaching high with that hand.',
+ bs6:'Throw the ball at a wall, then move and catch it before it bounces twice. 10 times.',
+ bs7:'Catch a pass from a grown-up and go straight up into your shot, with no dribble. 10 times.',
+ bs8:'Make up your free throw routine, like 2 bounces and a breath. Do it before 10 shots, the same every time.',
+ bs9:'Take 10 one-hand shots close up. Elbow under the ball, and hold your follow-through.',
+ bf1:'When a grown-up shouts "Back!", sprint to a spot behind you. 5 times.',
+ bf2:'Stand low with your hands up for 20 seconds. Rest, then do it twice more.',
+ bf3:'Put a shoe behind you as the basket. A grown-up moves around, and you stay between them and the shoe. 1 minute.',
+ bf4:'Throw the ball against a wall, jump and catch it with two hands. Bring it under your chin. 10 times.',
+ bf5:'A grown-up stands behind you. Turn, find them with your back and hold your spot for 3 seconds. 10 times.',
+ bf6:'A grown-up dribbles slowly. Stay in front in your stance and call "Ball!" the whole time. 3 goes of 20 seconds.',
+ bf7:'Slide across the room and back 10 times without crossing your feet.',
+ bf8:'A grown-up pretends to shoot. Jump with one hand straight up, no swiping. 10 times.',
+ bf9:'Stand between a grown-up and a wall. As they pass at the wall, step in and tip it away. 10 times.',
+ bf10:'A grown-up moves around the room and says "Who\'s yours?". Point at them fast every time. 10 times.',
+ bf11:'Play shadow with a grown-up: stay close and copy every move for 1 minute.',
+ bf12:'A grown-up dribbles slowly. Stay in front by sliding your feet, hands up and still. 3 goes of 20 seconds.',
+ bf13:'Guard a grown-up. When they pass at a wall, take one quick step towards the ball. 10 times.',
+ bf14:'Run at a grown-up from across the room, then switch to short, quick steps with one hand high. 8 times.',
+ bf15:'Put down two shoes, one for the ball and one for your player. Slide to help at the first, then sprint back to the second. 10 times.',
+ bf16:'Guard a grown-up who is dribbling. Stand a little to their strong-hand side so they have to use the other hand. 3 goes of 20 seconds.',
+ bt1:'Practise a team high-five with a grown-up. Do 5, and say "good pass" or "good shot" with each one.',
+ bt2:'Before you go, think of a teammate who does not get the ball much. They are the first one you look for.',
+ bt3:'A grown-up stands with the ball. Move to a spot far away from them and show your hands. They move, you move. 1 minute.',
+ bt4:'Pick the words you will say to a teammate after a missed shot, like "Next one!". Say them out loud 3 times.',
+ bt5:'Pass with a grown-up. Before every pass back to you, show your hands and call "Here!".',
+ bt6:'Pass to a grown-up right to their chest, so they can shoot straight away. 10 passes.',
+ bt7:'Stand still with your feet wide and arms in while a grown-up walks into you gently. Hold your spot. 5 times.',
+ bt8:'Dribble towards a basket or a box, with a grown-up to one side. When they call, pass to them instead of shooting. 10 goes.',
+ bt9:'Pick two things to shout from the bench, like a teammate\'s name and "Defence!". Practise them once.',
+ bm1:'Run on the spot while a grown-up counts down from 20. Keep going as hard as you can right to zero.',
+ bm2:"Say your coach's name, then practise your thank-you with a grown-up.",
+ bm3:'Lie down, then jump up as fast as you can into a superhero pose. 5 times.',
+ bm4:'Take 5 slow breaths. Then pick a word to say after a missed shot, like "next play".',
+ bm5:'Think of one question for your coach, like "How do I get open?". Say it out loud once.',
+ bm6:'Get your shoes, jersey and water ready by the door before anyone asks.',
+ bm7:'Before you go, pick one thing you want to do well today. Tell a grown-up about it afterwards.',
+ bm8:'Practise a firm handshake and a "good game" with a grown-up, 3 times.',
+ bm9:'Pick a calm-down word, like "next play". Take 5 slow breaths and say it on the last one.'};
+const warmFor=(k,g)=>{if(WARM_G[g.gid])return WARM_G[g.gid];const w=WARM[sportOf(k)][g.cat]||WARM[sportOf(k)].mind;return w[k.age<=8?0:1]};
 let SPORT,CATS,CAT,GOALS,POSITIONS,TYPES,LEVELS,BADGES,FOCUS_SUB,PITCH;
 const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c','#e9e6dd'];
 // Tournaments were folded into Game. Older or synced data that still says 'tour' reads as a game.
@@ -1075,29 +1197,29 @@ function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const 
 function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
 function catStats(k){const s={};CATS.forEach(c=>s[c.id]={did:0,almost:0,not:0,tried:0});k.sessions.forEach(se=>se.goals.forEach(g=>{if(!s[g.cat])return;s[g.cat].tried++;s[g.cat][g.result]++}));return s}
 const ageGoals=k=>SPORTS[sportOf(k)].goals.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
-function pool(k){return ageGoals(k).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
+function pool(k,type){return ageGoals(k).filter(g=>!type||!g.only||g.only===type).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
 function findGoal(k,id){return SPORTS[sportOf(k)].goals.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
-function suggest(k){
+function suggest(k,type){
  const picked=[],used=new Set(),recent=new Set();
  k.sessions.slice(-2).forEach(s=>s.goals.forEach(g=>{if(g.result==='did')recent.add(g.gid)}));
  const last=k.sessions[k.sessions.length-1];
- if(last){const r=last.goals.find(g=>g.result!=='did');const gg=r&&findGoal(k,r.gid);if(gg){picked.push({...gg,retry:true});used.add(gg.cat)}}
+ if(last){const r=last.goals.find(g=>g.result!=='did');const gg=r&&findGoal(k,r.gid);if(gg&&!(type&&gg.only&&gg.only!==type)){picked.push({...gg,retry:true});used.add(gg.cat)}}
  const cu=(k.customGoals||[]).filter(c=>!recent.has(c.id)&&!used.has(c.cat)&&!picked.some(p=>p.id===c.id));
  if(cu.length){const c=rand(cu);picked.push({...c,custom:true});used.add(c.cat)}
  const st=catStats(k);
  while(picked.length<3){
-  let c=pool(k).filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
-  if(!c.length)c=pool(k).filter(g=>!picked.some(p=>p.id===g.id));
+  let c=pool(k,type).filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
+  if(!c.length)c=pool(k,type).filter(g=>!picked.some(p=>p.id===g.id));
   if(!c.length)break;
   const fo=k.focus||[];const g=weighted(c,c.map(g=>(fo.includes(g.cat)?2.5:1)/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
  }
  return picked.map(toSG);
 }
-function swapGoal(k,goals,i){
+function swapGoal(k,goals,i,type){
  const ids=goals.map(g=>g.gid),cats=goals.filter((_,j)=>j!==i).map(g=>g.cat);
- let c=pool(k).filter(g=>!ids.includes(g.id)&&!cats.includes(g.cat)&&g.cat!==goals[i].cat);
- if(!c.length)c=pool(k).filter(g=>!ids.includes(g.id));
+ let c=pool(k,type).filter(g=>!ids.includes(g.id)&&!cats.includes(g.cat)&&g.cat!==goals[i].cat);
+ if(!c.length)c=pool(k,type).filter(g=>!ids.includes(g.id));
  if(c.length)goals[i]=toSG(rand(c));
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
@@ -1682,10 +1804,10 @@ const ACT={
  ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
  warm:d=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];a.warm[+d.i]=!a.warm[+d.i];save();render()},
- pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);UI.plan.sel=1;render();window.scrollTo(0,0)},
+ pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k,UI.plan.type);UI.plan.sel=1;render();window.scrollTo(0,0)},
  pback:()=>{UI.plan.goals=null;render()},
  swap:d=>{const p=UI.plan;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
-  const doit=()=>{swapGoal(kid(),p.goals,i);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
+  const doit=()=>{swapGoal(kid(),p.goals,i,p.type);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
   if(el&&!RM()){el.classList.add('out');setTimeout(doit,260)}else doit()},
  psel:d=>handSet(+d.i),
  tips:()=>{UI.tips=!UI.tips;render()},
@@ -1801,7 +1923,7 @@ const ACT={
   const sp=useSport(DB.sport||'football');
   const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['game',['did','did','not']]];
-  plan.forEach(([type,res],i)=>{const g=suggest(k);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
+  plan.forEach(([type,res],i)=>{const g=suggest(k,type);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
   k.next={type:'game',at:atFrom((6-new Date().getDay()+7)%7||7,'10:00')};
