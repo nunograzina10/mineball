@@ -388,7 +388,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .whero::before,.whero .pitch,.whero .wmow,.whero .wplay{-webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 100%);mask-image:linear-gradient(to bottom,#000 48%,transparent 100%)}
 /* ===== In-app flow: sections are open, ruled and spaced, not boxed ===== */
 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 26px;margin:0}
-.top+.card,.tabs+.card,.types+.card{border-top:0;padding-top:6px}
+.top+.card,.tabs+.card,.types+.card,.tabs+.pbody>.card:first-child{border-top:0;padding-top:6px}
 .card h2{font-size:26px;margin-bottom:14px}
 .card+.btn,.card+.gap+.btn,.card+.center{margin-top:6px}
 .stats{background:none;border:0;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 6px}
@@ -542,7 +542,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .ntrack.roll.paused .nrun{animation-play-state:paused}
 @keyframes nroll{to{transform:translateX(calc(-1 * var(--nw)))}}
 @media (prefers-reduced-motion:reduce){.nrun{white-space:normal;display:block}}
-.home-top:has(.nroll)+.next{padding-top:40px}
+.home-top:has(.nroll)+.next,.home-top:has(.nroll)+.hgrid .next{padding-top:40px}
 .vs{display:flex;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vs>div{flex:1;padding:14px 0 14px 16px}.vs>div:first-child{padding-left:0}.vs>div+div{border-left:1px solid var(--line)}
 .vs b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;line-height:1}
@@ -635,7 +635,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .skl .r{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 0;font-size:15px;font-weight:600}
 .skl .r .bar{background:var(--track)}
 .skl .r .bar>i{background:var(--g2)}
-.skl .r.top .bar>i{background:var(--gold)}
+.skl .r.best .bar>i{background:var(--gold)}
 .skl .r span:last-child{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
 .rng{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--tabbg)}
 .rng button{padding:6px 12px;min-height:36px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mut)}
@@ -667,6 +667,80 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 [data-skin=midnight] .cistars svg.i.on{filter:drop-shadow(0 0 7px rgba(232,194,106,.5))}
 [data-skin=midnight] .ladder .me{box-shadow:0 0 18px rgba(232,194,106,.35)}
 [data-skin=midnight] .pc-stats .lead b,[data-skin=midnight] .home-top .hstars{text-shadow:0 0 14px rgba(232,194,106,.4)}
+/* ===== Laptop and desktop. The phone layout above stays as it is; from 960px wide the screens get room.
+   Headers run the full width, the player's tabs move to a rail on the left, and the welcome page becomes a two-column landing page. ===== */
+.nbrand{display:none}
+@media (min-width:960px){
+body{overflow-x:clip}
+#app{--col:560px;max-width:calc(var(--col) + 36px)}
+#app>.top{margin-inline:calc(50% - 50vw + var(--rail,0px) / 2);padding-inline:calc(50vw - var(--rail,0px) / 2 - 50% + 4px);padding-top:40px}
+#app>.top h1{font-size:44px}
+.toast{left:calc(50% + var(--rail,0px) / 2);bottom:40px}
+/* Rail */
+body:has(.nav){--rail:224px;padding-left:var(--rail)}
+body:has(.nav) #app{--col:920px;padding-bottom:64px}
+.nav{top:0;right:auto;width:var(--rail);flex-direction:column;justify-content:flex-start;gap:30px;padding:30px 16px;background:var(--bg);border-right:1px solid var(--line);pointer-events:auto}
+.nbrand{display:flex;align-items:center;gap:10px;padding:0 10px;font-family:var(--disp);font-weight:700;font-size:22px}
+.nbrand .badge{width:34px;height:34px}
+.nav div,[data-skin=midnight] .nav div{flex-direction:column;gap:4px;max-width:none;padding:0;background:none;box-shadow:none;backdrop-filter:none;border-radius:0}
+.nav button{flex:none;flex-direction:row;gap:12px;padding:12px 14px;border-radius:12px 12px 12px 4px;font-size:15px;color:var(--mut)}
+.nav button:hover{color:var(--ink)}
+.nav button.on{color:var(--ink);background:var(--tabbg)}
+[data-skin=midnight] .nav{background:#120d20;border-color:#2c2442}
+/* Home: the goals lead on the left, the week and the next reward sit beside them */
+.hgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:56px;align-items:start}
+.next,.home-top:has(.nroll)+.hgrid .next{margin:-36px 0 0;padding:34px 34px 28px;border:1px solid var(--line);border-radius:28px 28px 28px 8px}
+[data-skin=midnight] .next{border:1px solid #2c2442}
+.next h2{font-size:52px}
+.hside{padding-top:4px}
+.hside .reward-row{padding-top:26px}
+/* Trophies: badges on a shelf, sessions in a wider binder, levels in two columns */
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:22px 12px;overflow:visible;margin:0;padding:4px 0 8px}
+.stk>div{width:auto}
+.binder{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.scard{min-height:128px;padding:14px}
+.scard.lead .ty{font-size:38px}
+.sech{margin-top:40px}
+.lvls{columns:2;column-gap:56px}
+.lvls>div{break-inside:avoid}
+/* Grown-ups: two columns of sections */
+.tabs{max-width:560px}
+.pbody{columns:2;column-gap:64px}
+.pbody>.card{break-inside:avoid}
+.pbody>.card:first-child{border-top:0;padding-top:6px}
+/* Onboarding: the card deck stands in the middle of a full-width field */
+body[data-screen=ob] #app{--col:460px}
+.obwrap{margin-inline:calc(50% - 50vw);padding:40px calc(50vw - 50%) 32px;justify-content:center}
+.deck{flex:0 0 auto;min-height:min(720px,calc(100vh - 150px))}
+/* Welcome: a landing page */
+body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
+.wroot{display:grid;grid-template-columns:[full-start] minmax(40px,1fr) [main-start] minmax(0,540px) [mid] minmax(0,540px) [main-end] minmax(40px,1fr) [full-end]}
+.whero{grid-column:full;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:80px;align-items:start;padding:28px max(40px,calc(50vw - 540px)) 150px}
+.whero>.wbrand{grid-column:1/-1;font-size:24px}
+.whero>.wsport{grid-column:1;grid-row:2;justify-self:start;margin-top:72px}
+.whero>h1,.wsport+h1{grid-column:1;grid-row:3;font-size:88px;max-width:none;margin:28px 0 24px;text-wrap:balance}
+.whero p.wcap{grid-column:1;grid-row:4;max-width:34ch;min-height:3em;margin:0 0 30px!important;font-size:19px!important}
+.wcta{grid-column:1;grid-row:5;display:flex;flex-wrap:wrap;gap:12px}
+.whero .wcta .btn{width:auto;margin:0;padding-inline:30px}
+.whero .wcta p.wkid{flex-basis:100%;text-align:left;margin-top:8px}
+.whero>.pcard{grid-column:2;grid-row:2/6;margin:44px 0 0;justify-self:center;width:330px;height:396px}
+.whero>.wsteps{grid-column:2;grid-row:2/7;align-self:start;margin-top:462px}
+.whero .wplay{left:auto;right:max(0px,calc(50vw - 620px));width:640px}
+.wroot>.wdemo{grid-column:main-start/mid;align-self:start;margin:-96px 40px 0 0}
+.wdemo+.wsec{grid-column:mid/main-end;align-self:start;margin:-12px 0 0 40px}
+.wsec h2,.wend h2{font-size:48px}
+.wsec+.wsec{grid-column:main;margin-top:104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
+.wsec+.wsec>h2,.wsec+.wsec>p,.wsec+.wsec>.wpanel{grid-column:1}
+.wsec+.wsec>.wrows{grid-column:2;grid-row:1/4}
+.wsec+.wsec>.wpanel{margin-top:6px}
+.wrows>.wrow:first-child{border-top:0;padding-top:4px}
+.wroot>.wprice{grid-column:main;margin-top:72px}
+.wroot>.wend{grid-column:main;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:center;margin-top:56px}
+.wend h2{grid-row:1/3;margin:0;max-width:12em}
+.wend .btn{width:auto;padding-inline:30px}
+.wend .gap{display:none}
+.wend>.center{grid-column:2/4;margin-top:12px!important;text-align:right}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1285,7 +1359,7 @@ function countUp(el,from,to,ms){if(!el)return;if(RM()||to<=from){el.textContent=
  const tick=t=>{const v=Math.round(from+(to-from)*Math.min(1,(t-t0)/ms));el.textContent=(el.dataset.pre||'')+v;if(v<to)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 // ---------- Screens ----------
-function nav(a){return `<nav class="nav"><div>
+function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}Mine Ball</span><div>
  <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}" ${a==='trophies'?'aria-current="page"':''}>${I('trophy')}Trophies</button>
  <button data-act="nav" data-s="home" class="${a==='home'?'on':''}" ${a==='home'?'aria-current="page"':''}>${I('mark')}My Goals</button>
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${I('lock')}Grown-ups</button>
@@ -1320,7 +1394,7 @@ function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$
  c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
  const medals=SPORT.shelf;const T=SPORT.t;
- return `<div class="${fresh?'win':''}">
+ return `<div class="wroot${fresh?' win':''}">
  <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse">${SPORT.id==='basketball'?[0,22,44,66].map(x=>`<rect x="${x}" width="1.5" height="10" style="fill:rgba(var(--cr),.07)"/>`).join(''):'<rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/>'}</pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
   <div class="wplay" aria-hidden="true"><svg viewBox="0 0 390 560" preserveAspectRatio="xMaxYMin slice">
    <path class="ln l1" pathLength="1" d="M318 70 Q252 120 236 214"/><path class="ln l2" pathLength="1" d="M236 214 Q262 318 334 352"/>
@@ -1333,9 +1407,9 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   ${pcard(wLeo(),wBack(0),{streak:4})}
   <div class="wsteps" role="group" aria-label="A week with Mine Ball">${['Before','After','Stars'].map((n,i)=>`<button type="button" data-act="wstep" data-i="${i}" aria-pressed="false"><b>${i+1}</b>${n}</button>`).join('')}</div>
   <p class="wcap" id="wcap" aria-live="polite">You set it up and pick the rewards. Your player gets three small goals before each training or ${T.match}, and earns stars after the ${T.end}.</p>
-  <button class="btn" data-act="auth" data-m="up">Set up your player</button>
+  <div class="wcta"><button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
-  <p class="wkid">Are you the player? Ask a grown-up to set this up.</p>
+  <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
  <div class="wdemo" aria-label="Try it with a sample player">
   <div class="wdh">${kitBadge({kit,num:8,sport:SPORT.id},44)}<div><b>Leo, 8</b><span>${T.when}</span></div>
@@ -1352,10 +1426,10 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
  <div class="wsec"><h2>For you</h2><p>You don't need to be a coach to help.</p>
   <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
    ${WSK().map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
-  <div class="wrow"><div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
+  <div class="wrows"><div class="wrow"><div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
   <div class="wrow"><div><b>One tip with every goal</b><span>A line on how to help at home, written for parents rather than coaches.</span></div></div>
   <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, ${T.ball.toLowerCase()} at 60. They watch the bar fill up.</span></div></div>
-  <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div>
+  <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div></div>
  </div>
  <div class="wprice"><span><b>Free for one player.</b> The Season Ticket covers every player you follow for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</span></div>
  <div class="wend"><h2>Get your player ready for their next training.</h2>
@@ -1551,10 +1625,9 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>
- ${nextBlock(k)}
- ${weekStrip(k,st)}
+ <div class="hgrid"><div class="hmain">${nextBlock(k)}</div><div class="hside">${weekStrip(k,st)}
  ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
-  <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}
+  <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}</div></div>
  ${nav('home')}`}
 
 function vPlan(){const k=kid();const p=UI.plan;
@@ -1636,7 +1709,7 @@ function vTrophies(){const k=kid();const got=k.badges||{};const n=Object.keys(go
  <div class="binder">${ss.length?ss.map((x,i)=>`<div class="scard${i?'':' lead'}"><span class="d">${fmtDate(x.date)}</span><span class="ty">${typeOf(x.type).n}</span><div class="row"><span class="pips" aria-label="${x.goals.map(g=>RESULTS[g.result].n).join(', ')}">${x.goals.map(g=>`<i class="pip ${g.result==='not'?'':g.result}"></i>`).join('')}</span><span class="plus">+${x.stars}</span></div></div>`).join('')
   :`<div class="scard empty">Your first session card goes here once you check in.</div>`}</div>
  <h2 class="sech">Levels</h2>
- ${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:${i?'1px solid var(--line)':'0'}"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1} · ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}
+ <div class="lvls">${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:${i?'1px solid var(--line)':'0'}"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1} · ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}</div>
  <div class="gap"></div>${nav('trophies')}`}
 
 function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your PIN':'Create a parent PIN'):'Grown-ups only';
@@ -1663,7 +1736,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
    <p class="sm mut" style="margin:12px 0 0">Last ${fs.length} session${fs.length>1?'s':''}, oldest first. Full is did it, half is almost, empty is not yet.</p></div>`:''}
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
    return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${typeOf(x.active.type).n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div></button>`}).join('')}</div>`:''}
-  ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' top':''}"><span>${o.c.name}</span><div class="bar"><i style="width:${o.p}%"></i></div><span>${o.x.tried?o.p+'%':'-'}</span></div>`).join('')}</div>
+  ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' best':''}"><span>${o.c.name}</span><div class="bar"><i style="width:${o.p}%"></i></div><span>${o.x.tried?o.p+'%':'-'}</span></div>`).join('')}</div>
    <p class="sm mut" style="margin:10px 0 0">${focus.c.name} has the fewest goals done, so it comes up more often in the next plans. ${esc(k.name)} usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}" after a session.</p></div>`:''}
   <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b>${typeOf(s.type).n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
    ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}
@@ -1704,7 +1777,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
  <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">Add player</button></div>
- <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div>${body}${nav('parent')}`}
+ <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div><div class="pbody">${body}</div>${nav('parent')}`}
 
 // ---------- Season Ticket ----------
 function planBlock(){const p=DB.plan;
@@ -1770,7 +1843,7 @@ function render(){
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
- useSport(sportNow());$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;markGlitch();wArm();
+ useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
