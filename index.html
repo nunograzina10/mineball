@@ -312,8 +312,8 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wwr{padding:12px 0 12px 16px;border-left:3px solid #3a2f5c;margin-top:10px}
 .wwr b{display:block;font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.05}
 .wwr span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--mut)}
-.wwhy+.wdemo{margin-top:40px}
-.wsec{margin:40px 0 0}
+.wwhy+.wdemo{margin-top:28px}
+.wsec{margin:32px 0 0}
 .wsec h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 6px}
 .wsec>p{margin:0 0 18px;color:var(--mut);font-size:15px}
 .wrow{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
@@ -330,7 +330,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wsk .wtr i{display:block;height:100%;border-radius:99px;background:var(--g2);transform-origin:left;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 .wsk.up .wtr i{background:var(--gold)}.wsk.up em{color:var(--gold)}
 /* Closing block: the headline, what's free, the paid upgrade underneath, then the actions */
-.wend{margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.wend{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 .wend h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 22px}
 .wfree{display:flex;align-items:center;gap:14px}
 .wfree>b{flex:none;font-family:var(--disp);font-weight:700;font-size:64px;line-height:.8;color:var(--gold)}
@@ -733,21 +733,21 @@ body[data-screen=ob] #app{--col:460px}
 .obwrap{margin-inline:calc(50% - 50vw);padding:40px calc(50vw - 50%) 32px;justify-content:center}
 .deck{flex:0 0 auto;min-height:min(720px,calc(100vh - 150px))}
 /* Welcome: a landing page */
-body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
+body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wroot{display:grid;grid-template-columns:[full-start] minmax(40px,1fr) [main-start] minmax(0,540px) [mid] minmax(0,540px) [main-end] minmax(40px,1fr) [full-end]}
-.whero{grid-column:full;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:80px;align-items:start;padding:28px max(40px,calc(50vw - 540px)) 88px}
+.whero{grid-column:full;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:80px;align-items:start;padding:28px max(40px,calc(50vw - 540px)) 48px}
 .whero>.wbrand{grid-column:1/-1;font-size:24px}
-.whero>.wsport{grid-column:1;grid-row:2;justify-self:start;margin-top:72px}
+.whero>.wsport{grid-column:1;grid-row:2;justify-self:start;margin-top:48px}
 .whero>h1,.wsport+h1{grid-column:1;grid-row:3;font-size:88px;max-width:none;margin:28px 0 24px;text-wrap:balance}
 .whero p.wcap{grid-column:1;grid-row:4;max-width:34ch;min-height:3em;margin:0 0 30px!important;font-size:19px!important}
 .wcta{grid-column:1;grid-row:5;display:flex;flex-wrap:wrap;gap:12px}
 .whero .wcta .btn{width:auto;margin:0;padding-inline:30px}
 .whero .wcta p.wkid{flex-basis:100%;text-align:left;margin-top:8px}
-.whero>.pcard{grid-column:2;grid-row:2/6;margin:44px 0 0;justify-self:center;width:330px;height:396px}
-.whero>.wsteps{grid-column:2;grid-row:2/7;align-self:start;margin-top:462px}
+.whero>.pcard{grid-column:2;grid-row:2/6;margin:20px 0 0;justify-self:center;width:330px;height:396px}
+.whero>.wsteps{grid-column:2;grid-row:2/7;align-self:start;margin-top:438px}
 .whero .wplay{left:auto;right:max(0px,calc(50vw - 620px));width:640px}
 .wroot>.whero{grid-row:1}
-.wroot>.wwhy{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start;margin:8px 0 112px}
+.wroot>.wwhy{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:80px;align-items:start;margin:0 0 64px}
 .wwhy h2{font-size:56px;margin-bottom:16px;max-width:9em}
 .wwhy>p{grid-column:1;font-size:19px;max-width:32ch}
 .wwhy>h2{grid-column:1}
@@ -757,18 +757,18 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
 .wroot>.wwhy+.wdemo{margin-top:0}
 /* The player and grown-up sections share one structure: heading across the top, the example on the left, the points on the right */
 .wdemo+.wsec{display:contents}
-.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-column:main;grid-row:3;margin:0 0 6px;padding-top:28px;border-top:1px solid var(--line)}
+.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-column:main;grid-row:3;margin:0 0 6px;padding-top:24px;border-top:1px solid var(--line)}
 .wdemo+.wsec>p{grid-column:main;grid-row:4}
-.wdemo+.wsec>p,.wsec+.wsec>p{margin:0 0 30px;font-size:17px}
+.wdemo+.wsec>p,.wsec+.wsec>p{margin:0 0 24px;font-size:17px}
 .wroot>.wdemo{grid-column:main-start/mid;grid-row:5;align-self:start;margin:0 40px 0 0}
 .wdemo+.wsec>.wrows{grid-column:mid/main-end;grid-row:5;align-self:start;margin-left:40px}
-.wsec+.wsec{grid-column:main;grid-row:6;margin-top:112px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
+.wsec+.wsec{grid-column:main;grid-row:6;margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
 .wsec+.wsec>h2,.wsec+.wsec>p{grid-column:1/-1;grid-row:auto}
 .wsec+.wsec>.wpanel{grid-column:1;margin:0}
 .wsec+.wsec>.wrows{grid-column:2}
 .wsec h2,.wend h2{font-size:48px}
 .wrows>.wrow:first-child{border-top:0;padding-top:4px}
-.wroot>.wend{grid-column:main;grid-row:7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:center;margin-top:112px}
+.wroot>.wend{grid-column:main;grid-row:7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:center;margin-top:64px}
 .wend h2{max-width:11em;margin-bottom:30px}
 .wfree>b{font-size:88px}
 .wfree strong{font-size:26px}.wfree span{font-size:15px}
