@@ -461,6 +461,188 @@ details[open] summary .chev{transform:rotate(90deg)}
 .in.tm{max-width:160px}
 input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;appearance:none}
 [data-skin=midnight] input[type=date].in,[data-skin=midnight] input[type=time].in{color-scheme:dark}
+/* Player card: the kid's own card, used on the welcome screen, in onboarding and as the home header. */
+.pcard{display:block;width:272px;height:372px;margin:22px auto 0;perspective:900px;touch-action:pan-y;padding:0;color:var(--cream);text-align:left;-webkit-user-select:none;user-select:none}
+.pc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.pcard.tilting .pc-in{transition:none}
+.pc-face{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px 22px 22px 8px;overflow:hidden;background:var(--tbg,var(--g));border:1.5px solid rgba(var(--cr),.16);padding:16px 18px}
+.pc-back{transform:rotateY(180deg);background:var(--sf);color:var(--ink)}
+.pc-face .pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.08;pointer-events:none}
+.pc-num{position:absolute;right:-6px;top:30px;font-family:var(--disp);font-weight:700;font-size:200px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(var(--cr),.2);pointer-events:none;font-variant-numeric:tabular-nums}
+.pc-sport{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(var(--cr),.7)}
+.pc-sport svg.i{width:18px;height:18px}
+.pc-face .kit{position:absolute;left:18px;top:52px}
+.pc-name{position:absolute;left:18px;right:18px;top:170px}
+.pc-name b{display:block;font-family:var(--disp);font-weight:700;font-size:54px;line-height:.9;overflow-wrap:anywhere}
+.pc-name span{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--gold)}
+.pc-stats{position:absolute;left:18px;right:18px;bottom:58px;display:grid;grid-template-columns:1.4fr 1fr 1fr;padding-top:10px;border-top:1px solid rgba(var(--cr),.16);font-size:12px;color:rgba(var(--cr),.66)}
+.pc-stats b{display:block;font-family:var(--disp);font-weight:700;font-size:32px;line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
+.pc-stats .lead b{font-size:40px;color:var(--gold)}
+.pc-xp{position:absolute;left:18px;right:18px;bottom:18px;font-size:12px;color:rgba(var(--cr),.66)}
+.pc-xp .bar{margin-top:6px}
+.pc-back h3{font-family:var(--disp);font-size:28px;line-height:1;margin:6px 0 10px}
+.pc-back .pc-sport{color:var(--mut)}
+.pc-g{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.28}
+.pc-g .wnum{width:20px;font-size:30px}
+.pc-g .tx{flex:1}.pc-g small{display:block;font-size:12px;font-weight:600;margin-bottom:2px}
+.pc-g .rk{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent}
+.pc-g .rk svg.i{width:15px;height:15px;stroke-width:2.6}
+.pc-g .rk.did{background:var(--gold);border-color:var(--gold);color:var(--acci)}
+.pc-g .rk.almost{border-color:var(--gold);color:var(--gold)}
+.pcard.flip .pc-in{transform:rotateY(180deg)}
+.pcard:focus-visible{outline:none}.pcard:focus-visible .pc-face{outline:2px solid var(--gold);outline-offset:3px}
+.foil{position:absolute;top:-20%;bottom:-20%;left:-90px;width:44px;background:rgba(var(--gr),.3);transform:skewX(-18deg);pointer-events:none;opacity:0}
+.foil.go{animation:foil .9s ease-out 1}
+@keyframes foil{0%{opacity:1;left:-90px}100%{opacity:1;left:110%}}
+.wsteps{display:flex;gap:6px;margin:18px 0 0}
+.wsteps button{flex:1;min-height:60px;padding:8px 10px;border:1px solid rgba(var(--cr),.2);border-radius:12px 12px 4px 4px;text-align:left;color:rgba(var(--cr),.7);font-size:13px;font-weight:600}
+.wsteps button b{display:block;font-family:var(--disp);font-size:22px;line-height:1;color:var(--cream)}
+.wsteps button[aria-pressed=true]{border-color:var(--gh2);background:rgba(var(--cr),.08)}
+.wcap{min-height:44px;margin:10px 0 18px!important;font-size:14px!important}
+/* Mini card in the player form and at the end of onboarding */
+.mcard{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;margin:2px 0 8px;padding:14px;border-radius:18px 18px 18px 6px;background:var(--tbg,var(--g));color:var(--cream)}
+.mcard .pc-num{top:-14px;right:8px;font-size:112px}
+.mcard b{display:block;font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;overflow-wrap:anywhere}
+.mcard span[data-mc]{font-size:13px;color:rgba(var(--cr),.7)}
+.mcard>*{position:relative}.mcard>.pc-num,.mcard>.foil{position:absolute}
+.mcard.big{padding:22px 18px;margin:6px 0 14px}.mcard.big b{font-size:46px}
+/* Home: the header carries the card's number, the countdown sits in a ring */
+.top>.pc-num{position:absolute}
+.home-top .pc-num{top:6px;right:-4px;font-size:150px;-webkit-text-stroke-color:rgba(var(--cr),.13)}
+.home-top .hstars{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;color:var(--gold)}
+.ringw{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
+.ring{position:relative;width:146px;height:146px;flex:none}
+.ring svg{width:146px;height:146px;transform:rotate(-90deg);overflow:visible}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .rt{stroke:var(--track)}.ring .ra{stroke:var(--line);transition:stroke .25s}.ring .ra.on{stroke:var(--gold)}
+.ring .rc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 18px}
+.ring .rc b{display:block;font-family:var(--disp);font-weight:700;font-size:60px;line-height:.85;font-variant-numeric:tabular-nums}
+.ring .rc span{display:block;margin-top:4px;font-size:12px;line-height:1.2;color:var(--mut)}
+.ringw .rmsg{font-family:var(--disp);font-weight:600;font-size:25px;line-height:1.05;margin-top:4px}
+.vs{display:flex;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs>div{flex:1;padding:14px 0 14px 16px}.vs>div:first-child{padding-left:0}.vs>div+div{border-left:1px solid var(--line)}
+.vs b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;line-height:1}
+.vs .vsl{font-size:12px;color:var(--mut)}
+.pips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.pip{position:relative;display:block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--mut);overflow:hidden;flex:none}
+.pip.did{background:var(--gold);border-color:var(--gold)}
+.pip.almost{border-color:var(--gold)}.pip.almost::after{content:"";position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--gold)}
+.vsnote{font-size:13px;color:var(--mut);margin:8px 0 18px}
+/* Plan: the three goals dealt as a hand */
+.hand{position:relative;height:372px;margin:4px -18px 0}
+.gc{position:absolute;left:50%;top:24px;width:234px;height:316px;margin-left:-117px;padding:16px;border-radius:18px 18px 18px 6px;background:var(--sf);border:1.5px solid var(--line);color:var(--ink);text-align:left;transform-origin:50% 120%;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s,border-color .2s;box-shadow:0 14px 30px rgba(0,0,0,.18);overflow:hidden}
+.gc .wnum{display:block;width:auto;text-align:inherit;font-size:58px}
+.gc .gk{font-size:13px;font-weight:600;margin-top:10px}
+.gc .gt{font-family:var(--disp);font-weight:600;font-size:26px;line-height:1.05;margin-top:6px;text-wrap:balance}
+.gc .gtip{font-size:13px;line-height:1.4;color:var(--mut);margin-top:10px}
+.gc .gtip b{color:var(--ink);font-weight:600}
+.gc[aria-pressed=true]{border-color:var(--g2)}
+.gc.r{text-align:right}
+.gc:not([aria-pressed=true]) .gtip{display:none}
+.gc:not([aria-pressed=true]) .gt{visibility:hidden}
+.gc.out{opacity:0;transform:translate(240px,-50px) rotate(22deg)!important}
+.handbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px}
+/* Check-in: one goal at a time, drag the ball along the line */
+.ciq{font-family:var(--disp);font-weight:600;font-size:34px;line-height:1.05;margin:6px 0 30px;min-height:3.15em;text-wrap:balance}
+.citrack{position:relative;height:96px;margin:0 2px}
+.citrack .ln,.citrack .fl{position:absolute;left:24px;right:24px;top:30px;height:4px;border-radius:2px;background:var(--line)}
+.citrack .fl{background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .25s}
+.cistop{position:absolute;top:10px;width:96px;margin-left:-48px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--mut)}
+.cistop i{display:block;width:44px;height:44px;border-radius:50%;border:2px dashed var(--line)}
+.cistop[aria-pressed=true]{color:var(--ink)}
+.citok{position:absolute;top:10px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--cream);color:var(--g);display:grid;place-items:center;touch-action:none;cursor:grab;transition:left .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.citok svg.i{width:28px;height:28px}
+.citok.idle{opacity:.6}.citok.drag{transition:none;cursor:grabbing}
+.cistars{display:flex;justify-content:center;gap:8px;margin:22px 0 4px;color:var(--line)}
+.cistars svg.i{width:38px;height:38px;stroke-width:1.6}
+.cistars svg.i.on{color:var(--gold);fill:var(--gold)}
+.cistars svg.i.pop{animation:spop .3s 1}
+@keyframes spop{50%{transform:scale(1.25)}}
+.cinote{text-align:center;font-size:14px;color:var(--mut);margin:0 0 24px}
+.cidots{display:flex;gap:6px;margin:0 0 18px}.cidots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.cidots i.on{background:var(--g2)}
+/* Celebration in steps */
+.cstep{min-height:calc(100vh - 140px);min-height:calc(100dvh - 140px);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px 0 10px}
+.cstep .cfoot{margin-top:28px}
+.cstep .big{font-family:var(--disp);font-weight:700;font-size:150px;line-height:.85;color:var(--gold);font-variant-numeric:tabular-nums}
+.cstep h1{font-family:var(--disp);font-size:40px;line-height:1;margin:14px 0 6px}
+.ladder{position:relative;width:250px;height:300px;margin:12px auto 0;overflow:hidden;text-align:left}
+.ladder .rails{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rung{display:flex;align-items:center;gap:12px;height:60px;padding:0 14px;border-top:1px solid var(--line);font-weight:600;color:var(--mut)}
+.rung b{width:30px;font-family:var(--disp);font-size:30px}
+.rung svg.i{margin-left:auto;width:18px;height:18px}
+.rung.now{color:var(--ink)}.rung.now b{color:var(--gold)}
+.ladder .me{position:absolute;left:0;right:0;top:120px;height:60px;border:1.5px solid var(--gold);border-radius:12px;pointer-events:none}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.tile{height:156px;perspective:600px;padding:0}
+.tile .tin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.tile.open .tin{transform:rotateY(180deg)}
+.tile .tf,.tile .tb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px}
+.tile .tf{border:1.5px dashed var(--line);background:var(--tabbg);color:var(--mut);font-weight:600;font-size:14px}
+.tile .tb{transform:rotateY(180deg);background:var(--sf);border:1px solid var(--line)}
+.tile .tb .medal{width:56px;height:56px;margin:0 0 4px}
+.tile .tb b{font-family:var(--disp);font-size:21px;line-height:1}
+.tile .tb span{font-size:12px;color:var(--mut);line-height:1.3}
+.tiles .tile:only-child{grid-column:span 2}
+.cskip{display:block;margin:6px auto 0}
+/* Trophies: stickers and a season binder */
+.sech{font-family:var(--disp);font-weight:700;font-size:26px;margin:22px 0 10px}
+.top+.sech{margin-top:6px}
+.stk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:4px 18px 8px;margin:0 -18px}
+.stk>div{flex:none;width:76px;text-align:center;font-size:12px;font-weight:600;line-height:1.25;scroll-snap-align:start}
+.stk .medal{width:58px;height:58px;margin:0 auto 6px}
+.stk .off .medal{background:none;border:1.5px dashed var(--line);box-shadow:none;color:var(--mut)}
+.stk .off{color:var(--mut)}
+.binder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scard{display:flex;flex-direction:column;min-height:106px;padding:9px;border-radius:12px 12px 12px 4px;background:var(--sf);border:1px solid var(--line)}
+.scard .d{font-size:12px;color:var(--mut)}
+.scard .ty{font-family:var(--disp);font-weight:700;font-size:20px;line-height:1.05;margin:2px 0 auto}
+.scard .row{justify-content:space-between;align-items:flex-end}
+.scard .plus{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--gold)}
+.scard.lead{grid-column:span 2;background:var(--tbg,var(--g));border-color:transparent;color:var(--cream)}
+.scard.lead .d{color:rgba(var(--cr),.7)}.scard.lead .ty{font-size:30px}
+.scard.empty{grid-column:1/-1;border-style:dashed;background:none;justify-content:center;text-align:center;color:var(--mut);font-size:14px}
+/* Grown-ups: a weekly sheet */
+.lead2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lead2 b{font-family:var(--disp);font-weight:700;font-size:92px;line-height:.85}
+.lead2 em{font-style:normal;font-family:var(--disp);font-weight:700;font-size:38px;color:var(--mut)}
+.form{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));gap:9px 6px;align-items:center;font-size:13px;margin-top:4px}
+.form .h{text-align:center;color:var(--mut);font-size:12px}
+.form .pip{margin:0 auto}
+.skl .r{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 0;font-size:15px;font-weight:600}
+.skl .r .bar{background:var(--track)}
+.skl .r .bar>i{background:var(--g2)}
+.skl .r.top .bar>i{background:var(--gold)}
+.skl .r span:last-child{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
+.rng{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--tabbg)}
+.rng button{padding:6px 12px;min-height:36px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mut)}
+.rng button[aria-pressed=true]{background:var(--sf);color:var(--ink)}
+/* Season Ticket drawn as a ticket */
+.ticket{margin:14px 0 18px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22))}
+.tk-main{padding:18px 18px 12px;border-radius:20px 20px 0 0;background:var(--tbg,var(--g));color:var(--cream)}
+.tk-main .tk-lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:rgba(var(--cr),.7)}
+.tk-main .tk-lab svg.i{color:var(--gold)}
+.tk-main h3{font-family:var(--disp);font-weight:700;font-size:32px;line-height:.95;margin:10px 0 12px;text-wrap:balance}
+.tk-li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(var(--cr),.14);font-size:15px}
+.tk-li span:last-child{font-weight:600}
+.tk-perf{position:relative;height:22px;background:var(--tbg,var(--g))}
+.tk-perf::before{content:"";position:absolute;left:18px;right:18px;top:10px;border-top:2px dashed rgba(var(--cr),.3)}
+.tk-perf i{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.ocard .tk-perf i{background:var(--sf)}
+.tk-perf i:first-child{left:-11px}.tk-perf i:last-child{right:-11px}
+.tk-stub{padding:10px 18px 18px;border-radius:0 0 20px 20px;background:var(--tbg,var(--g));color:var(--cream);transform-origin:12% 0;transition:transform .5s cubic-bezier(.3,.7,.3,1),opacity .5s}
+.tk-stub .tabs{background:rgba(var(--cr),.1);margin:0 0 10px}.tk-stub .tabs button{color:rgba(var(--cr),.7)}
+.tk-stub .tabs button.on{background:var(--g2);color:#fff}
+.tk-stub .price b{color:var(--cream)}.tk-stub .mut{color:rgba(var(--cr),.7)!important}
+.tk-stub.torn{transform:translate(26px,54px) rotate(13deg);opacity:0}
+.whero .pc-front{background:var(--g2)}
+[data-skin=midnight] .whero .pc-front{background:#271960}
+[data-skin=midnight] .gc[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 22px rgba(176,107,255,.35)}
+[data-skin=midnight] .wsteps button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.35)}
+[data-skin=midnight] .citok:not(.idle){box-shadow:0 0 18px rgba(176,107,255,.55)}
+[data-skin=midnight] .ring .ra.on{filter:drop-shadow(0 0 5px rgba(232,194,106,.55))}
+[data-skin=midnight] .cistars svg.i.on{filter:drop-shadow(0 0 7px rgba(232,194,106,.5))}
+[data-skin=midnight] .ladder .me{box-shadow:0 0 18px rgba(232,194,106,.35)}
+[data-skin=midnight] .pc-stats .lead b,[data-skin=midnight] .home-top .hstars{text-shadow:0 0 14px rgba(232,194,106,.4)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -920,7 +1102,7 @@ function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.clas
 // Every 6 to 15 seconds one header that is on screen twitches with the Midnight glitch. Never under reduced motion or in a hidden tab.
 let TWT=null;
 function twitchLoop(){clearTimeout(TWT);TWT=setTimeout(()=>{if(NEON()&&!document.hidden){const vis=[...document.querySelectorAll('.gl')].filter(el=>{const b=el.getBoundingClientRect();return b.height>0&&b.top>=0&&b.bottom<=innerHeight&&!el.classList.contains('glitching')});if(vis.length)glitch(vis[Math.floor(Math.random()*vis.length)])}twitchLoop()},6000+Math.random()*9000)}
-function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.wsec h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
+function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.cstep h1,.wsec h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 // Football gets a short-sleeved shirt, basketball a sleeveless jersey.
@@ -929,6 +1111,32 @@ function shirt(color,num,size=56,sport){const light=['#c8a24a','#e9e6dd'].includ
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SHIRT[sport]||SHIRT.football}" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
 const kitBadge=(k,size=64)=>`<div class="kit" style="width:${size}px;height:${size}px">${shirt(k.kit,k.num,size*.72,sportOf(k))}</div>`;
 const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}`;
+// ---------- Player card ----------
+// The player's own card: shirt number, name, level, stars and the bar to the next level. The back carries the three goals.
+const pcNum=n=>`<span class="pc-num" aria-hidden="true">${+n||''}</span>`;
+function pcFront(k,o={}){const l=level(k.stars);const st=o.streak??streak(k);
+ return `<div class="pc-face pc-front">${PITCH}${pcNum(k.num)}<div class="pc-sport">${I(SPORT.ball)}${SPORT.n}</div>${kitBadge(k,96)}
+  <div class="pc-name"><b>${esc(k.name)}</b><span>Level ${l.n} · ${l.title}</span></div>
+  <div class="pc-stats"><div class="lead"><b data-pcs>${k.stars}</b>stars</div><div><b>${st}</b>in a row</div><div><b>${l.n}</b>level</div></div>
+  <div class="pc-xp"><div class="row between"><span>${l.to?`To Level ${l.n+1}`:'Top level'}</span><span>${l.to?`${k.stars} of ${l.to}`:''}</span></div><div class="bar"><i data-pcb style="width:${l.pct}%"></i></div></div>${o.foil?'<span class="foil"></span>':''}</div>`}
+function pcBack(title,sub,goals,res){return `<div class="pc-face pc-back"><div class="pc-sport">${I(SPORT.ball)}${sub}</div><h3>${title}</h3>
+ ${goals.map((g,i)=>`<div class="pc-g"><span class="wnum" aria-hidden="true">${i+1}</span><div class="tx"><small style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</small>${esc(g.t)}</div>${res?`<span class="rk ${res[i]}">${res[i]==='did'?I('check'):res[i]==='almost'?'<b aria-hidden="true">½</b>':''}<span class="sr">${RESULTS[res[i]].n}</span></span>`:''}</div>`).join('')}</div>`}
+const pcard=(k,back,o={})=>`<button type="button" class="pcard${o.flip?' flip':''}" data-act="pcflip" aria-label="${esc(k.name)}'s player card. Turn it over.">
+ <span class="pc-in">${pcFront(k,o)}${back}</span></button>`;
+const mcard=(k,o={})=>{const sub=[k.pos&&k.pos!=='Not sure yet'?k.pos:null,SPORT.n].filter(Boolean).join(' · ');
+ return `<div class="mcard${o.big?' big':''}">${pcNum(k.num)}${kitBadge(k,o.big?72:60)}<div><b data-mc="name">${esc(k.name)||'Your player'}</b><span data-mc="sub">${esc(sub)}</span></div>${o.foil?'<span class="foil"></span>':''}</div>`};
+// Drag a card and it tilts under the finger. A tap without a drag turns it over.
+let PCT=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.pcard');if(!c)return;PCT={c,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!PCT||e.pointerId!==PCT.id)return;const dx=e.clientX-PCT.x,dy=e.clientY-PCT.y;
+ if(!PCT.on){if(Math.abs(dx)<8||Math.abs(dy)>Math.abs(dx)*1.3){if(Math.abs(dy)>12)PCT=null;return}PCT.on=true;PCT.c.classList.add('tilting');try{PCT.c.setPointerCapture(e.pointerId)}catch(_){}}
+ if(RM())return;const fl=PCT.c.classList.contains('flip')?180:0;
+ PCT.c.querySelector('.pc-in').style.transform=`rotateY(${fl+Math.max(-16,Math.min(16,dx/7))}deg) rotateX(${Math.max(-10,Math.min(10,-dy/9))}deg)`;e.preventDefault()},{passive:false});
+function pcEnd(){if(!PCT)return;const p=PCT;PCT=null;if(!p.on)return;SUPPRESS=true;setTimeout(()=>SUPPRESS=false,60);p.c.classList.remove('tilting');p.c.querySelector('.pc-in').style.transform=''}
+document.addEventListener('pointerup',pcEnd);document.addEventListener('pointercancel',pcEnd);
+function foil(el){const f=el&&el.querySelector('.foil');if(!f||RM())return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function countUp(el,from,to,ms){if(!el)return;if(RM()||to<=from){el.textContent=el.dataset.pre!=null?el.dataset.pre+to:to;return}const t0=performance.now();
+ const tick=t=>{const v=Math.round(from+(to-from)*Math.min(1,(t-t0)/ms));el.textContent=(el.dataset.pre||'')+v;if(v<to)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 // ---------- Screens ----------
 function nav(a){return `<nav class="nav"><div>
@@ -941,6 +1149,14 @@ const WDEMO=()=>SPORT.demo,WSK=()=>SPORT.skills;
 let WS={on:[false,false,false]};
 const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
 let PREVSCR=null;
+// The welcome card: Leo's card, and three tabs that turn it to each moment of the week.
+const wLeo=()=>({name:'Leo',num:8,kit:curSkin().c[0],sport:SPORT.id,stars:14,pos:SPORT.t.pos});
+const wBack=i=>i===1?pcBack('How it went',`After ${SPORT.t.when}`,WDEMO(),['did','almost','did']):pcBack("Leo's three goals",SPORT.t.when,WDEMO());
+const wCaps=()=>[`Before each training or ${SPORT.t.match}, your player gets three small goals sized for their age.`,'Afterwards they tick off how each one went, with you beside them.','Every try earns stars. The bar fills towards the next level and the rewards you pick.'];
+function wStep(d){const i=+d.i;const c=$('.whero .pcard');if(!c)return;
+ document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===d.i));$('#wcap').textContent=wCaps()[i];
+ if(i<2){c.querySelector('.pc-back').outerHTML=wBack(i);c.classList.add('flip');return}
+ c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
  const medals=SPORT.shelf;const T=SPORT.t;
  return `<div class="${fresh?'win':''}">
@@ -953,7 +1169,9 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <div class="wbrand"><span class="wball">${BADGE()}</span>Mine Ball<small>For players aged 5 to 12</small></div>
   <div class="wsport" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button data-act="wsport" data-v="${x.id}" class="${x===SPORT?'on':''}" aria-pressed="${x===SPORT}">${I(x.ball)}${x.n}</button>`).join('')}</div>
   <h1>Three goals before every ${T.kickoff}.</h1>
-  <p>You set it up and pick the rewards. Your player gets three small goals before each training or ${T.match}, and earns stars after the ${T.end}.</p>
+  ${pcard(wLeo(),wBack(0),{streak:4})}
+  <div class="wsteps" role="group" aria-label="A week with Mine Ball">${['Before','After','Stars'].map((n,i)=>`<button type="button" data-act="wstep" data-i="${i}" aria-pressed="false"><b>${i+1}</b>${n}</button>`).join('')}</div>
+  <p class="wcap" id="wcap" aria-live="polite">You set it up and pick the rewards. Your player gets three small goals before each training or ${T.match}, and earns stars after the ${T.end}.</p>
   <button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p>
@@ -1036,7 +1254,7 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
  const next=(lbl,dis)=>`<div class="ofoot"><button class="btn" data-act="obnext" ${dis?'disabled':''}>${lbl} ${I('arrow')}</button></div>`;
  if(st===1)return h(`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. Who are you?`,'So your player knows who their messages are from.')+
   ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><b class="pname">${r}</b><span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
- if(st===2)return h(o.add?'Add another player':'Add your player',`Build their ${SPORT.t.kit}. Goals are matched to their age.`)+kidFields(null,true)+next('Continue');
+ if(st===2)return h(o.add?'Add another player':'Add your player',`Make their player card. Goals are matched to their age.`)+kidFields(null,true)+next('Continue');
  if(st===3){const fo=o.focus||[];return h(`What should ${esc(o.kid.name)} work on?`,'Pick up to two. Goals in these skills come up more often.')+
   CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}"><span><b class="pname">${c.name}</b><small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
  if(st===4)return h('Set a first reward','Something real to work towards. It unlocks at a star total.')+
@@ -1049,20 +1267,23 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
   `<div class="pin" style="margin:18px 0 22px">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
  if(st===7)return obTicket();
- const k=kid();return `<div class="center" style="padding-top:8px"><div class="pop" style="display:inline-block">${kitBadge(k,128)}</div><div class="lab" style="color:var(--gold);margin-top:18px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s ${SPORT.t.kit} is ready.</h2>
+ const k=kid();return `${mcard(k,{big:true,foil:true})}<div class="center"><div class="lab" style="color:var(--gold);margin-top:6px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s card is ready.</h2>
   <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or ${SPORT.t.match}.</p></div>
   ${[[0,'Three goals before each session','Tap Get my goals before training'],[0,'Check in afterwards','Stars for trying, bonus for a perfect day'],[0,'Your area is behind the PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="wnum">${j+1}</span><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
   <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
-function obTicket(){const iv=UI.iv||'year';const k=kid();const Y=I('check'),N='<span aria-label="Not included">-</span>';
- const rows=[['Players','1','Any'],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Progress by skill',N,Y]];
+// The Season Ticket is drawn as a ticket: who it admits on top, the price on a stub that tears off on the way to checkout.
+function ticket(k,rows){const iv=UI.iv||'year';
+ return `<div class="ticket"><div class="tk-main"><div class="tk-lab"><span>Mine Ball Season Ticket</span>${I('crown')}</div><h3>Admits ${k?esc(k.name)+' and every player you add':'every player you follow'}</h3>
+  ${rows.map(([a,b])=>`<div class="tk-li"><span>${a}</span><span>${b}</span></div>`).join('')}</div>
+  <div class="tk-perf" aria-hidden="true"><i></i><i></i></div>
+  <div class="tk-stub" id="tkstub"><div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month" aria-pressed="${iv==='month'}">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year" aria-pressed="${iv==='year'}">Yearly</button></div>
+  <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
+  <p class="mut sm" style="margin:0">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month. Cancel in Settings at any time.`:'Billed every month. Cancel in Settings at any time.'}</p></div></div>`}
+function obTicket(){const k=kid();
  return `<div class="lab" style="color:var(--gold)">Last card, for grown-ups</div><h2 class="oh">Following more than one player?</h2>
   <p class="mut osub">Free covers ${esc(k.name)} with one reward at a time. A Season Ticket adds every player you follow and the full skill breakdown. ${esc(k.name)} never sees prices or this card.</p>
-  <table class="cmp" style="margin-top:4px"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Season Ticket</th></tr></thead><tbody>
-  ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>
-  <div class="tabs" role="group" aria-label="Billing" style="margin-top:18px"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year">Yearly</button></div>
-  <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
-  <p class="mut sm" style="margin:0">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month. Cancel in Settings at any time.`:'Billed every month. Cancel in Settings at any time.'}</p>
+  ${ticket(k,[['Players','Any'],['Rewards on the go','Any'],['Your own goals','Yes'],['Progress by skill','Yes']])}
   <div class="ofoot"><button class="btn gold" data-act="checkout" data-from="ob">Continue to checkout</button><div class="gap"></div><button class="btn out" data-act="obdone">Start with Free</button></div>`}
 function vOb(){const st=UI.ob.step;const ghosts=st>OB_STEPS?0:Math.max(0,Math.min(2,obTot()-obIdx()));
  return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st===6||(UI.ob.resumed&&st===5&&!UI.pin.first)?'hidden':'visible'}">${I('back')}</button>
@@ -1104,12 +1325,13 @@ function vPick(){return `<div class="top">${PITCH}<div class="lab blab">${BADGE(
  </div><button class="btn out" data-act="addkid">Add another player</button>`}
 
 function vNewKid(){const e=UI.edit?kid():null;const fo=UI.focus??(e?.focus||[]);
- return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Build your '+SPORT.t.kit}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
+ return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Make your player card'}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
  ${kidFields(e)}${e?`<div class="card"><h2>Focus skills</h2><p class="mut sm" style="margin:-4px 0 12px">Up to two. Goals in these skills come up more often.</p><div class="chips">${CATS.map(c=>`<button class="chip ${fo.includes(c.id)?'on':''}" data-act="efocus" data-c="${c.id}">${c.name}</button>`).join('')}</div></div>`:''}
  <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"}</button><div class="gap"></div>
  <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
 function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);const T=SPORT.t;
- return `<div class="${bare?'':'card'}"><div class="preview">${kitBadge({kit,num,sport:SPORT.id},120)}</div>
+ const nm=UI.nm??(e?e.name:''),pos=UI.pos??(e?e.pos:'');
+ return `<div class="${bare?'':'card'}">${mcard({name:nm,num,kit,pos,sport:SPORT.id})}
  <label class="f">${T.kitC}</label><div class="kits">${KITS.map(c=>`<button class="sw ${c===kit?'on':''}" style="background:${c}" data-act="kit" data-c="${c}" aria-label="${T.kitC}"></button>`).join('')}</div>
  <label class="f">${T.num}</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
  <label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(UI.nm??(e?e.name:''))}">
@@ -1117,6 +1339,15 @@ function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num?
  <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select>
  <label class="f">Sport</label><div class="chips" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button class="chip ${x===SPORT?'on':''}" data-act="ksport" data-v="${x.id}" aria-pressed="${x===SPORT}">${x.n}</button>`).join('')}</div></div>`}
 
+// The countdown ring: one arc per goal, lit gold once that goal's warm-up is done at home.
+function ringSVG(w,n){const r=62,C=2*Math.PI*r,seg=C/n,gap=12;
+ return `<svg viewBox="0 0 146 146" aria-hidden="true"><circle class="rt" cx="73" cy="73" r="${r}"/>${Array.from({length:n},(_,i)=>`<circle class="ra${w[i]?' on':''}" cx="73" cy="73" r="${r}" stroke-dasharray="${(seg-gap).toFixed(1)} ${(C-seg+gap).toFixed(1)}" stroke-dashoffset="${(-i*seg).toFixed(1)}"/>`).join('')}</svg>`}
+// This week against the week before: the player measured against their own past, never against other players.
+function weekStrip(k,st){if(!k.sessions.length)return '';const now=Date.now();
+ const wk=(a,b)=>k.sessions.filter(s=>s.date>now-b*864e5&&s.date<=now-a*864e5).flatMap(s=>s.goals.map(g=>g.result));
+ const cell=(lab,r)=>`<div><span class="vsl">${lab}</span><b>${r.length?`${r.filter(x=>x==='did').length} of ${r.length}`:'Not played'}</b>${r.length?`<span class="pips" aria-hidden="true">${r.slice(-9).map(x=>`<i class="pip ${x==='not'?'':x}"></i>`).join('')}</span>`:''}</div>`;
+ return `<div class="vs">${cell('Week before, goals done',wk(7,14))}${cell('This week, goals done',wk(0,7))}</div>
+ <p class="vsnote">${st>=2?`${st} sessions in a row with a goal done.`:`${k.sessions.length} session${k.sessions.length>1?'s':''} so far and ${done(k)} goals done.`}</p>`}
 // Home leads with the next session: the countdown, the three goals as a team sheet, and a warm-up for each goal.
 function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown(nx.at,nx.type,k.age);
  const head=nx?`<div class="whenr"><div class="lab">Next ${typeOf(nx.type).n.toLowerCase()}</div><span class="mut sm">${esc(nx.when||'')}</span></div>
@@ -1133,21 +1364,23 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
    <h2>How did ${a.type==='game'?`the ${SPORT.t.match}`:'training'} go?</h2><p>Tell us about your three goals and collect your stars.</p>
    <button class="btn gold" data-act="checkin">Check in my goals</button>
    <div class="sheet">${a.goals.map((g,i)=>row(g,i,false)).join('')}</div></section>`;
- return `<section class="next${cd?' has-cd':''}">${head}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
+ const msg=nw===a.goals.length?`Warmed up. Ready for ${kick}.`:nw?`${nw} of ${a.goals.length} warm-ups done`:'Warm up at home to light the ring';
+ const ring=`<div class="ringw"><div class="ring">${ringSVG(w,a.goals.length)}<div class="rc">${cd?`<div data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:`<div><b>${nw}</b><span>of ${a.goals.length} warm-ups</span></div>`}</div></div>
+  <div><div class="lab">${nx?`Next ${typeOf(nx.type).n.toLowerCase()}`:`Your ${tn}`}</div><div class="mut sm">${esc(nx?.when||a.when||'')}</div><div class="rmsg" aria-live="polite">${msg}</div></div></div>`;
+ return `<section class="next has-cd">${ring}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
    <div class="sheet">${a.goals.map((g,i)=>row(g,i,true)).join('')}</div>
-   <div class="wsum">${nw===a.goals.length?`Warmed up. Ready for ${kick}.`:`${nw} of ${a.goals.length} warm-ups done`}</div>
    ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
    :`<div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button><div class="center"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
- return `<div class="top home-top">${PITCH}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
+ return `<div class="top home-top">${PITCH}${pcNum(k.num)}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
- <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:center;color:var(--cream);font-weight:600">${I('star')}${k.stars} stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
+ <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
  ${nextBlock(k)}
  ${k.note&&k.note.text?`<div class="note"><div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
- <div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${done(k)}</b><span>Goals done</span></div><div class="stat"><b style="display:flex;align-items:center;gap:4px">${st}${st>=2?`<span style="color:#d9661c">${I('flame')}</span>`:''}</b><span>Streak</span></div></div>
+ ${weekStrip(k,st)}
  ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
   <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}
  ${nav('home')}`}
@@ -1158,33 +1391,81 @@ function vPlan(){const k=kid();const p=UI.plan;
  <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When is it?</div><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${p.day===d?'on':''}" data-act="pday" data-d="${d}">${d===0?'Today':d===1?'Tomorrow':dayChip(d)}</button>`).join('')}<button class="chip ${p.day==null?'on':''}" data-act="pday" data-d="">Not sure yet</button></div>
   ${p.day!=null?`<label class="f" for="ptime">${p.type==='game'?SPORT.t.kickoff[0].toUpperCase()+SPORT.t.kickoff.slice(1):'Start'} time</label><input class="in tm" id="ptime" type="time" value="${esc(p.time||'10:00')}">`:''}</div>
  <button class="btn" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back</button>`}
- return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'Day to come':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Not feeling one? Swap it.</p></div>
- <div class="card">${p.goals.map((g,i)=>`<div class="goal"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
-  ${UI.tips&&g.tip?`<div class="tip">${esc(g.tip)}</div>`:''}</div><button class="swap" data-act="swap" data-i="${i}" aria-label="Swap goal">${I('swap')}</button></div>`).join('')}</div>
- <div class="center" style="margin:0 0 18px"><button class="link" data-act="tips">${UI.tips?'Hide':'Show'} tips for grown-ups</button></div>
+ const sel=p.sel??1;
+ return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'Day to come':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Tap a card to read it. Not feeling one? Swap it.</p></div>
+ <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="wnum" aria-hidden="true">${i+1}</span><div class="gk" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div><div class="gt">${esc(g.t)}</div>${g.tip?`<div class="gtip"><b>For grown-ups:</b> ${esc(g.tip)}</div>`:''}</button>`).join('')}</div>
+ <div class="handbar"><span class="sm mut">Swap as many as you like</span><button class="link" data-act="swap" data-i="${sel}" id="swapb">Swap goal ${sel+1}</button></div>
  <button class="btn" data-act="lock">Lock in my goals</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
+// The goals are dealt as a fanned hand. The chosen card is lifted to the middle and shows its tip; the other two sit either side.
+function handSlot(i,sel){if(i===sel)return 1;return [0,1,2].filter(j=>j!==sel).indexOf(i)===0?0:2}
+function handStyle(i,sel){const s=handSlot(i,sel);return `z-index:${s===1?5:i};transform:translate(${[-66,0,66][s]}px,${s===1?-10:24}px) rotate(${[-8,0,8][s]}deg)`}
+function handSet(sel){UI.plan.sel=sel;document.querySelectorAll('.gc').forEach(el=>{const i=+el.dataset.i;el.setAttribute('style',handStyle(i,sel));el.setAttribute('aria-pressed',i===sel);el.classList.toggle('r',handSlot(i,sel)===2)});
+ const b=$('#swapb');if(b){b.dataset.i=sel;b.textContent=`Swap goal ${sel+1}`}}
 
-function vCheckin(){const a=kid().active;const c=UI.ci;const ready=c.res.every(Boolean)&&c.feel!=null;
- return `<div class="top">${PITCH}<div class="lab">Check in</div><h1 style="margin-top:6px">How did it go?</h1><p>Be honest. Trying earns stars too.</p></div>
- ${a.goals.map((g,i)=>`<div class="card"><div class="goal" style="padding:0"><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</div>${esc(g.t)}</div></div>
-  <div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(RESULTS).map(([r,v])=>`<button class="opt ${c.res[i]===r?'on':''}" data-act="res" data-i="${i}" data-r="${r}">${v.n}</button>`).join('')}</div></div>`).join('')}
- <div class="card"><h2>How did you feel?</h2><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0">${FEEL.map((f,i)=>`<button class="opt ${c.feel===i?'on':''}" data-act="feel" data-i="${i}"><span class="dots">${[0,1,2,3].map(j=>`<i class="${j<4-i?'f':''}"></i>`).join('')}</span>${f}</button>`).join('')}</div></div>
- <button class="btn gold" data-act="finish" ${ready?'':'disabled'}>Collect my stars</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Not yet</button>`}
+// Check-in asks one goal at a time. The answer is a ball dragged along a line from Not yet to Did it; the three stops are buttons too.
+const RKEYS=['not','almost','did'],STOPX=['24px','50%','calc(100% - 24px)'];
+const ciStars=(n,pop)=>[0,1,2].map(j=>I('star',(j<n?'on':'')+(pop&&j===n-1?' pop':''))).join('');
+const ciNote=v=>v?`${RESULTS[v].n}. ${RESULTS[v].s} star${RESULTS[v].s>1?'s':''}.`:'Drag the ball, or tap an answer. Every try earns a star.';
+function vCheckin(){const a=kid().active;const c=UI.ci;const n=a.goals.length;const i=c.i??0;
+ const dots=`<div class="cidots" aria-hidden="true">${Array.from({length:n+1},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>`;
+ if(i>=n){const ready=c.res.every(Boolean)&&c.feel!=null;
+  return `<div class="top">${PITCH}<div class="lab">Check in · Last question</div><h1 style="margin-top:6px">How did you feel?</h1><p>Then collect your stars.</p></div>${dots}
+  <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 22px">${FEEL.map((f,j)=>`<button class="opt ${c.feel===j?'on':''}" data-act="feel" data-i="${j}" aria-pressed="${c.feel===j}"><span class="dots">${[0,1,2,3].map(x=>`<i class="${x<4-j?'f':''}"></i>`).join('')}</span>${f}</button>`).join('')}</div>
+  <div style="margin-bottom:22px">${a.goals.map((g,j)=>`<div class="pc-g"><span class="wnum" aria-hidden="true">${j+1}</span><div class="tx"><small style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</small>${esc(g.t)}</div><span class="rk ${c.res[j]}">${c.res[j]==='did'?I('check'):c.res[j]==='almost'?'<b aria-hidden="true">½</b>':''}<span class="sr">${RESULTS[c.res[j]].n}</span></span></div>`).join('')}</div>
+  <button class="btn gold" data-act="finish" ${ready?'':'disabled'}>Collect my stars</button><div class="gap"></div><button class="btn out" data-act="ciback">Back</button>`}
+ const g=a.goals[i];const v=c.res[i];const vi=RKEYS.indexOf(v);
+ return `<div class="top">${PITCH}<div class="lab">Check in · Goal ${i+1} of ${n}</div><h1 style="margin-top:6px">How did it go?</h1><p>Be honest. Trying earns stars too.</p></div>${dots}
+ <div style="color:${CAT[g.cat].t};font-weight:600;font-size:14px">${CAT[g.cat].name}</div><div class="ciq">${esc(g.t)}</div>
+ <div class="citrack" id="citrack"><span class="ln"></span><span class="fl" style="transform:scaleX(${vi<0?0:vi/2})"></span>
+  ${RKEYS.map((r,j)=>`<button type="button" class="cistop" data-act="res" data-i="${i}" data-r="${r}" aria-pressed="${v===r}" style="left:${STOPX[j]}"><i></i>${RESULTS[r].n}</button>`).join('')}
+  <span class="citok${vi<0?' idle':''}" id="citok" aria-hidden="true" style="left:${STOPX[Math.max(0,vi)]}">${I(SPORT.ball)}</span></div>
+ <div class="cistars" aria-hidden="true">${ciStars(vi+1)}</div><p class="cinote" aria-live="polite">${ciNote(v)}</p>
+ <button class="btn" data-act="cinext" ${v?'':'disabled'}>${i<n-1?'Next goal':'One more question'}</button><div class="gap"></div><button class="btn out" data-act="ciback">${i?'Back':'Back to home'}</button>`}
+function ciSet(i,r,keep){const c=UI.ci;const was=c.res[i];c.res[i]=r;const vi=RKEYS.indexOf(r);const t=$('#citok');if(!t){render();return}
+ if(!keep)t.style.left=STOPX[vi];t.classList.remove('idle');$('#citrack .fl').style.transform=`scaleX(${vi/2})`;
+ document.querySelectorAll('.cistop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+ if(was!==r){$('.cistars').innerHTML=ciStars(vi+1,!RM());$('.cinote').textContent=ciNote(r)}
+ const nb=document.querySelector('[data-act="cinext"]');if(nb)nb.disabled=false}
+let CIDRAG=null;
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('#citok');if(!t)return;CIDRAG={id:e.pointerId};t.classList.add('drag');try{t.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!CIDRAG||e.pointerId!==CIDRAG.id)return;const tr=$('#citrack'),t=$('#citok');if(!tr||!t){CIDRAG=null;return}
+ const r=tr.getBoundingClientRect();const x=Math.max(24,Math.min(r.width-24,e.clientX-r.left));t.style.left=x+'px';
+ const vi=Math.round((x-24)/(r.width-48)*2);if(RKEYS[vi]!==UI.ci.res[UI.ci.i])ciSet(UI.ci.i,RKEYS[vi],true)});
+function ciEnd(){if(!CIDRAG)return;CIDRAG=null;const t=$('#citok');if(!t)return;t.classList.remove('drag');const i=UI.ci.i??0;ciSet(i,UI.ci.res[i]||'not')}
+document.addEventListener('pointerup',ciEnd);document.addEventListener('pointercancel',ciEnd);
 
-function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);
- return `<div class="cele"><div class="big pop">+${r.stars}<small>Stars earned</small></div>
- <h1>${r.all?'Perfect day':r.did?'Great work, '+esc(k.name):'Brave effort, '+esc(k.name)}</h1>
- <p class="mut" style="margin:0 0 26px">${r.did?`You did ${r.did} of ${r.total} goals${r.bonus?`, plus a ${r.bonus}-star perfect-day bonus`:''}.`:'Every try makes you better. Next time.'}</p></div>
- ${r.levelUp?`<div class="card lvlcard pop feat"><div class="medal">${I('crown')}</div><div><div class="lab">Level up</div><h2 style="margin:4px 0 0;color:var(--cream)">Level ${l.n} · ${l.title}</h2></div></div>`:''}
- ${r.badges.map(b=>`<div class="card pop feat"><div class="medal">${I(b.i)}</div><div><div class="lab">New badge</div><h2 style="margin:4px 0 2px">${b.n}</h2><div class="mut sm">${b.d}</div></div></div>`).join('')}
- ${r.rewards.map(x=>`<div class="card pop feat rw"><div><div class="lab" style="color:var(--accd)">Reward unlocked</div><h2 style="margin:4px 0 2px">${esc(x.name)}</h2><div class="mut sm">Show this to your grown-up.</div></div></div>`).join('')}
- <div class="gap"></div><button class="btn" data-act="plan">Set my next goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back to home</button>`}
+// The celebration plays one moment per tap: stars, then a level-up, then new badges face down, then rewards. Skip goes to the end.
+function celSteps(r){return ['stars',r.levelUp&&'level',r.badges.length&&'badges',r.rewards.length&&'reward','end'].filter(Boolean)}
+function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);const steps=celSteps(r);const st=steps[Math.min(UI.cstep||0,steps.length-1)];
+ const head=r.all?'Perfect day':r.did?'Great work, '+esc(k.name):'Brave effort, '+esc(k.name);
+ const foot=`<div class="cfoot"><button class="btn" data-act="cnext">Next ${I('arrow')}</button><button class="link cskip" data-act="cskip">Skip to the end</button></div>`;
+ if(st==='stars')return `<div class="cstep"><div class="lab">Stars from this session</div><div class="big" data-pre="+" data-to="${r.stars}">+${r.stars}</div><h1>${head}</h1>
+  <p class="mut" style="margin:0">${r.did?`You did ${r.did} of ${r.total} goals${r.bonus?`, plus a ${r.bonus}-star perfect-day bonus`:''}.`:'Every try makes you better. Next time.'}</p>${foot}</div>`;
+ if(st==='level'){const lo=Math.max(1,l.n-3),hi=Math.min(LEVELS.length,lo+4);const rows=[];for(let n=hi;n>=lo;n--)rows.push(n);
+  return `<div class="cstep"><div class="lab">Level up</div><h1>Level ${l.n} · ${l.title}</h1>
+  <div class="ladder"><div class="me"></div><div class="rails" data-shift="${2-rows.indexOf(l.n)}">${rows.map(n=>`<div class="rung${n===l.n?' now':''}"><b>${n}</b>${LEVELS[n-1][1]}${n>l.n?I('lock'):''}</div>`).join('')}</div></div>${foot}</div>`}
+ if(st==='badges')return `<div class="cstep"><div class="lab">${r.badges.length>1?`${r.badges.length} new badges`:'New badge'}</div><h1>Turn ${r.badges.length>1?'them':'it'} over</h1>
+  <div class="tiles">${r.badges.map((b,i)=>`<button type="button" class="tile" data-act="ctile" aria-label="New badge ${i+1}, face down"><span class="tin" style="display:block"><span class="tf">${I('star')}Tap</span><span class="tb"><span class="medal">${I(b.i)}</span><b>${b.n}</b><span>${b.d}</span></span></span></button>`).join('')}</div>${foot}</div>`;
+ if(st==='reward')return `<div class="cstep"><div class="medal" style="width:96px;height:96px;margin:0 auto">${I('gift','big-i')}</div><div class="lab" style="color:var(--accd);margin-top:18px">${r.rewards.length>1?'Rewards unlocked':'Reward unlocked'}</div>
+  ${r.rewards.map(x=>`<h1>${esc(x.name)}</h1>`).join('')}<p class="mut" style="margin:0">Show this to your grown-up.</p>${foot}</div>`;
+ return `<div class="cstep"><div class="big" style="font-size:96px">+${r.stars}</div><h1>${head}</h1><p class="mut" style="margin:0">${k.stars} stars in total. ${l.to?`${l.to-k.stars} more to Level ${l.n+1}.`:'Top level reached.'}</p>
+  <div class="cfoot"><button class="btn" data-act="plan">Set my next goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back to home</button></div></div>`}
+// Runs after a celebration step renders: the star count rolls up, the ladder slides up a rung, the level title glitches once.
+function celPlay(){const big=$('.cstep .big[data-to]');if(big)countUp(big,0,+big.dataset.to,700);
+ const rl=$('.ladder .rails');if(rl){const sh=+rl.dataset.shift*60;if(RM()){rl.style.transform=`translateY(${sh}px)`}else{rl.style.transition='none';rl.style.transform=`translateY(${sh-60}px)`;void rl.offsetWidth;rl.style.transition='';requestAnimationFrame(()=>requestAnimationFrame(()=>rl.style.transform=`translateY(${sh}px)`))}
+  const h=$('.cstep h1');if(h&&NEON())setTimeout(()=>glitch(h),500)}}
 
-function vTrophies(){const k=kid();const got=k.badges||{};
- return `<div class="top">${PITCH}<div class="lab">Trophy room</div><h1 style="margin-top:6px">${Object.keys(got).length} of ${BADGES.length} badges</h1></div>
- <div class="card"><div class="badges">${BADGES.map(b=>`<div class="badge ${got[b.id]?'':'off'}"><div class="medal">${I(b.i)}</div><b>${b.n}</b><span>${b.d}</span></div>`).join('')}</div></div>
- <div class="card"><h2>Levels</h2>${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:${i?'1px solid var(--line)':'0'}"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1} · ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}</div>
- ${nav('trophies')}`}
+// The trophy room is a season binder: earned badges as stickers, then every session filed as a card, newest first and biggest.
+function vTrophies(){const k=kid();const got=k.badges||{};const n=Object.keys(got).length;const ss=[...k.sessions].reverse();
+ return `<div class="top">${PITCH}${pcNum(k.num)}<div class="lab">Trophy room</div><h1 style="margin-top:6px">${esc(k.name)}'s season</h1><p>${k.sessions.length} session${k.sessions.length===1?'':'s'} · ${k.stars} stars · ${n} of ${BADGES.length} badges</p></div>
+ <h2 class="sech">Badges</h2>
+ <div class="stk">${[...BADGES].sort((a,b)=>(got[b.id]?1:0)-(got[a.id]?1:0)).map(b=>`<div class="${got[b.id]?'':'off'}"><div class="medal">${I(got[b.id]?b.i:'lock')}</div>${b.n}${got[b.id]?'':`<small class="mut" style="display:block;font-weight:500;font-size:11px;margin-top:2px">${b.d}</small>`}</div>`).join('')}</div>
+ <h2 class="sech">Sessions</h2>
+ <div class="binder">${ss.length?ss.map((x,i)=>`<div class="scard${i?'':' lead'}"><span class="d">${fmtDate(x.date)}</span><span class="ty">${typeOf(x.type).n}</span><div class="row"><span class="pips" aria-label="${x.goals.map(g=>RESULTS[g.result].n).join(', ')}">${x.goals.map(g=>`<i class="pip ${g.result==='not'?'':g.result}"></i>`).join('')}</span><span class="plus">+${x.stars}</span></div></div>`).join('')
+  :`<div class="scard empty">Your first session card goes here once you check in.</div>`}</div>
+ <h2 class="sech">Levels</h2>
+ ${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:${i?'1px solid var(--line)':'0'}"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1} · ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}
+ <div class="gap"></div>${nav('trophies')}`}
 
 function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your PIN':'Create a parent PIN'):'Grown-ups only';
  return `<div class="top">${PITCH}<div class="lab">Parent area</div><h1 style="margin-top:6px">${title}</h1><p>${p.mode==='set'?'Four digits that keep this area private.':'Enter your four-digit PIN.'}</p></div>
@@ -1200,14 +1481,18 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   const ranked=CATS.map(c=>({c,s:st[c.id],r:st[c.id].tried?st[c.id].did/st[c.id].tried:0}));
   const focus=[...ranked].sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r))[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
-  body=`<div class="stats"><div class="stat"><b>${k.sessions.length}</b><span>Sessions</span></div><div class="stat"><b>${rate}%</b><span>Goals done</span></div><div class="stat"><b>${k.stars}</b><span>Stars · Lv ${level(k.stars).n}</span></div></div>
+  const rg=UI.prange||'week';const inR=rg==='week'?k.sessions.filter(x=>x.date>Date.now()-7*864e5):k.sessions;const rr=inR.flatMap(x=>x.goals.map(g=>g.result));const dn=rr.filter(x=>x==='did').length;
+  const fs=k.sessions.slice(-(pm?5:FREE.history));const sk=CATS.map(c=>({c,x:st[c.id],p:st[c.id].tried?Math.round(st[c.id].did/st[c.id].tried*100):0})).sort((a,b)=>b.p-a.p);
+  body=`<div class="card"><div class="row between"><h2 style="margin:0">${rg==='week'?'This week':'This season'}</h2><div class="rng" role="group" aria-label="Range"><button data-act="prange" data-v="week" aria-pressed="${rg==='week'}">Week</button><button data-act="prange" data-v="season" aria-pressed="${rg==='season'}">Season</button></div></div>
+   <div class="lead2" style="margin-top:14px"><b>${dn}</b><em>of ${rr.length}</em></div>
+   <p class="mut" style="margin:6px 0 0">${rr.length?`goals done in ${inR.length} session${inR.length>1?'s':''}. All ${rr.length} tries earned stars.`:rg==='week'?'No sessions in the last 7 days.':'No sessions yet. Help your player pick goals before their next training.'}</p></div>
+  ${fs.length?`<div class="card"><h2>Form</h2><div class="form" style="--n:${fs.length}"><span></span>${fs.map(x=>`<span class="h">${new Date(x.date).toLocaleDateString(undefined,{weekday:'short'})}</span>`).join('')}
+   ${[0,1,2].map(g=>`<span class="mut">Goal ${g+1}</span>`+fs.map(x=>{const r=x.goals[g]?.result;return r?`<i class="pip ${r==='not'?'':r}" role="img" aria-label="${RESULTS[r].n}"></i>`:'<span></span>'}).join('')).join('')}</div>
+   <p class="sm mut" style="margin:12px 0 0">Last ${fs.length} session${fs.length>1?'s':''}, oldest first. Full is did it, half is almost, empty is not yet.</p></div>`:''}
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
    return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${typeOf(x.active.type).n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div></button>`}).join('')}</div>`:''}
-  ${k.sessions.length&&pm?`<div class="card"><h2>At a glance</h2>
-   <div class="row" style="padding:8px 0"><div><div class="lab">Strongest skill</div><b>${strong.c.name}</b> <span class="mut sm">· ${strong.s.did} goals done</span></div></div>
-   <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div><div class="lab">Room to grow</div><b>${focus.c.name}</b> <span class="mut sm">· suggested more often</span></div></div>
-   <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><div><div class="lab">Streak and mood</div><b>${streak(k)} session${streak(k)===1?'':'s'}</b> <span class="mut sm">· usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}"</span></div></div></div>`:''}
-  ${pm?`<div class="card"><h2>Skills</h2>${CATS.map(c=>{const s=st[c.id];const pct=s.tried?Math.round(s.did/s.tried*100):0;return `<div class="skill"><div class="row between"><span>${c.name}</span><span class="sm mut" style="font-weight:400">${s.did} done · ${s.almost} almost · ${s.not} not yet</span></div><div class="bar"><i style="width:${pct}%;background:${c.t}"></i></div></div>`}).join('')}</div>`:''}
+  ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' top':''}"><span>${o.c.name}</span><div class="bar"><i style="width:${o.p}%"></i></div><span>${o.x.tried?o.p+'%':'-'}</span></div>`).join('')}</div>
+   <p class="sm mut" style="margin:10px 0 0">${focus.c.name} has the fewest goals done, so it comes up more often in the next plans. ${esc(k.name)} usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}" after a session.</p></div>`:''}
   <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b>${typeOf(s.type).n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
    ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}
    ${!pm&&k.sessions.length?lockRow(k.sessions.length>FREE.history?`${k.sessions.length-FREE.history} older sessions and the breakdown by skill come with a Season Ticket.`:'The breakdown by skill comes with a Season Ticket.','reports'):''}</div>`}
@@ -1268,12 +1553,10 @@ function vPremium(){const iv=UI.iv||'year';const pm=isPremium();
  const rows=[['Players','1','Any'],['Rewards on the go','1','Any'],['Your own goals',N,Y],['Session history',`Last ${FREE.history}`,'All'],['Progress by skill',N,Y],['Messages to your player',Y,Y]];
  return `<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="parentBack" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Grown-ups</div></div>
  <h1 style="margin-top:16px">Mine Ball Season Ticket</h1><p>${pm?(DB.plan.source==='comp'?`Your Season Ticket is on the house. ${compLine(DB.plan)}`:'You have a Season Ticket. Thanks for backing Mine Ball.'):WHY[UI.why]||'One subscription for every player you follow. Players never see prices or this screen.'}</p></div>
- <div class="card"><table class="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Season Ticket</th></tr></thead><tbody>
-  ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
+ ${pm?`<div class="card"><table class="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pm">Season Ticket</th></tr></thead><tbody>
+  ${rows.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>`:''}
  ${pm?`<button class="btn out" data-act="parentBack">Back to grown-ups</button>`:`
- <div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year">Yearly</button></div>
- <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
- <p class="mut sm" style="margin:0 0 20px">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month, about a third less than monthly.`:'Billed every month. Cancel whenever you like.'}</p>
+ ${ticket(kid(),[['Players','Any'],['Rewards on the go','Any'],['Your own goals','Yes'],['Session history','All'],['Progress by skill','Yes']])}
  <button class="btn gold" data-act="checkout">Continue to checkout</button>
  <p class="fine">Cancel in Settings at any time. If you go back to Free, everything you added stays.</p>
  ${Cloud.user?`<div class="acode"><label class="f" for="acode">Got an access code from your club or from us?</label>
@@ -1316,6 +1599,8 @@ function render(){
  if(ticketGate())return;
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
  useSport(sportNow());$('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
+ if(UI.screen==='celebrate')celPlay();
+ if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
 
 // ---------- Actions ----------
@@ -1376,17 +1661,25 @@ const ACT={
  ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
  warm:d=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];a.warm[+d.i]=!a.warm[+d.i];save();render()},
- pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);render();window.scrollTo(0,0)},
+ pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);UI.plan.sel=1;render();window.scrollTo(0,0)},
  pback:()=>{UI.plan.goals=null;render()},
- swap:d=>{swapGoal(kid(),UI.plan.goals,+d.i);render()},
+ swap:d=>{const p=UI.plan;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
+  const doit=()=>{swapGoal(kid(),p.goals,i);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
+  if(el&&!RM()){el.classList.add('out');setTimeout(doit,260)}else doit()},
+ psel:d=>handSet(+d.i),
  tips:()=>{UI.tips=!UI.tips;render()},
  lock:()=>{const k=kid();const p=UI.plan;const at=atFrom(p.day,p.time);const old=k.active;
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
   k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'Day to come',goals:p.goals,warm,created:Date.now()};k.next=at?{type:p.type,at}:null;save();toast('Goals locked in. Good luck.');go('home')},
- checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null}}),
- res:d=>{UI.ci.res[+d.i]=d.r;render()},
+ checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null,i:0}}),
+ res:d=>ciSet(+d.i,d.r),
+ cinext:()=>{const c=UI.ci;if(!c.res[c.i??0])return;c.i=(c.i??0)+1;render();window.scrollTo(0,0)},
+ ciback:()=>{const c=UI.ci;if(!c.i){go('home');return}c.i--;render();window.scrollTo(0,0)},
  feel:d=>{UI.ci.feel=+d.i;render()},
- finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r})},
+ finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r,cstep:0})},
+ cnext:()=>{UI.cstep=(UI.cstep||0)+1;render();window.scrollTo(0,0)},
+ cskip:()=>{UI.cstep=celSteps(UI.result).length-1;render();window.scrollTo(0,0)},
+ ctile:(d,el)=>{el.classList.add('open');el.setAttribute('aria-label',el.querySelector('.tb b').textContent)},
  digit:d=>{const p=UI.pin;if(p.v.length>=4)return;p.v+=d.d;p.err=null;
   if(p.v.length<4){render();return}
   if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
@@ -1395,6 +1688,7 @@ const ACT={
  del:()=>{UI.pin.v=UI.pin.v.slice(0,-1);render()},
  lockp:()=>go('home'),
  ptab:d=>{UI.ptab=d.t;UI.confirm=null;UI.nx=null;render()},
+ prange:d=>{UI.prange=d.v;render()},
  rsug:d=>{$('#rn').value=d.v},
  addr:()=>{if(!canAddReward(kid())){go('premium',{why:'rewards'});return}const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and a star total');return}
   const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();toast('Reward added');render()},
@@ -1413,6 +1707,8 @@ const ACT={
  reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null};save();go('welcome')},
  welcome:()=>go('welcome'),
  wtick:(d,el)=>wTick(d,el),
+ wstep:d=>wStep(d),
+ pcflip:(d,el)=>el.classList.toggle('flip'),
  auth:d=>{if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
   if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
@@ -1461,7 +1757,8 @@ const ACT={
   DB={pin:null,kids:[],cur:null};go('welcome');toast('Account and data deleted')},
  premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year',coFrom:null}),
  iv:d=>{UI.iv=d.v;render()},
- checkout:d=>{const iv=UI.iv||'year';UI.coFrom=d?.from||(DB.ticketDue?'ob':null);const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
+ checkout:d=>{const stub=$('#tkstub');if(stub&&!RM()&&!stub.classList.contains('torn')){stub.classList.add('torn');setTimeout(()=>ACT.checkout2(d),460);return}ACT.checkout2(d)},
+ checkout2:d=>{const iv=UI.iv||'year';UI.coFrom=d?.from||(DB.ticketDue?'ob':null);const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
   if(link&&Cloud.user){location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(Cloud.user.id)+'&prefilled_email='+encodeURIComponent(Cloud.user.email);return}
   go('checkout',{co:{iv}})},
  pay:async()=>{const num=$('#ccn').value.replace(/\D/g,''),exp=$('#cce').value.trim(),cvc=$('#ccc').value.trim();
@@ -1490,6 +1787,13 @@ const ACT={
   if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null};DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();if(!PREVIEW)toast('Demo player added');go('home')}
 };
 document.addEventListener('change',e=>{if(e.target.id==='ptime'&&UI.plan)UI.plan.time=e.target.value});
+// The mini card in the player form follows the name, number and position as they are typed.
+function mcLive(){const c=$('.mcard');if(!c)return;const nm=$('#nm'),num=$('#num'),pos=$('#pos');
+ if(nm)c.querySelector('[data-mc="name"]').textContent=nm.value.trim()||'Your player';
+ if(num){const n=Math.max(0,Math.min(99,parseInt(num.value,10)||0));c.querySelector('.pc-num').textContent=n||'';const t=c.querySelector('.kit text');if(t){t.textContent=n||'';t.setAttribute('font-size',String(n).length>1?6.2:7)}}
+ if(pos){const v=pos.value;c.querySelector('[data-mc="sub"]').textContent=[v&&v!=='Not sure yet'?v:null,SPORT.n].filter(Boolean).join(' · ')}}
+document.addEventListener('input',e=>{if(['nm','num'].includes(e.target.id))mcLive()});
+document.addEventListener('change',e=>{if(e.target.id==='pos')mcLive()});
 // The countdown's words change once a minute or so. Only the text is swapped, nothing animates. When the session starts, home re-renders.
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}},30000);
