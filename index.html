@@ -339,6 +339,23 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wup{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;line-height:1.45;color:var(--mut)}
 .wgo{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .wgo .link{align-self:center;margin-top:6px;min-height:40px}
+/* Site footer */
+.wsite{margin:64px 0 0;padding:30px 0 8px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.wsn{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:24px;color:var(--ink)}
+.wsn svg{width:34px;height:34px;flex:none}
+.wsb p{margin:10px 0 0;line-height:1.45;max-width:36ch}
+.wsl{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;margin-top:30px}
+.wsl h3{margin:0 0 6px;font-family:var(--body);font-size:13px;font-weight:600;color:var(--mut)}
+.wsl a,.wsl button{display:flex;align-items:center;min-height:36px;width:100%;padding:0;text-align:left;font:inherit;font-weight:500;font-size:15px;color:var(--ink);text-decoration:none}
+.wsl a:active,.wsl button:active{color:var(--gh2)}
+.wsl a:focus-visible,.wsl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.wsm{display:block;padding:8px 0;line-height:1.4;color:var(--ink)}
+.wsm a{display:inline;min-height:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.wsc{margin:30px 0 0;padding-top:16px;border-top:1px dashed var(--line);font-size:13px}
+.ph{color:var(--ink);border-bottom:1px dashed var(--gh2)}
+.chk a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.legl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0;font-size:13px}
+.legl a{color:var(--mut);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .whero .btn{margin-top:26px}
 .whero .btn.out{margin-top:10px;color:var(--cream);border-color:rgba(var(--cr),.25)}.whero .btn.out:hover{background:rgba(var(--cr),.06)}
 .whero p.wkid{margin:18px 0 0;font-size:14px;color:rgba(var(--cr),.6);max-width:none;text-align:center}
@@ -774,6 +791,10 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wfree strong{font-size:26px}.wfree span{font-size:15px}
 .wup{max-width:46ch;font-size:15px}
 .wgo{margin:0;max-width:400px;justify-self:end;width:100%}
+.wroot>.wsite{grid-column:main;grid-row:8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:80px;margin-top:112px;padding-top:40px}
+.wsl{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
+.wsl a,.wsl button{min-height:32px}
+.wsc{grid-column:1/-1;margin-top:44px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1196,6 +1217,8 @@ const MB_CONFIG={
  stripeYearlyLink:'https://buy.stripe.com/test_3cI28r7UW7R97pq7W518c00',    // Stripe Payment Link for the yearly plan
  stripePortalLink:'https://billing.stripe.com/p/login/test_3cI28r7UW7R97pq7W518c00'     // Stripe customer portal login link, for managing or cancelling
 };
+// Shown in the site footer. Also fill these in terms.html and privacy.html, where they appear in [brackets].
+const LEGAL={company:'[Company name]',email:'[contact email]'};
 const PRICE={month:4.99,year:39.99};
 const FREE={kids:1,rewards:1,history:3};
 
@@ -1450,23 +1473,23 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
- <div class="wwhy"><h2>What your player gets out of it</h2>
+ <div class="wwhy" id="why"><h2>What your player gets out of it</h2>
   <p>Most kids leave training with a quick "well done" and not much else. Mine Ball gives them something specific to aim for every time, and a way to see it adding up.</p>
   <div class="wwi"><div class="wwr"><b>They get better on purpose</b><span>Each goal targets one skill at the right level for their age. Afterwards they say how it went, which builds the habit of looking at their own game, and a goal they didn't manage comes back to try again.</span></div>
   <div class="wwr"><b>They stay keen</b><span>Every try earns stars, so a tough ${T.match} still moves the bar. Levels, medals and the rewards you choose give them a reason to look forward to the next training.</span></div></div></div>
- <div class="wdemo" aria-label="Try it with a sample player">
+ <div class="wdemo" id="try" aria-label="Try it with a sample player">
   <div class="wdh">${kitBadge({kit,num:8,sport:SPORT.id},44)}<div><b>Leo, 8</b><span>${T.when}</span></div>
    <div class="wstars" id="wst" aria-live="polite"><b>${I('star')}<span id="wsn">0</span></b><span>stars</span></div></div>
   ${WDEMO().map((g,i)=>`<button class="wgoal" data-act="wtick" data-i="${i}" role="checkbox" aria-checked="false"><span class="wnum" aria-hidden="true">${i+1}</span><div class="tx"><small>${g.sk}</small><span>${g.t}</span></div><span class="wck">${I('check')}</span></button>`).join('')}
   <div class="wfoot" id="wft"><span>Try it. Tap a goal once Leo has done it.</span></div>
  </div>
- <div class="wsec"><h2>For your player</h2><p>The goals are for the ${T.field}. The stars are for later.</p>
+ <div class="wsec" id="player"><h2>For your player</h2><p>The goals are for the ${T.field}. The stars are for later.</p>
   <div class="wrows"><div class="wrow"><div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
   <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns ${RESULTS.did.s} stars, Almost earns ${RESULTS.almost.s}, and Not yet still earns ${RESULTS.not.s}. All three done adds a bonus ${BONUS}.</span></div></div>
   <div class="wrow"><div><b>${numw(LEVELS.length,1)} ${plural(LEVELS.length,'level')} and ${numw(BADGES.length)} ${plural(BADGES.length,'medal')}</b><span>From ${LEVELS[0][1]} up to ${LEVELS[LEVELS.length-1][1]}, with medals like these on the way.</span></div></div>
   <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div></div>
  </div>
- <div class="wsec"><h2>For you</h2><p>You don't need to be a coach to help.</p>
+ <div class="wsec" id="parents"><h2>For you</h2><p>You don't need to be a coach to help.</p>
   <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
    ${WSK().map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
   <div class="wrows"><div class="wrow"><div><b>See which skills are moving</b><span>Every session is broken down by skill, so you know what to praise and what to practise.</span></div></div>
@@ -1474,13 +1497,26 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, ${T.ball.toLowerCase()} at 60. They watch the bar fill up.</span></div></div>
   <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div></div>
  </div>
- <div class="wend"><div class="wpitch"><h2>Get your player ready for their next training.</h2>
+ <div class="wend" id="price"><div class="wpitch"><h2>Get your player ready for their next training.</h2>
   <div class="wfree"><b>Free</b><div><strong>for one player</strong><span>Every goal, check-in, star and medal. No card needed.</span></div></div>
   <p class="wup">Following more than one player? The Season Ticket covers them all for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p></div>
   <div class="wgo"><button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   ${signedIn()?'':`<button class="link" data-act="demo">Or look around with Leo's full profile</button>`}</div></div>
+ ${siteFoot()}
  </div>`}
+// Site footer on the welcome page. The company details live in LEGAL, next to MB_CONFIG.
+function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${esc(LEGAL.email)}</span>`:`<a href="mailto:${esc(LEGAL.email)}">${esc(LEGAL.email)}</a>`;
+ return `<footer class="wsite">
+ <div class="wsb"><div class="wsn">${BADGE()}Mine Ball</div><p>Three goals before every training and ${SPORT.t.match}, for football and basketball players aged 5 to 12. A parent or guardian sets it up and holds the account.</p></div>
+ <nav class="wsl" aria-label="Site">
+  <div><h3>The app</h3><a href="#why">What your player gets</a><a href="#try">Try it with Leo</a><a href="#player">For your player</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
+  <div><h3>Your account</h3><button data-act="auth" data-m="up">Set up your player</button><button data-act="auth" data-m="in">Sign in</button>${MB_CONFIG.stripePortalLink?`<a href="${esc(MB_CONFIG.stripePortalLink)}" rel="noopener">Manage your Season Ticket</a>`:''}</div>
+  <div><h3>Help</h3><span class="wsm">Write to us at ${mail}</span><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
+  <div><h3>Legal</h3><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Notice</a><a href="privacy.html#storage">Cookies and storage</a></div>
+ </nav>
+ <p class="wsc">&copy; ${new Date().getFullYear()} ${LEGAL.company.startsWith('[')?`<span class="ph">${esc(LEGAL.company)}</span>`:esc(LEGAL.company)}. Run from Portugal.</p>
+ </footer>`}
 // Plays the three ticks and the medal once, the first time the card is fully scrolled into view. A tap before then cancels it.
 let WPLAYED=false,WSCROLL=null,WTIMERS=[];
 function wStop(){if(WSCROLL){removeEventListener('scroll',WSCROLL);WSCROLL=null}WTIMERS.forEach(clearTimeout);WTIMERS=[]}
@@ -1518,7 +1554,7 @@ function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
   ${up?`<label class="f" style="margin-top:0" for="an">Your name</label><input class="in" id="an" autocomplete="name" placeholder="e.g. Nuno" value="${esc(f.name||'')}">`:''}
   <label class="f" for="ae" ${up?'':'style="margin-top:0"'}>Email</label><input class="in" id="ae" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="${esc(f.email||'')}">
   <label class="f" for="ap">Password</label><input class="in" id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'At least 8 characters':'Your password'}">
-  ${up?`<label class="chk"><input type="checkbox" id="acons"><span>I'm the parent or legal guardian of the players I add, and I agree to the Terms and Privacy Policy.</span></label>`:`<div style="text-align:right;margin-top:10px"><button class="link" data-act="forgot">Forgot password?</button></div>`}
+  ${up?`<label class="chk"><input type="checkbox" id="acons"><span>I'm the parent or legal guardian of the players I add, and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>`:`<div style="text-align:right;margin-top:10px"><button class="link" data-act="forgot">Forgot password?</button></div>`}
   <p class="err" id="aerr" role="alert" hidden></p>
   <div class="gap"></div><div class="gap"></div>
   <button class="btn" data-act="authgo" id="ago">${up?'Create account':'Sign in'} ${I('arrow')}</button>
@@ -1857,7 +1893,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   <button class="btn out" data-act="addkid">Add another player</button></div>
   <div class="card"><h2>Plan</h2>${planBlock()}</div>
   <div class="card"><h2>Account</h2><div class="acct"><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
-  <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button></div>
+  <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button><p class="legl"><a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a><a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a></p></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button><div class="gap"></div><button class="btn danger" data-act="delacct">${UI.confirm==='delacct'?'Tap again to delete for good':'Delete account and all data'}</button></div>`}

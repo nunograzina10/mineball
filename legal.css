@@ -1,0 +1,39 @@
+/* Shared by terms.html and privacy.html. Midnight colours and the Barlow pair, same as the app. */
+:root{--bg:#0f0b1a;--sf:#1a1429;--ink:#f1edfa;--mut:#a49cbc;--line:#2c2442;--v:#7c52ff;--v2:#9372ff;--gold:#e8c26a;--top:#1d1240;
+--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--v2);text-underline-offset:3px}
+a:active{color:var(--v2)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.lhead{background:var(--top);border-bottom:1px solid rgba(176,107,255,.45);padding:18px 18px 34px}
+.lhead .in{max-width:720px;margin:0 auto}
+.lbody,.lfoot{max-width:756px;margin:0 auto}
+.lback{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--disp);font-weight:700;font-size:22px;text-decoration:none}
+.lback img{width:32px;height:32px}
+h1{font-family:var(--disp);font-weight:700;font-size:44px;line-height:.95;margin:26px 0 10px}
+.lmeta{margin:0;color:var(--mut);font-size:14px}
+.draft{margin:22px 0 0;padding:12px 14px;border:1px dashed var(--v2);border-radius:6px;font-size:14px;line-height:1.45}
+.draft b{display:block;font-family:var(--disp);font-size:19px;font-weight:700;margin-bottom:2px}
+.lbody{padding:8px 18px 40px}
+.toc{margin:24px 0 8px;padding:0 0 22px;border-bottom:1px solid var(--line);columns:2;column-gap:24px;font-size:14px;list-style:none;padding-left:0}
+.toc li{break-inside:avoid;padding:3px 0}
+.toc a{text-decoration:none;color:var(--mut)}
+h2{font-family:var(--disp);font-weight:700;font-size:28px;line-height:1.05;margin:38px 0 10px;scroll-margin-top:16px}
+h2 span{color:var(--mut);margin-right:8px}
+h3{font-size:16px;font-weight:700;margin:22px 0 4px}
+p,ul,ol{margin:0 0 12px}
+ul,ol{padding-left:20px}
+li{margin:0 0 6px}
+li::marker{color:var(--mut)}
+.ph{border-bottom:1px dashed var(--v2)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-top:1px solid var(--line)}
+.tbl th{font-weight:600;color:var(--mut);font-size:13px;border-top:0;padding-top:0}
+.tbl td:first-child{font-weight:600;width:34%}
+.wrap{overflow-x:auto}
+.lfoot{padding:22px 18px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 20px}
+.lfoot a{color:var(--mut);min-height:36px;display:inline-flex;align-items:center}
+@media (max-width:480px){.toc{columns:1}.tbl td:first-child{width:40%}}
+@media (min-width:960px){.lhead{padding:28px 40px 48px}h1{font-size:64px;margin-top:44px}.lbody{padding-top:16px}h2{font-size:32px}}

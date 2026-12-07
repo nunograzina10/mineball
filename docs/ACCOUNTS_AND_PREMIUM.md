@@ -89,5 +89,5 @@ How the app treats it:
 
 ## Still to do before charging real money
 
-- A privacy policy and terms written for children's data, reviewed by a lawyer. Sign-up already asks the parent to confirm they're the parent or guardian, and Settings has "Delete account and all data".
+- A lawyer's review of the draft [Terms](../terms.html) and [Privacy Notice](../privacy.html). What's left to fill in and ask is in [LEGAL_REVIEW.md](LEGAL_REVIEW.md). Sign-up already asks the parent to confirm they're the parent or guardian, and Settings has "Delete account and all data".
 - Business name and Stripe account verification, then switching Stripe to live mode.
