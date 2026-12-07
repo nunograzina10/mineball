@@ -1063,9 +1063,9 @@ function atFrom(day,time){if(day==null)return null;const d=new Date(dayStart(Dat
 // The session the home screen counts down to: the goals already set, or the date a grown-up added. Kept for 6 hours after it starts.
 function nextOf(k){const a=k.active;if(a)return{type:a.type,at:a.at||null,when:a.at?fmtWhen(a.at):a.when};
  const n=k.next;if(n&&n.at>Date.now()-6*36e5)return{type:n.type,at:n.at,when:fmtWhen(n.at)};return null}
-// Younger players count sleeps, older ones count days. Null once the session has started.
+// Counts days to the next session for every age. Null once the session has started.
 function countdown(at,type,age){const ms=at-Date.now();if(!at||ms<=0)return null;const w=type==='game'?SPORT.t.kickoff:'training';const n=dayDiff(at);
- if(n>=1){const u=age<=8?'sleep':'day';return{b:n,s:`${u}${n>1?'s':''} to ${w}`}}
+ if(n>=1)return{b:n,s:`day${n>1?'s':''} to ${w}`};
  const h=Math.floor(ms/36e5);if(h>=1)return{b:h,s:`hour${h>1?'s':''} to ${w}`};
  const m=Math.max(1,Math.ceil(ms/6e4));return{b:m,s:`minute${m>1?'s':''} to ${w}`}}
 const dayChip=d=>{const t=new Date(Date.now()+d*864e5);return t.toLocaleDateString(undefined,{weekday:'short'})+' '+t.getDate()};
