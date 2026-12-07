@@ -340,7 +340,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wgo{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .wgo .link{align-self:center;margin-top:6px;min-height:40px}
 /* Site footer */
-.wsite{margin:64px 0 0;padding:30px 0 8px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.wsite{margin:48px 0 0;padding:28px 0 8px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .wsn{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:24px;color:var(--ink)}
 .wsn svg{width:34px;height:34px;flex:none}
 .wsb p{margin:10px 0 0;line-height:1.45;max-width:36ch}
@@ -791,7 +791,7 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wfree strong{font-size:26px}.wfree span{font-size:15px}
 .wup{max-width:46ch;font-size:15px}
 .wgo{margin:0;max-width:400px;justify-self:end;width:100%}
-.wroot>.wsite{grid-column:main;grid-row:8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:80px;margin-top:112px;padding-top:40px}
+.wroot>.wsite{grid-column:main;grid-row:8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:80px;margin-top:80px;padding-top:36px}
 .wsl{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
 .wsl a,.wsl button{min-height:32px}
 .wsc{grid-column:1/-1;margin-top:44px}
@@ -1511,7 +1511,7 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
  <div class="wsb"><div class="wsn">${BADGE()}Mine Ball</div><p>Three goals before every training and ${SPORT.t.match}, for football and basketball players aged 5 to 12. A parent or guardian sets it up and holds the account.</p></div>
  <nav class="wsl" aria-label="Site">
   <div><h3>The app</h3><a href="#why">What your player gets</a><a href="#try">Try it with Leo</a><a href="#player">For your player</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
-  <div><h3>Your account</h3><button data-act="auth" data-m="up">Set up your player</button><button data-act="auth" data-m="in">Sign in</button>${MB_CONFIG.stripePortalLink?`<a href="${esc(MB_CONFIG.stripePortalLink)}" rel="noopener">Manage your Season Ticket</a>`:''}</div>
+  <div><h3>Your account</h3><button data-act="auth" data-m="up">Set up your player</button><button data-act="auth" data-m="in">Sign in</button>${MB_CONFIG.stripePortalLink?`<a href="${esc(MB_CONFIG.stripePortalLink)}" rel="noopener">Manage billing</a>`:''}</div>
   <div><h3>Help</h3><span class="wsm">Write to us at ${mail}</span><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
   <div><h3>Legal</h3><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Notice</a><a href="privacy.html#storage">Cookies and storage</a></div>
  </nav>
