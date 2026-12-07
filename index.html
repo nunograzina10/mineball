@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="midnight">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f3d2c">
+<meta name="theme-color" content="#1d1240">
 <title>Mine Ball</title>
 <meta name="description" content="Three small, age-matched goals for every training and match. Kids aged 5 to 12 check in afterwards, earn stars and unlock rewards their parents set.">
 <meta property="og:title" content="Mine Ball"><meta property="og:description" content="Small goals for young football and basketball players, with progress parents can follow.">
@@ -17,10 +17,6 @@
 :root{--bg:#f4f2ec;--sf:#fff;--ink:#0e1612;--mut:#6b736d;--line:#e5e2d9;--g:#0f3d2c;--g2:#17573f;--gh2:#2a6b50;--gold:#c8a24a;--gh:#e2c272;--gl:#a9862f;--gold2:#f4ecd6;--accd:#8a6a1c;--acci:#1d1606;--cream:#f6f1e3;
 --cr:246,241,227;--gr:200,162,74;--gp:15,61,44;--field:#fbfaf7;--tabbg:#e9e6dd;--track:#eeebe3;--gsoft:#e3eee8;--navbg:rgba(14,22,18,.94);--m1:#f7e7b4;--m3:#9c7a2c;--mi:#3b2b07;--r:18px;
 --disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-/* Purple style proposals */
-:root[data-skin=royal]{--bg:#f5f3f8;--ink:#17121f;--mut:#6d6880;--line:#e6e1ee;--g:#3a1d6e;--g2:#4b2a8a;--gh2:#5a3a9c;--gp:58,29,110;--field:#faf9fc;--tabbg:#e9e4f1;--track:#eeeaf4;--gsoft:#ebe4f6;--navbg:rgba(23,18,31,.95)}
-:root[data-skin=electric]{--bg:#f4f3fb;--ink:#120e24;--mut:#6a6685;--line:#e4e1f3;--g:#5b2be0;--g2:#6a3df0;--gh2:#7d55ff;--gp:91,43,224;--gold:#c6f135;--gh:#dcff6e;--gl:#9fcc12;--gr:198,241,53;--gold2:#eefbc9;--accd:#4d6b00;--acci:#1a2300;--cream:#ffffff;--cr:255,255,255;--field:#fafaff;--tabbg:#e8e5f7;--track:#ecebf7;--gsoft:#ece6ff;--navbg:rgba(18,14,36,.95);--m1:#eaff9e;--m3:#86ad0a;--mi:#213000}
-:root[data-skin=plum]{--bg:#f8f3f1;--ink:#1e1219;--mut:#77666f;--line:#ebe0dc;--g:#4a1942;--g2:#5e2354;--gh2:#73306a;--gp:74,25,66;--gold:#d99a7e;--gh:#f0c0a6;--gl:#b87358;--gr:217,154,126;--gold2:#f8e6dd;--accd:#8c4a32;--acci:#2b120a;--cream:#fbf1ec;--cr:251,241,236;--field:#fcf9f8;--tabbg:#efe5e1;--track:#f1e9e6;--gsoft:#f1e2ee;--navbg:rgba(30,18,25,.95);--m1:#f7d5c3;--m3:#a8644a;--mi:#3a170c}
 :root[data-skin=midnight]{--bg:#0f0b1a;--sf:#1a1429;--ink:#f1edfa;--mut:#a49cbc;--line:#2c2442;--g:#6b3df0;--g2:#7c52ff;--gh2:#9372ff;--gp:107,61,240;--gold:#e8c26a;--gh:#f6dc9a;--gl:#b8913a;--gr:232,194,106;--gold2:#2a2140;--accd:#e8c26a;--acci:#1a1206;--cream:#f4f0ff;--cr:244,240,255;--field:#140f22;--tabbg:#221a36;--track:#2a2240;--gsoft:#241c3a;--navbg:rgba(38,30,62,.96);--m1:#f6dc9a;--m3:#9c7a2c;--mi:#2b1f05;color-scheme:dark}
 :root[data-skin=midnight] .lvlcard,:root[data-skin=midnight] .top{background:#1d1240}
 :root[data-skin=midnight] .obwrap{background:#1d1240}
@@ -1186,7 +1182,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
  async pull(){const{data,error}=await this.sb.from('families').select('data').eq('user_id',this.user.id).maybeSingle();if(error)throw error;
   const r=data&&data.data;
   if(r&&Array.isArray(r.kids)){const ids=new Set(r.kids.map(k=>k.id));const merged=r.kids.concat(DB.kids.filter(k=>!ids.has(k.id)));
-   const acc=DB.account,plan=DB.plan;const due=r.ticketDue||DB.ticketDue;DB={...r,kids:merged,account:acc,plan:r.plan||plan,skin:r.skin||DB.skin};if(due&&DB.kids.some(k=>k.id===due))DB.ticketDue=due;else delete DB.ticketDue;if(merged.length>r.kids.length)this.push(true)}
+   const acc=DB.account,plan=DB.plan;const due=r.ticketDue||DB.ticketDue;DB={...r,kids:merged,account:acc,plan:r.plan||plan};delete DB.skin;if(due&&DB.kids.some(k=>k.id===due))DB.ticketDue=due;else delete DB.ticketDue;if(merged.length>r.kids.length)this.push(true)}
   else await this.push(true)},
  push(now){if(!this.sb||!this.user||PREVIEW)return;clearTimeout(this.timer);
   const run=()=>this.sb.from('families').upsert({user_id:this.user.id,data:this.payload(),updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast("Couldn't sync. Changes are kept on this device.")});
@@ -1251,20 +1247,12 @@ const signedIn=()=>!!(Cloud.user||(DB.account&&!DB.account.demo));
 DB.kids.forEach(k=>{(k.sessions||[]).forEach(x=>{if(x.type==='tour')x.type='game'});if(k.active&&k.active.type==='tour')k.active.type='game';if(!k.kit)k.kit=KITS[0];if(!k.sport)k.sport='football';if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
 function strip(s){return String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim()}
 if(!DB.account&&DB.kids.length)DB.account={name:'',email:'',role:''};
-const SKINS=[
- {id:'pitch',n:'Pitch',d:'Racing green and gold',c:['#0f3d2c','#c8a24a','#f4f2ec']},
- {id:'royal',n:'Royal',d:'Deep royal purple and gold',c:['#3a1d6e','#c8a24a','#f5f3f8']},
- {id:'electric',n:'Electric',d:'Vivid violet and lime',c:['#5b2be0','#c6f135','#f4f3fb']},
- {id:'plum',n:'Plum',d:'Plum and rose gold',c:['#4a1942','#d99a7e','#f8f3f1']},
- {id:'midnight',n:'Midnight',d:'Dark mode, violet and gold',c:['#6b3df0','#e8c26a','#0f0b1a']}];
+// Midnight is the only style. Older saves may still carry a skin choice, so drop it.
+const KIT0='#6b3df0';
+if('skin' in DB){delete DB.skin;saveLocal()}
 const QS=new URLSearchParams(location.search);const PREVIEW=QS.has('preview');
 if(PREVIEW){DB={pin:'0000',kids:[],cur:null,account:{name:'',email:'',role:'Dad'},plan:{tier:'premium',interval:'year',source:'test'}};save=()=>{}}
 if(SPORTS[QS.get('sport')])DB.sport=QS.get('sport');
-if(QS.get('skin')&&SKINS.some(x=>x.id===QS.get('skin'))){DB.skin=QS.get('skin');save()}
-const DEF_SKIN='midnight';const curSkin=()=>SKINS.find(x=>x.id===(DB.skin||DEF_SKIN))||SKINS[0];
-function applySkin(){const sk=curSkin();if(sk.id==='pitch')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=sk.id;
- document.querySelector('meta[name=theme-color]').content=sk.id==='midnight'?'#1d1240':sk.c[0]}
-applySkin();
 let UI={screen:null};
 
 // ---------- Helpers ----------
@@ -1326,7 +1314,7 @@ function swapGoal(k,goals,i,type){
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function go(screen,extra={}){UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0)}
-const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NEON=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
 function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
 // Every 6 to 15 seconds one header that is on screen twitches with the Midnight glitch. Never under reduced motion or in a hidden tab.
 let TWT=null;
@@ -1387,7 +1375,7 @@ let WS={on:[false,false,false]};
 const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
 let PREVSCR=null;
 // The welcome card: Leo's card, and three tabs that turn it to each moment of the week.
-const wLeo=()=>({name:'Leo',num:8,kit:curSkin().c[0],sport:SPORT.id,stars:14,pos:SPORT.t.pos});
+const wLeo=()=>({name:'Leo',num:8,kit:KIT0,sport:SPORT.id,stars:14,pos:SPORT.t.pos});
 const wBack=i=>i===1?pcBack('How it went',`After ${SPORT.t.when}`,WDEMO(),['did','almost','did']):pcBack("Leo's three goals",SPORT.t.when,WDEMO());
 const wCaps=()=>[`Before each training or ${SPORT.t.match}, your player gets three small goals sized for their age.`,'Afterwards they tick off how each one went, with you beside them.','Every try earns stars. The bar fills towards the next level and the rewards you pick.'];
 // Until someone turns Leo's card over, it half turns on its own now and then, so people see it can be flipped.
@@ -1409,7 +1397,7 @@ function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$
  document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===d.i));$('#wcap').textContent=wCaps()[i];
  if(i<2){c.querySelector('.pc-back').outerHTML=wBack(i);c.classList.add('flip');return}
  c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
-function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=curSkin().c[0];
+function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=KIT0;
  const medals=SPORT.shelf;const T=SPORT.t;
  return `<div class="wroot${fresh?' win':''}">
  <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse">${SPORT.id==='basketball'?[0,22,44,66].map(x=>`<rect x="${x}" width="1.5" height="10" style="fill:rgba(var(--cr),.07)"/>`).join(''):'<rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/>'}</pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
@@ -1828,8 +1816,6 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${CATS.map(c=>`<details><summary>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
   <button class="btn out" data-act="addkid">Add another player</button></div>
-  <div class="card"><h2>Look</h2><p class="mut sm" style="margin:-4px 0 12px">Choose the app's style. <a class="link" href="styles.html">Compare side by side</a></p>
-  ${SKINS.map(x=>`<button class="pick ${((DB.skin||DEF_SKIN)===x.id)?'on':''}" data-act="skin" data-k="${x.id}"><span style="display:flex">${x.c.map((c,i)=>`<i style="width:22px;height:22px;border-radius:50%;background:${c};margin-left:${i?-6:0}px;box-shadow:0 0 0 2px var(--sf)"></i>`).join('')}</span><span>${x.n}<small>${x.d}</small></span><span class="ck">${I('check')}</span></button>`).join('')}</div>
   <div class="card"><h2>Plan</h2>${planBlock()}</div>
   <div class="card"><h2>Account</h2><div class="acct"><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
   <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button></div>
@@ -1947,7 +1933,6 @@ const ACT={
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
  addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
   go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
- skin:d=>{DB.skin=d.k;save();applySkin();render()},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;UI.nx=null;render();window.scrollTo(0,0)},
  obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
@@ -2059,7 +2044,7 @@ const ACT={
  obticket:()=>{if(UI.ob)go('ob');else resumeTicket()},
  obdone:()=>{if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go(kid()?'hello':'home',{coFrom:null})},
  signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
-  if(cloud){DB={pin:null,kids:[],cur:null,skin:DB.skin};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
+  if(cloud){DB={pin:null,kids:[],cur:null};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
  delacct:async()=>{if(UI.confirm!=='delacct'){UI.confirm='delacct';render();return}
   try{await Auth.remove()}catch(e){toast(e.message);return}
@@ -2087,7 +2072,7 @@ const ACT={
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
   const sp=useSport(DB.sport||'football');
-  const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:curSkin().c[0],num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
+  const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:KIT0,num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['game',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k,type);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
