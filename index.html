@@ -491,7 +491,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .pc-g .rk.almost{border-color:var(--gold);color:var(--gold)}
 .pcard.flip .pc-in{transform:rotateY(180deg)}
 .pcard.peek .pc-in{animation:pcpeek 1.5s cubic-bezier(.45,0,.3,1) 1}
-@keyframes pcpeek{0%{transform:none}35%{transform:rotateY(-42deg) rotateX(4deg)}55%{transform:rotateY(-36deg) rotateX(3deg)}100%{transform:none}}
+@keyframes pcpeek{0%{transform:none}35%{transform:rotateY(-24deg) rotateX(3deg)}55%{transform:rotateY(-20deg) rotateX(2deg)}100%{transform:none}}
 .pcard:focus-visible{outline:none}.pcard:focus-visible .pc-face{outline:2px solid var(--gold);outline-offset:3px}
 .foil{position:absolute;top:-20%;bottom:-20%;left:-90px;width:44px;background:rgba(var(--gr),.3);transform:skewX(-18deg);pointer-events:none;opacity:0}
 .foil.go{animation:foil .9s ease-out 1}
@@ -500,7 +500,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .wsteps button{flex:1;min-height:60px;padding:8px 10px;border:1px solid rgba(var(--cr),.2);border-radius:12px 12px 4px 4px;text-align:left;color:rgba(var(--cr),.7);font-size:13px;font-weight:600}
 .wsteps button b{display:block;font-family:var(--disp);font-size:22px;line-height:1;color:var(--cream)}
 .wsteps button[aria-pressed=true]{border-color:var(--gh2);background:rgba(var(--cr),.08)}
-.wsteps button.nudge{animation:wnudge .6s cubic-bezier(.3,.7,.3,1) 1}
+.wsteps button.nudge{animation:wnudge .9s cubic-bezier(.3,.7,.3,1) 1}
 @keyframes wnudge{40%{transform:translateY(-6px);border-color:var(--gh2);background:rgba(var(--cr),.1)}100%{transform:none}}
 [data-skin=midnight] .wsteps button.nudge{animation-name:wnudgeN}
 @keyframes wnudgeN{40%{transform:translateY(-6px);border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.45)}100%{transform:none}}
@@ -1172,7 +1172,7 @@ function pcHint(wait=1500){clearTimeout(PCHT);if(PCSEEN||RM()||UI.screen!=='welc
 let WSSEEN=false,WSHT=null;
 function stepHint(wait=3300){clearTimeout(WSHT);if(WSSEEN||RM()||UI.screen!=='welcome')return;
  WSHT=setTimeout(()=>{const bs=[...document.querySelectorAll('.wsteps button')];if(!bs.length||WSSEEN)return;const b=bs[0].parentNode.getBoundingClientRect();
-  if(!document.hidden&&b.top>=0&&b.bottom<=innerHeight){bs.forEach((x,i)=>setTimeout(()=>{if(WSSEEN)return;x.classList.remove('nudge');void x.offsetWidth;x.classList.add('nudge');x.addEventListener('animationend',()=>x.classList.remove('nudge'),{once:true})},i*160));stepHint(7000)}
+  if(!document.hidden&&b.top>=0&&b.bottom<=innerHeight){bs.forEach((x,i)=>setTimeout(()=>{if(WSSEEN)return;x.classList.remove('nudge');void x.offsetWidth;x.classList.add('nudge');x.addEventListener('animationend',()=>x.classList.remove('nudge'),{once:true})},i*240));stepHint(7000)}
   else stepHint(1500)},wait)}
 function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$('.whero .pcard');if(!c)return;
  document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===d.i));$('#wcap').textContent=wCaps()[i];
