@@ -720,7 +720,7 @@ body[data-screen=ob] #app{--col:460px}
 /* Welcome: a landing page */
 body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
 .wroot{display:grid;grid-template-columns:[full-start] minmax(40px,1fr) [main-start] minmax(0,540px) [mid] minmax(0,540px) [main-end] minmax(40px,1fr) [full-end]}
-.whero{grid-column:full;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:80px;align-items:start;padding:28px max(40px,calc(50vw - 540px)) 150px}
+.whero{grid-column:full;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:80px;align-items:start;padding:28px max(40px,calc(50vw - 540px)) 88px}
 .whero>.wbrand{grid-column:1/-1;font-size:24px}
 .whero>.wsport{grid-column:1;grid-row:2;justify-self:start;margin-top:72px}
 .whero>h1,.wsport+h1{grid-column:1;grid-row:3;font-size:88px;max-width:none;margin:28px 0 24px;text-wrap:balance}
@@ -731,14 +731,22 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
 .whero>.pcard{grid-column:2;grid-row:2/6;margin:44px 0 0;justify-self:center;width:330px;height:396px}
 .whero>.wsteps{grid-column:2;grid-row:2/7;align-self:start;margin-top:462px}
 .whero .wplay{left:auto;right:max(0px,calc(50vw - 620px));width:640px}
-.wroot>.wdemo{grid-column:main-start/mid;align-self:start;margin:-96px 40px 0 0}
-.wdemo+.wsec{grid-column:mid/main-end;align-self:start;margin:-12px 0 0 40px}
+.wroot>.whero{grid-row:1}
+/* The player and grown-up sections share one structure: heading across the top, the example on the left, the points on the right */
+.wdemo+.wsec{display:contents}
+.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-column:main;grid-row:2;margin:0 0 6px;padding-top:28px;border-top:1px solid var(--line)}
+.wdemo+.wsec>p{grid-column:main;grid-row:3}
+.wdemo+.wsec>p,.wsec+.wsec>p{margin:0 0 30px;font-size:17px}
+.wroot>.wdemo{grid-column:main-start/mid;grid-row:4;align-self:start;margin:0 40px 0 0}
+.wdemo+.wsec>.wrows{grid-column:mid/main-end;grid-row:4;align-self:start;margin-left:40px}
+.wsec+.wsec{grid-column:main;grid-row:5;margin-top:112px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
+.wsec+.wsec>h2,.wsec+.wsec>p{grid-column:1/-1;grid-row:auto}
+.wsec+.wsec>.wpanel{grid-column:1;margin:0}
+.wsec+.wsec>.wrows{grid-column:2}
 .wsec h2,.wend h2{font-size:48px}
-.wsec+.wsec{grid-column:main;margin-top:104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
-.wsec+.wsec>h2,.wsec+.wsec>p,.wsec+.wsec>.wpanel{grid-column:1}
-.wsec+.wsec>.wrows{grid-column:2;grid-row:1/4}
-.wsec+.wsec>.wpanel{margin-top:6px}
 .wrows>.wrow:first-child{border-top:0;padding-top:4px}
+.wroot>.wprice{grid-row:6}
+.wroot>.wend{grid-row:7}
 .wroot>.wprice{grid-column:main;margin-top:72px}
 .wroot>.wend{grid-column:main;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:center;margin-top:56px}
 .wend h2{grid-row:1/3;margin:0;max-width:12em}
@@ -1125,6 +1133,11 @@ const KITS=['#6b3df0','#0f3d2c','#9b2c24','#1d3f8f','#16181a','#c8a24a','#d9661c
 // Tournaments were folded into Game. Older or synced data that still says 'tour' reads as a game.
 const typeOf=t=>TYPES[t]||TYPES.game;
 const RESULTS={did:{n:'Did it',i:'check',s:3},almost:{n:'Almost',i:'up',s:2},not:{n:'Not yet',i:'clock',s:1}};
+const BONUS=3; // extra stars when every goal of a session is done
+// Counts in copy are spelled out up to twenty, like "Ten levels", and written as figures above that.
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const numw=(n,cap)=>{const w=NUMW[n]??String(n);return cap?w[0].toUpperCase()+w.slice(1):w};
+const plural=(n,w)=>n===1?w:w+'s';
 const FEEL=['Loved it','Good','Okay','Tough'];
 const done=(k,cat)=>k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.result==='did'&&(!cat||g.cat===cat)).length,0);
 const BADGE_BASE=[
@@ -1372,7 +1385,7 @@ function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}Mine Bal
 
 const WDEMO=()=>SPORT.demo,WSK=()=>SPORT.skills;
 let WS={on:[false,false,false]};
-const wStars=()=>WS.on.filter(Boolean).length*3+(WS.on.every(Boolean)?3:0);
+const wStars=()=>WS.on.filter(Boolean).length*RESULTS.did.s+(WS.on.every(Boolean)?BONUS:0);
 let PREVSCR=null;
 // The welcome card: Leo's card, and three tabs that turn it to each moment of the week.
 const wLeo=()=>({name:'Leo',num:8,kit:KIT0,sport:SPORT.id,stars:14,pos:SPORT.t.pos});
@@ -1423,10 +1436,10 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <div class="wfoot" id="wft"><span>Try it. Tap a goal once Leo has done it.</span></div>
  </div>
  <div class="wsec"><h2>For your player</h2><p>The goals are for the ${T.field}. The stars are for later.</p>
-  <div class="wrow"><div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
-  <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns 3 stars, Almost earns 2, and Not yet still earns 1. All three done adds a bonus 3.</span></div></div>
-  <div class="wrow"><div><b>Ten levels and fifteen medals</b><span>From Rookie up to Hall of Fame, with medals like these on the way.</span></div></div>
-  <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div>
+  <div class="wrows"><div class="wrow"><div><b>Something clear to work on</b><span>Each goal is sized for their age and short enough to remember once the game starts.</span></div></div>
+  <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns ${RESULTS.did.s} stars, Almost earns ${RESULTS.almost.s}, and Not yet still earns ${RESULTS.not.s}. All three done adds a bonus ${BONUS}.</span></div></div>
+  <div class="wrow"><div><b>${numw(LEVELS.length,1)} ${plural(LEVELS.length,'level')} and ${numw(BADGES.length)} ${plural(BADGES.length,'medal')}</b><span>From ${LEVELS[0][1]} up to ${LEVELS[LEVELS.length-1][1]}, with medals like these on the way.</span></div></div>
+  <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div></div>
  </div>
  <div class="wsec"><h2>For you</h2><p>You don't need to be a coach to help.</p>
   <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
@@ -1460,7 +1473,7 @@ function wTick(d,el,auto){if(!auto){WPLAYED=true;wStop()}const i=+d.i;const was=
  const sk=document.querySelector(`.wsk[data-sk="${WDEMO()[i].cat}"]`);if(sk){const base=WSK().find(x=>x[0]===WDEMO()[i].cat)[2];const v=on?base+8:base;sk.querySelector('i').style.transform=`scaleX(${v/100})`;sk.querySelector('em').textContent=v+'%';sk.classList.toggle('up',on)}
  const ft=$('#wft');
  const demo=$('.wdemo');demo.classList.remove('wthud');
- if(all&&!was){ft.className='wfoot m-stamp';ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus 3 bonus stars. Leo's skill bars just moved too.</div>`;
+ if(all&&!was){ft.className='wfoot m-stamp';ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus ${BONUS} bonus stars. Leo's skill bars just moved too.</div>`;
   void demo.offsetWidth;demo.classList.add('wthud')}
  else if(!all){const n=WS.on.filter(Boolean).length;ft.className='wfoot';ft.innerHTML=`<span>${n?`${n} of 3 done. ${3-n===1?'One to go.':'Keep going.'}`:'Try it. Tap a goal once Leo has done it.'}</span>`}}
 
@@ -1593,7 +1606,7 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  const head=nx?`<div class="whenr"><div class="lab">Next ${typeOf(nx.type).n.toLowerCase()}</div><span class="mut sm">${esc(nx.when||'')}</span></div>
   ${cd?`<div class="cd" data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:''}`:'';
  if(!a)return `<section class="next${cd?' has-cd':''}">${head||`<div class="lab">${k.sessions.length?'Next session':'First session'}</div>`}<h2>Set your next three goals</h2><p>${nx?`Pick them now and you get a short warm-up for each one to do at home first.`:'Training or a game coming up? Pick which, and you get three things to try while you play.'}</p>
-   <div class="offer"><b>${I('star')}12</b><span>stars to play for. 3 for each goal you do, and 3 more if you do all three.</span></div>
+   <div class="offer"><b>${I('star')}${3*RESULTS.did.s+BONUS}</b><span>stars to play for. ${RESULTS.did.s} for each goal you do, and ${BONUS} more if you do all three.</span></div>
    <button class="btn" data-act="plan">Set my goals</button></section>`;
  const pre=!a.at||a.at>Date.now();const w=a.warm||[];const nw=a.goals.filter((_,i)=>w[i]).length;const tn=typeOf(a.type).n.toLowerCase();
  const kick=a.type==='game'?SPORT.t.kickoff:'training';const place=a.type==='game'?`the ${SPORT.t.match}`:'training';
@@ -1901,7 +1914,7 @@ function finishSession(k){
  useSport(sportOf(k));const a=k.active;const before=level(k.stars).n;const hadB={...(k.badges||{})};
  a.goals.forEach((g,i)=>g.result=UI.ci.res[i]);
  const did=a.goals.filter(g=>g.result==='did').length;
- let stars=a.goals.reduce((n,g)=>n+RESULTS[g.result].s,0);const bonus=did===a.goals.length?3:0;stars+=bonus;
+ let stars=a.goals.reduce((n,g)=>n+RESULTS[g.result].s,0);const bonus=did===a.goals.length?BONUS:0;stars+=bonus;
  const prev=k.stars;
  k.sessions.push({id:a.id,type:a.type,date:Date.now(),goals:a.goals.map(({tip,...g})=>g),feel:UI.ci.feel,stars});
  k.stars+=stars;k.active=null;k.badges=k.badges||{};if(k.next&&(k.next.at===a.at||k.next.at<=Date.now()))k.next=null;
