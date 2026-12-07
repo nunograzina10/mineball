@@ -320,10 +320,16 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wsk .wtr{height:7px;border-radius:99px;background:var(--track);overflow:hidden}
 .wsk .wtr i{display:block;height:100%;border-radius:99px;background:var(--g2);transform-origin:left;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 .wsk.up .wtr i{background:var(--gold)}.wsk.up em{color:var(--gold)}
-.wprice{display:flex;gap:12px;align-items:flex-start;margin:30px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
-.wprice svg.i{color:var(--gold);margin-top:1px}.wprice b{color:var(--ink);font-weight:600}
-.wend{margin:34px 0 0}
-.wend h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 16px}
+/* Closing block: the headline, what's free, the paid upgrade underneath, then the actions */
+.wend{margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.wend h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 22px}
+.wfree{display:flex;align-items:center;gap:14px}
+.wfree>b{flex:none;font-family:var(--disp);font-weight:700;font-size:64px;line-height:.8;color:var(--ink)}
+.wfree strong{display:block;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.05}
+.wfree span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.wup{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;line-height:1.45;color:var(--mut)}
+.wgo{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.wgo .link{align-self:center;margin-top:6px;min-height:40px}
 .whero .btn{margin-top:26px}
 .whero .btn.out{margin-top:10px;color:var(--cream);border-color:rgba(var(--cr),.25)}.whero .btn.out:hover{background:rgba(var(--cr),.06)}
 .whero p.wkid{margin:18px 0 0;font-size:14px;color:rgba(var(--cr),.6);max-width:none;text-align:center}
@@ -745,14 +751,12 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
 .wsec+.wsec>.wrows{grid-column:2}
 .wsec h2,.wend h2{font-size:48px}
 .wrows>.wrow:first-child{border-top:0;padding-top:4px}
-.wroot>.wprice{grid-row:6}
-.wroot>.wend{grid-row:7}
-.wroot>.wprice{grid-column:main;margin-top:72px}
-.wroot>.wend{grid-column:main;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:center;margin-top:56px}
-.wend h2{grid-row:1/3;margin:0;max-width:12em}
-.wend .btn{width:auto;padding-inline:30px}
-.wend .gap{display:none}
-.wend>.center{grid-column:2/4;margin-top:12px!important;text-align:right}
+.wroot>.wend{grid-column:main;grid-row:6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:center;margin-top:112px}
+.wend h2{max-width:11em;margin-bottom:30px}
+.wfree>b{font-size:88px}
+.wfree strong{font-size:26px}.wfree span{font-size:15px}
+.wup{max-width:46ch;font-size:15px}
+.wgo{margin:0;max-width:400px;justify-self:end;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1449,11 +1453,12 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, ${T.ball.toLowerCase()} at 60. They watch the bar fill up.</span></div></div>
   <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div></div>
  </div>
- <div class="wprice"><span><b>Free for one player.</b> The Season Ticket covers every player you follow for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</span></div>
- <div class="wend"><h2>Get your player ready for their next training.</h2>
-  <button class="btn" data-act="auth" data-m="up">Set up your player</button><div class="gap"></div>
+ <div class="wend"><div class="wpitch"><h2>Get your player ready for their next training.</h2>
+  <div class="wfree"><b>Free</b><div><strong>for one player</strong><span>Every goal, check-in, star and medal. No card needed.</span></div></div>
+  <p class="wup">Following more than one player? The Season Ticket covers them all for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p></div>
+  <div class="wgo"><button class="btn" data-act="auth" data-m="up">Set up your player</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
-  ${signedIn()?'':`<div class="center" style="margin-top:16px"><button class="link" data-act="demo">Or look around with Leo's full profile</button></div>`}</div>
+  ${signedIn()?'':`<button class="link" data-act="demo">Or look around with Leo's full profile</button>`}</div></div>
  </div>`}
 // Plays the three ticks and the medal once, the first time the card is fully scrolled into view. A tap before then cancels it.
 let WPLAYED=false,WSCROLL=null,WTIMERS=[];
