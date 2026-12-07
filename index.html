@@ -257,7 +257,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .acct{display:flex;gap:12px;align-items:center;margin-bottom:14px}
 .acct .rico{border-radius:50%}
 /* Welcome */
-.whero{position:relative;overflow:hidden;background:var(--g);color:var(--cream);margin:0 -18px;padding:calc(20px + env(safe-area-inset-top)) 22px 96px;border-radius:0 0 34px 8px}
+.whero{position:relative;overflow:hidden;background:var(--g);color:var(--cream);margin:0 -18px;padding:calc(20px + env(safe-area-inset-top)) 22px 40px;border-radius:0 0 34px 8px}
 .whero .pitch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.13}
 .whero>*:not(.pitch):not(.wmow):not(.wplay){position:relative}
 .wbrand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:21px}
@@ -304,6 +304,15 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wfoot .medal{width:44px;height:44px;margin:0;flex:none}.wfoot .medal svg.i{width:21px;height:21px}
 .wfoot b{display:block;font-size:14px;color:var(--ink)}
 .wfoot.won{animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+/* Right under the hero: what a parent gets from it, before any feature detail */
+.wwhy{margin:6px 0 0}
+.wwhy h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 10px;text-wrap:balance}
+.wwhy>p{margin:0;font-size:16px;line-height:1.5;color:var(--mut)}
+.wwi{margin-top:18px}
+.wwr{padding:12px 0 12px 16px;border-left:3px solid #3a2f5c;margin-top:10px}
+.wwr b{display:block;font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.05}
+.wwr span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--mut)}
+.wwhy+.wdemo{margin-top:40px}
 .wsec{margin:40px 0 0}
 .wsec h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 6px}
 .wsec>p{margin:0 0 18px;color:var(--mut);font-size:15px}
@@ -738,20 +747,28 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 96px}
 .whero>.wsteps{grid-column:2;grid-row:2/7;align-self:start;margin-top:462px}
 .whero .wplay{left:auto;right:max(0px,calc(50vw - 620px));width:640px}
 .wroot>.whero{grid-row:1}
+.wroot>.wwhy{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start;margin:8px 0 112px}
+.wwhy h2{font-size:56px;margin-bottom:16px;max-width:9em}
+.wwhy>p{grid-column:1;font-size:19px;max-width:32ch}
+.wwhy>h2{grid-column:1}
+.wwi{grid-column:2;grid-row:1/3;margin:0}
+.wwr:first-child{margin-top:0}
+.wwr b{font-size:28px}.wwr span{font-size:16px}
+.wroot>.wwhy+.wdemo{margin-top:0}
 /* The player and grown-up sections share one structure: heading across the top, the example on the left, the points on the right */
 .wdemo+.wsec{display:contents}
-.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-column:main;grid-row:2;margin:0 0 6px;padding-top:28px;border-top:1px solid var(--line)}
-.wdemo+.wsec>p{grid-column:main;grid-row:3}
+.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-column:main;grid-row:3;margin:0 0 6px;padding-top:28px;border-top:1px solid var(--line)}
+.wdemo+.wsec>p{grid-column:main;grid-row:4}
 .wdemo+.wsec>p,.wsec+.wsec>p{margin:0 0 30px;font-size:17px}
-.wroot>.wdemo{grid-column:main-start/mid;grid-row:4;align-self:start;margin:0 40px 0 0}
-.wdemo+.wsec>.wrows{grid-column:mid/main-end;grid-row:4;align-self:start;margin-left:40px}
-.wsec+.wsec{grid-column:main;grid-row:5;margin-top:112px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
+.wroot>.wdemo{grid-column:main-start/mid;grid-row:5;align-self:start;margin:0 40px 0 0}
+.wdemo+.wsec>.wrows{grid-column:mid/main-end;grid-row:5;align-self:start;margin-left:40px}
+.wsec+.wsec{grid-column:main;grid-row:6;margin-top:112px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
 .wsec+.wsec>h2,.wsec+.wsec>p{grid-column:1/-1;grid-row:auto}
 .wsec+.wsec>.wpanel{grid-column:1;margin:0}
 .wsec+.wsec>.wrows{grid-column:2}
 .wsec h2,.wend h2{font-size:48px}
 .wrows>.wrow:first-child{border-top:0;padding-top:4px}
-.wroot>.wend{grid-column:main;grid-row:6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:center;margin-top:112px}
+.wroot>.wend{grid-column:main;grid-row:7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:center;margin-top:112px}
 .wend h2{max-width:11em;margin-bottom:30px}
 .wfree>b{font-size:88px}
 .wfree strong{font-size:26px}.wfree span{font-size:15px}
@@ -1433,6 +1450,10 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
+ <div class="wwhy"><h2>What your player gets out of it</h2>
+  <p>Most kids leave training with a quick "well done" and not much else. Mine Ball gives them something specific to aim for every time, and a way to see it adding up.</p>
+  <div class="wwi"><div class="wwr"><b>They get better on purpose</b><span>Each goal targets one skill at the right level for their age. Afterwards they say how it went, which builds the habit of looking at their own game, and a goal they didn't manage comes back to try again.</span></div>
+  <div class="wwr"><b>They stay keen</b><span>Every try earns stars, so a tough ${T.match} still moves the bar. Levels, medals and the rewards you choose give them a reason to look forward to the next training.</span></div></div></div>
  <div class="wdemo" aria-label="Try it with a sample player">
   <div class="wdh">${kitBadge({kit,num:8,sport:SPORT.id},44)}<div><b>Leo, 8</b><span>${T.when}</span></div>
    <div class="wstars" id="wst" aria-live="polite"><b>${I('star')}<span id="wsn">0</span></b><span>stars</span></div></div>
