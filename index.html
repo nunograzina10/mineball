@@ -531,6 +531,18 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .dc i{display:block;height:10px;border-radius:3px;background:var(--track);margin-bottom:6px}
 .dc.now i{background:var(--g)}.dc.kick i{background:none;border:2px solid var(--gold)}.dc.kick span{color:var(--gold);font-weight:600}
 [data-skin=midnight] .dc.now i{box-shadow:0 0 8px rgba(176,107,255,.6)}
+/* The grown-up's message, rolling under the home header */
+.nroll{display:flex;align-items:center;gap:12px;margin:22px 0 -6px;padding:10px 0;border-top:1px solid rgba(var(--cr),.12);border-bottom:1px solid rgba(var(--cr),.12)}
+.nfrom{flex:none;font-size:12px;font-weight:600;color:var(--gold);padding-right:12px;border-right:2px solid var(--gold);line-height:1.2;max-width:90px}
+.ntrack{flex:1;overflow:hidden;text-align:left;cursor:default}
+.nrun{display:inline-flex;white-space:nowrap}
+.nrun q{quotes:none;font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.15;color:var(--cream)}
+.ntrack.roll .nrun q{padding-right:48px}
+.ntrack.roll .nrun{animation:nroll linear infinite}
+.ntrack.roll.paused .nrun{animation-play-state:paused}
+@keyframes nroll{to{transform:translateX(calc(-1 * var(--nw)))}}
+@media (prefers-reduced-motion:reduce){.nrun{white-space:normal;display:block}}
+.home-top:has(.nroll)+.next{padding-top:40px}
 .vs{display:flex;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vs>div{flex:1;padding:14px 0 14px 16px}.vs>div:first-child{padding-left:0}.vs>div+div{border-left:1px solid var(--line)}
 .vs b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;line-height:1}
@@ -1402,14 +1414,22 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
    ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
    :`<div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button><div class="center"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
+// The grown-up's message rolls slowly across the gap under the header, at the owner's request. A tap pauses or restarts it.
+// It only rolls when the text is too long to fit, and never under reduced motion, where it wraps instead.
+function noteRoll(k){const n=k.note;if(!n||!n.text)return '';
+ return `<div class="nroll" role="note"><span class="nfrom">From ${esc(n.from||'your grown-up')}</span><button class="ntrack" data-act="nroll" aria-label="${esc(n.text)}"><span class="nrun"><q>${esc(n.text)}</q></span></button></div>`}
+// Called after each render: starts the roll if the message overflows.
+function armRoll(){const t=$('.ntrack');if(!t)return;const run=t.firstElementChild;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||run.scrollWidth<=t.clientWidth+2)return;
+ const q=run.firstElementChild;run.insertAdjacentHTML('beforeend',`<q aria-hidden="true">${q.innerHTML}</q>`);
+ const w=q.getBoundingClientRect().width+48;run.style.setProperty('--nw',w+'px');run.style.animationDuration=Math.round(w/38)+'s';t.classList.add('roll')}
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
  return `<div class="top home-top">${PITCH}${pcNum(k.num)}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${DB.kids.length>1?`<div style="text-align:right"><div class="lab" style="margin-bottom:6px">Switch</div><div class="sibs">${DB.kids.filter(x=>x.id!==k.id).slice(0,3).map(x=>`<button data-act="pick" data-id="${x.id}" aria-label="Switch to ${esc(x.name)}" title="${esc(x.name)}">${kitBadge(x,36)}</button>`).join('')}${DB.kids.length>4?`<button data-act="switch" class="sm" style="color:var(--cream);border-radius:99px">+${DB.kids.length-4}</button>`:''}</div></div>`:''}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
- <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div></div>
+ <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>
  ${nextBlock(k)}
- ${k.note&&k.note.text?`<div class="note"><div><div class="lab" style="color:var(--gold)">From ${esc(k.note.from||'your grown-up')}</div><q>${esc(k.note.text)}</q></div></div>`:''}
  ${weekStrip(k,st)}
  ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
   <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}
@@ -1628,7 +1648,7 @@ function render(){
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
- useSport(sportNow());$('#app').innerHTML=v();PREVSCR=UI.screen;markGlitch();wArm();
+ useSport(sportNow());$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
@@ -1729,6 +1749,7 @@ const ACT={
   const at=new Date(f.date+'T'+f.time).getTime();if(!(at>Date.now())){toast('Pick a time that is still to come');return}
   const k=kid();k.next={type:f.type,at};const a=k.active;if(a){a.type=f.type;a.at=at;a.when=fmtWhen(at)}UI.nx=null;save();toast(`Countdown set for ${fmtWhen(at)}`);render()},
  clearnext:()=>{const k=kid();if(k.active&&k.next&&k.active.at===k.next.at){k.active.at=null;k.active.when='Day to come'}k.next=null;UI.nx=null;save();toast('Next session cleared');render()},
+ nroll:(d,t)=>{if(t.classList.contains('roll'))t.classList.toggle('paused')},
  savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();toast('Message saved')},
  addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();toast('Goal added');render()},
  delg:d=>{const k=kid();k.customGoals=k.customGoals.filter(g=>g.id!==d.id);save();render()},
