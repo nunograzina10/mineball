@@ -1391,10 +1391,10 @@ function vPlan(){const k=kid();const p=UI.plan;
  <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When is it?</div><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${p.day===d?'on':''}" data-act="pday" data-d="${d}">${d===0?'Today':d===1?'Tomorrow':dayChip(d)}</button>`).join('')}<button class="chip ${p.day==null?'on':''}" data-act="pday" data-d="">Not sure yet</button></div>
   ${p.day!=null?`<label class="f" for="ptime">${p.type==='game'?SPORT.t.kickoff[0].toUpperCase()+SPORT.t.kickoff.slice(1):'Start'} time</label><input class="in tm" id="ptime" type="time" value="${esc(p.time||'10:00')}">`:''}</div>
  <button class="btn" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Back</button>`}
- const sel=p.sel??1,sw=p.swaps??2;
+ const sel=p.sel??1;
  return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'Day to come':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Tap a card to read it. Not feeling one? Swap it.</p></div>
  <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="wnum" aria-hidden="true">${i+1}</span><div class="gk" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div><div class="gt">${esc(g.t)}</div>${g.tip?`<div class="gtip"><b>For grown-ups:</b> ${esc(g.tip)}</div>`:''}</button>`).join('')}</div>
- <div class="handbar"><span class="sm mut">${sw?`${sw} swap${sw>1?'s':''} left`:'No swaps left'}</span><button class="link" data-act="swap" data-i="${sel}" id="swapb" ${sw?'':'disabled'}>Swap goal ${sel+1}</button></div>
+ <div class="handbar"><span class="sm mut">Swap as many as you like</span><button class="link" data-act="swap" data-i="${sel}" id="swapb">Swap goal ${sel+1}</button></div>
  <button class="btn" data-act="lock">Lock in my goals</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
 // The goals are dealt as a fanned hand. The chosen card is lifted to the middle and shows its tip; the other two sit either side.
 function handSlot(i,sel){if(i===sel)return 1;return [0,1,2].filter(j=>j!==sel).indexOf(i)===0?0:2}
@@ -1661,10 +1661,10 @@ const ACT={
  ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
  warm:d=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];a.warm[+d.i]=!a.warm[+d.i];save();render()},
- pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);UI.plan.sel=1;UI.plan.swaps=2;render();window.scrollTo(0,0)},
+ pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k);UI.plan.sel=1;render();window.scrollTo(0,0)},
  pback:()=>{UI.plan.goals=null;render()},
- swap:d=>{const p=UI.plan;if((p.swaps??2)<=0)return;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
-  const doit=()=>{swapGoal(kid(),p.goals,i);p.swaps=(p.swaps??2)-1;render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
+ swap:d=>{const p=UI.plan;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
+  const doit=()=>{swapGoal(kid(),p.goals,i);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
   if(el&&!RM()){el.classList.add('out');setTimeout(doit,260)}else doit()},
  psel:d=>handSet(+d.i),
  tips:()=>{UI.tips=!UI.tips;render()},
