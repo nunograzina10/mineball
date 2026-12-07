@@ -59,8 +59,6 @@
 @keyframes glA{0%{opacity:.95;transform:translate(-4px,0);clip-path:inset(8% 0 62% 0)}25%{transform:translate(4px,-1px);clip-path:inset(55% 0 18% 0)}50%{transform:translate(-3px,1px);clip-path:inset(30% 0 45% 0)}75%{opacity:.9;transform:translate(5px,0);clip-path:inset(78% 0 4% 0)}100%{opacity:0}}
 @keyframes glB{0%{opacity:.95;transform:translate(4px,0);clip-path:inset(60% 0 12% 0)}25%{transform:translate(-4px,1px);clip-path:inset(12% 0 70% 0)}50%{transform:translate(3px,-1px);clip-path:inset(42% 0 30% 0)}75%{opacity:.9;transform:translate(-5px,0);clip-path:inset(2% 0 82% 0)}100%{opacity:0}}
 @keyframes glM{0%{transform:none}20%{transform:translate(-2px,1px) skewX(-8deg)}40%{transform:translate(3px,-1px)}60%{transform:translate(-1px,0) skewX(5deg)}80%{transform:translate(1px,1px)}100%{transform:none}}
-#app.scr-gl>:not(.nav){animation:scrGl .34s steps(4) both}
-@keyframes scrGl{0%{transform:translateX(-8px);filter:hue-rotate(60deg) saturate(2.2) brightness(1.3);clip-path:inset(0 0 65% 0)}25%{transform:translateX(6px);clip-path:inset(35% 0 25% 0)}50%{transform:translateX(-3px);filter:hue-rotate(-40deg);clip-path:inset(0)}75%{transform:translateX(2px);filter:none;opacity:.9}100%{transform:none;filter:none;opacity:1}}
 [data-skin=midnight] .cele .big{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both,glM .5s steps(3) .5s 2}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -916,10 +914,8 @@ function swapGoal(k,goals,i){
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-function go(screen,extra={}){const ch=UI.screen!==screen;UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);if(ch)screenGlitch()}
+function go(screen,extra={}){UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0)}
 const NEON=()=>document.documentElement.dataset.skin==='midnight'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-function screenGlitch(){if(!NEON())return;const a=$('#app');a.classList.remove('scr-gl');void a.offsetWidth;a.classList.add('scr-gl');setTimeout(()=>a.classList.remove('scr-gl'),400);
- const h=document.querySelector('.top h1.gl,.hero h1.gl,.whero h1.gl,.cele h1.gl,.oh.gl');if(h)setTimeout(()=>glitch(h),120)}
 function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
 // Every 6 to 15 seconds one header that is on screen twitches with the Midnight glitch. Never under reduced motion or in a hidden tab.
 let TWT=null;
@@ -1081,7 +1077,6 @@ function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
  Object.assign(ghost.style,{position:'absolute',left:(r.left-dr.left)+'px',top:(r.top-dr.top)+'px',width:r.width+'px',height:r.height+'px',zIndex:5,pointerEvents:'none',margin:0});
  const from=old.style.transform||'none';
  render();window.scrollTo(0,0);
- {const oh=$('.ocard .oh');if(oh&&NEON())setTimeout(()=>glitch(oh),220)}
  const nd=$('.deck');nd.appendChild(ghost);const card=$('#ocard');
  const outT=dir>0?'translateX(-130%) rotate(-14deg)':'translateX(130%) rotate(14deg)';
  if(dir>0){ghost.animate([{transform:from,opacity:1},{transform:outT,opacity:.6}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>ghost.remove();
@@ -1360,7 +1355,7 @@ const ACT={
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
  addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
   go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
- skin:d=>{DB.skin=d.k;save();applySkin();render();screenGlitch()},
+ skin:d=>{DB.skin=d.k;save();applySkin();render()},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;UI.nx=null;render();window.scrollTo(0,0)},
  obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
@@ -1499,7 +1494,7 @@ document.addEventListener('change',e=>{if(e.target.id==='ptime'&&UI.plan)UI.plan
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();twitchLoop();if(UI.screen==='welcome'){const h=$('.whero h1.gl');if(h)setTimeout(()=>glitch(h),420)}Cloud.init();
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();twitchLoop();Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid',{coFrom:DB.ticketDue?'ob':null});return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
