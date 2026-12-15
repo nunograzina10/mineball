@@ -798,6 +798,11 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wsl a,.wsl button{min-height:32px}
 .wsc{grid-column:1/-1;margin-top:44px}
 }
+/* Usage stats question: a plain strip along the bottom, only on grown-up screens */
+.usage{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;max-width:560px;margin:0 auto;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.usage p{margin:0 0 12px}.usage a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.usage div{display:flex;gap:8px;justify-content:flex-end}
+body[data-screen=parent] .usage{bottom:96px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1219,7 +1224,12 @@ const MB_CONFIG={
  sso:[],                 // 'google' and/or 'apple', once enabled in Supabase Auth
  stripeMonthlyLink:'https://buy.stripe.com/test_00weVd7UWfjB5hiccl18c01',   // Stripe Payment Link for the monthly plan
  stripeYearlyLink:'https://buy.stripe.com/test_3cI28r7UW7R97pq7W518c00',    // Stripe Payment Link for the yearly plan
- stripePortalLink:'https://billing.stripe.com/p/login/test_3cI28r7UW7R97pq7W518c00'     // Stripe customer portal login link, for managing or cancelling
+ stripePortalLink:'https://billing.stripe.com/p/login/test_3cI28r7UW7R97pq7W518c00',    // Stripe customer portal login link, for managing or cancelling
+ // PostHog usage stats, EU cloud. Paste the Project API key (starts with phc_) from PostHog, Settings, Project, General.
+ // While it's empty, nothing loads and nobody is asked about stats.
+ posthogKey:'',
+ posthogHost:'https://eu.i.posthog.com',
+ posthogBeforeChoice:false  // true: count anonymous visits, in memory only, before a grown-up answers. false: nothing until they say yes.
 };
 // Shown in the site footer. Also fill these in terms.html and privacy.html, where they appear in [brackets].
 const LEGAL={company:'[Company name]',email:'[contact email]'};
@@ -1238,7 +1248,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
  need(){if(!this.sb)throw new Error("Can't reach the account service. Check your connection.")},
  async adopt(user){this.user=user;const m=user.user_metadata||{};
   DB.account={name:m.name||m.full_name||DB.account?.name||'',email:user.email,role:DB.account?.role||m.role||'',cloud:true};
-  await this.pull();await this.refreshPlan();saveLocal()},
+  await this.pull();await this.refreshPlan();saveLocal();Stats.who()},
  payload(){const{account,...rest}=DB;if(rest.plan&&['stripe','comp'].includes(rest.plan.source))delete rest.plan;return rest},
  async pull(){const{data,error}=await this.sb.from('families').select('data').eq('user_id',this.user.id).maybeSingle();if(error)throw error;
   const r=data&&data.data;
@@ -1296,6 +1306,55 @@ const openRewards=k=>(k.rewards||[]).filter(r=>!r.given).length;
 const canAddReward=k=>isPremium()||openRewards(k)<FREE.rewards;
 const fmtDay=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
 const euro=n=>'€'+n.toFixed(2);
+
+// ---------- Usage stats (PostHog, EU cloud) ----------
+// A grown-up chooses on the welcome page, sign-in, the Season Ticket or in Settings. The answer stays on this phone.
+// Rules: only the parent account is identified, by its Supabase id and nothing else. Never send a player's name, age,
+// message, reward or goal text. Properties are screen names, sports, plan, counts and true or false.
+// Session replay only runs on grown-up screens, with every input and all text masked. Player screens are never recorded.
+const STATS_KEY='mineball.stats';
+const REPLAY=['welcome','auth','ob','premium','checkout','paid'];
+const Stats={ready:false,full:false,view:null,id:null,
+ choice(){try{return localStorage.getItem(STATS_KEY)}catch(e){return null}},
+ on(){return !!MB_CONFIG.posthogKey&&!PREVIEW},
+ asking(){return this.on()&&!this.choice()&&['welcome','auth','premium','parent'].includes(UI.screen)},
+ start(){if(!this.on()||this.ready)return;const c=this.choice();const yes=c==='yes';if(!yes&&!(MB_CONFIG.posthogBeforeChoice&&!c))return;
+  // PostHog's loader snippet: queues calls until the library arrives from PostHog's EU asset host.
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify setPersonProperties reset get_distinct_id get_session_id set_config startSessionRecording stopSessionRecording opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(MB_CONFIG.posthogKey,{api_host:MB_CONFIG.posthogHost,ui_host:'https://eu.posthog.com',
+   persistence:yes?'localStorage':'memory',person_profiles:'identified_only',
+   autocapture:false,capture_pageview:false,capture_pageleave:false,disable_surveys:true,respect_dnt:true,
+   mask_all_text:true,mask_all_element_attributes:true,disable_session_recording:true,
+   session_recording:{maskAllInputs:true,maskTextSelector:'*'}});
+  posthog.register({app:'mineball'});this.ready=true;this.full=yes;this.view=null;this.who();this.screen()},
+ // Called from the consent strip and from Settings.
+ set(yes){try{localStorage.setItem(STATS_KEY,yes?'yes':'no')}catch(e){}
+  if(yes){if(this.ready&&!this.full){posthog.set_config({persistence:'localStorage'});this.full=true;this.who();this.screen(true)}else this.start();this.track('stats_allowed')}
+  else if(this.ready){posthog.stopSessionRecording();posthog.opt_out_capturing();posthog.reset();this.ready=this.full=false;this.id=null;
+   // Nothing loads again while the answer is no, so PostHog's own keys can go too.
+   setTimeout(()=>[localStorage,sessionStorage].forEach(st=>{try{Object.keys(st).filter(k=>/^(ph_|__ph)/.test(k)).forEach(k=>st.removeItem(k))}catch(e){}}),0)}
+  $('#usage')?.remove()},
+ // Sessions in the Try it with Leo demo are marked, so they can be filtered out of the real numbers.
+ tag(p){return DB.account?.demo?{...p,demo:true}:p},
+ track(ev,props){if(this.ready)posthog.capture(ev,this.tag(props||{}))},
+ // The parent account only. Never the email, a name or anything about a player.
+ who(){if(!this.ready||!this.full)return;const id=Cloud.user?.id;
+  if(id&&id!==this.id){this.id=id;posthog.identify(id,{plan:isPremium()?'season_ticket':'free',players:DB.kids.length,cloud:true})}},
+ forget(){if(this.ready){this.id=null;posthog.reset()}},
+ // A screen view, as a $pageview with the screen in the path. Onboarding counts each card.
+ screen(force){if(!this.ready)return;const s=UI.screen;const step=s==='ob'&&UI.ob?UI.ob.step:null;const v=s+(step?':'+step:'');
+  if(v===this.view&&!force)return;const first=this.view==null;this.view=v;
+  posthog.capture('$pageview',this.tag({$current_url:location.origin+location.pathname+'#'+s,screen:s,...(step?{onboarding_step:step,adding_player:!!UI.ob.add}:{}),sport:SPORT.id}));
+  if(step&&!first)posthog.capture('onboarding_step_viewed',{step,adding_player:!!UI.ob.add});
+  if(s==='premium'&&!isPremium())posthog.capture('paywall_viewed',{reason:UI.why||'settings'});
+  if(s==='ob'&&step===7)posthog.capture('paywall_viewed',{reason:'onboarding'});
+  if(this.full&&REPLAY.includes(s))posthog.startSessionRecording();else posthog.stopSessionRecording()},
+ // The small question that asks a grown-up about stats. Never shown on player screens.
+ ask(){const el=$('#usage');if(!this.asking()){el?.remove();return}if(el)return;
+  const d=document.createElement('div');d.id='usage';d.className='usage';d.setAttribute('role','region');d.setAttribute('aria-label','Usage stats');
+  d.innerHTML=`<p>Can we count visits and taps to see what to fix? We never send your players' names or anything they write. <a href="privacy.html#storage">How it works</a></p><div><button class="btn out sm" data-act="stats" data-v="no">No thanks</button><button class="btn sm" data-act="stats" data-v="yes">That's fine</button></div>`;
+  document.body.appendChild(d)}
+};
 
 // ---------- Storage ----------
 const KEY='mineball.v1';
@@ -1899,7 +1958,9 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   <div class="card"><h2>Account</h2><div class="acct"><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
   <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button><p class="legl"><a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a><a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a></p></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
-  <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
+  ${Stats.on()?`<div class="card"><h2>Usage stats</h2><p class="mut sm" style="margin:-4px 0 14px">${Stats.choice()==='yes'?'On. This phone sends which screens are opened and which steps are finished, so we can see what to fix.':'Off. Nothing about how the app is used leaves this phone.'} Your players' names and anything they or you write are never sent. <a href="privacy.html#storage" target="_blank" rel="noopener">How it works</a></p>
+  <button class="btn out" data-act="stats" data-v="${Stats.choice()==='yes'?'no':'yes'}">${Stats.choice()==='yes'?'Turn off usage stats':'Turn on usage stats'}</button></div>`:''}
+  <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':Stats.choice()==='yes'&&Stats.on()?'Players and progress are saved in this browser only.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button><div class="gap"></div><button class="btn danger" data-act="delacct">${UI.confirm==='delacct'?'Tap again to delete for good':'Delete account and all data'}</button></div>`}
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
@@ -1970,7 +2031,7 @@ function render(){
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
- useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;markGlitch();wArm();
+ useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
@@ -2017,7 +2078,7 @@ const ACT={
  parentBack:()=>go('parent'),
  kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
  ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
- wsport:d=>{if(DB.sport===d.v||(!DB.sport&&d.v==='football'))return;DB.sport=d.v;save();render();const h=$('.whero h1');if(h&&NEON())glitch(h)},
+ wsport:d=>{if(DB.sport===d.v||(!DB.sport&&d.v==='football'))return;DB.sport=d.v;save();Stats.track('sport_switched',{sport:d.v});render();const h=$('.whero h1');if(h&&NEON())glitch(h)},
  savekid:()=>{const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
   const n=Math.max(1,Math.min(99,parseInt($('#num').value,10)||10));
   const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0]),sport:UI.sport||'football'};
@@ -2042,13 +2103,13 @@ const ACT={
  tips:()=>{UI.tips=!UI.tips;render()},
  lock:()=>{const k=kid();const p=UI.plan;const at=atFrom(p.day,p.time);const old=k.active;
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
-  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'Day to come',goals:p.goals,warm,created:Date.now()};k.next=at?{type:p.type,at}:null;save();toast('Goals locked in. Good luck.');go('home')},
+  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'Day to come',goals:p.goals,warm,created:Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});toast('Goals locked in. Good luck.');go('home')},
  checkin:()=>go('checkin',{ci:{res:kid().active.goals.map(()=>null),feel:null,i:0}}),
  res:d=>ciSet(+d.i,d.r),
  cinext:()=>{const c=UI.ci;if(!c.res[c.i??0])return;c.i=(c.i??0)+1;render();window.scrollTo(0,0)},
  ciback:()=>{const c=UI.ci;if(!c.i){go('home');return}c.i--;render();window.scrollTo(0,0)},
  feel:d=>{UI.ci.feel=+d.i;render()},
- finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const r=finishSession(kid());go('celebrate',{result:r,cstep:0})},
+ finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const k=kid();const r=finishSession(k);Stats.track('session_checked_in',{type:k.sessions[k.sessions.length-1].type,sport:sportOf(k),goals_done:r.did,goals:r.total,stars:r.stars,level_up:r.levelUp,new_medals:r.badges.length,reward_unlocked:r.rewards.length>0,sessions:k.sessions.length});go('celebrate',{result:r,cstep:0})},
  cnext:()=>{UI.cstep=(UI.cstep||0)+1;render();window.scrollTo(0,0)},
  cskip:()=>{UI.cstep=celSteps(UI.result).length-1;render();window.scrollTo(0,0)},
  ctile:(d,el)=>{el.classList.add('open');el.setAttribute('aria-label',el.querySelector('.tb b').textContent)},
@@ -2063,17 +2124,17 @@ const ACT={
  prange:d=>{UI.prange=d.v;render()},
  rsug:d=>{$('#rn').value=d.v},
  addr:()=>{if(!canAddReward(kid())){go('premium',{why:'rewards'});return}const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and a star total');return}
-  const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();toast('Reward added');render()},
+  const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();Stats.track('reward_added');toast('Reward added');render()},
  delr:d=>{const k=kid();k.rewards=k.rewards.filter(r=>r.id!==d.id);save();render()},
- given:d=>{const r=kid().rewards.find(r=>r.id===d.id);r.given=true;save();toast('Marked as given');render()},
+ given:d=>{const r=kid().rewards.find(r=>r.id===d.id);r.given=true;save();Stats.track('reward_given');toast('Marked as given');render()},
  ntype:d=>{UI.nx={...readNext(),type:d.t};render()},
  savenext:()=>{const f=readNext();if(!f.date||!f.time){toast('Add the day and the time');return}
   const at=new Date(f.date+'T'+f.time).getTime();if(!(at>Date.now())){toast('Pick a time that is still to come');return}
-  const k=kid();k.next={type:f.type,at};const a=k.active;if(a){a.type=f.type;a.at=at;a.when=fmtWhen(at)}UI.nx=null;save();toast(`Countdown set for ${fmtWhen(at)}`);render()},
+  const k=kid();k.next={type:f.type,at};const a=k.active;if(a){a.type=f.type;a.at=at;a.when=fmtWhen(at)}UI.nx=null;save();Stats.track('next_session_set',{type:f.type});toast(`Countdown set for ${fmtWhen(at)}`);render()},
  clearnext:()=>{const k=kid();if(k.active&&k.next&&k.active.at===k.next.at){k.active.at=null;k.active.when='Day to come'}k.next=null;UI.nx=null;save();toast('Next session cleared');render()},
  nroll:(d,t)=>{if(t.classList.contains('roll'))t.classList.toggle('paused')},
- savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();toast('Message saved')},
- addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();toast('Goal added');render()},
+ savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();Stats.track('message_saved');toast('Message saved')},
+ addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:'Your own goal.'});save();Stats.track('custom_goal_added');toast('Goal added');render()},
  delg:d=>{const k=kid();k.customGoals=k.customGoals.filter(g=>g.id!==d.id);save();render()},
  chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
@@ -2082,7 +2143,7 @@ const ACT={
  wtick:(d,el)=>wTick(d,el),
  wstep:d=>wStep(d),
  pcflip:(d,el)=>{pcSeen();el.classList.toggle('flip')},
- auth:d=>{if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
+ auth:d=>{if(d.m==='up'||d.m==='in')Stats.track(d.m==='up'?'signup_started':'signin_started',{from:UI.screen});if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
   if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
   if(!/^\S+@\S+\.\S+$/.test(email)){aerr('Enter your email above first.');return}
@@ -2095,10 +2156,12 @@ const ACT={
   if(up&&!$('#acons').checked){aerr('Tick the box to confirm you are the parent or guardian.');return}
   abusy(true,up?'Creating account':'Signing in');
   try{const r=up?await Auth.signUp(name,email,pw):await Auth.signIn(email,pw);
-   if(r==='confirm'){go('auth',{auth:'sent',af:{email,kind:'confirm'}});return}
+   if(r==='confirm'){Stats.track('signup_email_sent');go('auth',{auth:'sent',af:{email,kind:'confirm'}});return}
+   Stats.track(up?'signed_up':'signed_in',{cloud:!!Cloud.user});Stats.who();
    if(DB.kids.length){if(!kid()&&DB.kids.length===1){DB.cur=DB.kids[0].id;saveLocal()}go(kid()?'home':'pick');return}
    startOb()}catch(e){abusy(false);aerr(e.message||'Something went wrong. Try again.')}},
- sso:async d=>{try{await Cloud.sso(d.p)}catch(e){aerr(e.message)}},
+ stats:d=>{Stats.set(d.v==='yes');if(UI.screen==='parent')render()},
+ sso:async d=>{Stats.track('sso_started',{provider:d.p});try{await Cloud.sso(d.p)}catch(e){aerr(e.message)}},
  setpw:async()=>{const pw=$('#ap').value;if(pw.length<8){aerr('Use at least 8 characters for the password.');return}
   abusy(true,'Saving');try{await Cloud.newPassword(pw);toast('Password changed');go(DB.kids.length?(kid()?'home':'pick'):'welcome')}catch(e){abusy(false);aerr(e.message)}},
  obback:()=>{const o=UI.ob;if(o.resumed&&o.step===5&&!UI.pin.first){snapBack($('#ocard'));return}if(o.step===1){go('auth');return}if(o.step===7){o.step=6;obAnim(-1);return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
@@ -2117,21 +2180,24 @@ const ACT={
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
    if(o.role)k.note={from:o.role,text:`Welcome to Mine Ball, ${o.kid.name}. Let's have fun and get better together.`,date:Date.now()};
    DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
+   Stats.track('player_created',{sport:k.sport,has_reward:!!o.rn,focus_skills:k.focus.length,adding_player:!!o.add,players:DB.kids.length});
    if(DB.pin){o.step=6;obAnim(1);return}
    UI.pin={mode:'set',v:'',first:null,next:'ob'}}
   o.skipR=false;o.step++;obAnim(1)},
  obticket:()=>{if(UI.ob)go('ob');else resumeTicket()},
- obdone:()=>{if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go(kid()?'hello':'home',{coFrom:null})},
- signout:async()=>{const cloud=await Auth.signOut().catch(()=>false);
+ obdone:()=>{Stats.track('onboarding_completed',{plan:isPremium()?'season_ticket':'free'});if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go(kid()?'hello':'home',{coFrom:null})},
+ signout:async()=>{Stats.track('signed_out');Stats.forget();const cloud=await Auth.signOut().catch(()=>false);
   if(cloud){DB={pin:null,kids:[],cur:null};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
  delacct:async()=>{if(UI.confirm!=='delacct'){UI.confirm='delacct';render();return}
   try{await Auth.remove()}catch(e){toast(e.message);return}
+  Stats.track('account_deleted');Stats.forget();
   DB={pin:null,kids:[],cur:null};go('welcome');toast('Account and data deleted')},
  premium:d=>go('premium',{why:d.why||null,iv:UI.iv||'year',coFrom:null}),
- iv:d=>{UI.iv=d.v;render()},
+ iv:d=>{UI.iv=d.v;Stats.track('plan_interval_selected',{interval:d.v});render()},
  checkout:d=>{const stub=$('#tkstub');if(stub&&!RM()&&!stub.classList.contains('torn')){stub.classList.add('torn');setTimeout(()=>ACT.checkout2(d),460);return}ACT.checkout2(d)},
  checkout2:d=>{const iv=UI.iv||'year';UI.coFrom=d?.from||(DB.ticketDue?'ob':null);const link=iv==='year'?MB_CONFIG.stripeYearlyLink:MB_CONFIG.stripeMonthlyLink;
+  Stats.track('checkout_started',{interval:iv,mode:link&&Cloud.user?'stripe':'test',from:UI.coFrom||'settings'});
   if(link&&Cloud.user){location.href=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(Cloud.user.id)+'&prefilled_email='+encodeURIComponent(Cloud.user.email);return}
   go('checkout',{co:{iv}})},
  pay:async()=>{const num=$('#ccn').value.replace(/\D/g,''),exp=$('#cce').value.trim(),cvc=$('#ccc').value.trim();
@@ -2139,18 +2205,18 @@ const ACT={
   const em=exp.match(/^(\d{1,2})\s*\/\s*(\d{2})$/);if(!em||+em[1]<1||+em[1]>12||new Date(2000+ +em[2],+em[1])<new Date()){aerr('Enter the expiry as MM/YY, in the future.');return}
   if(!/^\d{3,4}$/.test(cvc)){aerr('Enter the 3 digits on the back of the card.');return}
   abusy(true,'Processing');await new Promise(r=>setTimeout(r,900));
-  if(num==='4000000000000002'){abusy(false);aerr('Your card was declined. This is the test card for a decline.');return}
+  if(num==='4000000000000002'){Stats.track('checkout_declined',{mode:'test'});abusy(false);aerr('Your card was declined. This is the test card for a decline.');return}
   const iv=UI.co.iv;DB.plan={tier:'premium',interval:iv,since:Date.now(),renews:Date.now()+(iv==='year'?365:30)*864e5,source:'test'};save();
-  go('paid')},
- cancelplan:()=>{if(DB.plan?.source==='stripe'){if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
+  Stats.track('checkout_completed',{interval:iv,mode:'test'});go('paid')},
+ cancelplan:()=>{if(DB.plan?.source==='stripe'){Stats.track('billing_portal_opened');if(MB_CONFIG.stripePortalLink)location.href=MB_CONFIG.stripePortalLink;else toast('Billing is managed in Stripe for now. Reply to your receipt email to cancel.');return}
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
-  DB.plan=null;save();UI.confirm=null;toast('Back on Free. Everything you added stays.');render()},
+  DB.plan=null;save();UI.confirm=null;Stats.track('plan_cancelled',{mode:'test'});toast('Back on Free. Everything you added stays.');render()},
  redeem:async()=>{const v=$('#acode').value.trim();if(!v){aerr('Type the code first.');$('#acode').focus();return}
-  abusy(true,'Checking');try{await Cloud.redeem(v);go('paid')}catch(e){abusy(false);aerr(e.message)}},
+  abusy(true,'Checking');try{await Cloud.redeem(v);Stats.track('access_code_redeemed');go('paid')}catch(e){abusy(false);aerr(e.message)}},
  leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
-  const sp=useSport(DB.sport||'football');
+  const sp=useSport(DB.sport||'football');if(!PREVIEW)Stats.track('demo_started',{sport:sp.id});
   const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:KIT0,num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:'Your own goal.'}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['game',['did','did','not']]];
   plan.forEach(([type,res],i)=>{const g=suggest(k,type);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
@@ -2171,9 +2237,9 @@ document.addEventListener('change',e=>{if(e.target.id==='pos')mcLive()});
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();twitchLoop();Cloud.init();
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();twitchLoop();Cloud.init();
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
-  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();go('paid',{coFrom:DB.ticketDue?'ob':null});return}}
+  if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();Stats.track('checkout_completed',{interval:DB.plan.interval,mode:'stripe'});go('paid',{coFrom:DB.ticketDue?'ob':null});return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
 }
 </script>
