@@ -198,6 +198,8 @@ details[open] summary .chev{transform:rotate(90deg)}
 .pick .ck svg.i{width:14px;height:14px;stroke-width:2.4}
 .pick small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .fine{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+.fbk{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 4px}.fbk .opt{justify-content:center;font-size:14px;padding:12px 6px;text-align:center;line-height:1.2}
+.fb textarea.in{resize:vertical;min-height:132px;line-height:1.45;border-radius:8px}
 .obwrap{position:relative;overflow:hidden;margin:0 -18px calc(-100px - env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;background:var(--g);padding:calc(16px + env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column}
 .obwrap .pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.1;pointer-events:none}
 .obhead{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:18px}.obhead .steps-bar{flex:1;margin:0}
@@ -1219,7 +1221,8 @@ const MB_CONFIG={
  sso:[],                 // 'google' and/or 'apple', once enabled in Supabase Auth
  stripeMonthlyLink:'https://buy.stripe.com/test_00weVd7UWfjB5hiccl18c01',   // Stripe Payment Link for the monthly plan
  stripeYearlyLink:'https://buy.stripe.com/test_3cI28r7UW7R97pq7W518c00',    // Stripe Payment Link for the yearly plan
- stripePortalLink:'https://billing.stripe.com/p/login/test_3cI28r7UW7R97pq7W518c00'     // Stripe customer portal login link, for managing or cancelling
+ stripePortalLink:'https://billing.stripe.com/p/login/test_3cI28r7UW7R97pq7W518c00',     // Stripe customer portal login link, for managing or cancelling
+ feedbackEmail:'feedback@example.com'   // Placeholder. Where the feedback form sends to. Swap for the real inbox.
 };
 // Shown in the site footer. Also fill these in terms.html and privacy.html, where they appear in [brackets].
 const LEGAL={company:'[Company name]',email:'[contact email]'};
@@ -1516,7 +1519,7 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
  <nav class="wsl" aria-label="Site">
   <div><h3>The app</h3><a href="#why">What your player gets</a><a href="#try">Try it with Leo</a><a href="#player">For your player</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
   <div><h3>Your account</h3><button data-act="auth" data-m="up">Set up your player</button><button data-act="auth" data-m="in">Sign in</button>${MB_CONFIG.stripePortalLink?`<a href="${esc(MB_CONFIG.stripePortalLink)}" rel="noopener">Manage billing</a>`:''}</div>
-  <div><h3>Help</h3><span class="wsm">Write to us at ${mail}</span><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
+  <div><h3>Help</h3><span class="wsm">Write to us at ${mail}</span><button data-act="fb" data-from="site">Send feedback</button><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
   <div><h3>Legal</h3><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Notice</a><a href="privacy.html#storage">Cookies and storage</a></div>
  </nav>
  <p class="wsc">&copy; ${new Date().getFullYear()} ${LEGAL.company.startsWith('[')?`<span class="ph">${esc(LEGAL.company)}</span>`:esc(LEGAL.company)}. Run from Portugal.</p>
@@ -1899,12 +1902,37 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   <div class="card"><h2>Account</h2><div class="acct"><div><b>${esc(DB.account?.name||DB.account?.role||'Parent')}</b><div class="sm mut">${DB.account?.email?esc(DB.account.email):'No email on this phone'}</div></div></div>
   <p class="mut sm" style="margin:0 0 14px">${Cloud.user?'Players sync to this account, so you can sign in on another phone.':'Saved on this phone only. Online sync is not switched on yet.'}</p><button class="btn out" data-act="signout">Sign out</button><p class="legl"><a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a><a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a></p></div>
   <div class="card"><h2>Security</h2><button class="btn out" data-act="chpin">Change PIN</button></div>
+  <div class="card"><h2>Feedback</h2><p class="mut sm" style="margin:-4px 0 14px">Found a bug, or missing something? Tell the people who build Mine Ball. ${esc(k.name)} never sees this.</p><button class="btn out" data-act="fb" data-from="settings">Send feedback</button></div>
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Reset the whole app'}</button><div class="gap"></div><button class="btn danger" data-act="delacct">${UI.confirm==='delacct'?'Tap again to delete for good':'Delete account and all data'}</button></div>`}
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
  <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">Add player</button></div>
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div><div class="pbody">${body}</div>${nav('parent')}`}
+
+// ---------- Feedback ----------
+// For grown-ups only: reached from the welcome page footer and from Grown-ups, Settings. Never from a player screen.
+// There is no server for it yet, so it fills in an email in the grown-up's own mail app, addressed to MB_CONFIG.feedbackEmail.
+const FB_KINDS={bug:{n:'Something broke',q:'What happened?',ph:'e.g. The check-in froze after I picked Almost on goal 2.'},
+ idea:{n:'An idea',q:'What would you add or change?',ph:'e.g. Let me copy a reward to both of my players.'},
+ other:{n:'Something else',q:'Your message',ph:'e.g. Our club coach would like to try it with the under-10s.'}};
+function fbKeep(){const f=UI.fb;if(!f)return;const m=$('#fbm'),e=$('#fbe');if(m)f.msg=m.value;if(e)f.email=e.value}
+function fbMail(){const f=UI.fb,K=FB_KINDS[f.kind];
+ const body=`${f.msg.trim()}\n\n--\nType: ${K.n}\n${f.email.trim()?`Reply to: ${f.email.trim()}\n`:''}Sent from: ${f.from==='site'?'welcome page':'grown-ups settings'}\nScreen: ${innerWidth}x${innerHeight}\nBrowser: ${navigator.userAgent}`;
+ return `mailto:${MB_CONFIG.feedbackEmail}?subject=${encodeURIComponent('Mine Ball feedback: '+K.n)}&body=${encodeURIComponent(body)}`}
+function fbOpen(url){const a=document.createElement('a');a.href=url;a.click()}
+function vFeedback(){const f=UI.fb,K=FB_KINDS[f.kind],to=esc(MB_CONFIG.feedbackEmail);
+ const head=`<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="fbback" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab">Feedback</div></div>
+ <h1 style="margin-top:16px">${f.sent?'Nearly there':'Tell us what to fix'}</h1><p>${f.sent?'Your email app should be open with your message in it. Press send there and it reaches us.':'Spotted a bug, or want something added? This goes straight to the people who build Mine Ball.'}</p></div>`;
+ if(f.sent)return head+`<div class="card fbdone"><h2>Nothing opened?</h2><p class="mut sm" style="margin:-4px 0 14px">Some phones have no email app set up. Copy your message and send it to <a href="mailto:${to}">${to}</a> from wherever you write email.</p>
+  <button class="btn out" data-act="fbcopy">Copy my message</button><div class="gap"></div><button class="btn" data-act="fbback">${f.from==='site'?'Back to the welcome page':'Back to grown-ups'}</button></div>`;
+ return head+`<div class="card fb"><div class="lab" id="fbk">What is it about?</div>
+  <div class="seg fbk" role="group" aria-labelledby="fbk">${Object.entries(FB_KINDS).map(([id,o])=>`<button class="opt ${f.kind===id?'on':''}" data-act="fbkind" data-k="${id}" aria-pressed="${f.kind===id}">${o.n}</button>`).join('')}</div>
+  <label class="f" for="fbm">${K.q}</label><textarea class="in" id="fbm" rows="5" maxlength="1500" placeholder="${esc(K.ph)}">${esc(f.msg)}</textarea>
+  <label class="f" for="fbe">Your email, if you'd like a reply</label><input class="in" id="fbe" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" value="${esc(f.email)}">
+  <p class="err" id="fberr" role="alert" hidden></p><div class="gap"></div><div class="gap"></div>
+  <button class="btn" data-act="fbsend">Write the email</button></div>
+ <p class="fine">Opens your email app with this filled in, addressed to ${to}. Please leave out your player's surname, school and club.</p>`}
 
 // ---------- Season Ticket ----------
 function planBlock(){const p=DB.plan;
@@ -1964,12 +1992,12 @@ const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">
 // Which sport the screen speaks: the sport being set up in a form, the homepage choice before sign-in, otherwise the current player's.
 function sportNow(){const s=UI.screen;if((s==='ob'||s==='newkid')&&UI.sport)return UI.sport;if(['welcome','auth'].includes(s)||!kid())return DB.sport||'football';return sportOf(kid())}
 function render(){
- if(!DB.account&&!['auth','welcome'].includes(UI.screen))UI.screen='welcome';
- else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth'].includes(UI.screen))UI.screen='welcome';
+ if(!DB.account&&!['auth','welcome','feedback'].includes(UI.screen))UI.screen='welcome';
+ else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth','feedback'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid}[UI.screen]||vHome;
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
  useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
@@ -2015,6 +2043,15 @@ const ACT={
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;UI.nx=null;render();window.scrollTo(0,0)},
  obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
+ fb:d=>go('feedback',{fb:{from:d.from,kind:'bug',msg:'',email:DB.account?.demo?'':(DB.account?.email||''),sent:false}}),
+ fbkind:d=>{fbKeep();UI.fb.kind=d.k;render();$('#fbm')?.focus()},
+ fbsend:()=>{fbKeep();const f=UI.fb,err=$('#fberr');const bad=m=>{err.textContent=m;err.hidden=false};
+  if(f.msg.trim().length<5){bad('Write a few words first.');$('#fbm').focus();return}
+  if(f.email.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())){bad('That email address looks incomplete. Fix it or leave it empty.');$('#fbe').focus();return}
+  if(typeof Stats!=='undefined')Stats.track('feedback_started',{kind:f.kind,from:f.from});
+  fbOpen(fbMail());f.sent=true;render()},
+ fbcopy:async()=>{const f=UI.fb;try{await navigator.clipboard.writeText(f.msg.trim());toast('Message copied')}catch{toast('Copy did not work. Select the text and copy it.')}},
+ fbback:()=>{const from=UI.fb?.from;if(from==='site'){go('welcome');requestAnimationFrame(()=>$('.wsite')?.scrollIntoView())}else go('parent',{ptab:'settings'})},
  kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
  ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
  wsport:d=>{if(DB.sport===d.v||(!DB.sport&&d.v==='football'))return;DB.sport=d.v;save();render();const h=$('.whero h1');if(h&&NEON())glitch(h)},
