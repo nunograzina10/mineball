@@ -800,6 +800,59 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wsl a,.wsl button{min-height:32px}
 .wsc{grid-column:1/-1;margin-top:44px}
 }
+/* Warm-ups fold away under the goals until the player opens them */
+.wtog{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 2px;padding:10px 0;font-weight:600;font-size:14px;color:var(--ink);text-align:left}
+.wtog .wc{margin-left:auto;font-weight:500;color:var(--mut)}
+.wtog svg.i{width:18px;height:18px;transform:rotate(90deg);transition:transform .2s}
+.wtog.open svg.i{transform:rotate(-90deg)}
+.wtog:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:6px}
+.wtog:active{opacity:.7}
+[data-skin=midnight] .wtog{color:#c7a8ff}
+.sheet.wjust .drill{animation:wIn .22s ease-out both}
+@keyframes wIn{from{opacity:0;transform:translateY(-6px)}}
+/* The player's own shirt opens the jersey editor */
+.kit.ked{cursor:pointer;transition:transform .12s}
+.kit.ked:active{transform:scale(.93)}
+.kit.ked:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* Jersey editor sheet */
+body.jlock{overflow:hidden}
+.jsheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.jscrim{position:absolute;inset:0;background:rgba(6,4,12,.62)}
+.jpanel{position:relative;width:100%;max-width:480px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;background:var(--sf);border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+[data-skin=midnight] .jpanel{background:#17112a;box-shadow:0 -1px 0 #2c2442}
+.jsheet.in .jscrim{animation:jFade .2s ease-out both}.jsheet.in .jpanel{animation:jUp .26s cubic-bezier(.2,.8,.2,1) both}
+.jsheet.out .jscrim{animation:jFade .2s ease-in reverse both}.jsheet.out .jpanel{animation:jUp .2s ease-in reverse both}
+@keyframes jFade{from{opacity:0}}@keyframes jUp{from{transform:translateY(100%)}}
+.jhead{display:flex;gap:14px;align-items:center}
+.jhead h2{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;margin:0 0 4px;outline:0}
+.jhead p{margin:0;max-width:30ch}
+.jprev{flex:none;width:96px;height:96px;display:grid;place-items:center;border-radius:50%;background:var(--cream)}
+.jnum{display:flex;gap:8px;align-items:stretch}
+.jnum .in{text-align:center;font-family:var(--disp);font-weight:700;font-size:26px;padding:6px 8px}
+.jnum button{flex:none;width:54px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.jnum button:active{transform:scale(.94)}
+[data-skin=midnight] .jnum button{border-color:#3a2f5c}
+.jbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:20px}
+.jbtns .btn{min-height:52px}
+/* Colour wheel */
+.cpk{margin-top:14px}
+.cpk-t{margin-bottom:14px}
+.cwh{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:0 auto;border-radius:50%;touch-action:none;cursor:crosshair}
+.cwh canvas{width:100%;height:100%;display:block;border-radius:50%}
+.cwh:focus-visible{outline:2px solid var(--g2);outline-offset:4px}
+.cknob{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35);pointer-events:none;transition:transform .1s}
+.cwh.drag .cknob{transform:scale(1.25)}
+.cbr{position:relative;display:block;height:28px;margin:16px auto 0;max-width:280px}
+.cbr canvas{position:absolute;left:0;right:0;top:9px;width:100%;height:10px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cbr input{position:relative;width:100%;height:28px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none}
+.cbr input::-webkit-slider-runnable-track{height:28px;background:none}
+.cbr input::-moz-range-track{height:28px;background:none}
+.cbr input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:2px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}
+.cbr input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}
+.cbr input:focus-visible{outline:2px solid var(--g2);outline-offset:2px;border-radius:14px}
+.cpk-sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
+[data-skin=midnight] .cpk-sw .sw.on{border-color:#17112a;box-shadow:0 0 0 2px var(--neon),0 0 10px rgba(176,107,255,.5)}
+.card .cpk-sw .sw.on{border-color:var(--sf)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -827,6 +880,7 @@ const P={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M5 12h14"/>',
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  chev:'<path d="m9 6 6 6-6 6"/>',
  back:'<path d="m15 6-6 6 6 6"/>',
@@ -1388,9 +1442,79 @@ function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 // Football gets a short-sleeved shirt, basketball a sleeveless jersey.
 const SHIRT={football:'M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-.8 1.6-2.2 2.5-3.8 2.5S9 4.6 8.2 3z',basketball:'M8.3 2.6H10c.3 2 1 3.1 2 3.1s1.7-1.1 2-3.1h1.7c0 2.7.9 4.4 2.5 5.3V21H5.8V7.9c1.6-.9 2.5-2.6 2.5-5.3z'};
-function shirt(color,num,size=56,sport){const light=['#c8a24a','#e9e6dd'].includes(color);const fg=light?'#0e1612':'#f6f1e3';
+// Number colour: the kid's own pick if they made one, otherwise whichever of cream or ink reads better on the shirt.
+const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lumOf=h=>{const [r,g,b]=hexRGB(h).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const autoNum=c=>(lumOf(c)+.05)/.057>1.05/(lumOf(c)+.05)?'#0e1612':'#f6f1e3';
+function shirt(color,num,size=56,sport,numC){const light=lumOf(color)>.3;const fg=numC||autoNum(color);
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SHIRT[sport]||SHIRT.football}" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
-const kitBadge=(k,size=64)=>`<div class="kit" style="width:${size}px;height:${size}px">${shirt(k.kit,k.num,size*.72,sportOf(k))}</div>`;
+// ed:true makes the shirt a button that opens the jersey editor. Only the player's own screens pass it, never Settings.
+const kitBadge=(k,size=64,ed)=>{const s=shirt(k.kit,k.num,size*.72,sportOf(k),k.numC);
+ return ed?`<button type="button" class="kit ked" style="width:${size}px;height:${size}px" data-act="jersey" aria-label="Change my ${SPORT.t.kit} number and colours">${s}</button>`:`<div class="kit" style="width:${size}px;height:${size}px">${s}</div>`};
+
+// ---------- Colour wheel ----------
+// One picker edits either the shirt colour or the number colour. The wheel sets hue (around) and strength (out from the
+// middle), the bar under it sets how dark, and the swatches are quick picks. It writes into a draft: UI in the player
+// form in Settings, JED in the jersey editor. Nothing re-renders while a finger is on the wheel. Only the previews change.
+const rgbHex=(r,g,b)=>'#'+[r,g,b].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');
+function hsv2hex(h,s,v){const f=n=>{const k=(n+h/60)%6;return (v-v*s*Math.max(0,Math.min(k,4-k,1)))*255};return rgbHex(f(5),f(3),f(1))}
+function hex2hsv(hex){const [r,g,b]=hexRGB(hex).map(x=>x/255);const mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);
+ let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return {h,s:mx?d/mx:0,v:mx}}
+const NUMC=['#f6f1e3','#0e1612','#e8c26a','#ffffff','#9b2c24','#1d3f8f','#6b3df0','#0f3d2c'];
+let PK=null;// {d:draft, hsv, el}
+const pkCol=d=>d.cmode==='num'?(d.numC||autoNum(d.kit)):d.kit;
+function pkHTML(d){const T=SPORT.t;const kw=T.kit[0].toUpperCase()+T.kit.slice(1);
+ return `<div class="cpk" data-cpk><div class="tabs cpk-t" role="group" aria-label="Which colour">
+  <button type="button" data-act="pkmode" data-m="kit" aria-pressed="${d.cmode!=='num'}" class="${d.cmode!=='num'?'on':''}">${kw}</button>
+  <button type="button" data-act="pkmode" data-m="num" aria-pressed="${d.cmode==='num'}" class="${d.cmode==='num'?'on':''}">Number</button></div>
+  <div class="cwh" tabindex="0" role="slider" aria-label="Colour wheel. Left and right change the colour, up and down make it stronger or softer."><canvas width="400" height="400"></canvas><i class="cknob"></i></div>
+  <label class="cbr"><span class="sr">How dark</span><canvas width="300" height="2"></canvas><input type="range" min="8" max="100" step="1"></label>
+  <div class="cpk-sw" role="group" aria-label="Quick colours"></div></div>`}
+function pkMount(d){const el=$('[data-cpk]');if(!el){PK=null;return}PK={d,el,hsv:hex2hsv(pkCol(d))};
+ const cv=el.querySelector('.cwh canvas'),x=cv.getContext('2d'),W=cv.width,R=W/2,img=x.createImageData(W,W);
+ for(let j=0;j<W;j++)for(let i=0;i<W;i++){const dx=i-R+.5,dy=j-R+.5,r=Math.hypot(dx,dy)/R;if(r>1)continue;
+  const [cr,cg,cb]=hexRGB(hsv2hex((Math.atan2(dy,dx)*180/Math.PI+360)%360,r,1)),o=(j*W+i)*4;
+  img.data[o]=cr;img.data[o+1]=cg;img.data[o+2]=cb;img.data[o+3]=r>.985?Math.round((1-r)/.015*255):255}
+ x.putImageData(img,0,0);pkSync()}
+function pkSync(){if(!PK)return;const {d,el,hsv}=PK;const c=pkCol(d);
+ el.querySelectorAll('[data-act=pkmode]').forEach(b=>{const on=b.dataset.m===(d.cmode==='num'?'num':'kit');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const k=el.querySelector('.cknob'),a=hsv.h*Math.PI/180;k.style.left=50+Math.cos(a)*hsv.s*50+'%';k.style.top=50+Math.sin(a)*hsv.s*50+'%';k.style.background=hsv2hex(hsv.h,hsv.s,1);
+ el.querySelector('.cwh').setAttribute('aria-valuetext',`${d.cmode==='num'?'Number':SPORT.t.kitC} ${c}`);
+ const bc=el.querySelector('.cbr canvas'),bx=bc.getContext('2d');for(let i=0;i<bc.width;i++){bx.fillStyle=hsv2hex(hsv.h,hsv.s,.08+.92*i/(bc.width-1));bx.fillRect(i,0,1,2)}
+ const rg=el.querySelector('.cbr input');rg.value=Math.round(hsv.v*100);rg.setAttribute('aria-valuetext',`${Math.round(hsv.v*100)} percent bright`);
+ const set=d.cmode==='num'?NUMC:KITS;el.querySelector('.cpk-sw').innerHTML=set.map(s=>`<button type="button" class="sw${s===c?' on':''}" style="background:${s}" data-act="pksw" data-c="${s}" aria-label="${d.cmode==='num'?'Number colour':SPORT.t.kitC} ${s}" aria-pressed="${s===c}"></button>`).join('');
+ const num=d===UI?($('#num')?.value||10):d.num;document.querySelectorAll('[data-jprev],#app .mcard .kit').forEach(p=>{const z=+p.dataset.jprev||Math.round(p.offsetWidth*.72);p.innerHTML=shirt(d.kit,num,z,d.sport||SPORT.id,d.numC)})}
+// Writes a colour into the draft without moving the wheel's own reading, so a grey or black never throws away the hue.
+function pkPut(c){const d=PK.d;if(d.cmode==='num')d.numC=c;else d.kit=c;pkSync()}
+function pkHSV(){const {h,s,v}=PK.hsv;pkPut(hsv2hex(h,s,v))}
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('.cwh');if(!w||!PK)return;e.preventDefault();w.focus();
+ const mv=ev=>{const b=w.getBoundingClientRect(),dx=ev.clientX-b.left-b.width/2,dy=ev.clientY-b.top-b.height/2;
+  PK.hsv.h=(Math.atan2(dy,dx)*180/Math.PI+360)%360;PK.hsv.s=Math.min(1,Math.hypot(dx,dy)/(b.width/2));if(PK.hsv.v<.25)PK.hsv.v=.6;pkHSV()};
+ mv(e);try{w.setPointerCapture(e.pointerId)}catch(_){}w.classList.add('drag');
+ const up=()=>{w.classList.remove('drag');w.removeEventListener('pointermove',mv);w.removeEventListener('pointerup',up);w.removeEventListener('pointercancel',up)};
+ w.addEventListener('pointermove',mv);w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up)});
+document.addEventListener('keydown',e=>{const w=e.target.closest?.('.cwh');if(!w||!PK)return;const m={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(!m)return;e.preventDefault();
+ PK.hsv.h=(PK.hsv.h+m[0]+360)%360;PK.hsv.s=Math.max(0,Math.min(1,PK.hsv.s+m[1]));pkHSV()});
+document.addEventListener('input',e=>{if(!PK||!e.target.closest('.cbr'))return;PK.hsv.v=e.target.value/100;pkHSV()});
+
+// ---------- Jersey editor ----------
+// Tapping the player's shirt on their own screens opens this sheet, so the kid can change the number and both colours
+// without a grown-up's PIN. It slides up from the bottom, and under reduced motion it just appears.
+let JED=null;
+function jOpen(){const k=kid();if(!k||$('.jsheet'))return;JED={kit:k.kit,num:k.num,numC:k.numC||null,sport:sportOf(k),cmode:'kit',from:document.activeElement};
+ const T=SPORT.t;const s=document.createElement('div');s.className='jsheet';
+ s.innerHTML=`<div class="jscrim" data-act="jclose"></div><div class="jpanel" role="dialog" aria-modal="true" aria-labelledby="jsh">
+  <div class="jhead"><span class="jprev" data-jprev="96"></span><div><h2 id="jsh" tabindex="-1">My ${T.kit}</h2><p class="mut sm">Pick your number, then the colours. Turn the wheel to get it just right.</p></div></div>
+  <label class="f" for="jnum">${T.num}</label><div class="jnum"><button type="button" data-act="jstep" data-d="-1" aria-label="One less">${I('minus')}</button><input class="in" id="jnum" type="number" min="1" max="99" inputmode="numeric" value="${JED.num}"><button type="button" data-act="jstep" data-d="1" aria-label="One more">${I('plus')}</button></div>
+  ${pkHTML(JED)}
+  <div class="jbtns"><button type="button" class="btn out" data-act="jclose">Cancel</button><button type="button" class="btn" data-act="jsave">Save my ${T.kit}</button></div></div>`;
+ document.body.appendChild(s);document.body.classList.add('jlock');pkMount(JED);if(!RM())s.classList.add('in');$('#jsh').focus()}
+function jClose(){const s=$('.jsheet');if(!s)return;const back=JED?.from;JED=null;PK=$('#app [data-cpk]')?PK:null;document.body.classList.remove('jlock');
+ if(RM()){s.remove()}else{s.classList.remove('in');s.classList.add('out');setTimeout(()=>s.remove(),220)}if(back&&document.contains(back))back.focus()}
+document.addEventListener('input',e=>{if(e.target.id!=='jnum'||!JED)return;const n=parseInt(e.target.value,10);if(n>=1&&n<=99){JED.num=n;pkSync()}});
+document.addEventListener('keydown',e=>{const s=$('.jsheet');if(!s)return;if(e.key==='Escape'){e.preventDefault();jClose();return}
+ if(e.key==='Tab'){const f=[...s.querySelectorAll('button,input,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent);const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}`;
 // ---------- Player card ----------
 // The player's own card: shirt number, name, level, stars and the bar to the next level. The back carries the three goals.
@@ -1630,7 +1754,7 @@ function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
 function snapBack(card,shake){const from=card.style.transform||'none';card.style.transform='';
  card.animate(shake?[{transform:from},{transform:'translateX(14px)'},{transform:'translateX(-10px)'},{transform:'translateX(6px)'},{transform:'none'}]:[{transform:from},{transform:'none'}],{duration:shake?420:320,easing:'cubic-bezier(.2,.9,.3,1.3)'})}
 let DRAG=null,SUPPRESS=false;
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('#ocard');if(!c||UI.screen!=='ob'||e.target.closest('input,select,textarea'))return;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('#ocard');if(!c||UI.screen!=='ob'||e.target.closest('input,select,textarea,.cwh,.cbr'))return;
  DRAG={x:e.clientX,y:e.clientY,dx:0,on:false,c,id:e.pointerId}});
 document.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const dx=e.clientX-DRAG.x,dy=e.clientY-DRAG.y;
  if(!DRAG.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){DRAG.on=true;try{DRAG.c.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>12){DRAG=null;return}else return}
@@ -1652,9 +1776,10 @@ function vNewKid(){const e=UI.edit?kid():null;const fo=UI.focus??(e?.focus||[]);
  <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"}</button><div class="gap"></div>
  <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
 function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);const T=SPORT.t;
+ const numC=UI.numC!==undefined?UI.numC:(e?.numC||null);UI.kit=kit;UI.numC=numC;
  const nm=UI.nm??(e?e.name:''),pos=UI.pos??(e?e.pos:'');
- return `<div class="${bare?'':'card'}">${mcard({name:nm,num,kit,pos,sport:SPORT.id})}
- <label class="f">${T.kitC}</label><div class="kits">${KITS.map(c=>`<button class="sw ${c===kit?'on':''}" style="background:${c}" data-act="kit" data-c="${c}" aria-label="${T.kitC}"></button>`).join('')}</div>
+ return `<div class="${bare?'':'card'}">${mcard({name:nm,num,kit,numC,pos,sport:SPORT.id})}
+ <label class="f">Colours</label>${pkHTML(UI)}
  <label class="f">${T.num}</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
  <label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(UI.nm??(e?e.name:''))}">
  <label class="f">Age</label><select class="in" id="age">${[5,6,7,8,9,10,11,12].map(a=>`<option ${(UI.age??(e?e.age:8))==a?'selected':''}>${a}</option>`).join('')}</select>
@@ -1692,8 +1817,11 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  const strip=days>0?`<div class="days" aria-hidden="true">${Array.from({length:days+1},(_,i)=>`<div class="dc${i===0?' now':''}${i===days?' kick':''}"><i></i><span>${i===days?kw[0].toUpperCase()+kw.slice(1):i===0?'Today':new Date(Date.now()+i*864e5).toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('')}</div>`:'';
  const ring=`<div class="ringw"><div class="ring">${ringSVG(w,a.goals.length)}<div class="rc"><div><b>${nw}<small>/${a.goals.length}</small></b><span>warm-ups done</span></div></div></div>
   <div><div class="lab">${nx?`Next ${typeOf(nx.type).n.toLowerCase()}`:`Your ${tn}`}</div><div class="mut sm">${esc(nx?.when||a.when||'')}</div>${cd?`<div class="rmsg" data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:`<div class="rmsg">${msg}</div>`}</div></div>${strip}`;
+ // The warm-ups stay folded away until the player opens them, so the goals lead. The toggle keeps the count in view.
+ const wo=!!UI.warmOpen;
  return `<section class="next has-cd">${ring}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
-   <div class="sheet">${a.goals.map((g,i)=>row(g,i,true)).join('')}</div>
+   <button type="button" class="wtog${wo?' open':''}" data-act="wtog" aria-expanded="${wo}" aria-controls="wsheet"><span>${wo?'Hide':'Show'} the warm-ups</span><span class="wc">${nw} of ${a.goals.length} done</span>${I('chev')}</button>
+   <div class="sheet${wo?' wopen':''}${wo&&UI.warmJust?' wjust':''}" id="wsheet">${a.goals.map((g,i)=>row(g,i,wo)).join('')}</div>
    ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
    :`<div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button><div class="center"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
@@ -1728,7 +1856,7 @@ function swGo(id,dir,focus){const w=$('#swp');const done=()=>{DB.cur=id;save();U
  setTimeout(done,150)}
 function swStep(dir,focus){const i=DB.kids.indexOf(kid());const t=DB.kids[i+dir];if(t)swGo(t.id,dir,focus)}
 let SW=null;
-const SWNO='.pcard,#citok,.stk,.kidbar,input,select,textarea,.nav,.demobar';
+const SWNO='.pcard,#citok,.stk,.kidbar,input,select,textarea,.nav,.demobar,.jsheet';
 function swPeek(side,x){const el=document.createElement('div');el.className='swpk '+side;el.setAttribute('aria-hidden','true');
  el.innerHTML=`${kitBadge(x,44)}<b>${esc(x.name)}</b>`;const a=$('#app').getBoundingClientRect();el.style[side==='l'?'left':'right']=(side==='l'?a.left:innerWidth-a.right)+8+'px';document.body.appendChild(el);return el}
 document.addEventListener('pointerdown',e=>{if(UI.screen!=='home'||DB.kids.length<2||e.pointerType==='mouse'||!e.isPrimary||SW||e.target.closest(SWNO))return;
@@ -1750,10 +1878,10 @@ function swEnd(e){if(!SW||(e&&e.pointerId!==SW.id))return;const s=SW;SW=null;if(
  s.w.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';s.w.style.transform=''}
 document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
 document.addEventListener('keydown',e=>{if(UI.screen!=='home'||DB.kids.length<2||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
- if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input,select,textarea,[contenteditable]'))return;e.preventDefault();swStep(e.key==='ArrowRight'?1:-1,true)});
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input,select,textarea,[contenteditable],.jsheet'))return;e.preventDefault();swStep(e.key==='ArrowRight'?1:-1,true)});
 function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];const a=k.active;
- return `<div id="swp" class="swp${DB.kids.length>1?' multi':''}"><div class="top home-top">${PITCH}${pcNum(k.num)}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
+ return `<div id="swp" class="swp${DB.kids.length>1?' multi':''}"><div class="top home-top">${PITCH}${pcNum(k.num)}${k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:''}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64,!PREVIEW)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${sibStrip(k)}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>
@@ -1982,7 +2110,7 @@ function vPaid(){const p=DB.plan||{};
  ${UI.coFrom==='ob'&&kid()?`<button class="btn gold" data-act="obdone">Hand it to ${esc(kid().name)} ${I('arrow')}</button>`:`<button class="btn" data-act="parentBack">Back to grown-ups</button>`}`}
 // First screen after the grown-up hands the phone over. Everything before this talks to the parent.
 function vHello(){const k=kid();const r=(k.rewards||[]).filter(x=>!x.given).sort((a,b)=>a.stars-b.stars)[0];
- return `<div class="cele hello"><div class="pop" style="display:inline-block">${kitBadge(k,120)}</div>
+ return `<div class="cele hello"><div class="pop" style="display:inline-block">${kitBadge(k,120,true)}</div>
  <h1>This is your app, ${esc(k.name)}.</h1>
  <p class="mut" style="margin:0 auto 22px;max-width:30ch">Before every training or game you get three goals to try. Afterwards, tick off what you did and collect stars.</p></div>
  ${r?`<section class="hfirst"><div class="lab" style="color:var(--gold)">Your first reward</div><h2>${esc(r.name)}</h2><div class="bar"><i style="width:0%"></i></div><p class="mut sm" style="margin:0 0 12px">0 of ${r.stars} stars. One session can earn you up to 12.</p></section>`:''}
@@ -1998,7 +2126,7 @@ function render(){
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
- useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();PREVSCR=UI.screen;markGlitch();wArm();
+ useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
@@ -2027,21 +2155,21 @@ function ticketGate(){const due=DB.ticketDue;if(!due||!DB.account||DB.account.de
  resumeTicket();return true}
 function resumeTicket(){const k=DB.kids.find(x=>x.id===DB.ticketDue)||kid();if(!k){go('home');return}DB.cur=k.id;saveLocal();
  const step=DB.pin?7:5;
- go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,focus:k.focus||[],kidId:k.id,kid:{name:k.name,age:k.age,pos:k.pos,num:k.num,kit:k.kit,sport:sportOf(k)}},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
-function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
+ go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,focus:k.focus||[],kidId:k.id,kid:{name:k.name,age:k.age,pos:k.pos,num:k.num,kit:k.kit,numC:k.numC||null,sport:sportOf(k)}},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
+function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,numC:undefined,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
 const readNext=()=>({type:UI.nx?.type||kid().next?.type||'train',date:$('#ndate')?.value||'',time:$('#ntime')?.value||''});
 const readPlanTime=()=>{const t=$('#ptime');if(t&&UI.plan&&t.value)UI.plan.time=t.value};
 const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
 const ACT={
  nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
  back:()=>go(DB.kids.length?(kid()?'home':'pick'):'welcome'),
- newkid:()=>go('newkid',{sport:DB.sport||'football',edit:false,kit:null,num:null,nm:null,age:null,pos:null}),
- editkid:()=>go('newkid',{sport:sportOf(kid()),edit:true,kit:null,num:null,nm:null,age:null,pos:null,focus:null}),
+ newkid:()=>go('newkid',{sport:DB.sport||'football',edit:false,kit:null,numC:undefined,num:null,nm:null,age:null,pos:null}),
+ editkid:()=>go('newkid',{sport:sportOf(kid()),edit:true,kit:null,numC:undefined,num:null,nm:null,age:null,pos:null,focus:null}),
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
  addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
-  go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,num:null,nm:null,age:null,pos:null})},
+  go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,numC:undefined,num:null,nm:null,age:null,pos:null})},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;UI.nx=null;render();window.scrollTo(0,0)},
- obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
+ obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,numC:undefined,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
  fb:d=>go('feedback',{fb:{from:d.from,kind:'bug',msg:'',email:DB.account?.demo?'':(DB.account?.email||''),sent:false}}),
  fbkind:d=>{fbKeep();UI.fb.kind=d.k;render();$('#fbm')?.focus()},
@@ -2052,12 +2180,19 @@ const ACT={
   fbOpen(fbMail());f.sent=true;render()},
  fbcopy:async()=>{const f=UI.fb;try{await navigator.clipboard.writeText(f.msg.trim());toast('Message copied')}catch{toast('Copy did not work. Select the text and copy it.')}},
  fbback:()=>{const from=UI.fb?.from;if(from==='site'){go('welcome');requestAnimationFrame(()=>$('.wsite')?.scrollIntoView())}else go('parent',{ptab:'settings'})},
- kit:d=>{Object.assign(UI,keepForm(),{kit:d.c});render()},
+ wtog:()=>{UI.warmOpen=!UI.warmOpen;UI.warmJust=UI.warmOpen;render();UI.warmJust=false},
+ jersey:()=>jOpen(),
+ jclose:()=>jClose(),
+ jstep:d=>{if(!JED)return;JED.num=Math.max(1,Math.min(99,(+JED.num||10)+ +d.d));$('#jnum').value=JED.num;pkSync()},
+ jsave:()=>{const k=kid();if(!k||!JED)return;const n=parseInt($('#jnum').value,10);if(!(n>=1&&n<=99)){toast('Pick a number from 1 to 99');return}
+  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null});save();jClose();render();toast(`New ${SPORT.t.kit} saved`)},
+ pkmode:d=>{if(!PK)return;PK.d.cmode=d.m;PK.hsv=hex2hsv(pkCol(PK.d));pkSync()},
+ pksw:d=>{if(!PK)return;PK.hsv=hex2hsv(d.c);pkPut(d.c)},
  ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
  wsport:d=>{if(DB.sport===d.v||(!DB.sport&&d.v==='football'))return;DB.sport=d.v;save();render();const h=$('.whero h1');if(h&&NEON())glitch(h)},
  savekid:()=>{const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
   const n=Math.max(1,Math.min(99,parseInt($('#num').value,10)||10));
-  const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0]),sport:UI.sport||'football'};
+  const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0]),numC:UI.numC||null,sport:UI.sport||'football'};
   if(UI.edit){Object.assign(kid(),f,{focus:UI.focus??(kid().focus||[])});save();toast('Saved');go('parent');return}
   const k={id:uid(),...f,stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
   DB.kids.push(k);DB.cur=k.id;save();go('home')},
@@ -2139,7 +2274,7 @@ const ACT={
  setpw:async()=>{const pw=$('#ap').value;if(pw.length<8){aerr('Use at least 8 characters for the password.');return}
   abusy(true,'Saving');try{await Cloud.newPassword(pw);toast('Password changed');go(DB.kids.length?(kid()?'home':'pick'):'welcome')}catch(e){abusy(false);aerr(e.message)}},
  obback:()=>{const o=UI.ob;if(o.resumed&&o.step===5&&!UI.pin.first){snapBack($('#ocard'));return}if(o.step===1){go('auth');return}if(o.step===7){o.step=6;obAnim(-1);return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
-  if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit})}o.step--;obAnim(-1)},
+  if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit,numC:o.kid.numC})}o.step--;obAnim(-1)},
  obrole:d=>{UI.ob.role=d.r;render()},
  obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render()},
  obrs:d=>{UI.ob.rn=$('#rn').value;UI.ob.rs=+d.n;render()},
@@ -2148,7 +2283,7 @@ const ACT={
   if(o.step===6){if(obOffer()){o.step=7;obAnim(1)}else ACT.obdone();return}
   if(o.step===1){if(!o.role){toast('Pick one to continue');return}DB.account.role=o.role;save()}
   if(o.step===2){const name=$('#nm').value.trim();if(!name){toast('Add a name first');return}
-   o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0],sport:UI.sport||'football'}}
+   o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0],numC:UI.numC||null,sport:UI.sport||'football'}}
   if(o.step===4&&!o.skipR){o.rn=$('#rn').value.trim()}
   if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
