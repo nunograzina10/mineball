@@ -70,7 +70,10 @@
  <li>What you add for them: rewards and the star totals for them, your own goals, the message you leave for them and the time of the next session.</li>
 </ul>
 <h3>What we don't collect</h3>
-<p>We don't use analytics or advertising tools, and we don't track you across other sites. We never see your full card number. Stripe handles card details on its own pages.</p>
+<p>We don't use advertising tools, and we don't track you across other sites. We never see your full card number. Stripe handles card details on its own pages.</p>
+<h3>Usage stats, only if you say yes</h3>
+<p>The app asks a grown-up once whether it can count how it's used. If you say yes, this phone sends us which screens are opened and which steps are finished, such as creating an account, setting goals, checking in after a session or starting checkout, with counts like how many goals were done. For grown-up screens only, such as the homepage, sign-in, setting up a player and the Season Ticket, it also records a replay of taps and scrolling in which every piece of text and everything typed is hidden. If you're signed in, it's linked to your account's internal number, never your email.</p>
+<p>It never sends your players' names, ages, messages, rewards, goals or anything typed by you or them, and screens your players use are never replayed. If you say no, nothing about how the app is used leaves the phone. You can change your answer in Settings at any time.</p>
 
 <h2 id="why"><span>4</span>Why, and on what legal basis</h2>
 <div class="wrap"><table class="tbl">
@@ -81,6 +84,7 @@
  <tr><td>Keep invoices and payment records</td><td>Our legal obligations under Portuguese tax law, Article 6(1)(c)</td></tr>
  <tr><td>Send account emails, such as confirming your address or resetting your password</td><td>Performing our contract with you, Article 6(1)(b)</td></tr>
  <tr><td>Keep the service secure and stop abuse, using sign-in records and server logs</td><td>Our legitimate interest in a safe service, Article 6(1)(f)</td></tr>
+ <tr><td>Count how the app is used and keep masked replays of grown-up screens, to find what to fix</td><td>Your consent, Article 6(1)(a). Only if you say yes, and you can take it back in Settings at any time.</td></tr>
  <tr><td>Answer your messages</td><td>Our legitimate interest in replying to you, Article 6(1)(f), or the contract where it is about your account</td></tr>
  </tbody>
 </table></div>
@@ -99,6 +103,7 @@
  <tr><td>Stripe</td><td>Takes Season Ticket payments and runs the page where you manage or cancel your plan. Sees your email, your payment details and the billing details you enter on its page. Stripe is also a controller for some of this data, such as fraud prevention, under <a href="https://stripe.com/privacy" rel="noopener">its own privacy policy</a>.</td></tr>
  <tr><td>GitHub, Inc.</td><td>Hosts the website itself (GitHub Pages). Like any web server, it receives your IP address when you load a page.</td></tr>
  <tr><td>Google (Google Fonts)</td><td>Serves the Barlow fonts the site uses. Your browser fetches them from Google, which receives your IP address.</td></tr>
+ <tr><td>PostHog, Inc.</td><td>Only if you allow usage stats: counts which screens are opened and which steps are finished, and keeps the masked replays described in section 3. Data is stored in PostHog's EU region (Frankfurt). <span class="ph">[Turn on Discard client IP data in PostHog, or say here that PostHog receives your IP address.]</span></td></tr>
  <tr><td>jsDelivr</td><td>Serves the code library the app uses to talk to Supabase. Your browser fetches it from jsDelivr's network, which receives your IP address.</td></tr>
  </tbody>
 </table></div>
@@ -126,16 +131,18 @@
 <p>If you're unhappy with how we handle your data, you can complain to the Portuguese data protection authority, the Comissão Nacional de Proteção de Dados (CNPD), at <a href="https://www.cnpd.pt" rel="noopener">www.cnpd.pt</a>, or to the authority in the EU country where you live.</p>
 
 <h2 id="storage"><span>9</span>Cookies and storage</h2>
-<p>Mine Ball doesn't set cookies, and it doesn't use any tracking or advertising technology. It does use your browser's local storage for things the app can't work without:</p>
+<p>Mine Ball doesn't set cookies, and it doesn't use any advertising technology. It uses your browser's local storage for the things below. Usage stats only start if you say yes.</p>
 <div class="wrap"><table class="tbl">
  <thead><tr><th>Name</th><th>What it holds</th></tr></thead>
  <tbody>
  <tr><td>mineball.v1</td><td>Your players, their goals and progress, the parent PIN and your plan, so the app works offline.</td></tr>
  <tr><td>mineball.auth</td><td>Only before you have an online account: your name, email and a salted hash of the password, kept on that phone.</td></tr>
  <tr><td>sb-&hellip;-auth-token</td><td>Set by Supabase once you sign in, to keep you signed in on that phone.</td></tr>
+ <tr><td>mineball.stats</td><td>Your answer to the usage stats question, yes or no, so we don't ask again.</td></tr>
+ <tr><td>ph_phc_&hellip;_posthog</td><td>Only if you allow usage stats: a random number for this phone and the current visit, set by PostHog, so a visit can be followed from screen to screen.</td></tr>
  </tbody>
 </table></div>
-<p>Because these are needed to provide the service you asked for, they don't need your consent, and there's no cookie banner. When you pay or manage your plan you go to Stripe's own pages, which use their own cookies, described in <a href="https://stripe.com/cookies-policy/legal" rel="noopener">Stripe's cookie policy</a>.</p>
+<p>The first four are needed to provide the service you asked for, so they don't need your consent. The PostHog entry is only written after you say yes, and is removed when you turn usage stats off. When you pay or manage your plan you go to Stripe's own pages, which use their own cookies, described in <a href="https://stripe.com/cookies-policy/legal" rel="noopener">Stripe's cookie policy</a>.</p>
 
 <h2 id="security"><span>10</span>Security</h2>
 <p>All traffic uses HTTPS. In our database, each family's data can only be read by the account it belongs to. Passwords are hashed. Payment details stay with Stripe. Secret keys stay on the server and are never put in the website's code.</p>

@@ -8,4 +8,4 @@ Gamified goals for young football and basketball players (ages 5 to 12) and thei
 - After the session they check in and earn stars, levels, badges and parent-set rewards.
 - Parents get a PIN-protected area with skill progress, history, messages, custom goals and coaching tips.
 
-Single static `index.html`, no build step. Accounts and data are stored in the browser until Supabase is configured, and Season Ticket checkout runs in test mode until Stripe is. See [docs/ACCOUNTS_AND_PREMIUM.md](docs/ACCOUNTS_AND_PREMIUM.md) and [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md).
+Single static `index.html`, no build step. Accounts and data are stored in the browser until Supabase is configured, and Season Ticket checkout runs in test mode until Stripe is. Usage stats (PostHog, EU) stay off until a key is added and a grown-up says yes. See [docs/ACCOUNTS_AND_PREMIUM.md](docs/ACCOUNTS_AND_PREMIUM.md), [docs/ANALYTICS.md](docs/ANALYTICS.md) and [docs/PRODUCT_SCOPE.md](docs/PRODUCT_SCOPE.md).
