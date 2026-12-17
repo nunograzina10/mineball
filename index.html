@@ -1865,22 +1865,24 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  const kick=a.type==='game'?SPORT.t.kickoff:'training';const place=a.type==='game'?`the ${SPORT.t.match}`:'training';
  const row=(g,i,drill)=>`<div class="srow"><span class="wnum">${i+1}</span><div class="tx"><div class="cat" style="color:${CAT[g.cat].t}">${CAT[g.cat].name}${goalTags(g)}</div>${esc(g.t)}
    ${drill?`<button class="drill${w[i]?' on':''}" data-act="warm" data-i="${i}" aria-pressed="${!!w[i]}"><span class="tick">${I('check')}</span><span class="dtx"><small>Warm-up at home</small>${esc(warmFor(k,g))}</span></button>`:''}</div></div>`;
+ // The warm-ups stay folded away until the player opens them, so the goals lead. The toggle keeps the count in view.
+ // It stays after the session time too, so a player who checks in late can still look back at them.
+ const wo=!!UI.warmOpen;
+ const wsheet=()=>`<button type="button" class="wtog${wo?' open':''}" data-act="wtog" aria-expanded="${wo}" aria-controls="wsheet"><span>${wo?'Hide':'Show'} the warm-ups</span><span class="wc">${nw} of ${a.goals.length} done</span>${I('chev')}</button>
+   <div class="sheet${wo?' wopen':''}${wo&&UI.warmJust?' wjust':''}" id="wsheet">${a.goals.map((g,i)=>row(g,i,wo)).join('')}</div>`;
  // Once the session time has passed, home stops counting down and asks how it went.
  if(!pre)return `<section class="next after"><div class="whenr"><div class="lab">${dayDiff(a.at)===0?`Today's ${tn}`:`Your ${tn}`}</div><span class="mut sm">${esc(fmtWhen(a.at))}</span></div>
    <h2>How did ${a.type==='game'?`the ${SPORT.t.match}`:'training'} go?</h2><p>Tell us about your three goals and collect your stars.</p>
    <button class="btn gold" data-act="checkin">Check in my goals</button>
-   <div class="sheet">${a.goals.map((g,i)=>row(g,i,false)).join('')}</div></section>`;
+   ${wsheet()}</section>`;
  const msg=nw===a.goals.length?`Warmed up. Ready for ${kick}.`:nw?`${nw} of ${a.goals.length} warm-ups done`:'Warm up at home to light the ring';
  // Two progresses: the ring counts warm-ups done, the strip under it counts the days left to the session.
  const days=cd&&nx.at?Math.min(dayDiff(nx.at),6):0;const kw=a.type==='game'?SPORT.t.kickoff:'training';
  const strip=days>0?`<div class="days" aria-hidden="true">${Array.from({length:days+1},(_,i)=>`<div class="dc${i===0?' now':''}${i===days?' kick':''}"><i></i><span>${i===days?kw[0].toUpperCase()+kw.slice(1):i===0?'Today':new Date(Date.now()+i*864e5).toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('')}</div>`:'';
  const ring=`<div class="ringw"><div class="ring">${ringSVG(w,a.goals.length)}<div class="rc"><div><b>${nw}<small>/${a.goals.length}</small></b><span>warm-ups done</span></div></div></div>
   <div><div class="lab">${nx?`Next ${typeOf(nx.type).n.toLowerCase()}`:`Your ${tn}`}</div><div class="mut sm">${esc(nx?.when||a.when||'')}</div>${cd?`<div class="rmsg" data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:`<div class="rmsg">${msg}</div>`}</div></div>${strip}`;
- // The warm-ups stay folded away until the player opens them, so the goals lead. The toggle keeps the count in view.
- const wo=!!UI.warmOpen;
- return `<section class="next has-cd">${ring}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
-   <button type="button" class="wtog${wo?' open':''}" data-act="wtog" aria-expanded="${wo}" aria-controls="wsheet"><span>${wo?'Hide':'Show'} the warm-ups</span><span class="wc">${nw} of ${a.goals.length} done</span>${I('chev')}</button>
-   <div class="sheet${wo?' wopen':''}${wo&&UI.warmJust?' wjust':''}" id="wsheet">${a.goals.map((g,i)=>row(g,i,wo)).join('')}</div>
+  return `<section class="next has-cd">${ring}<h2>Your three goals</h2><p class="wnote">Each goal has a warm-up to do at home. It gets you ready, and the goal itself happens at ${place}.</p>
+   ${wsheet()}
    ${a.at?`<div class="center back"><button class="link" data-act="checkin">Back already? Check in</button><span class="mut">·</span><button class="link" data-act="replan">Change goals</button></div>`
    :`<div class="gap"></div><button class="btn gold" data-act="checkin">I'm back. How did it go?</button><div class="center"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
