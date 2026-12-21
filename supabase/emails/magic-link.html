@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Your Mine Ball sign-in link</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 0; background: #0f0b1a; }
+  a { color: #e8c26a; }
+  .btn:focus { outline: 2px solid #e8c26a; outline-offset: 3px; }
+  @media (max-width: 480px) { .pad { padding-left: 22px !important; padding-right: 22px !important; } }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#0f0b1a;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Sign in to Mine Ball with one tap.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0f0b1a;">
+  <tr>
+    <td align="center" style="padding:32px 12px 40px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+        <tr>
+          <td class="pad" style="padding:0 32px 22px;">
+            <img src="https://nunograzina10.github.io/mineball/email/wordmark.png" width="128" height="32" alt="Mine Ball" style="display:block;border:0;width:128px;height:auto;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:26px;font-weight:700;color:#f1edfa;">
+          </td>
+        </tr>
+        <tr>
+          <td class="pad" style="background:#1a1429;border-top:3px solid #e8c26a;border-radius:4px 4px 14px 14px;padding:30px 32px 32px;font-family:Barlow,Arial,sans-serif;color:#f1edfa;">
+            <h1 style="margin:0 0 18px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:28px;font-weight:700;line-height:1.1;color:#f1edfa;">Your Mine Ball sign-in link</h1>
+            <p style="margin:0 0 12px;font-size:16px;line-height:1.55;color:#f1edfa;">{{ if .Data.name }}Hi {{ .Data.name }},{{ else }}Hi,{{ end }}</p>
+            <p style="margin:0 0 26px;font-size:16px;line-height:1.55;color:#f1edfa;">Tap the button to sign in to Mine Ball as {{ .Email }}. The link only works once.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background:#6b3df0;border-radius:10px;">
+                  <a class="btn" href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-family:Barlow,Arial,sans-serif;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;">Sign in</a>
+                </td>
+              </tr>
+            </table>
+            <p style="margin:26px 0 6px;font-size:13px;line-height:1.5;color:#a49cbc;">If the button doesn't open, copy this link into your browser:</p>
+            <p style="margin:0;font-size:13px;line-height:1.5;word-break:break-all;"><a href="{{ .ConfirmationURL }}" style="color:#e8c26a;">{{ .ConfirmationURL }}</a></p>
+          </td>
+        </tr>
+        <tr>
+          <td class="pad" style="padding:22px 32px 0;font-family:Barlow,Arial,sans-serif;font-size:13px;line-height:1.55;color:#a49cbc;">
+            If you didn't ask to sign in, ignore this email. Nobody can get in without this link.
+          </td>
+        </tr>
+        <tr>
+          <td class="pad" style="padding:12px 32px 0;font-family:Barlow,Arial,sans-serif;font-size:13px;line-height:1.55;color:#a49cbc;">
+            Mine Ball sets small goals for young football and basketball players before each training and match.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
