@@ -21,18 +21,17 @@
 :root[data-skin=midnight] .lvlcard,:root[data-skin=midnight] .top{background:#1d1240}
 :root[data-skin=midnight] .obwrap{background:#1d1240}
 /* ===== Midnight neon: glow only marks state (selected, active, earned) ===== */
-:root[data-skin=midnight]{--neon:#b06bff;--cyan:#2de2e6;--mag:#ff2bd6}
+:root[data-skin=midnight]{--neon:#b06bff;--bad:#ff9385;--cyan:#2de2e6;--mag:#ff2bd6}
 [data-skin=midnight] .top{border-bottom:1px solid rgba(176,107,255,.45)}
 [data-skin=midnight] .pitch{opacity:.22!important}
 [data-skin=midnight] .pitch *{stroke:var(--neon)!important;fill:none}
 [data-skin=midnight] .cele .big{color:#fff;text-shadow:0 0 18px var(--neon),2px 0 0 rgba(45,226,230,.6),-2px 0 0 rgba(255,43,214,.6)}
 [data-skin=midnight] .btn:not(.out):not(.danger):not(.gold){box-shadow:0 0 0 1px rgba(176,107,255,.8)}
 [data-skin=midnight] .btn.out{border-color:#3a2f5c}
-[data-skin=midnight] .btn:active{animation:glM .2s steps(2)}
 [data-skin=midnight] .card,[data-skin=midnight] .stats,[data-skin=midnight] .kids .k{border-color:#2c2442}
 [data-skin=midnight] .opt.on,[data-skin=midnight] .type.on,[data-skin=midnight] .chip.on,[data-skin=midnight] .kchip.on{background:var(--g);color:#fff;border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.55)}
 [data-skin=midnight] .pick.on{background:rgba(107,61,240,.16);border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.45)}
-[data-skin=midnight] .tabs button.on{background:var(--g);color:#fff}
+[data-skin=midnight] .tabs button.on{color:#fff}
 [data-skin=midnight] .in:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(176,107,255,.2)}
 [data-skin=midnight] .badge:not(.off) .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 0 16px rgba(232,194,106,.45)}
 [data-skin=midnight] .badge.off .medal{box-shadow:inset 0 0 0 1px #3a3058}
@@ -76,11 +75,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card h2{font-family:var(--disp);font-weight:700;font-size:22px;margin:0 0 12px;line-height:1.05}
 .mut{color:var(--mut)}.sm{font-size:13px}.center{text-align:center}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 18px;border-radius:14px;font-weight:600;font-size:16px;background:var(--g);color:var(--cream);transition:transform .1s,background .2s}
-.btn:active{transform:scale(.985)}.btn:hover{background:var(--g2)}
+.btn:active{transform:scale(.97);transition-duration:.06s}.btn:hover{background:var(--g2)}
 .btn.gold{background:var(--gold);color:var(--acci)}.btn.gold:hover{background:var(--gl)}
 .btn.out{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.out:hover{background:var(--sf)}
 .btn.sm{min-height:40px;padding:8px 14px;font-size:14px;width:auto;border-radius:10px}
-.btn.danger{background:transparent;color:#9b2c24;border:1px solid #e9c9c5}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid rgba(255,147,133,.45)}
 .btn[disabled]{opacity:.35;pointer-events:none}
 .gap{height:10px}
 .link{color:var(--g);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
@@ -124,8 +123,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 18px calc(14px + env(safe-area-inset-bottom));pointer-events:none}
 .nav div{pointer-events:auto;display:flex;width:100%;max-width:444px;background:var(--navbg);backdrop-filter:blur(12px);border-radius:20px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;border-radius:14px;font-size:11px;font-weight:500;color:rgba(var(--cr),.55)}
-.nav button.on{color:var(--cream);background:rgba(var(--cr),.08);font-weight:600}.nav button.on svg.i{color:var(--gold)}
-[data-skin=midnight] .nav button.on{background:rgba(176,107,255,.14);box-shadow:inset 0 0 0 1px rgba(176,107,255,.45)}
+.nav button.on{color:var(--cream);font-weight:600}.nav button.on svg.i{color:var(--gold)}
+[data-skin=midnight] .nav button.on .mv{background:rgba(176,107,255,.14);box-shadow:inset 0 0 0 1px rgba(176,107,255,.45)}
 [data-skin=midnight] .nav button.on svg.i{color:var(--neon);filter:drop-shadow(0 0 6px rgba(176,107,255,.6))}
 .note{display:flex;gap:14px;align-items:flex-start;background:var(--gold2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .note svg.i{color:var(--accd);margin-top:2px}
@@ -147,7 +146,7 @@ label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .pad .t{font-family:var(--body);font-size:13px;color:var(--mut)}
 .tabs{display:flex;gap:4px;background:var(--tabbg);border-radius:14px;padding:4px;margin-bottom:16px}
 .tabs button{flex:1;padding:9px 0;border-radius:10px;font-weight:600;font-size:13px;color:var(--mut)}
-.tabs button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs button.on{color:var(--ink)}
 .skill{margin-bottom:14px}.skill:last-child{margin-bottom:0}
 .skill .row{font-weight:600;font-size:14px;margin-bottom:6px;gap:8px}
 .skill .ic{width:26px;height:26px;border-radius:8px}.skill .ic svg.i{width:15px;height:15px}
@@ -179,7 +178,9 @@ label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .lvlcard .lab{color:rgba(var(--cr),.6)}
 .pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;font-size:14px;z-index:60;animation:pop .3s;max-width:90vw}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:min(92vw,420px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px 12px 12px 4px;font-weight:500;font-size:14px;z-index:60;animation:tin .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{transform:translate(-50%,-140%)}}
+.toast button{min-height:44px;margin:-12px -8px -12px 0;padding:0 8px;font-weight:700;color:#4a22c4}
 details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;padding:8px 0}
 details summary::-webkit-details-marker{display:none}
 details summary .chev{margin-left:auto;transition:transform .2s;color:var(--mut)}
@@ -717,14 +718,14 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .form{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));gap:9px 6px;align-items:center;font-size:13px;margin-top:4px}
 .form .h{text-align:center;color:var(--mut);font-size:12px}
 .form .pip{margin:0 auto}
-.skl .r{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 0;font-size:15px;font-weight:600}
+.skl .r{display:grid;grid-template-columns:104px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:7px 0;font-size:15px;font-weight:600}
 .skl .r .bar{background:var(--track)}
 .skl .r .bar>i{background:var(--g2)}
 .skl .r.best .bar>i{background:var(--gold)}
 .skl .r span:last-child{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
 .rng{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--tabbg)}
 .rng button{padding:6px 12px;min-height:36px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mut)}
-.rng button[aria-pressed=true]{background:var(--sf);color:var(--ink)}
+.rng button[aria-pressed=true]{color:var(--ink)}.rng .mv{background:var(--sf)}
 /* Season Ticket drawn as a ticket */
 .ticket{margin:14px 0 18px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22))}
 .tk-main{padding:18px 18px 12px;border-radius:20px 20px 0 0;background:var(--tbg,var(--g));color:var(--cream)}
@@ -740,7 +741,7 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .tk-perf i:first-child{left:-11px}.tk-perf i:last-child{right:-11px}
 .tk-stub{padding:10px 18px 18px;border-radius:0 0 20px 20px;background:var(--tbg,var(--g));color:var(--cream);transform-origin:12% 0;transition:transform .5s cubic-bezier(.3,.7,.3,1),opacity .5s}
 .tk-stub .tabs{background:rgba(var(--cr),.1);margin:0 0 10px}.tk-stub .tabs button{color:rgba(var(--cr),.7)}
-.tk-stub .tabs button.on{background:var(--g2);color:#fff}
+.tk-stub .tabs button.on{color:#fff}.tk-stub .tabs .mv{background:var(--g2)}
 .tk-stub .price b{color:var(--cream)}.tk-stub .mut{color:rgba(var(--cr),.7)!important}
 .tk-stub.torn{transform:translate(26px,54px) rotate(13deg);opacity:0}
 .whero .pc-front{background:var(--g2)}
@@ -757,7 +758,7 @@ body{overflow-x:clip}
 #app{--col:560px;max-width:calc(var(--col) + 36px)}
 #app>.top,#swp>.top{margin-inline:calc(50% - 50vw + var(--rail,0px) / 2);padding-inline:calc(50vw - var(--rail,0px) / 2 - 50% + 4px);padding-top:40px}
 #app>.top h1,#swp>.top h1{font-size:44px}
-.toast{left:calc(50% + var(--rail,0px) / 2);bottom:40px}
+.toast{left:calc(50% + var(--rail,0px) / 2);top:24px}
 /* Rail */
 body:has(.nav){--rail:224px;padding-left:var(--rail)}
 body:has(.nav) #app{--col:920px;padding-bottom:64px}
@@ -906,6 +907,52 @@ body.jlock{overflow:hidden}
 .cpk-sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
 [data-skin=midnight] .cpk-sw .sw.on{border-color:#17112a;box-shadow:0 0 0 2px var(--neon),0 0 10px rgba(176,107,255,.5)}
 .card .cpk-sw .sw.on{border-color:var(--sf)}
+/* ===== The pill behind a chosen tab. It carries data-m, so it slides from the old tab to the new one ===== */
+.nav button,.tabs button,.rng button{position:relative;isolation:isolate}
+.mv{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--g)}
+/* Press: down fast, back a little slower. The glitch stays with celebrations */
+.chip,.type,.opt,.pick,.pad button,.kchip,.tabs button,.rng button{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.chip:active,.type:active,.opt:active,.pick:active,.pad button:active,.kchip:active{transform:scale(.96);transition-duration:.06s}
+.x{min-width:44px;min-height:44px;display:grid;place-items:center}
+.pin i{transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .12s}.pin i.on{transform:scale(1.18)}
+[data-skin=midnight] .pin.ok i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(var(--gr),.6)}
+.perr{color:var(--bad);font-weight:600;text-align:center;margin:-10px 0 20px;min-height:1.5em}
+.drill .tick path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .22s .05s}.drill.on .tick path{stroke-dashoffset:0}
+.fly{position:fixed;z-index:40;margin:0;pointer-events:none}
+.btn.saved{background:var(--sf);box-shadow:0 0 0 1px var(--neon)}
+.btn.saved path{stroke-dasharray:22;animation:draw .28s .06s ease-out backwards}@keyframes draw{from{stroke-dashoffset:22}}
+/* ===== Grown-ups: what changed between tries ===== */
+.pbody .card h2{text-wrap:balance}
+.chg{padding:14px 0;border-top:1px solid var(--line)}.chg:first-of-type{border-top:0;padding-top:4px}
+.chg b{display:block;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.05}
+.chg p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.trail{display:flex;align-items:center;margin:11px 0 0}
+.trail .pip{width:18px;height:18px}.trail u{flex:0 1 44px;height:2px;background:var(--line);transform-origin:left}
+.trail.up .pip:last-child{box-shadow:0 0 10px rgba(var(--gr),.5)}
+.askq{margin:0;font-family:var(--disp);font-weight:700;font-size:28px;line-height:1.08;text-wrap:balance}
+.askq+p{margin:10px 0 0;color:#cfc8e2;font-size:15px}
+.skl .few{color:var(--mut);font-weight:500}
+/* ===== Welcome: one goal for the age you tap ===== */
+.wage{margin:8px 0 44px}
+.wage h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 14px;text-wrap:balance}
+.ages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.ages button{position:relative;isolation:isolate;height:52px;font-family:var(--disp);font-weight:700;font-size:26px;color:var(--mut);border-radius:12px 12px 12px 4px}
+.ages button[aria-pressed=true]{color:#fff}.ages .mv{box-shadow:0 0 14px rgba(176,107,255,.55)}
+.wage .board{height:250px;margin:12px -18px 0;background:#1d1240}
+.wage .say{padding-top:16px;min-height:104px}
+.wlook{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:#cfc8e2;min-height:5.6em}
+.wlook b{color:var(--ink)}
+/* ===== Setup: the first three goals, on the ready card ===== */
+.first3 .fg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.first3 .fg:first-child{border-top:0}
+.first3 .fa{height:70px;border-radius:10px 10px 10px 3px;overflow:hidden;background:#1d1240}
+.first3 b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
+.first3 .fg span{font-size:14px;line-height:1.35;color:var(--mut);display:block;margin-top:2px}
+@media (min-width:960px){
+.wroot>.wwhy{grid-row:3}.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-row:4}.wdemo+.wsec>p{grid-row:5}.wroot>.wdemo,.wdemo+.wsec>.wrows{grid-row:6}.wsec+.wsec{grid-row:7}.wsec+.wsec>h2,.wsec+.wsec>p{grid-row:auto}.wroot>.wend{grid-row:8}.wroot>.wsite{grid-row:9}
+.wroot>.wage{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;margin:24px 0 72px;align-content:start}
+.wage h2{font-size:56px}.wlook{min-height:0;margin-bottom:12px}.wage h2,.wage .ages{grid-column:1}.wage .board{grid-column:2;grid-row:1/6;margin:0;height:420px;border-radius:18px 18px 18px 6px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1766,14 +1813,53 @@ function swapGoal(k,goals,i,type){
  if(c.length)goals[i]=toSG(rand(c));
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-function go(screen,extra={}){hush();if(screen==='home'||screen==='trophies'){UI.bi=0;UI.alb=null}UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0)}
+// One toast at a time, at the top so it never covers a button. Pass undo to offer a way back after a delete.
+let TOT=null;
+function toast(m,undo){clearTimeout(TOT);document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
+ if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}
+ document.body.appendChild(t);TOT=setTimeout(()=>{if(RM()){t.remove();return}t.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-160%)'}],{duration:180,easing:'ease-in'}).onfinish=()=>t.remove()},undo?6000:2200)}
+// ---------- Movement between screens ----------
+// Every render rebuilds the screen, so an object that should read as the same thing before and after carries data-m with one
+// name in both. Its old place is measured, and the new one starts from there. New screens come in from the side they sit on in
+// the tab bar, or from below when they are a step further in. Bars and star counts start from the value last seen.
+const EASE='cubic-bezier(.2,.8,.2,1)';
+const TABPOS={trophies:0,home:1,parent:2};
+const DEPTH={welcome:0,pick:0,trophies:1,home:1,parent:1,auth:1,hello:2,pin:2,plan:2,checkin:2,premium:2,feedback:2,newkid:2,celebrate:3,checkout:3,paid:3};
+let GOING=false;const SEEN={};
+const buzz=n=>{if(!RM()&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
+const mRects=()=>{const m={};if(!RM())document.querySelectorAll('#app [data-m]').forEach(el=>{const r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)m[el.dataset.m]=r});return m};
+function mPlay(was){if(RM())return;document.querySelectorAll('#app [data-m]').forEach(el=>{const a=was[el.dataset.m];if(!a)return;const b=el.getBoundingClientRect();if(!b.width)return;
+  const dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;if(Math.abs(dx)+Math.abs(dy)<2&&Math.abs(sx-1)+Math.abs(sy-1)<.02)return;
+  el.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:'0 0',transform:'none'}],{duration:280,easing:EASE})})}
+function slideIn(els,x,y){if(RM())return;els.forEach(el=>el.animate([{transform:`translate(${x}px,${y}px)`,opacity:.25},{transform:'none',opacity:1}],{duration:240,easing:EASE}))}
+function enter(from,to,held){if(from==null||from===to||['welcome','ob'].includes(to))return;
+ const a=TABPOS[from],b=TABPOS[to],side=a!=null&&b!=null,up=(DEPTH[to]??1)>=(DEPTH[from]??1);
+ slideIn([...$('#app').children].filter(el=>!el.classList.contains('nav')&&!(held&&el.querySelector('[data-m=goal]'))),side?(b>a?28:-28):0,side?0:up?22:-14)}
+// Fills run from what this player's bar showed last time, so new stars are seen arriving.
+function barsPlay(){if(UI.screen==='ob')return;const k=kid();document.querySelectorAll('#app [data-bar]').forEach(el=>{const key=(k?.id||'')+el.dataset.bar,to=+el.dataset.to,had=SEEN[key];SEEN[key]=to;
+  const from=had??(el.dataset.first!=null?+el.dataset.first:to);if(from===to)return;
+  if(el.dataset.count!=null){countUp(el,from,to,700);return}
+  if(!RM()&&to>0)el.animate([{transformOrigin:'0 0',transform:`scaleX(${from/to})`},{transformOrigin:'0 0',transform:'none'}],{duration:620,delay:+(el.dataset.d||0),fill:'backwards',easing:EASE})})}
+// ---------- The phone's back button ----------
+// Back steps to the screen before instead of leaving the app. One history entry stands in for "somewhere inside".
+let INSIDE=false;
+const ROOTS=['home','welcome','pick'];
+function holdBack(){if(PREVIEW||INSIDE||ROOTS.includes(UI.screen))return;try{history.pushState({mb:1},'');INSIDE=true}catch(e){}}
+function stepBack(){const s=UI.screen;
+ if($('.jsheet')){jClose();return}
+ if(s==='ob')ACT.obback();else if(s==='plan')UI.plan?.goals?ACT.pback():go('home');else if(s==='checkin')ACT.ciback();else if(s==='celebrate')ACT.album();
+ else if(s==='premium')ACT.parentBack();else if(s==='checkout')UI.coFrom==='ob'?ACT.obticket():go('premium');else if(s==='paid')UI.coFrom==='ob'?ACT.obdone():ACT.parentBack();
+ else if(s==='feedback')ACT.fbback();else if(s==='auth')UI.pinReset?ACT.pinback():go('welcome');else if(s==='newkid')UI.edit?go('parent'):ACT.back();else go('home')}
+addEventListener('popstate',()=>{if(PREVIEW||!INSIDE)return;INSIDE=false;if(ROOTS.includes(UI.screen)&&!$('.jsheet')){history.back();return}stepBack();holdBack()});
+function go(screen,extra={}){hush();const from=UI.screen,was=mRects();GOING=true;if(screen==='home'||screen==='trophies'){UI.bi=0;UI.alb=null}UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);GOING=false;enter(from,UI.screen,!!was.goal);mPlay(was)}
 const NEON=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
 function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),520)}
 // Every 6 to 15 seconds one header that is on screen twitches with the Midnight glitch. Never under reduced motion or in a hidden tab.
 let TWT=null;
 function twitchLoop(){clearTimeout(TWT);TWT=setTimeout(()=>{if(NEON()&&!document.hidden){const vis=[...document.querySelectorAll('.gl')].filter(el=>{const b=el.getBoundingClientRect();return b.height>0&&b.top>=0&&b.bottom<=innerHeight&&!el.classList.contains('glitching')});if(vis.length)glitch(vis[Math.floor(Math.random()*vis.length)])}twitchLoop()},6000+Math.random()*9000)}
-function markGlitch(){if(!NEON())return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.cstep h1,.wsec h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
+// Grown-up screens hold still: this is where parents read results and pay.
+const CALM=['parent','pin','premium','checkout','paid','feedback'];
+function markGlitch(){if(!NEON()||CALM.includes(UI.screen))return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.cstep h1,.wsec h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 // Football gets a short-sleeved shirt, basketball a sleeveless jersey.
@@ -1884,14 +1970,17 @@ function pcEnd(e){if(!PCT||(e&&e.pointerId!==PCT.id))return;const p=PCT;PCT=null
  setTimeout(()=>{if(PCT&&PCT.c===p.c)return;inn.style.transition='none';p.c.classList.toggle('flip',(((end/180)%2)+2)%2===1);inn.style.transform='';void inn.offsetWidth;inn.style.transition=''},360)}
 document.addEventListener('pointerup',pcEnd);document.addEventListener('pointercancel',pcEnd);
 function foil(el){const f=el&&el.querySelector('.foil');if(!f||RM())return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+// A save is confirmed on the button that was pressed.
+function savedOn(b,t){if(!b||b.classList.contains('saved'))return;const was=b.innerHTML;b.classList.add('saved');b.innerHTML=I('check')+t;setTimeout(()=>{if(b.isConnected){b.classList.remove('saved');b.innerHTML=was}},1600)}
 function countUp(el,from,to,ms){if(!el)return;if(RM()||to<=from){el.textContent=el.dataset.pre!=null?el.dataset.pre+to:to;return}const t0=performance.now();
  const tick=t=>{const v=Math.round(from+(to-from)*Math.min(1,(t-t0)/ms));el.textContent=(el.dataset.pre||'')+v;if(v<to)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 // ---------- Screens ----------
+const MV=n=>`<i class="mv" data-m="${n}" aria-hidden="true"></i>`;
 function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}${WORDMARK()}</span><div>
- <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}" ${a==='trophies'?'aria-current="page"':''}>${I('album')}Album</button>
- <button data-act="nav" data-s="home" class="${a==='home'?'on':''}" ${a==='home'?'aria-current="page"':''}>${I('mark')}My Goals</button>
- <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${I('lock')}Grown-ups</button>
+ <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}" ${a==='trophies'?'aria-current="page"':''}>${a==='trophies'?MV('nav'):''}${I('album')}Album</button>
+ <button data-act="nav" data-s="home" class="${a==='home'?'on':''}" ${a==='home'?'aria-current="page"':''}>${a==='home'?MV('nav'):''}${I('mark')}My Goals</button>
+ <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${a==='parent'?MV('nav'):''}${I('lock')}Grown-ups</button>
 </div></nav>`}
 
 const WDEMO=()=>SPORT.demo,WSK=()=>SPORT.skills;
@@ -1921,6 +2010,15 @@ function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$
  document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===d.i));$('#wcap').textContent=wCaps()[i];
  if(i<2){c.querySelector('.pc-back').outerHTML=wBack(i);c.classList.add('flip');return}
  c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
+// A real goal for the age a parent taps, drawn on the board, with the tip that comes with it. The age carries into setup.
+let WA={age:null,n:0};
+const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length])}};
+const waBody=()=>{const {k,g}=waGoal();return `<div class="board">${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
+const wAge=()=>`<div class="wage" id="age"><h2>How old is your player?</h2>
+  <div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="wage" data-a="${a}" aria-pressed="${a===(WA.age||8)}">${a===(WA.age||8)?MV('age'):''}${a}</button>`).join('')}</div>
+  <div id="wab" style="display:contents">${waBody()}</div><div><button type="button" class="link" data-act="wmore">Show another goal for this age</button></div></div>`;
+function waSet(){const was=mRects();document.querySelectorAll('.ages button').forEach(b=>{const on=+b.dataset.a===(WA.age||8);b.setAttribute('aria-pressed',on);b.querySelector('.mv')?.remove();if(on)b.insertAdjacentHTML('afterbegin',MV('age'))});
+ $('#wab').innerHTML=waBody();mPlay(was);slideIn([...document.querySelectorAll('#wab .say,#wab .wlook')],0,8);playDia($('#wab .dia'))}
 function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=KIT0;
  const medals=SPORT.shelf;const T=SPORT.t;
  return `<div class="wroot${fresh?' win':''}">
@@ -1940,10 +2038,10 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
+ ${wAge()}
  <div class="wwhy" id="why"><h2>What your kid gets out of it</h2>
   <p>A coach has a whole team to watch, so your kid can come home without knowing what to work on. Mine Ball gives them three things to try each time and keeps track of how they went.</p>
-  <div class="wwi"><div class="wwr"><b>Goals that fit their age</b><span>A 6-year-old might get "${T.young}". An 11-year-old might get "${T.older}".</span></div>
-  <div class="wwr"><b>A bad ${T.match} still earns stars</b><span>Did it is worth ${RESULTS.did.s}, Almost ${RESULTS.almost.s} and Not yet ${RESULTS.not.s}.</span></div></div></div>
+  <div class="wwi">  <div class="wwr"><b>A bad ${T.match} still earns stars</b><span>Did it is worth ${RESULTS.did.s}, Almost ${RESULTS.almost.s} and Not yet ${RESULTS.not.s}.</span></div></div></div>
  <div class="wdemo" id="try" aria-label="Try it with a sample player">
   <div class="wdh">${kitBadge({kit,num:8,sport:SPORT.id},44)}<div><b>Leo, 8</b><span>${T.when}</span></div>
    <div class="wstars" id="wst" aria-live="polite"><b>${I('star')}<span id="wsn">0</span></b><span>stars</span></div></div>
@@ -2048,20 +2146,23 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
   <label class="f" for="fm">Write ${esc(o.kid.name)} a first message</label><textarea class="in" id="fm" rows="2" maxlength="140" placeholder="It shows on their home screen. Leave it empty to send nothing.">${esc(o.fm||'')}</textarea>
   <div class="ofoot"><button class="btn" data-act="obnext">Continue ${I('arrow')}</button><div class="center" style="margin-top:12px"><button class="link" data-act="obskip">Skip for now</button></div></div>`;
  if(st===5){const p=UI.pin;return h(p.first?'Confirm your PIN':'Create your PIN','So nobody gives themselves a new reward.')+
-  `<div class="pin" style="margin:18px 0 22px">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
+  `${pinDots(p)}
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
  if(st===7)return obTicket();
  const k=kid();return `${mcard(k,{big:true,foil:true})}<div class="center"><div class="lab" style="color:var(--gold);margin-top:6px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s card is ready.</h2>
-  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to pick three goals for the next training or ${SPORT.t.match}.</p></div>
-  ${[[0,'Three goals before each session','Tap Set my goals before training'],[0,'Check in afterwards',`${RESULTS.did.s} stars for Did it, ${RESULTS.almost.s} for Almost and ${RESULTS.not.s} for Not yet`],[0,'Grown-ups is behind your PIN','Progress, rewards, messages and tips']].map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><span class="wnum">${j+1}</span><div><b>${a}</b><div class="mut sm">${b}</div></div></div>`).join('')}
+  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to set these for the next training or ${SPORT.t.match}.</p></div>
+  ${firstThree(k)}
   <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
+// The ready card shows the grown-up the real first three goals, chosen for this player's age and skills. The player gets the same three.
+function firstThree(k){if(!k.firstPicks)return '';const fo=(k.focus||[]).map(c=>CAT[c]?.name).filter(Boolean);
+ return `<p class="mut sm" style="margin:4px 0 2px">First up, picked for age ${k.age}${fo.length?` with extra ${esc(fo.join(' and ').toLowerCase())}`:''}:</p><div class="first3">${k.firstPicks.map(g=>`<div class="fg"><div class="fa">${dia(g,k,{deco:true})}</div><div><b>${esc(goalName(g))}</b><span>${esc(dot(g.t))}</span></div></div>`).join('')}</div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
 // The Season Ticket is drawn as a ticket: who it admits on top, the price on a stub that tears off on the way to checkout.
 function ticket(k,rows){const iv=UI.iv||'year';
  return `<div class="ticket"><div class="tk-main"><div class="tk-lab"><span>Mine Ball Season Ticket</span>${I('crown')}</div><h3>Admits ${k?esc(k.name)+' and every player you add':'all your players'}</h3>
   ${rows.map(([a,b])=>`<div class="tk-li"><span>${a}</span><span>${b}</span></div>`).join('')}</div>
   <div class="tk-perf" aria-hidden="true"><i></i><i></i></div>
-  <div class="tk-stub" id="tkstub"><div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month" aria-pressed="${iv==='month'}">Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year" aria-pressed="${iv==='year'}">Yearly</button></div>
+  <div class="tk-stub" id="tkstub"><div class="tabs" role="group" aria-label="Billing"><button class="${iv==='month'?'on':''}" data-act="iv" data-v="month" aria-pressed="${iv==='month'}">${iv==='month'?MV('iv'):''}Monthly</button><button class="${iv==='year'?'on':''}" data-act="iv" data-v="year" aria-pressed="${iv==='year'}">${iv==='year'?MV('iv'):''}Yearly</button></div>
   <div class="price"><b>${euro(PRICE[iv])}</b><span class="mut">${iv==='year'?'a year':'a month'}</span></div>
   <p class="mut sm" style="margin:0">${iv==='year'?`Works out at ${euro(PRICE.year/12)} a month. Cancel in Settings at any time.`:'Billed every month. Cancel in Settings at any time.'}</p></div></div>`}
 function obTicket(){const k=kid();
@@ -2159,7 +2260,7 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  const wo=!!UI.warmOpen;
  const row=(g,j)=>`<div class="srow"><span class="wnum">${j+1}</span><div class="tx">${esc(goalName(g))}
    <button class="drill${w[j]?' on':''}" data-act="warm" data-i="${j}" aria-pressed="${!!w[j]}"><span class="tick">${I('check')}</span><span class="dtx"><small>Warm-up at home</small>${esc(warmFor(k,g))}</span></button></div></div>`;
- return `<section class="bdw${open?' open':''}"><div class="board">${dia(g,k)}</div>${boardTabs(a,i)}
+ return `<section class="bdw${open?' open':''}"><div class="board" data-m="goal">${dia(g,k)}</div>${boardTabs(a,i)}
   <div class="say" aria-live="polite">${goalSay(g)}</div>
   <div class="two">${TALK?`<button type="button" class="link" data-act="bsay">${I('ear')}Read it to me</button>`:''}${RM()?'':`<button type="button" class="link" id="bplay" data-act="bplay"${moves(g,k)?'':' hidden'}>${I('play')}Show the move</button>`}</div>
   <p class="bwhen">${when}</p>
@@ -2227,15 +2328,15 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);const a
  const demo=k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:'';
  // With goals set, the header shrinks to one line and runs straight into the board, so the board gets the room.
  const top=a?`<div class="top home-top flat">${demo}<div class="row between"><div class="row">${kitBadge(k,48,!PREVIEW)}<div><h1>${esc(k.name)}</h1><div class="lvl">${many?`${k.stars} stars, `:''}Level ${l.n} · ${l.title}</div></div></div>
-  ${many?sibStrip(k):`<span class="hst"><b class="hstars">${k.stars}</b>stars</span>`}</div>${noteRoll(k)}</div>`
+  ${many?sibStrip(k):`<span class="hst"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span>`}</div>${noteRoll(k)}</div>`
  :`<div class="top home-top">${PITCH}${pcNum(k.num)}${demo}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px">${kitBadge(k,64,!PREVIEW)}<div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
  ${sibStrip(k)}</div>
- <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
- <div class="bar" style="margin-top:8px"><i style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>`;
+ <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
+ <div class="bar" style="margin-top:8px"><i data-bar="lv${l.n}" data-first="0" data-to="${l.pct}" style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>`;
  return `<div id="swp" class="swp${many?' multi':''}">${top}
  <div class="hgrid"><div class="hmain">${nextBlock(k)}</div><div class="hside">${weekStrip(k,st)}
  ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
-  <div class="bar"><i style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}</div></div></div>
+  <div class="bar"><i data-bar="rw${nextR.id}" data-to="${Math.min(100,k.stars/nextR.stars*100)}" style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}</div></div></div>
  ${nav('home')}`}
 
 function vPlan(){const k=kid();const p=UI.plan;
@@ -2273,9 +2374,15 @@ function vCheckin(){const k=kid(),a=k.active,c=UI.ci,n=a.goals.length,i=c.i??0;
  if(i>=n)return `<div class="cib"><div class="board">${chain(c.res,sportOf(k))}</div>${bar}<div class="say"><h1 tabindex="-1">How was it?</h1><p>One last question, then your stars.</p></div>
   <div class="ans four" role="group" aria-label="How was it?">${FEEL.map((f,j)=>`<button data-act="feel" data-i="${j}" class="${c.feel===j?'sel':''}"><span class="dots" aria-hidden="true">${[0,1,2,3].map(x=>`<i class="${x<4-j?'f':''}"></i>`).join('')}</span>${f}</button>`).join('')}</div>${back}</div>`;
  const g=a.goals[i],own=!DRAW[g.gid];
- return `<div class="cib"><div class="board">${dia(g,k)}</div>${bar}<div class="say"><span class="sr">Goal ${i+1} of ${n}</span><h1 tabindex="-1"${own?' class="own"':''}>${esc(goalName(g))}</h1>${own?'':`<p>${esc(dot(g.t))}</p>`}</div>
+ return `<div class="cib"><div class="board" data-m="goal">${dia(g,k)}</div>${bar}<div class="say"><span class="sr">Goal ${i+1} of ${n}</span><h1 tabindex="-1"${own?' class="own"':''}>${esc(goalName(g))}</h1>${own?'':`<p>${esc(dot(g.t))}</p>`}</div>
   <div class="ans" role="group" aria-label="Did you do it?">${RKEYS.map(r=>`<button data-act="res" data-r="${r}" class="${r}${c.res[i]===r?' sel':''}">${ansBall(r)}${RESULTS[r].n}</button>`).join('')}</div>
   <p class="cnote">Pick what really happened. Not yet still gets a star.</p>${back}</div>`}
+// The answer's ball flies up to its goal number, and the stars it earned rise beside it.
+function ansFly(btn,i,r){const slot=document.querySelectorAll('.btabs.prog span')[i],src=btn?.querySelector('.aball');if(!slot||!src)return;slot.querySelector('.aball')?.remove();
+ slot.insertAdjacentHTML('beforeend',ansBall(r));if(RM())return;const to=slot.querySelector('.aball'),a=src.getBoundingClientRect(),b=to.getBoundingClientRect(),f=src.cloneNode();f.classList.add('fly');
+ Object.assign(f.style,{left:a.left+'px',top:a.top+'px'});document.body.appendChild(f);to.style.opacity=0;const dx=b.left-a.left,dy=b.top-a.top,z=b.width/a.width;
+ f.animate([{transformOrigin:'0 0',transform:'none'},{transformOrigin:'0 0',transform:`translate(${dx*.45}px,${dy-34}px) scale(${(1+z)/2})`,offset:.6},{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${z})`}],{duration:340,easing:'cubic-bezier(.3,.1,.3,1)'}).onfinish=()=>{f.remove();to.style.opacity='';
+  const p=document.createElement('span');p.className='wplus';p.style.cssText='position:fixed;flex:none;border:0;height:auto;right:auto;left:'+(b.right+6)+'px;top:'+(b.top-6)+'px';p.textContent='+'+RESULTS[r].s;document.body.appendChild(p);setTimeout(()=>p.remove(),560)}}
 const ciFocus=()=>{render();window.scrollTo(0,0);$('.cib h1')?.focus({preventScroll:true})};
 
 // After a check-in: the three moves run together as one, then a level-up, new medals face down and rewards if there are any. Then the album.
@@ -2324,15 +2431,35 @@ function vTrophies(){const k=kid();const got=k.badges||{};const n=Object.keys(go
  <div class="lvls">${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:${i?'1px solid var(--line)':'0'}"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1} · ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}</div>
  <div class="gap"></div>${nav('trophies')}`}
 
+const pinDots=p=>`<div class="pin" role="img" aria-label="PIN, ${p.v.length} of 4 digits entered">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div><p class="perr" role="alert">${p.err||''}</p>`;
+// Only the dots change while typing. A wrong PIN shakes them, a right one turns them gold for a moment.
+function pinSync(){const p=UI.pin,w=$('.pin');if(!w)return;w.setAttribute('aria-label',`PIN, ${p.v.length} of 4 digits entered`);w.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',p.v.length>i));$('.perr').textContent=p.err||''}
+function pinNo(msg){const p=UI.pin,w=$('.pin');p.busy=true;buzz([30,40,30]);const end=()=>{p.busy=false;p.v='';p.err=msg;pinSync()};if(RM()||!w){end();return}
+ w.animate([0,-10,9,-6,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:300,easing:'ease-out'}).onfinish=end}
+function pinYes(then){const p=UI.pin,w=$('.pin');if(RM()||!w){then();return}p.busy=true;w.classList.add('ok');setTimeout(()=>{p.busy=false;then()},180)}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!$('.pad'))return;if(/^[0-9]$/.test(e.key)){e.preventDefault();ACT.digit({d:e.key})}else if(e.key==='Backspace'){e.preventDefault();ACT.del()}});
 // A forgotten PIN is cleared by signing in again with the account's own password. The demo and old accounts without an email can't do that.
 const canResetPin=()=>!!(DB.account?.email&&!DB.account.demo);
 function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your PIN':'Create your PIN'):'Grown-ups only';
  return `<div class="top">${PITCH}<div class="lab">Grown-ups</div><h1 style="margin-top:6px">${title}</h1><p>${p.mode==='set'?'Four digits that keep this area private.':'Enter your four-digit PIN.'}</p></div>
- <div class="pin">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div>
- ${p.err?`<p class="center" style="color:#9b2c24;font-weight:600;margin-top:-10px">${p.err}</p>`:''}
+ ${pinDots(p)}
  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<button class="t" data-act="nav" data-s="home">Cancel</button><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>
  ${p.mode==='enter'?`<p class="center sm mut" style="margin-top:24px">Forgot it? ${canResetPin()?'<button class="link" data-act="forgotpin">Sign in again to choose a new PIN</button>':"Clearing this site's data in your browser deletes every player and starts again."}</p>`:''}`}
 
+// What changed: goals that came round more than once, in the order they were tried. It only counts what the player logged, and
+// on the free plan it looks at the same sessions the history shows.
+function repeats(k,pm){const m=new Map();(pm?k.sessions:k.sessions.slice(-FREE.history)).forEach(s=>s.goals.forEach(g=>{if(!g.result)return;const x=m.get(g.gid)||{g,t:[]};x.t.push({r:g.result,d:s.date});m.set(g.gid,x)}));
+ const pt=r=>RKEYS.indexOf(r),soft=x=>+['mind','team'].includes(x.g.cat);return [...m.values()].filter(x=>x.t.length>1).map(x=>({...x,up:pt(x.t[x.t.length-1].r)>pt(x.t[0].r)})).sort((a,b)=>b.up-a.up||soft(a)-soft(b)||b.t[b.t.length-1].d-a.t[a.t.length-1].d)}
+function changed(k,pm){const last=k.sessions[k.sessions.length-1];if(!last)return '';
+ const all=repeats(k,pm),up=all.filter(x=>x.up),show=(up.length?up:all).slice(0,3),day=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}),nm=esc(k.name);
+ const pick=last.goals.find(g=>up.some(x=>x.g.gid===g.gid)&&g.result==='did')||last.goals.find(g=>g.result==='did')||last.goals[0],tip=findGoal(k,pick.gid)?.tip;
+ const when=dayDiff(last.date)===0?"today's":dayDiff(last.date)===-1?"yesterday's":new Date(last.date).toLocaleDateString(undefined,{weekday:'long'})+"'s",what=last.type==='game'?SPORT.t.match:'training';
+ const D=d=>UI.trail?`style="animation:pop .24s ${d}ms cubic-bezier(.2,.9,.3,1.3) backwards"`:'';
+ return `<div class="card"><h2>${up.length?`${numw(up.length,1)} ${plural(up.length,'goal')} going better than the first time`:'What changed'}</h2>
+  ${show.length?show.map((x,n)=>`<div class="chg"><b>${esc(goalName(x.g))}</b><p>${RESULTS[x.t[0].r].n} on ${day(x.t[0].d)}. ${RESULTS[x.t[x.t.length-1].r].n} on ${day(x.t[x.t.length-1].d)}.</p>
+   <div class="trail${x.up?' up':''}" role="img" aria-label="${x.t.map(t=>RESULTS[t.r].n).join(', then ')}">${x.t.slice(-6).map((t,i)=>`${i?'<u></u>':''}<i class="pip ${t.r==='not'?'':t.r}" ${D(120+n*140+i*110)}></i>`).join('')}</div></div>`).join('')
+  :`<p class="mut" style="margin:0">Goals ${nm} hasn't done yet come round again. The second try shows up here next to the first.</p>`}</div>
+ <div class="card"><h2>Ask ${nm} about ${when} ${what}</h2><p class="askq">${esc(goalName(pick))}</p><p>${pick.result==='did'?`${nm} did this one. Ask to see how.`:pick.result==='almost'?`${nm} almost got this one. Ask what was missing.`:'This one was hard. Ask what got in the way.'}${tip&&tip!==OWNTIP?' '+esc(tip):''}</p></div>`}
 function vParent(){const k=kid();const tab=UI.ptab||'progress';
  const tabs=[['progress','Progress'],['rewards','Rewards'],['goals','Goals'],['settings','Settings']];
  let body='';
@@ -2341,16 +2468,14 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   const focus=[...ranked].sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r))[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
   const rg=UI.prange||'week';const inR=rg==='week'?k.sessions.filter(x=>x.date>Date.now()-7*864e5):k.sessions;const rr=inR.flatMap(x=>x.goals.map(g=>g.result));const dn=rr.filter(x=>x==='did').length;
-  const fs=k.sessions.slice(-(pm?5:FREE.history));const sk=CATS.map(c=>({c,x:st[c.id],p:st[c.id].tried?Math.round(st[c.id].did/st[c.id].tried*100):0})).sort((a,b)=>b.p-a.p);
-  body=`<div class="card"><div class="row between"><h2 style="margin:0">${rg==='week'?'This week':'This season'}</h2><div class="rng" role="group" aria-label="Range"><button data-act="prange" data-v="week" aria-pressed="${rg==='week'}">Week</button><button data-act="prange" data-v="season" aria-pressed="${rg==='season'}">Season</button></div></div>
+  const sk=CATS.map(c=>({c,x:st[c.id],p:st[c.id].tried?Math.round(st[c.id].did/st[c.id].tried*100):0})).sort((a,b)=>(b.x.tried>=3)-(a.x.tried>=3)||b.p-a.p);
+  body=`${changed(k,pm)}<div class="card"><div class="row between"><h2 style="margin:0">${rg==='week'?'This week':'This season'}</h2><div class="rng" role="group" aria-label="Range"><button data-act="prange" data-v="week" aria-pressed="${rg==='week'}">${rg==='week'?MV('rng'):''}Week</button><button data-act="prange" data-v="season" aria-pressed="${rg==='season'}">${rg==='season'?MV('rng'):''}Season</button></div></div>
    <div class="lead2" style="margin-top:14px"><b>${dn}</b><em>of ${rr.length}</em></div>
    <p class="mut" style="margin:6px 0 0">${rr.length?`goals done in ${inR.length} session${inR.length>1?'s':''}. All ${rr.length} tries earned stars.`:rg==='week'?'No sessions in the last 7 days.':'No sessions yet. Help your player pick goals before their next training.'}</p></div>
-  ${fs.length?`<div class="card"><h2>Form</h2><div class="form" style="--n:${fs.length}"><span></span>${fs.map(x=>`<span class="h">${new Date(x.date).toLocaleDateString(undefined,{weekday:'short'})}</span>`).join('')}
-   ${[0,1,2].map(g=>`<span class="mut">Goal ${g+1}</span>`+fs.map(x=>{const r=x.goals[g]?.result;return r?`<i class="pip ${r==='not'?'':r}" role="img" aria-label="${RESULTS[r].n}"></i>`:'<span></span>'}).join('')).join('')}</div>
-   <p class="sm mut" style="margin:12px 0 0">Last ${fs.length} session${fs.length>1?'s':''}, oldest first. A full mark means Did it, a half mark means Almost and an empty one means Not yet.</p></div>`:''}
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
    return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${typeOf(x.active.type).n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div></button>`}).join('')}</div>`:''}
-  ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' best':''}"><span>${o.c.name}</span><div class="bar"><i style="width:${o.p}%"></i></div><span>${o.x.tried?o.p+'%':'-'}</span></div>`).join('')}</div>
+  ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' best':''}"><span>${o.c.name}</span><div class="bar"><i data-bar="sk${o.c.id}" data-first="0" data-d="${i*45}" data-to="${o.x.tried<3?0:o.p}" style="width:${o.x.tried<3?0:o.p}%"></i></div><span class="${o.x.tried<3?'few':''}">${o.x.tried?`${o.x.did} of ${o.x.tried}`:'-'}</span></div>`).join('')}</div>
+   ${sk.some(o=>o.x.tried<3)?'<p class="sm mut" style="margin:10px 0 0">A bar appears after three tries in a skill.</p>':''}
    <p class="sm mut" style="margin:10px 0 0">${focus.c.name} has the fewest goals done, so expect to see more of it. ${esc(k.name)} usually feels "${feelAvg==null?'-':FEEL[Math.round(feelAvg)].toLowerCase()}" after a session.</p></div>`:''}
   <div class="card"><h2>Session history</h2>${k.sessions.length?[...k.sessions].reverse().slice(0,pm?12:FREE.history).map(s=>`<div class="hist"><div class="row between"><b>${typeOf(s.type).n}</b><span class="sm mut">${fmtDate(s.date)} · ${FEEL[s.feel]??''} · +${s.stars}</span></div>
    ${s.goals.map(g=>`<div class="res r-${g.result}">${I(RESULTS[g.result].i)}<span style="color:var(--ink)">${esc(g.t)}</span></div>`).join('')}</div>`).join(''):'<p class="mut" style="margin:0">No sessions yet. Help your player pick goals before their next training.</p>'}
@@ -2392,7 +2517,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">Lock</button></div>
  <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
  <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">Add player</button></div>
- <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${n}</button>`).join('')}</div><div class="pbody">${body}</div>${nav('parent')}`}
+ <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${tab===id?MV('ptab'):''}${n}</button>`).join('')}</div><div class="pbody">${body}</div>${nav('parent')}`}
 
 // ---------- Feedback ----------
 // For grown-ups only: reached from the welcome page footer and from Grown-ups, Settings. Never from a player screen.
@@ -2475,15 +2600,17 @@ const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">
 
 // Which sport the screen speaks: the sport being set up in a form, the homepage choice before sign-in, otherwise the current player's.
 function sportNow(){const s=UI.screen;if((s==='ob'||s==='newkid')&&UI.sport)return UI.sport;if(['welcome','auth'].includes(s)||!kid())return DB.sport||'football';return sportOf(kid())}
-function render(){
+function render(){const was=GOING?null:mRects();
  if(!DB.account&&!['auth','welcome','feedback'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth','feedback'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
+ UI.trail=UI.screen==='parent'&&PREVSCR!=='parent'&&!RM();
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
  useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
+ barsPlay();holdBack();if(was)mPlay(was);
  if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
 
@@ -2512,7 +2639,7 @@ function ticketGate(){const due=DB.ticketDue;if(!due||!DB.account||DB.account.de
 function resumeTicket(){const k=DB.kids.find(x=>x.id===DB.ticketDue)||kid();if(!k){go('home');return}DB.cur=k.id;saveLocal();
  const step=DB.pin?7:5;
  go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,focus:k.focus||[],kidId:k.id,kid:{name:k.name,age:k.age,pos:k.pos,num:k.num,kit:k.kit,numC:k.numC||null,sport:sportOf(k)}},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
-function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,numC:undefined,num:null,nm:null,age:null,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
+function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,numC:undefined,num:null,nm:null,age:WA.age,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
 const readNext=()=>({type:UI.nx?.type||kid().next?.type||'train',date:$('#ndate')?.value||'',time:$('#ntime')?.value||''});
 const readPlanTime=()=>{const t=$('#ptime');if(t&&UI.plan&&t.value)UI.plan.time=t.value};
 const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
@@ -2560,8 +2687,8 @@ const ACT={
  replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,day:a.at?Math.max(0,dayDiff(a.at)):null,time:a.at?hhmm(a.at):'10:00',goals:a.goals},tips:false})},
  ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
- warm:d=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];a.warm[+d.i]=!a.warm[+d.i];save();render()},
- pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=suggest(k,UI.plan.type);UI.plan.sel=1;render();window.scrollTo(0,0)},
+ warm:(d,el)=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];const on=a.warm[+d.i]=!a.warm[+d.i];save();el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);if(on)buzz(12);const c=$('.wtog .wc');if(c)c.textContent=`${a.goals.filter((_,j)=>a.warm[j]).length} of ${a.goals.length} done`},
+ pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=k.firstPicks&&!k.sessions.length?k.firstPicks:suggest(k,UI.plan.type);UI.plan.sel=1;render();window.scrollTo(0,0)},
  pback:()=>{UI.plan.goals=null;render()},
  swap:d=>{const p=UI.plan;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
   const doit=()=>{swapGoal(kid(),p.goals,i,p.type);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
@@ -2570,34 +2697,35 @@ const ACT={
  tips:()=>{UI.tips=!UI.tips;render()},
  lock:()=>{const k=kid();const p=UI.plan;const at=atFrom(p.day,p.time);const old=k.active;
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
-  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});toast('Goals saved. Have fun.');go('home')},
+  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});const art=$('.gc[aria-pressed=true] .art');if(art)art.dataset.m='goal';if(k.firstPicks)delete k.firstPicks;save();buzz(12);go('home',{bi:p.sel??1})},
  btab:d=>boardSet(+d.i),
  bplay:()=>playDia($('.bdw .dia')),
  bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u)},
  checkin:()=>{const k=kid();if(!canCheck(k)){render();return}go('checkin',{ci:{res:k.active.goals.map(()=>null),feel:null,i:0}})},
- res:d=>{const c=UI.ci;if(c.busy)return;c.busy=true;const i=c.i;c.res[i]=d.r;document.querySelectorAll('.ans button').forEach(b=>b.classList.toggle('sel',b.dataset.r===d.r));
-  const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus()};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,280);else playDia($('.cib .dia'),next,900)},
+ res:(d,el)=>{const c=UI.ci;if(c.busy)return;c.busy=true;const i=c.i;c.res[i]=d.r;document.querySelectorAll('.ans button').forEach(b=>b.classList.toggle('sel',b.dataset.r===d.r));buzz(12);ansFly(el,i,d.r);
+  const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus()};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,RM()?280:520);else playDia($('.cib .dia'),next,900)},
  ciback:()=>{const c=UI.ci;if(c.busy)return;if(!c.i){go('home');return}c.i--;ciFocus()},
  feel:(d,el)=>{const c=UI.ci;if(c.busy||!c.res.every(Boolean))return;c.busy=true;c.feel=+d.i;el.classList.add('sel');setTimeout(()=>{if(UI.ci===c&&UI.screen==='checkin')ACT.finish()},RM()?0:240)},
  finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const k=kid();const r=finishSession(k);Stats.track('session_checked_in',{type:k.sessions[k.sessions.length-1].type,sport:sportOf(k),goals_done:r.did,goals:r.total,stars:r.stars,level_up:r.levelUp,new_medals:r.badges.length,reward_unlocked:r.rewards.length>0,sessions:k.sessions.length});go('celebrate',{result:r,cstep:0})},
  cnext:()=>{UI.cstep=(UI.cstep||0)+1;render();window.scrollTo(0,0)},
  album:()=>{go('trophies',{alb:null,stick:true});UI.stick=false},
- apage:d=>{UI.alb=+d.i;const y=scrollY;render();const b=document.querySelector(`.pg[data-i="${d.i}"]`);if(b)b.focus({preventScroll:true});window.scrollTo(0,y);$('.alb').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})},
+ apage:d=>{const pv=UI.alb??Infinity;UI.alb=+d.i;const y=scrollY;render();const b=document.querySelector(`.pg[data-i="${d.i}"]`);if(b)b.focus({preventScroll:true});window.scrollTo(0,y);if(+d.i!==pv)slideIn([$('.alb')],+d.i>pv?30:-30,0);$('.alb').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})},
  apall:()=>{UI.albAll=true;render()},
- ctile:(d,el)=>{el.classList.add('open');el.setAttribute('aria-label',el.querySelector('.tb b').textContent)},
- digit:d=>{const p=UI.pin;if(p.v.length>=4)return;p.v+=d.d;p.err=null;
-  if(p.v.length<4){render();return}
-  if(p.mode==='enter'){if(p.v===DB.pin){go(p.next,{ptab:UI.ptab||'progress'})}else{p.v='';p.err='Wrong PIN, try again';render()}return}
-  if(!p.first){p.first=p.v;p.v='';if(UI.screen==='ob')obAnim(1);else render();return}
-  if(p.first===p.v){DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;obAnim(1);return}toast('PIN saved');go(p.next,{ptab:'progress'})}else{p.first=null;p.v='';p.err="PINs didn't match. Start again.";render()}},
- del:()=>{UI.pin.v=UI.pin.v.slice(0,-1);render()},
+ ctile:(d,el)=>{if(!el.classList.contains('open'))buzz([12,60,24]);el.classList.add('open');el.setAttribute('aria-label',el.querySelector('.tb b').textContent)},
+ digit:d=>{const p=UI.pin;if(p.busy||p.v.length>=4)return;p.v+=d.d;p.err=null;pinSync();
+  if(p.v.length<4)return;
+  if(p.mode==='enter'){if(p.v===DB.pin)pinYes(()=>go(p.next,{ptab:UI.ptab||'progress'}));else pinNo('Wrong PIN, try again');return}
+  if(!p.first){pinYes(()=>{p.first=p.v;p.v='';if(UI.screen==='ob')obAnim(1);else render()});return}
+  if(p.first===p.v)pinYes(()=>{DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;obAnim(1);return}toast('PIN saved');go(p.next,{ptab:'progress'})});
+  else{p.first=null;pinNo("PINs didn't match. Start again.")}},
+ del:()=>{const p=UI.pin;if(p.busy)return;p.v=p.v.slice(0,-1);pinSync()},
  lockp:()=>go('home'),
- ptab:d=>{UI.ptab=d.t;UI.confirm=null;UI.nx=null;render()},
- prange:d=>{UI.prange=d.v;render()},
+ ptab:d=>{const o=['progress','rewards','goals','settings'],a=o.indexOf(UI.ptab||'progress'),b=o.indexOf(d.t);UI.ptab=d.t;UI.confirm=null;UI.nx=null;render();if(a!==b)slideIn([$('.pbody')],b>a?24:-24,0)},
+ prange:d=>{const same=(UI.prange||'week')===d.v;UI.prange=d.v;render();if(!same)slideIn([$('.lead2')],d.v==='season'?18:-18,0)},
  rsug:d=>{$('#rn').value=d.v},
  addr:()=>{if(!canAddReward(kid())){go('premium',{why:'rewards'});return}const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n||!(s>0)){toast('Add a name and a star total');return}
   const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();Stats.track('reward_added');toast('Reward added');render()},
- delr:d=>{const k=kid();k.rewards=k.rewards.filter(r=>r.id!==d.id);save();render()},
+ delr:d=>{const k=kid(),old=k.rewards;k.rewards=old.filter(r=>r.id!==d.id);save();render();toast('Reward deleted',()=>{k.rewards=[...k.rewards,...old.filter(r=>r.id===d.id)];save();render()})},
  given:d=>{const r=kid().rewards.find(r=>r.id===d.id);r.given=true;save();Stats.track('reward_given');toast('Marked as given');render()},
  ntype:d=>{UI.nx={...readNext(),type:d.t};render()},
  savenext:()=>{const f=readNext();if(!f.date||!f.time){toast('Add the day and the time');return}
@@ -2605,9 +2733,9 @@ const ACT={
   const k=kid();k.next={type:f.type,at};const a=k.active;if(a){a.type=f.type;a.at=at;a.when=fmtWhen(at)}UI.nx=null;save();Stats.track('next_session_set',{type:f.type});toast(`Countdown set for ${fmtWhen(at)}`);render()},
  clearnext:()=>{const k=kid();if(k.active&&k.next&&k.active.at===k.next.at){k.active.at=null;k.active.when='No date yet'}k.next=null;UI.nx=null;save();toast('Next session cleared');render()},
  nroll:(d,t)=>{if(t.classList.contains('roll'))t.classList.toggle('paused')},
- savenote:()=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();Stats.track('message_saved');toast('Message saved')},
+ savenote:(d,el)=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();Stats.track('message_saved');savedOn(el,'Saved')},
  addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){toast('Write a goal first');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:OWNTIP});save();Stats.track('custom_goal_added');toast('Goal added');render()},
- delg:d=>{const k=kid();k.customGoals=k.customGoals.filter(g=>g.id!==d.id);save();render()},
+ delg:d=>{const k=kid(),old=k.customGoals;k.customGoals=old.filter(g=>g.id!==d.id);save();render();toast('Goal deleted',()=>{k.customGoals=[...k.customGoals,...old.filter(g=>g.id===d.id)];save();render()})},
  forgotpin:()=>go('auth',{auth:'in',pinReset:UI.pin.next||'parent',af:{email:DB.account.email}}),
  pinback:()=>go('home',{pinReset:null}),
  chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
@@ -2616,6 +2744,8 @@ const ACT={
  welcome:()=>go('welcome'),
  wtick:(d,el)=>wTick(d,el),
  wstep:d=>wStep(d),
+ wage:d=>{WA={age:+d.a,n:0};waSet()},
+ wmore:()=>{WA.n++;waSet()},
  pcflip:(d,el)=>{pcSeen();el.classList.toggle('flip')},
  auth:d=>{UI.pinReset=null;if(d.m==='up'||d.m==='in')Stats.track(d.m==='up'?'signup_started':'signin_started',{from:UI.screen});if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
@@ -2657,6 +2787,7 @@ const ACT={
   if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
    if(o.fm)k.note={from:o.role||'',text:o.fm,date:Date.now()};
+   useSport(k.sport);k.firstPicks=suggest(k,'any');
    DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
    Stats.track('player_created',{sport:k.sport,has_reward:!!o.rn,focus_skills:k.focus.length,adding_player:!!o.add,players:DB.kids.length});
    if(DB.pin){o.step=6;obAnim(1);return}
@@ -2701,7 +2832,7 @@ const ACT={
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=Date.now()})});
   k.next={type:'game',at:atFrom((6-new Date().getDay()+7)%7||7,'10:00')};
-  if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null};DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();if(!PREVIEW)toast('Demo player added');go('home')}
+  if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null};DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();go('home')}
 };
 document.addEventListener('change',e=>{if(e.target.id==='ptime'&&UI.plan)UI.plan.time=e.target.value});
 // The mini card in the player form follows the name, number and position as they are typed.
