@@ -1641,28 +1641,83 @@ const LEGAL={company:'[Company name]',email:'[contact email]'};
 const PRICE={month:4.99,year:39.99};
 const FREE={kids:1,rewards:1,history:3};
 
+// ---------- Joining two copies of a family ----------
+// A phone and the account can each hold changes the other hasn't seen. DB.synced keeps the last copy both agreed on, so
+// a value that only one side changed is taken from that side, and check-ins from both are kept. When both changed the
+// same value, this phone's wins. b is the agreed copy (or undefined), l is this phone, r is the account.
+const clone=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>{if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+ return Object.keys({...a,...b}).every(k=>same(a[k],b[k]))};
+const join1=(b,l,r,mine)=>same(l,b)?r:same(r,b)?l:mine?l:r;
+function joinObj(b,l,r,mine,how={}){const o={};l=l||{};r=r||{};
+ for(const k of Object.keys({...r,...l})){const v=(how[k]||join1)(b?.[k],l[k],r[k],mine);if(v!==undefined)o[k]=v}return o}
+// Lists are matched by id. Something missing on one side was deleted there if the agreed copy had it, and is new if not.
+// A deleted item that the other side changed afterwards is kept.
+const joinList=item=>(b,l,r,mine)=>{const by=a=>new Map((a||[]).map(x=>[x.id??JSON.stringify(x),x]));const B=by(b),L=by(l),R=by(r),out=[];
+ for(const id of new Set([...R.keys(),...L.keys()])){const x=L.get(id),y=R.get(id),z=B.get(id);
+  if(x&&y)out.push(item(z,x,y,mine));else if(!z||!same(x||y,z))out.push(x||y)}
+ return out};
+const lastTouch=k=>Math.max(k.created||0,k.active?.created||0,k.note?.date||0,...(k.sessions||[]).map(x=>x.date||0));
+const starSum=k=>(k.sessions||[]).reduce((n,x)=>n+(x.stars||0),0);
+function joinKid(b,l,r,mine){if(!b)mine=lastTouch(l)>lastTouch(r);
+ const k=joinObj(b,l,r,mine,{sessions:joinList(join1),customGoals:joinList(join1),rewards:joinList(joinObj),badges:joinObj});
+ k.sessions.sort((x,y)=>x.date-y.date);
+ // Stars follow the check-ins that were kept, so none are lost or counted twice.
+ const side=mine?l:r;k.stars=(side.stars||0)+starSum(k)-starSum(side);
+ // Goals already checked in on one phone don't come back from the other.
+ const a=k.active;if(a&&k.sessions.some(x=>x.id===a.id)){k.active=null;if(k.next&&k.next.at===a.at)k.next=null}
+ return k}
+const joinFamily=(b,l,r)=>joinObj(b,l,r,!!b,{kids:joinList(joinKid)});
+
 // ---------- Online accounts (Supabase) ----------
 const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,user:null,timer:null,
+ busy:Promise.resolve(),starting:false,stale:false,failed:false,
  load(){return new Promise((ok,no)=>{if(window.supabase)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';sc.onload=ok;sc.onerror=()=>no(new Error("Can't reach the account service. Check your connection."));document.head.appendChild(sc)})},
- async init(){if(!this.on)return;try{await this.load()}catch(e){return}
+ async init(){if(!this.on||this.sb||this.starting)return;this.starting=true;try{await this.load()}catch(e){return}finally{this.starting=false}
   this.sb=window.supabase.createClient(MB_CONFIG.supabaseUrl,MB_CONFIG.supabaseAnonKey);
   this.sb.auth.onAuthStateChange((ev,ses)=>{
    if(ev==='PASSWORD_RECOVERY'){setTimeout(()=>go('auth',{auth:'newpw'}),0);return}
    if(ev==='INITIAL_SESSION'&&!ses&&DB.account){DB.prev={name:DB.account.name,email:DB.account.email,role:DB.account.role};DB.account=null;saveLocal();setTimeout(render,0);return}
    if(ses&&(!this.user||this.user.id!==ses.user.id)&&['SIGNED_IN','INITIAL_SESSION'].includes(ev))setTimeout(()=>this.adopt(ses.user).then(()=>{if(['welcome','auth'].includes(UI.screen)&&UI.auth!=='newpw'){if(DB.kids.length)go(kid()?'home':'pick');else startOb()}else render()}).catch(()=>{}),0)})},
  need(){if(!this.sb)throw new Error("Can't reach the account service. Check your connection.")},
- async adopt(user){this.user=user;const m=user.user_metadata||{};
+ async adopt(user){this.user=user;this.stale=true;const m=user.user_metadata||{};
+  // Signing in from the demo: put this phone's own players back first.
+  if(DB.demoStash){DB.kids=DB.demoStash.kids;DB.cur=DB.demoStash.cur;if(DB.demoStash.synced)DB.synced=DB.demoStash.synced;delete DB.demoStash;delete DB.demoFrom}
   DB.account={name:m.name||m.full_name||DB.account?.name||'',email:user.email,role:DB.account?.role||m.role||'',cloud:true};
   await this.pull();await this.refreshPlan();saveLocal();Stats.who()},
- payload(){const{account,...rest}=DB;if(rest.plan&&['stripe','comp'].includes(rest.plan.source))delete rest.plan;return rest},
- async pull(){const{data,error}=await this.sb.from('families').select('data').eq('user_id',this.user.id).maybeSingle();if(error)throw error;
-  const r=data&&data.data;
-  if(r&&Array.isArray(r.kids)){const ids=new Set(r.kids.map(k=>k.id));const merged=r.kids.concat(DB.kids.filter(k=>!ids.has(k.id)));
-   const acc=DB.account,plan=DB.plan;const due=r.ticketDue||DB.ticketDue;DB={...r,kids:merged,account:acc,plan:r.plan||plan};delete DB.skin;if(due&&DB.kids.some(k=>k.id===due))DB.ticketDue=due;else delete DB.ticketDue;if(merged.length>r.kids.length)this.push(true)}
-  else await this.push(true)},
+ payload(){const{account,synced,...rest}=DB;if(rest.plan&&['stripe','comp'].includes(rest.plan.source))delete rest.plan;return clone(rest)},
+ // Reads the account's copy and joins it with this phone's. Fails if the account can't be reached.
+ pull(){return this.queue(true).catch(e=>{this.later();throw e})},
+ // Sends this phone's changes. Resolves to true once the account has them. After a failure it keeps trying.
  push(now){if(!this.sb||!this.user||PREVIEW)return;clearTimeout(this.timer);
-  const run=()=>this.sb.from('families').upsert({user_id:this.user.id,data:this.payload(),updated_at:new Date().toISOString()}).then(({error})=>{if(error)toast("Couldn't sync. Changes are kept on this device.")});
-  if(now)return run();this.timer=setTimeout(run,800)},
+  if(!now){this.timer=setTimeout(()=>this.push(true),800);return}
+  return this.queue().then(()=>{this.failed=false;return true},()=>{if(!this.failed)toast("Couldn't sync. Saved on this phone, and it will try again.");this.failed=true;this.later();return false})},
+ later(){clearTimeout(this.timer);this.timer=setTimeout(()=>{if(!document.hidden)this.retry()},30000)},
+ // Runs when the signal returns or the app is opened again. Sends nothing if there is nothing new.
+ retry(){if(!this.sb)this.init();else if(this.user)this.push(true)},
+ queue(read){const p=this.busy.then(()=>this.sync(read));this.busy=p.catch(()=>{});return p},
+ async sync(read){const uid=this.user?.id,rows=()=>this.sb.from('families'),gone=()=>this.user?.id!==uid;if(!uid)return;
+  const agreed=(at,data)=>{DB.synced={uid,at,data};saveLocal()};
+  for(let n=0;n<6;n++){const s=DB.synced?.uid===uid?DB.synced:null;
+   if(s&&!read&&!this.stale){const data=this.payload();if(same(data,s.data))return;
+    // Only replaces the copy this phone last saw. If another phone saved since, no row matches and the two are joined below.
+    const res=await rows().update({data,updated_at:new Date().toISOString()}).eq('user_id',uid).eq('updated_at',s.at).select('updated_at');
+    if(res.error)throw res.error;if(gone())return;
+    if(res.data.length){agreed(res.data[0].updated_at,data);continue}}
+   const{data:row,error}=await rows().select('data,updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;if(gone())return;
+   if(row){const known=Array.isArray(row.data?.kids),r=known?row.data:{kids:[]};
+    this.take(joinFamily(known?s?.data:undefined,this.payload(),r));agreed(row.updated_at,r)}
+   else{const data=this.payload();const res=await rows().insert({user_id:uid,data,updated_at:new Date().toISOString()}).select('updated_at');
+    if(res.error&&res.error.code!=='23505')throw res.error;if(gone())return;
+    if(res.error)continue;agreed(res.data[0].updated_at,data)}
+   read=this.stale=false}
+  throw new Error('Still changing')},
+ // Puts a joined copy in place. Player objects are kept, so an open screen or an Undo still points at the right one.
+ take(m){if(same(m,this.payload()))return;m=clone(m);const was=kid()?.active?.id,old=new Map(DB.kids.map(k=>[k.id,k]));
+  m.kids=m.kids.map(k=>{const o=old.get(k.id);if(!o)return k;for(const x of Object.keys(o))if(!(x in k))delete o[x];return Object.assign(o,k)});
+  const{account,synced,plan}=DB;DB={...m,account,synced,plan:m.plan||(['stripe','comp'].includes(plan?.source)?plan:null)};delete DB.skin;
+  if(!kid())DB.cur=null;if(!DB.kids.some(k=>k.id===DB.ticketDue))delete DB.ticketDue;
+  if(['plan','checkin'].includes(UI.screen)&&kid()?.active?.id!==was)go('home');else if(['home','pick'].includes(UI.screen)&&!JED)render()},
  async refreshPlan(){if(!this.user)return;const{data}=await this.sb.from('subscriptions').select('tier,status,interval,current_period_end').eq('user_id',this.user.id).maybeSingle();
   if(data&&data.tier==='premium'&&['active','trialing','past_due'].includes(data.status)){DB.plan={tier:'premium',interval:data.interval,renews:Date.parse(data.current_period_end)||null,source:'stripe'};return}
   // A Season Ticket given without checkout (supabase/comped-access.sql). A paid one above always wins.
@@ -1680,7 +1735,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
  async sso(provider){this.need();const{error}=await this.sb.auth.signInWithOAuth({provider,options:{redirectTo:this.redirect()}});if(error)throw error},
  async reset(email){this.need();const{error}=await this.sb.auth.resetPasswordForEmail(email,{redirectTo:this.redirect()});if(error)throw error},
  async newPassword(pw){this.need();const{error}=await this.sb.auth.updateUser({password:pw});if(error)throw error},
- async signOut(){clearTimeout(this.timer);if(this.user)await this.push(true);this.user=null;if(this.sb)await this.sb.auth.signOut()},
+ async signOut(){if(this.user&&!await this.push(true))throw new Error("Not signed out. Your last changes haven't synced yet, so try again when you're online.");clearTimeout(this.timer);this.user=null;if(this.sb)await this.sb.auth.signOut()},
  async remove(){this.need();const{error}=await this.sb.rpc('delete_account');if(error)throw error;this.user=null;await this.sb.auth.signOut().catch(()=>{})}
 };
 
@@ -2832,7 +2887,7 @@ const ACT={
  pinback:()=>go('home',{pinReset:null}),
  chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
- reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null};save();go('welcome')},
+ reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null,...(acc?.cloud&&DB.synced?{synced:DB.synced}:{})};save();go('welcome')},
  welcome:()=>go('welcome'),
  wtick:(d,el)=>wTick(d,el),
  wstep:d=>wStep(d),
@@ -2887,7 +2942,7 @@ const ACT={
   o.skipR=false;o.step++;obAnim(1)},
  obticket:()=>{if(UI.ob)go('ob');else resumeTicket()},
  obdone:()=>{Stats.track('onboarding_completed',{plan:isPremium()?'season_ticket':'free'});if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go(kid()?'hello':'home',{coFrom:null})},
- signout:async()=>{Stats.track('signed_out');Stats.forget();const cloud=await Auth.signOut().catch(()=>false);
+ signout:async()=>{let cloud;try{cloud=await Auth.signOut()}catch(e){toast(e.message);return}Stats.track('signed_out');Stats.forget();
   if(cloud){DB={pin:null,kids:[],cur:null};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
  delacct:async()=>{if(UI.confirm!=='delacct'){UI.confirm='delacct';render();return}
@@ -2914,7 +2969,7 @@ const ACT={
   DB.plan=null;save();UI.confirm=null;Stats.track('plan_cancelled',{mode:'test'});toast('Back on Free. Everything you added stays.');render()},
  redeem:async()=>{const v=$('#acode').value.trim();if(!v){aerr('Type the code first.');$('#acode').focus();return}
   abusy(true,'Checking');try{await Cloud.redeem(v);Stats.track('access_code_redeemed');go('paid')}catch(e){abusy(false);aerr(e.message)}},
- leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;
+ leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;if(st.synced)DB.synced=st.synced;
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
   const sp=useSport(DB.sport||'football');if(!PREVIEW)Stats.track('demo_started',{sport:sp.id});
@@ -2926,7 +2981,7 @@ const ACT={
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=k.sessions[i].date})});if(repeats(k).some(x=>x.up))break}
   k.next={type:'game',at:atFrom((6-new Date().getDay()+7)%7||7,'10:00')};
-  if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null};DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();go('home')}
+  if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null,synced:DB.synced};delete DB.synced;DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();go('home')}
 };
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{if(e.target.id==='ptime'&&UI.plan)UI.plan.time=e.target.value});
@@ -2943,6 +2998,7 @@ setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(
  if($('.btn.wait')&&canCheck(k))render()},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();twitchLoop();Cloud.init();
+ addEventListener('online',()=>Cloud.retry());document.addEventListener('visibilitychange',()=>{if(!document.hidden)Cloud.retry()});
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();Stats.track('checkout_completed',{interval:DB.plan.interval,mode:'stripe'});go('paid',{coFrom:DB.ticketDue?'ob':null});return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}

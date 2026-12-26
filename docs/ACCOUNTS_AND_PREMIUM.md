@@ -37,6 +37,15 @@ Rules the code follows:
 
 Never paste the `service_role` key into `index.html`. It bypasses row-level security, and this file is public.
 
+## How sync keeps progress safe
+
+- Every change is saved on the phone first, then sent to the family's row in `families`.
+- `DB.synced` on the phone holds the last copy the phone and the account agreed on. It is never uploaded. Anything that differs from it hasn't been sent yet.
+- If a send fails, the app tries again every 30 seconds while it's open, when the signal comes back, and the next time it opens.
+- A send only replaces the version the phone last saw, checked with `updated_at`. If another phone saved in between, `joinFamily` in `index.html` joins the two copies first. Check-ins from both are kept and stars are counted from them. If both phones changed the same detail, the phone that is sending wins.
+- Signing out waits for the last changes to be sent. Without a connection the app stays signed in, because signing out clears the phone.
+- New fields on a player are joined without extra code. A new list of things with ids needs a line in `joinKid`.
+
 ## Setting up Stripe (payments)
 
 1. In Stripe, stay in test mode. Create a product "Mine Ball Season Ticket" with two recurring prices: €4.99 monthly and €39.99 yearly.
