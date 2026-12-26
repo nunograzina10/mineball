@@ -10,7 +10,7 @@ This is a standing rule for Mine Ball. Check every change against this list befo
 - **No decorative textures**, such as scanlines, noise or glassmorphism, unless they carry meaning.
 - **Don't box everything.** Avoid cards inside cards, and don't put every block in a bordered tile. Group with spacing and headings.
 - **No rows of identical cards.** Stats sit in one scoreboard strip with one figure leading, not three equal tiles.
-- **Drawings explain, they don't decorate.** Every goal has its own chalk drawing, kept in `DRAW` in `index.html`. White is the set-up and gold is the part the goal asks for. A new goal needs a short name and a drawing there. The album is the one pale surface, because it is a printed page.
+- **Drawings explain, they don't decorate.** Every goal has its own chalk drawing, kept in `DRAW` in `index.html`. White is the set-up and gold is the part the goal asks for. A new goal needs a short name and a drawing there. So does each harder step of a goal, as `id_2` and `id_3`. The album is the one pale surface, because it is a printed page.
 - **Vary the shapes.** Cards, buttons, inputs and chips don't all share one corner radius.
 
 ## Typography

@@ -186,6 +186,7 @@ details summary::-webkit-details-marker{display:none}
 details summary .chev{margin-left:auto;transition:transform .22s;color:var(--mut)}
 details[open] summary .chev{transform:rotate(90deg)}
 .lib{padding:10px 0 10px 36px;border-top:1px solid var(--line)}
+.lsteps{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.4;color:var(--mut)}.lsteps li{padding:2px 0}.lsteps li.on{color:var(--ink);font-weight:600}.lsteps em{display:block;font-style:normal;font-weight:500;color:var(--accd)}
 .lib b{font-weight:600;font-size:14px}.lib div{font-size:13px;color:var(--mut)}
 
 .steps-bar{display:flex;gap:6px;margin:4px 0 18px}.steps-bar i{flex:1;height:4px;border-radius:99px;background:rgba(var(--cr),.2)}.steps-bar i.on{background:var(--gold)}
@@ -651,6 +652,7 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .cbk{align-self:flex-start;min-height:48px;margin:2px 0 8px}
 .tot{display:flex;align-items:center;gap:18px;padding-top:20px}
 .tot .big{flex:none;font-family:var(--disp);font-weight:700;font-size:88px;line-height:.8;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(232,194,106,.4)}
+.stepup{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}.stepup b{display:block;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.05}.stepup span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:#cfc8e2}
 .tot h1{font-family:var(--disp);font-size:30px;line-height:1;margin:0 0 4px}.tot p{margin:0;font-size:15px;line-height:1.35;color:#cfc8e2}
 .lbar{margin:20px 0 0;font-size:14px;color:var(--mut)}.lbar .bar{height:8px;margin-bottom:8px;background:var(--track);border-radius:4px}
 .lbar .bar i{width:100%;border-radius:0;transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -1053,9 +1055,9 @@ const I=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true
 const PITCH_FB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><circle cx="330" cy="110" r="70"/><circle cx="330" cy="110" r="3" style="fill:var(--cream)"/><path d="M330 -10v240M400 40h-30v140h30"/></svg>`;
 const GOALS_FB=[
  ['p1','pass',5,7,'Pass the ball to a teammate 3 times','Inside of the foot, like a putter in mini golf. Praise the pass, not where it ends up.'],
- ['p2','pass',5,8,"Say your teammate's name before you pass",'Saying a name makes kids look up and find the teammate first. Practise at home: they say your name, then pass to you.'],
- ['p3','pass',5,8,'Look up before you kick the ball','Looking up is the first step to good decisions. Ask afterwards: who did you see?'],
- ['p4','pass',8,10,'Make 5 passes with the inside of your foot','Standing foot next to the ball, toes pointing at the target.'],
+ ['p2','pass',5,9,"Say your teammate's name before you pass",'Saying a name makes kids look up and find the teammate first. Practise at home: they say your name, then pass to you.'],
+ ['p3','pass',5,9,'Look up before you kick the ball','Looking up is the first step to good decisions. Ask afterwards: who did you see?'],
+ ['p4','pass',7,10,'Make 5 passes with the inside of your foot','Standing foot next to the ball, toes pointing at the target.'],
  ['p5','pass',8,12,'Pass with your weaker foot at least 2 times','A player who uses both feet is much harder to defend. At home, 20 wall passes a day with the weaker foot.'],
  ['p6','pass',8,12,'After you pass, move to a new space','"Pass and move" is the habit coaches ask for most. Ask: where did you run after passing?'],
  ['p7','pass',10,12,'Play a one-two (pass and get it back) once','Pass, sprint past the defender and call for it straight back. Ask which teammate they played it with.'],
@@ -1064,21 +1066,21 @@ const GOALS_FB=[
  ['d1','drib',5,7,'Keep the ball close with tiny touches, like a mouse','Small, soft touches. At home: dribble around cushions in the living room.'],
  ['d2','drib',5,8,'Dribble using both feet','Left and right, left and right. It is fine if it is slow.'],
  ['d3','drib',5,7,'Stop the ball with the bottom of your foot 3 times','Stopping with the sole builds control. Make it a game: run, freeze, stop.'],
- ['d4','drib',8,10,'Try one skill move (like a step-over) in training','Training is the place to try, and mistakes there are fine. Watch one skill video together beforehand.','train'],
+ ['d4','drib',8,12,'Try one skill move (like a step-over) in training','Training is the place to try, and mistakes there are fine. Watch one skill video together beforehand.','train'],
  ['d5','drib',8,12,'Beat a player by changing speed','Slow, slow, then go. They don\'t need a trick for this one.'],
- ['d6','drib',8,10,'Look up while dribbling 3 times','Head up means seeing teammates. Practise by holding up fingers for them to count while they dribble.'],
+ ['d6','drib',8,12,'Look up while dribbling 3 times','Head up means seeing teammates. Practise by holding up fingers for them to count while they dribble.'],
  ['d7','drib',10,12,'Use your weaker foot to get past someone','They\'ll probably lose the ball a few times. Tell them afterwards you saw them try it.'],
  ['d8','drib',10,12,'Protect the ball with your body when someone is close','Arm out, body between the ball and the defender, knees bent.'],
  ['d9','drib',11,12,'Turn away from pressure with the outside of your foot','Drag or hook the ball away from the defender into space.'],
- ['s1','shoot',5,7,'Have 2 shots at goal','Shooting needs courage. Celebrate every shot, goal or not.'],
- ['s2','shoot',6,9,'Kick with your laces, toes pointing down','Laces for power. Ankle locked, toe down, land on the kicking foot.'],
+ ['s1','shoot',5,8,'Have 2 shots at goal','Shooting needs courage. Celebrate every shot, goal or not.'],
+ ['s2','shoot',6,10,'Kick with your laces, toes pointing down','Laces for power. Ankle locked, toe down, land on the kicking foot.'],
  ['s3','shoot',8,12,'Aim for the corners, not the goalkeeper','Ask which corner they\'re going for before they shoot. It doesn\'t have to be hard.'],
  ['s4','shoot',8,12,'Shoot with your weaker foot once','Even a soft shot counts. It builds confidence for later.'],
  ['s5','shoot',8,12,'Follow your shot in case the keeper drops it','Strikers who follow in score lots of "easy" goals.'],
  ['s6','shoot',10,12,'Shoot first time (no extra touch) once','Quick shots catch goalkeepers before they are set.'],
  ['s7','shoot',10,12,'Look at the goal, then at the ball, then shoot','A quick look at the target, then eyes on the ball as they strike it.'],
  ['f1','def',5,8,'Run back to help when the other team has the ball','Everyone defends. Praise the effort of running back.'],
- ['f2','def',5,9,"Stay on your feet, don't dive in",'Patience. Stay close and wait for the attacker to make a mistake.'],
+ ['f2','def',5,10,"Stay on your feet, don't dive in",'Patience. Stay close and wait for the attacker to make a mistake.'],
  ['f3','def',8,12,'Stand between the attacker and your goal','Being goal-side, between the attacker and the goal, is the first rule of defending.'],
  ['f4','def',8,12,'Win the ball back 2 times','Tackles, interceptions and blocks all count.'],
  ['f5','def',9,12,'Stand side-on and push the attacker to the outside','Sideways stance, steering the attacker towards the touchline and away from goal.'],
@@ -1094,15 +1096,15 @@ const GOALS_FB=[
  ['f15','def',10,12,'Find your player and stay with them at a corner or free kick','Pick them out before the kick, stay goal-side and close enough to touch.'],
  ['f16','def',11,12,'Close down fast, then slow down with small steps as you arrive','Sprint, then short steps. Arriving slow and low stops the attacker going straight past.'],
  ['t1','team',5,8,'High-five a teammate after a good play','Ask who they high-fived and what for.'],
- ['t2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the pitch, and a good goal for kids who tend to keep the ball.'],
- ['t3','team',5,8,'Find empty space away from the crowd','At this age everyone chases the ball. Ask them to find a spot where nobody is standing.'],
+ ['t2','team',5,12,"Pass to someone who hasn't touched the ball much",'Kindness on the pitch, and a good goal for kids who tend to keep the ball.'],
+ ['t3','team',5,9,'Find empty space away from the crowd','At this age everyone chases the ball. Ask them to find a spot where nobody is standing.'],
  ['t4','team',7,12,"Cheer up a teammate who made a mistake",'"Next one!" is the best thing to say on a pitch.'],
  ['t5','team',7,12,'Call for the ball: "Here! Pass!"','Loud and clear. Kids who ask get the ball.'],
  ['t6','team',8,12,'Give an assist (the pass before a goal)','Count assists like goals at home.'],
  ['t7','team',10,12,'Tell a teammate where to stand','Short, helpful talk like "drop back" or "go wide" is where leading starts.'],
  ['t8','team',9,12,'Pass when a teammate has a better chance to score','If you see it, bring it up on the way home before you talk about the score.'],
  ['t9','team',5,12,"Celebrate a teammate's goal like it was yours",'Ask who scored, and what your kid did when it went in.'],
- ['m1','mind',5,8,'Keep running until the last whistle','Effort is the thing kids can always control.'],
+ ['m1','mind',5,9,'Keep running until the last whistle','Effort is the thing kids can always control.'],
  ['m2','mind',5,12,'Say thank you to your coach at the end','Go over with them the first time if they\'re shy.'],
  ['m3','mind',5,8,'If you fall and nothing hurts, jump back up','Check they\'re all right first.'],
  ['m4','mind',8,12,'After a mistake, take a big breath and try again','Mistakes are part of learning. Ask later: what did you do after your mistake?'],
@@ -1112,6 +1114,58 @@ const GOALS_FB=[
  ['m8','mind',9,12,'Shake hands with the other team and the referee','Respect for opponents and officials, win or lose.','game'],
  ['m9','mind',10,12,"Stay calm if the referee makes a call you don't like",'Arguing never changes the call. Practise a calm-down word together.','game']
 ];
+// ---------- Harder steps ----------
+// Step 1 is the goal in the library. These are steps 2 and 3, each with its own tip. Their short names and drawings are in DRAW as id_2 and id_3.
+// Two "Did it" answers on a step bring the next one. Two "Not yet" answers in a row bring back the one before. Stars are the same on every step.
+const STEPS={
+p1:[['Pass the ball to a teammate 6 times','Count them together afterwards. Different teammates, or the same one six times, both are fine.'],
+ ['Pass to a teammate 6 times, and stop the ball first each time','One touch to stop it, one to pass. Slowing down is the point here.']],
+p2:[['Look at your teammate, say their name, then pass','The look comes first now. Ask afterwards who they saw.'],
+ ["Say your teammate's name before 5 passes",'It gets easy to forget once the game speeds up. Listen for it from the side.']],
+p5:[['Pass with your weaker foot at least 5 times','Short passes count. They can pick the easy moments.'],
+ ['Pass with your weaker foot when a defender is close','Harder, because there is less time. Praise the try even if the ball is lost.']],
+d1:[['Keep tiny touches while you turn a corner','Most kids kick the ball too far when they turn. Slow down, turn, then go again.'],
+ ['Keep tiny touches with a defender chasing you','The ball should never be more than a step away. At home, you be the chaser.']],
+d2:[['Swap feet on every touch, 10 touches in a row','Right, left, right, left. If they lose count, they just start again.'],
+ ['Swap feet to get away from a defender','Moving the ball to the other foot takes it out of reach. It can be slow and still work.']],
+d6:[['Look up while dribbling 6 times','Little looks are enough. Head up, back to the ball, head up.'],
+ ['Look up while dribbling and call out who is free','Saying a name proves they really saw someone. Ask who was free most often.']],
+s1:[['Have 4 shots at goal','Shots from close in count too. Celebrate all four.'],
+ ['Have 4 shots at goal, 1 with your other foot','The other foot will feel strange. One try is all it takes.']],
+s3:[['Pick your corner before every shot','Decide first, then shoot. Ask afterwards which corner they picked most.'],
+ ['Hit the corner you picked once','A slow ball into the corner beats a hard one at the keeper.']],
+f1:[['Get back over the halfway line before the ball does','The first few steps matter most. Praise how fast they turned round.'],
+ ['Run back and pick a player to mark','Getting back is half the job. Ask who they picked.']],
+f13:[['Step in and intercept 2 passes','Waiting on their toes helps. Watch the passer, not only the ball.'],
+ ['Intercept a pass, then pass to a teammate','Win it, look up, give it. Many kids win the ball and lose it straight away.']],
+bp1:[['Pass the ball to a teammate 6 times','Count them together afterwards. Chest or bounce, both are fine.'],
+ ['Pass 6 times, with a step towards your teammate each time','The step puts power in the pass. Practise it at home without the ball first.']],
+bp4:[['Make 6 bounce passes','Same bounce spot as before, about two thirds of the way.'],
+ ['Get a bounce pass past a defender','Under the arms and beside the feet is where the gap is. Praise the try if it is tipped away.']],
+bp6:[['After you pass, cut to the basket or find space, 3 times','The first step after the pass is the one to watch for.'],
+ ['Pass and cut 3 times, with your hands ready for the ball back','Hands up tells the passer they are open, even if the ball does not come.']],
+bd1:[['Bounce the ball 20 times on your fingertips without losing it','Count out loud. If it gets away, start again from one.'],
+ ['Bounce the ball 20 times with each hand','The second hand will be slower. That is normal.']],
+bd2:[['Swap hands every 3 bounces','One, two, three, swap. Say it out loud at first.'],
+ ['Swap hands while you run with the ball','A jog is fast enough. The ball goes in front of the body, not beside it.']],
+bd4:[['Dribble with your eyes up 6 times','Little looks are enough. Up, down, up.'],
+ ['Dribble with your eyes up and call out who is free','Saying a name proves they really saw someone. Ask who was free most often.']],
+bs1:[['Take 4 shots at the basket','Close shots count too. Celebrate all four.'],
+ ['Take 4 shots from 2 different spots','One spot on each side of the basket works well.']],
+bs4:[['Use the backboard on a layup from both sides','The weaker side will feel odd. Walk through it once before trying it at speed.'],
+ ['Do a layup off the backboard at full speed','Fast in, soft off the board. Most misses at this speed are too hard.']],
+bf2:[['Stay in your stance until the other team loses the ball','Legs get tired and they stand up. A quiet "low" from the side helps.'],
+ ['Stay low and slide with your player','Same stance, now it moves. Hips stay down when the feet go.']],
+bf7:[['Slide your feet 3 times in a row on defence','Three times the other team attacks, three times no crossed feet.'],
+ ['Slide in front and make the dribbler turn once','Getting to the spot first makes them turn. No reaching with the hands.']]};
+const maxStep=id=>STEPS[id]?STEPS[id].length+1:1;
+// The goal as it reads on one step. Step 1 is the library goal itself.
+const atStep=(g,n)=>{const s=n>1&&STEPS[g.id]?.[n-2];return s?{...g,t:s[0],tip:s[1]}:g};
+// The step a player is on, worked out from their own check-ins, so nothing extra is stored. Sessions saved before steps existed count as step 1.
+function stepOf(k,id){const top=maxStep(id);let n=1,did=0,miss=0;if(top<2)return 1;
+ (k.sessions||[]).forEach(s=>s.goals.forEach(g=>{if(g.gid!==id||!g.result||(g.st||1)!==n)return;
+  miss=g.result==='not'?miss+1:0;if(g.result==='did')did++;
+  if(did>=2&&n<top){n++;did=miss=0}else if(miss>=2&&n>1){n--;did=miss=0}}));return n}
 // Court lines for basketball, drawn on the same grid as the pitch so headers keep their layout.
 const PITCH_BB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" fill="none" style="stroke:var(--cream)" stroke-width="1.5"><path d="M400 22H383A88 88 0 0 0 383 198H400M400 80h-72v60h72M393 96v28"/><circle cx="328" cy="110" r="30"/><circle cx="385" cy="110" r="6"/></svg>`;
 
@@ -1149,9 +1203,9 @@ const SPORTS={
   focus:{pass:'Chest and bounce passes, catching',drib:'Both hands, eyes up, keeping it low',shoot:'Layups and good shooting form',def:'Staying in front, helping, rebounds',team:'Spacing, talking, helping others',mind:'Confidence, effort, bouncing back'},
   goals:mkGoals([
    ['bp1','pass',5,7,'Pass the ball to a teammate 3 times','Two hands on the ball, step towards the teammate and push from the chest. Praise the pass, not the catch.'],
-   ['bp2','pass',5,8,"Say your teammate's name before you pass",'Saying a name makes kids look up and find the teammate first. Practise at home: they say your name, then pass to you.'],
-   ['bp3','pass',5,8,'Show two hands ready to catch the ball','Hands up, fingers spread, thumbs nearly touching. Play catch at home with a soft ball.'],
-   ['bp4','pass',8,10,'Make 3 bounce passes','Bounce it about two thirds of the way, so it comes up at the teammate\'s waist.'],
+   ['bp2','pass',5,9,"Say your teammate's name before you pass",'Saying a name makes kids look up and find the teammate first. Practise at home: they say your name, then pass to you.'],
+   ['bp3','pass',5,9,'Show two hands ready to catch the ball','Hands up, fingers spread, thumbs nearly touching. Play catch at home with a soft ball.'],
+   ['bp4','pass',8,12,'Make 3 bounce passes','Bounce it about two thirds of the way, so it comes up at the teammate\'s waist.'],
    ['bp5','pass',8,12,'Pass to a teammate who is cutting to the basket','A cut is a sudden run towards the basket. Watch the teammate who is moving, not the one standing still.'],
    ['bp6','pass',8,12,'After you pass, cut to the basket or find space','"Pass and cut" is one of the first habits coaches teach. Ask: where did you go after passing?'],
    ['bp7','pass',10,12,'Pass with one hand straight off the dribble once','A one-hand push pass saves a second. Practise it against a wall at home.'],
@@ -1160,7 +1214,7 @@ const SPORTS={
    ['bd1','drib',5,7,'Bounce the ball with your fingertips, not your palm','Fingertips give control. At home: 30 bounces a day, counting out loud.'],
    ['bd2','drib',5,8,'Dribble with your left hand and your right hand','Both hands, even if one is slow. It is fine to stop and start.'],
    ['bd3','drib',5,7,'Keep your bounce below your waist','A low bounce is harder to steal. Make it a game: dribble under a table edge.'],
-   ['bd4','drib',8,10,'Dribble with your eyes up 3 times','Head up means seeing teammates. Hold up fingers for them to count while they dribble.'],
+   ['bd4','drib',8,12,'Dribble with your eyes up 3 times','Head up means seeing teammates. Hold up fingers for them to count while they dribble.'],
    ['bd5','drib',8,12,'Try a crossover in training','Low and quick from one hand to the other. Training is the place to try, and mistakes there are fine.','train'],
    ['bd6','drib',8,12,'Beat a defender by changing speed','Slow, slow, then go. They don\'t need a trick for this one.'],
    ['bd7','drib',10,12,'Use your weaker hand to drive past someone','They\'ll probably lose the ball a few times. Tell them afterwards you saw them try it.'],
@@ -1168,7 +1222,7 @@ const SPORTS={
    ['bd9','drib',5,9,'Finish your dribble with a jump stop, both feet landing together','A jump stop avoids travelling and lets them pivot either way.'],
    ['bs1','shoot',5,7,'Take 2 shots at the basket','Shooting needs courage. Celebrate every shot, in or not.'],
    ['bs2','shoot',5,8,'Bend your knees before you shoot','The power comes from the legs, not the arms.'],
-   ['bs3','shoot',7,10,'Hold your follow-through until the ball lands','Wrist snapped, fingers pointing at the rim, like reaching into a biscuit tin on a high shelf.'],
+   ['bs3','shoot',7,12,'Hold your follow-through until the ball lands','Wrist snapped, fingers pointing at the rim, like reaching into a biscuit tin on a high shelf.'],
    ['bs4','shoot',8,12,'Use the backboard on a layup','Aim for the top corner of the small square on the board, on the side they come in from.'],
    ['bs5','shoot',8,12,'Do a layup with your weaker hand once','Come in from the weaker-hand side and finish with that hand. It\'ll feel odd at first.'],
    ['bs6','shoot',8,12,'Follow your shot in case it misses','Players who follow their shot get easy second chances.'],
@@ -1176,7 +1230,7 @@ const SPORTS={
    ['bs8','shoot',10,12,'Use the same routine before every free throw','Same bounces, same breath, every time. The routine calms nerves.'],
    ['bs9','shoot',9,12,'Keep your shooting elbow under the ball','Elbow in, not flying out to the side. Practise close to the basket first.'],
    ['bf1','def',5,8,'Sprint back to defend when the other team has the ball','Everyone defends. Praise the run back.'],
-   ['bf2','def',5,9,'Stay in your stance: knees bent, hands up','Low like sitting on a chair. Hold it for 10 seconds at home, then 20.'],
+   ['bf2','def',5,10,'Stay in your stance: knees bent, hands up','Low like sitting on a chair. Hold it for 10 seconds at home, then 20.'],
    ['bf3','def',8,12,'Stay between your player and the basket','Ball, you, basket. The first rule of defence.'],
    ['bf4','def',8,12,'Grab 2 rebounds','Rebounds at either end count. Two hands, and bring the ball under the chin.'],
    ['bf5','def',9,12,'Box out once before going for a rebound','Turn, find their player, back into them and hold the spot. Then go for the ball.'],
@@ -1192,15 +1246,15 @@ const SPORTS={
    ['bf15','def',10,12,'Help a teammate who gets beaten, then get back to your player','Help and recover. The trick is to see the ball and their own player at the same time.'],
    ['bf16','def',11,12,'Push your player towards their weaker hand','Standing a little to the dribbler\'s strong side forces the other hand, and most players dribble worse with it.'],
    ['bt1','team',5,8,'High-five a teammate after a good play','Ask who they high-fived and what for.'],
-   ['bt2','team',5,10,"Pass to someone who hasn't touched the ball much",'Kindness on the court, and a good goal for kids who tend to keep the ball.'],
-   ['bt3','team',5,8,'Spread out, away from the crowd around the ball','At this age everyone chases the ball. Ask them to find a spot where nobody is standing.'],
+   ['bt2','team',5,12,"Pass to someone who hasn't touched the ball much",'Kindness on the court, and a good goal for kids who tend to keep the ball.'],
+   ['bt3','team',5,9,'Spread out, away from the crowd around the ball','At this age everyone chases the ball. Ask them to find a spot where nobody is standing.'],
    ['bt4','team',7,12,'Cheer up a teammate who missed a shot','"Next one!" is the best thing to say on a court.'],
    ['bt5','team',7,12,'Show your hands and call for the ball','Hands up and a loud "Here!". Kids who ask get the ball.'],
    ['bt6','team',8,12,'Make an assist (the pass right before a basket)','Count assists like points at home.'],
    ['bt7','team',10,12,'Set a screen for a teammate','Stand still, feet wide, arms in. The screen frees a teammate for a shot or a drive.'],
    ['bt8','team',9,12,'Pass when a teammate has a better shot','If you see it, bring it up on the way home before you talk about the score.'],
    ['bt9','team',5,12,'Cheer for your team when you are on the bench','Bench energy counts, and coaches notice it.','game'],
-   ['bm1','mind',5,8,'Keep running until the final buzzer','Effort is the thing kids can always control.'],
+   ['bm1','mind',5,9,'Keep running until the final buzzer','Effort is the thing kids can always control.'],
    ['bm2','mind',5,12,'Say thank you to your coach at the end','Go over with them the first time if they\'re shy.'],
    ['bm3','mind',5,8,'If you fall and nothing hurts, jump back up','Check they\'re all right first.'],
    ['bm4','mind',8,12,'After a missed shot, take a big breath and get back on defence','Misses are part of learning. Ask later: what did you do after your miss?'],
@@ -1335,6 +1389,46 @@ bt8:'Give them the better shot|h m:85,195 x:110,135 o:240,150 P:85,195;240,150 p
 bt9:'Cheer from the bench|_ fig:110,235;sit>situp;me fig:195,235;sit>situp;o w:70,213;235,213 w:85,213;85,234 w:220,213;220,234',
 bm1:'Right to the buzzer|=m1',bm2:'Thank your coach|=m2',bm3:'Back on your feet|=m3',bm4:'Big breath, get back|=m4',bm5:'Ask one question|=m5',
 bm6:'First to be ready|=m6',bm7:'Tell them what went well|=m7',bm8:'Shake hands|=m8',bm9:'Stay calm with the referee|=m9',
+// Harder steps, named after the goal they belong to.
+p1_2:'Six passes|c m:150,215 o:50,120 o:150,50 o:250,120 P:150,215;50,120 i:50,120;150,215 P:150,215;150,50 i:150,50;150,215 P:150,215;250,120 T:150,268;go_round_twice',
+p1_3:'Stop it, then pass|c m:150,205 o:60,70 o:240,70 p:60,70;150,205 P:150,205;240,70 T:150,260;stop_it_first',
+p2_2:'Look, name, pass|c m:75,220 o:225,85 say:92,150;Rui! L:75,220;225,85 P:75,220;195,195;225,85',
+p2_3:'Five names, five passes|c m:150,215 o:45,110 o:255,110 say:150,172;Rui!_Ana! P:150,215;45,110 i:45,110;150,215 P:150,215;255,110 T:150,268;5_times',
+p5_2:'Other foot, five times|foot:75,165 foot:160,165;all;flip P:165,85;262,30 T:160,262;5_times',
+p5_3:'Other foot, defender close|c m:90,215 x:145,180 o:220,75 P:90,215;65,110;220,75 T:200,250;other_foot',
+d1_2:'Tiny touches round a corner|m:60,245 ^:125,145 D:60,245;62,150;90,95;150,80;250,85',
+d1_3:'Tiny touches, being chased|c m:95,205 x:45,250 D:95,205;150,180;175,115;240,60 +r:45,250;110,248;160,205',
+d2_2:'Swap feet every touch|foot:85,175;in foot:215,175;in;flip P:122,140;178,110 P:178,110;122,75 P:122,75;178,40 T:150,268;10_touches',
+d2_3:'Swap feet to get away|s m:85,245 x:160,150 D:85,245;105,190;60,150;85,95;160,50 T:215,250;both_feet',
+d6_2:'Six looks up|c m:60,245 o:235,75 o:70,70 x:180,170 d:60,245;95,215;120,170 L:120,170;235,75 L:120,170;70,70 T:205,260;6_looks',
+d6_3:'Say who is free|c m:80,255 o:245,95 o:55,75 x:92,98 d:80,255;130,245;175,220 L:175,220;245,95 say:135,190;Rui_is_free!',
+s1_2:'Four shots|g m:150,235 P:150,235;112,42 i:112,42;150,235 P:150,235;137,28 i:137,28;150,235 P:150,235;163,42 i:163,42;150,235 P:150,235;188,28',
+s1_3:'Four shots, both feet|g m:150,225 p:150,225;112,42 i:112,42;150,225 p:150,225;137,28 i:137,28;150,225 p:150,225;163,42 i:163,42;150,225 P:150,225;188,28 T:150,275;1_with_your_other_foot',
+s3_2:'Pick your corner first|g x:150,72 m:120,240 l:120,240;108,34 L:120,240;192,34 P:120,240;215,170;192,34',
+s3_3:'Hit your corner|g x:135,76 m:120,240 P:120,240;184,35 W:171,24;197,24;197,47;171,47;171,24',
+f1_2:'Beat the ball back|c x:215,55 m:75,70 d:215,55;225,100;205,140 +R:75,70;55,150;90,230 T:215,235;over_halfway',
+f1_3:'Get back and pick someone|G m:45,45 x:215,55 x:120,70 d:215,55;225,110;210,150 +r:120,70;130,150 +R:45,45;45,140;105,190',
+f13_2:'Two interceptions|c x:50,80 x:250,120 m:140,240 p:50,80;160,102 +R:140,240;165,125 T:225,235;2_times',
+f13_3:'Take it, then pass|c x:50,80 x:250,120 m:110,240 o:235,225 p:50,80;160,102 +R:110,240;150,125 P:150,125;235,225',
+bp1_2:'Six passes|=p1_2',
+bp1_3:'Step into your pass|_ fig:65,235;catch;me fig:240,235;catch;o;flip P:98,160;208,160 A:85,256;140,256 T:172,262;step',
+bp4_2:'Six bounce passes|_ fig:55,235;catch;me fig:245,235;catch;o;flip P:78,165;172,226 P:172,226;222,168 T:150,268;6_times',
+bp4_3:'Bounce it past them|k m:150,245 x:150,165 o:150,55 P:150,245;195,160 P:195,160;150,55 T:242,165;bounce',
+bp6_2:'Pass and cut, three times|h m:65,225 o:235,200 x:170,140 p:65,225;235,200 R:65,225;60,140;125,75 T:215,265;3_times',
+bp6_3:'Cut with your hands ready|h m:65,225 o:235,200 x:165,150 p:65,225;235,200 R:65,225;60,140;115,75 P:235,200;215,110;115,75',
+bd1_2:'Twenty bounces|_ fig:125,235;drib;me P:158,190;158,224 T:225,170;20_times',
+bd1_3:'Twenty with each hand|_ fig:150,235;stance;me P:104,172;104,224 P:196,172;196,224 T:72,268;20_left T:228,268;20_right',
+bd2_2:'Three bounces, then swap|_ fig:150,235;stance;me P:104,172;104,224 P:104,224;196,172 T:150,268;every_3_bounces',
+bd2_3:'Swap hands on the run|h m:60,250 D:60,250;110,205;70,150;145,95 T:210,215;swap_hands',
+bd4_2:'Six looks up|=d6_2',bd4_3:'Say who is free|=d6_3',
+bs1_2:'Four shots|h m:75,215 P:75,215;146,62 i:146,62;75,215 P:75,215;146,62 T:215,235;4_shots',
+bs1_3:'Four shots, two spots|h m:75,205 P:75,205;144,64 r:75,205;150,250;225,205 i:144,64;225,205 P:225,205;156,64 T:150,275;2_spots',
+bs4_2:'Both sides of the board|h m:245,235 a:55,235;65,150;115,85 d:245,235;235,150;185,85 P:185,85;164,42 P:164,42;150,56 T:80,268;this_side_too',
+bs4_3:'Full-speed layup|h m:240,260 D:240,260;185,85 P:185,85;164,42 P:164,42;150,56 T:90,235;full_speed',
+bf2_2:'Hold your stance|_ fig:150,235;st>stance;me A:85,185;85,140 A:215,185;215,140 T:150,268;until_they_lose_it',
+bf2_3:'Stay low and slide|_ fig:90,235;st>stance;me fig:205,235;drib;x;flip A:125,260;195,260',
+bf7_2:'Slide, three times over|_ fig:150,235;st>stance;me A:110,255;45,255 A:190,255;255,255 T:150,280;3_times',
+bf7_3:'Make them turn|h x:225,240 m:170,165 d:225,240;145,250;75,218 +R:170,165;80,165 d:75,218;110,192;200,195',
 // Goals a grown-up wrote have no drawing of their own, so they get one for their skill.
 _pass:'|c m:80,220 o:215,90 P:80,220;215,90',_drib:'|=d1',_shoot:'|g m:110,235 P:110,235;185,38',b_shoot:'|h m:80,215 P:80,215;146,62',
 _def:'|c x:150,90 ball:150,114 m:80,210 R:80,210;140,145',_team:'|=t1',_mind:'|_ fig:150,235;st>up;me'
@@ -1369,7 +1463,9 @@ const BOARDS={
  _:'<path class="pl" d="M-300 236H600"/>'};
 const SCENES={};
 const byId=(id,cat,sp)=>{if(DRAW[id])return id;const f=(sp==='basketball'?'b':'')+'_'+cat;return DRAW[f]?f:DRAW['_'+cat]?'_'+cat:'_mind'};
-const goalName=g=>DRAW[g.gid]?DRAW[g.gid].split('|')[0]:g.t;
+// A harder step has its own drawing, under the goal's id and the step number.
+const drawId=g=>g.st>1&&DRAW[g.gid+'_'+g.st]?g.gid+'_'+g.st:g.gid;
+const goalName=g=>{const d=DRAW[drawId(g)];return d?d.split('|')[0]:g.t};
 // Turns a drawing into SVG once, and keeps the moves so they can be played.
 function scene(id,sp){const key=sp+':'+id;if(SCENES[key])return SCENES[key];const bb=sp==='basketball';
  let src=DRAW[id].split('|')[1];if(src[0]==='=')src=DRAW[src.slice(1)].split('|')[1];
@@ -1429,10 +1525,10 @@ function figure(f,t){const v=f.a.map((n,i)=>n+(f.b[i]-n)*t),z=f.w==='g'?1.3:1.08
  const w=12*z,sh=[X(2),Y(2)],hp=[X(4),Y(4)];
  return `<path class="ch" d="M${P(4)}L${P(6)}L${P(8)}M${P(4)}L${P(10)}L${P(12)}M${sh[0]+(X(14)<sh[0]?-1:1)*w*.8} ${sh[1]+2}L${P(14)}L${P(16)}"/><path class="${f.w==='me'?'me':'ch hole'}" stroke-linejoin="round" d="M${sh[0]-w} ${sh[1]}H${sh[0]+w}L${hp[0]+w*.8} ${hp[1]+4}H${hp[0]-w*.8}Z"/>${f.w==='me'?`<text class="nr" x="${(sh[0]+hp[0])/2}" y="${(sh[1]+hp[1])/2+7}">{n}</text>`:f.w==='x'?`<path class="ch th" d="M${(sh[0]+hp[0])/2-5} ${(sh[1]+hp[1])/2-5}l10 10m0 -10l-10 10"/>`:''}<path class="ch" d="M${sh[0]+(X(18)<sh[0]?-1:1)*w*.8} ${sh[1]+2}L${P(18)}L${P(20)}"/><circle class="ch hole" cx="${X(0)}" cy="${Y(0)}" r="${12*z}"/>`}
 // The drawing of a goal in the player's own shirt colour and number.
-function dia(g,k,o={}){const sp=sportOf(k),id=byId(g.gid,g.cat,sp),n=String(+k.num||'');
+function dia(g,k,o={}){const sp=sportOf(k),id=byId(drawId(g),g.cat,sp),n=String(+k.num||'');
  return `<svg class="dia" viewBox="${o.vb||scene(id,sp).vb}" preserveAspectRatio="xMidYMid ${o.fit||'meet'}" data-sc="${sp}:${id}" data-n="${n}" style="${o.plain?'':`--me:${esc(k.kit)};--nr:${esc(k.numC||autoNum(k.kit))}`}" ${o.deco?'aria-hidden="true"':`role="img" aria-label="Drawing: ${esc(goalName(g))}"`}>${scene(id,sp).html.replaceAll('{n}',n)}</svg>`}
 // Plays a drawing: players and ball follow their lines, figures move from one pose to the next. Under reduced motion it stays still.
-const moves=(g,k)=>{const sc=scene(byId(g.gid,g.cat,sportOf(k)),sportOf(k));return !RM()&&(sc.tracks.length>0||sc.figs.some(f=>f.a!==f.b))};
+const moves=(g,k)=>{const sc=scene(byId(drawId(g),g.cat,sportOf(k)),sportOf(k));return !RM()&&(sc.tracks.length>0||sc.figs.some(f=>f.a!==f.b))};
 let PLAY=0;
 function playDia(sv,cb,ms){const id=++PLAY;const sc=sv&&SCENES[sv.dataset.sc];if(!sc||RM()){if(cb)setTimeout(cb,250);return}
  const T=ms||sc.ms,n=sv.dataset.n,els=sc.tracks.map(x=>sv.querySelector(`[data-t="${x.sel}"]`)),fe=sc.figs.map((_,i)=>sv.querySelector(`[data-t="f${i}"]`)),t0=performance.now();
@@ -1814,7 +1910,9 @@ const ageGoals=k=>SPORTS[sportOf(k)].goals.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1
 function pool(k,type){return ageGoals(k).filter(g=>!type||!g.only||g.only===type).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
 function findGoal(k,id){return SPORTS[sportOf(k)].goals.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const OWNTIP='You added this one.';
-const toSG=g=>({gid:g.id,t:g.t,cat:g.cat,tip:g.custom?OWNTIP:g.tip||'',retry:!!g.retry,custom:!!g.custom,result:null});
+const toSG=(g,k)=>{const st=g.custom?1:stepOf(k,g.id),x=atStep(g,st);return{gid:g.id,t:x.t,cat:g.cat,tip:g.custom?OWNTIP:x.tip||'',retry:!!g.retry,custom:!!g.custom,result:null,...(st>1?{st}:{})}};
+// A goal the player has started and can still take further. It comes round twice as often, so the next step is not weeks away.
+const climbing=(k,id)=>maxStep(id)>1&&k.sessions.some(s=>s.goals.some(g=>g.gid===id&&g.result==='did'))&&!(k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.gid===id&&g.st===maxStep(id)&&g.result==='did').length,0)>=2);
 function suggest(k,type){
  const picked=[],used=new Set(),recent=new Set();
  k.sessions.slice(-2).forEach(s=>s.goals.forEach(g=>{if(g.result==='did')recent.add(g.gid)}));
@@ -1827,15 +1925,15 @@ function suggest(k,type){
   let c=pool(k,type).filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
   if(!c.length)c=pool(k,type).filter(g=>!picked.some(p=>p.id===g.id));
   if(!c.length)break;
-  const fo=k.focus||[];const g=weighted(c,c.map(g=>(fo.includes(g.cat)?2.5:1)/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
+  const fo=k.focus||[];const g=weighted(c,c.map(g=>(fo.includes(g.cat)?2.5:1)*(climbing(k,g.id)?2:1)/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
  }
- return picked.map(toSG);
+ return picked.map(g=>toSG(g,k));
 }
 function swapGoal(k,goals,i,type){
  const ids=goals.map(g=>g.gid),cats=goals.filter((_,j)=>j!==i).map(g=>g.cat);
  let c=pool(k,type).filter(g=>!ids.includes(g.id)&&!cats.includes(g.cat)&&g.cat!==goals[i].cat);
  if(!c.length)c=pool(k,type).filter(g=>!ids.includes(g.id));
- if(c.length)goals[i]=toSG(rand(c));
+ if(c.length)goals[i]=toSG(rand(c),k);
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 // One toast at a time, at the top so it never covers a button. Pass undo to offer a way back after a delete.
@@ -1996,7 +2094,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='jnum'||!JED)return;const
 document.addEventListener('keydown',e=>{const s=$('.jsheet');if(!s)return;if(e.key==='Escape'){e.preventDefault();jClose();return}
  if(e.key==='Tab'){const f=[...s.querySelectorAll('button,input,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent);const a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}`;
+const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}${g.st>1?`<span class="tag">Step ${g.st} of ${maxStep(g.gid)}</span>`:''}`;
 // ---------- Player card ----------
 // The player's own card: shirt number, name, level, stars and the bar to the next level. The back carries the three goals.
 const pcNum=n=>`<span class="pc-num" aria-hidden="true">${+n||''}</span>`;
@@ -2071,7 +2169,7 @@ function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$
  c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
 // A real goal for the age a parent taps, drawn on the board, with the tip that comes with it. The age carries into setup.
 let WA={age:null,n:0};
-const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length])}};
+const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
 const waBody=()=>{const {k,g}=waGoal();return `<div class="board">${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
 const wAge=()=>`<div class="wage" id="age"><h2>How old is your player?</h2>
   <div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="wage" data-a="${a}" aria-pressed="${a===(WA.age||8)}">${a===(WA.age||8)?MV('age'):''}${a}</button>`).join('')}</div>
@@ -2298,7 +2396,7 @@ const canCheck=k=>!!k.active&&(!!k.demo||opensAt(k.active)<=Date.now());
 const TALK='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const hush=()=>{if(TALK&&speechSynthesis.speaking)speechSynthesis.cancel()};
 const dot=t=>/[.!?"]$/.test(t)?t:t+'.';
-const goalSay=g=>{const own=!DRAW[g.gid];return `<h2${own?' class="own"':''}>${esc(goalName(g))}</h2>${own?'':`<p>${esc(dot(g.t))}</p>`}${g.retry||g.custom?`<div class="cat">${goalTags(g)}</div>`:''}`};
+const goalSay=g=>{const own=!DRAW[g.gid];return `<h2${own?' class="own"':''}>${esc(goalName(g))}</h2>${own?'':`<p>${esc(dot(g.t))}</p>`}${goalTags(g)?`<div class="cat">${goalTags(g)}</div>`:''}`};
 const bIdx=a=>Math.min(UI.bi||0,a.goals.length-1);
 const boardTabs=(a,i)=>`<div class="btabs" role="group" aria-label="Your three goals">${a.goals.map((g,j)=>`<button type="button" data-act="btab" data-i="${j}" aria-pressed="${j===i}" aria-label="Goal ${j+1}, ${esc(goalName(g))}">${j===i?MV('btab'):''}${j+1}</button>`).join('')}</div>`;
 // Swaps the goal on the board without re-rendering home, so the message keeps rolling and the focus stays put.
@@ -2425,7 +2523,7 @@ function vPlan(){const k=kid();const p=UI.plan;
  <button class="btn" data-mt="pg" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-mt="pb" data-act="nav" data-s="home">Back</button>`}
  const sel=p.sel??1;
  return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'No date yet':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Swipe through them. Not feeling one? Swap it.</p></div>
- <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="art">${dia(g,k,{deco:true})}</span><span class="gb"><span class="gn${DRAW[g.gid]?'':' own'}">${esc(goalName(g))}</span>${DRAW[g.gid]?`<span class="gt">${esc(g.t)}</span>`:''}${g.retry||g.custom?`<span class="cat">${goalTags(g)}</span>`:''}</span></button>`).join('')}</div>
+ <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="art">${dia(g,k,{deco:true})}</span><span class="gb"><span class="gn${DRAW[g.gid]?'':' own'}">${esc(goalName(g))}</span>${DRAW[g.gid]?`<span class="gt">${esc(g.t)}</span>`:''}${goalTags(g)?`<span class="cat">${goalTags(g)}</span>`:''}</span></button>`).join('')}</div>
  <div class="handbar"><span class="sm mut">Swap as many as you like</span><button class="link" data-act="swap" data-i="${sel}" id="swapb">Swap goal ${sel+1}</button></div>
  <p class="gtip" id="gtip" aria-live="polite">${tipLine(p.goals[sel])}</p>
  <button class="btn" data-act="lock">These are my goals</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
@@ -2483,6 +2581,7 @@ function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);con
   :`<button class="btn gold" data-act="album">${stick?'Stick them in my album':'Open my album'}</button><button class="link cskip" data-act="plan">Set my next goals</button>`}</div>`;
  if(st==='stars')return `<div class="cib done"><div class="board">${chain(r.res,sportOf(k))}</div>
   <div class="tot"><b class="big" data-pre="+" data-to="${r.stars}">+${r.stars}</b><div><h1>${head}</h1><p>${r.all?`You did all ${r.total}, so you get ${r.bonus} bonus stars.`:r.did?'You get stars for the others too.':'You still get your stars. Have another go next time.'}</p></div></div>
+  ${(r.steps||[]).map(x=>`<p class="stepup"><b>${esc(x.to)}</b><span>A harder step. It takes over from ${esc(x.from)} next time.</span></p>`).join('')}
   <div class="lbar"><div class="bar"><i style="transform:scaleX(${l.pct/100})" data-from="${r.levelUp?0:Math.max(0,(r.prev-l.from)/((l.to||r.prev+1)-l.from))}"></i></div><span>${k.stars} stars in total. ${l.to?`${l.to-k.stars} more to Level ${l.n+1}.`:'Top level reached.'}</span></div>${foot}</div>`;
  if(st==='level'){const lo=Math.max(1,l.n-3),hi=Math.min(LEVELS.length,lo+4);const rows=[];for(let n=hi;n>=lo;n--)rows.push(n);
   return `<div class="cstep"><div class="lab">Level up</div><h1>Level ${l.n} · ${l.title}</h1>
@@ -2537,18 +2636,20 @@ function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your
 
 // What changed: goals that came round more than once, in the order they were tried. It only counts what the player logged, and
 // on the free plan it looks at the same sessions the history shows.
-function repeats(k,pm){const m=new Map();(pm?k.sessions:k.sessions.slice(-FREE.history)).forEach(s=>s.goals.forEach(g=>{if(!g.result)return;const x=m.get(g.gid)||{g,t:[]};x.t.push({r:g.result,d:s.date});m.set(g.gid,x)}));
- const pt=r=>RKEYS.indexOf(r),soft=x=>+['mind','team'].includes(x.g.cat);return [...m.values()].filter(x=>x.t.length>1).map(x=>({...x,up:pt(x.t[x.t.length-1].r)>pt(x.t[0].r)})).sort((a,b)=>b.up-a.up||soft(a)-soft(b)||b.t[b.t.length-1].d-a.t[a.t.length-1].d)}
+function repeats(k,pm){const m=new Map();(pm?k.sessions:k.sessions.slice(-FREE.history)).forEach(s=>s.goals.forEach(g=>{if(!g.result)return;const x=m.get(g.gid)||{g,t:[]};x.g=g;x.t.push({r:g.result,d:s.date,st:g.st||1});m.set(g.gid,x)}));
+ const pt=r=>RKEYS.indexOf(r),better=(a,b)=>b.st>a.st||(b.st===a.st&&pt(b.r)>pt(a.r)),soft=x=>+['mind','team'].includes(x.g.cat);return [...m.values()].filter(x=>x.t.length>1).map(x=>({...x,up:better(x.t[0],x.t[x.t.length-1])})).sort((a,b)=>b.up-a.up||soft(a)-soft(b)||b.t[b.t.length-1].d-a.t[a.t.length-1].d)}
 function changed(k,pm){const last=k.sessions[k.sessions.length-1];if(!last)return '';
  const all=repeats(k,pm),up=all.filter(x=>x.up),show=(up.length?up:all).slice(0,3),day=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}),nm=esc(k.name);
- const pick=last.goals.find(g=>up.some(x=>x.g.gid===g.gid)&&g.result==='did')||last.goals.find(g=>g.result==='did')||last.goals[0],tip=findGoal(k,pick.gid)?.tip;
+ const pick=last.goals.find(g=>up.some(x=>x.g.gid===g.gid)&&g.result==='did')||last.goals.find(g=>g.result==='did')||last.goals[0],found=findGoal(k,pick.gid),tip=found&&atStep(found,pick.st||1).tip;
  const when=dayDiff(last.date)===0?"today's":dayDiff(last.date)===-1?"yesterday's":new Date(last.date).toLocaleDateString(undefined,{weekday:'long'})+"'s",what=last.type==='game'?SPORT.t.match:'training';
  const D=d=>UI.trail?`style="animation:pop .24s ${d}ms cubic-bezier(.2,.9,.3,1.3) backwards"`:'';
  return `<div class="card"><h2>${up.length?`${numw(up.length,1)} ${plural(up.length,'goal')} going better than the first time`:'What changed'}</h2>
-  ${show.length?show.map((x,n)=>`<div class="chg"><b>${esc(goalName(x.g))}</b><p>${RESULTS[x.t[0].r].n} on ${day(x.t[0].d)}. ${RESULTS[x.t[x.t.length-1].r].n} on ${day(x.t[x.t.length-1].d)}.</p>
+  ${show.length?show.map((x,n)=>`<div class="chg"><b>${esc(goalName(x.g))}</b><p>${[x.t[0],x.t[x.t.length-1]].map(t=>`${RESULTS[t.r].n}${x.t.some(y=>y.st!==x.t[0].st)?` at step ${t.st}`:''} on ${day(t.d)}.`).join(' ')}</p>
    <div class="trail${x.up?' up':''}" role="img" aria-label="${x.t.map(t=>RESULTS[t.r].n).join(', then ')}">${x.t.slice(-6).map((t,i)=>`${i?'<u></u>':''}<i class="pip ${t.r==='not'?'':t.r}" ${D(120+n*140+i*110)}></i>`).join('')}</div></div>`).join('')
   :`<p class="mut" style="margin:0">Goals ${nm} hasn't done yet come round again. The second try shows up here next to the first.</p>`}</div>
  <div class="card"><h2>Ask ${nm} about ${when} ${what}</h2><p class="askq">${esc(goalName(pick))}</p><p>${pick.result==='did'?`${nm} did this one. Ask to see how.`:pick.result==='almost'?`${nm} almost got this one. Ask what was missing.`:'This one was hard. Ask what got in the way.'}${tip&&tip!==OWNTIP?' '+esc(tip):''}</p></div>`}
+// A goal in the library, with its harder steps and the one this player is on.
+function libRow(k,g){const n=stepOf(k,g.id),top=maxStep(g.id);return `<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div>${top>1?`<ol class="lsteps" start="2">${STEPS[g.id].map((s,i)=>`<li${n===i+2?' class="on"':''}>${esc(s[0])}${n===i+2?`<em>${esc(k.name)} is on this step</em>`:''}</li>`).join('')}</ol>`:''}</div>`}
 function vParent(){const k=kid();const tab=UI.ptab||'progress';
  const tabs=[['progress','Progress'],['rewards','Rewards'],['goals','Goals'],['settings','Settings']];
  let body='';
@@ -2590,8 +2691,8 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   ${isPremium()?`<input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms for balance when shooting"><label class="f">Skill</label>
   <select class="in" id="gc">${CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select><div class="gap"></div>
   <button class="btn" data-act="addg">Add goal</button>`:lockRow('Writing goals yourself comes with a Season Ticket.','goals')}</div>
-  <div class="card"><h2>Goal library</h2><p class="mut sm" style="margin:-4px 0 12px">Every goal for age ${k.age}, with its tip.</p>
-  ${CATS.map(c=>`<details><summary>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>`<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div></div>`).join('')}</details>`).join('')}</div>`}
+  <div class="card"><h2>Goal library</h2><p class="mut sm" style="margin:-4px 0 12px">Every goal for age ${k.age}, with its tip. Numbered lines are harder steps. ${esc(k.name)} moves up after doing a step twice, and goes back one after two Not yets in a row.</p>
+  ${CATS.map(c=>`<details><summary>${c.name}<span class="chev">${I('chev')}</span></summary>${ageGoals(k).filter(g=>g.cat===c.id).map(g=>libRow(k,g)).join('')}</details>`).join('')}</div>`}
  if(tab==='settings'){body=`<div class="card"><h2>Player</h2><button class="btn out" data-act="editkid">Edit ${esc(k.name)}'s profile</button><div class="gap"></div>
   <button class="btn out" data-act="addkid">Add another player</button></div>
   <div class="card"><h2>Plan</h2>${planBlock()}</div>
@@ -2710,13 +2811,14 @@ function finishSession(k){
  a.goals.forEach((g,i)=>g.result=UI.ci.res[i]);
  const did=a.goals.filter(g=>g.result==='did').length;
  let stars=a.goals.reduce((n,g)=>n+RESULTS[g.result].s,0);const bonus=did===a.goals.length?BONUS:0;stars+=bonus;
- const prev=k.stars;
+ const prev=k.stars,was=a.goals.map(g=>stepOf(k,g.gid));
  k.sessions.push({id:a.id,type:a.type,date:Date.now(),goals:a.goals.map(({tip,...g})=>g),feel:UI.ci.feel,stars});
  k.stars+=stars;k.active=null;k.badges=k.badges||{};if(k.next&&(k.next.at===a.at||k.next.at<=Date.now()))k.next=null;
  const nb=BADGES.filter(b=>!hadB[b.id]&&b.f(k));nb.forEach(b=>k.badges[b.id]=Date.now());
  const rw=(k.rewards||[]).filter(r=>!r.given&&prev<r.stars&&k.stars>=r.stars);
  save();
- return{stars,bonus,did,prev,res:a.goals.map(g=>g.result),total:a.goals.length,all:!!bonus,levelUp:level(k.stars).n>before,badges:nb,rewards:rw};
+ return{stars,bonus,did,prev,res:a.goals.map(g=>g.result),total:a.goals.length,all:!!bonus,levelUp:level(k.stars).n>before,badges:nb,rewards:rw,
+  steps:a.goals.map((g,i)=>({g,st:stepOf(k,g.gid),up:!g.custom&&stepOf(k,g.gid)>was[i]})).filter(x=>x.up).map(x=>({from:goalName(x.g),to:goalName({...x.g,st:x.st})}))};
 }
 // A first-time grown-up sees the Season Ticket card before the main screen. DB.ticketDue holds the new player's id from the
 // moment onboarding saves them until the card is answered, so a reload, a sign-out or a second phone lands back on it.
