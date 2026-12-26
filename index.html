@@ -1124,7 +1124,14 @@ const GOALS_FB=[
  ['s10','shoot',8,12,'Take a penalty in training and pick your corner first','Pick the corner, then stick to it. Changing their mind on the run-up is how most kids miss.','train'],
  ['t10','team',7,10,'Get back to your position when play restarts','Goal kicks and throw-ins are the moment to look around and reset. Ask them to show you their spot before the match.'],
  ['t11','team',5,12,'Help someone up, from either team','A hand up takes two seconds. If nobody falls over, asking a teammate if they are all right counts.'],
- ['m10','mind',5,8,'Look at your coach when they are talking','Ball still, eyes up. Ask afterwards for one thing the coach said.']
+ ['m10','mind',5,8,'Look at your coach when they are talking','Ball still, eyes up. Ask afterwards for one thing the coach said.'],
+ // Goalkeeper goals only come up when the player says they are in goal. They count as Defending.
+ ['k1','def',5,9,'Get both hands behind the ball and hug it in','Hands first, then pull it into the chest. For a ball along the ground, one knee goes down behind it.','keep'],
+ ['k2','def',5,10,'Roll or throw the ball to a teammate 3 times','A short roll to someone free is better than a big kick to nobody. Ask who was easiest to find.','keep'],
+ ['k3','def',6,12,'Be ready before every shot: knees bent, hands out','Feet still at the moment of the shot. Watch for it from the side and count how often they are set.','keep'],
+ ['k4','def',7,12,'Shout "Keeper!" when the ball is yours','Loud and early, so their own defenders leave it. Practise the shout in the car.','keep'],
+ ['k5','def',7,12,'Stay on your feet until the shot comes','Going down early leaves the top of the goal open. Praise the waiting, even if the shot goes in.','keep'],
+ ['k6','def',9,12,'Come off your line to make the goal look smaller','Two or three steps towards the ball, then stop and get set. Stand behind the goal together once and look at the gaps.','keep']
 ];
 // ---------- Harder steps ----------
 // Step 1 is the goal in the library. These are steps 2 and 3, each with its own tip. Their short names and drawings are in DRAW as id_2 and id_3.
@@ -1184,6 +1191,7 @@ const PITCH_BB=`<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xM
 // ---------- Content ----------
 // Each sport brings its own words, skills, goals, levels and medal names. Skill ids are shared, so badges and stats work the same way.
 // An optional seventh entry, 'game' or 'train', keeps a goal to that kind of session, such as shaking hands with the other team.
+// 'keep' keeps it to sessions where the player is in goal.
 const mkGoals=a=>a.map(([id,cat,a0,a1,t,tip,only])=>({id,cat,a:[a0,a1],t,tip,only}));
 const SPORTS={
  football:{id:'football',n:'Football',ball:'ball',pitch:PITCH_FB,
@@ -1425,6 +1433,12 @@ s10:'Penalty: pick your corner|g x:150,62 m:150,220 L:150,220;112,34 P:150,220;9
 t10:'Back to your spot|c m:230,75 o:140,65 o:215,220 R:230,75;190,165;85,215 T:85,255;your_spot',
 t11:'Give them a hand up|_ fig:105,235;st>shake;me fig:195,235;down;x;flip A:235,180;235,125',
 m10:'Eyes on your coach|_ fig:85,235;st;me fig:220,235;st>hf;g;flip L:108,125;176,112',
+k1:'Hug it in|_ fig:125,235;st>catch;me bb:168,158 A:262,110;200,146 T:150,268;both_hands_behind_it',
+k2:'Roll it to someone|G m:150,212 o:50,95 o:235,80 x:150,95 P:150,212;50,95 i:50,95;150,212 P:150,212;235,80 T:150,50;3_times',
+k3:'Ready before the shot|_ fig:90,235;st>stance;me bb:235,214 L:116,150;214,206 A:42,262;42,232 A:138,262;138,232',
+k4:'Shout: Keeper!|G m:150,215 x:70,95 o:50,215 say:140,178;Keeper! p:255,45;222,140 R:150,215;185,195;215,155',
+k5:'Wait for the shot|_ fig:80,235;stance;me fig:232,235;run;x;flip bb:178,216 T:90,268;stay_up',
+k6:'Make the goal small|G m:150,232 x:150,75 ball:150,97 w:150,97;102,244 w:150,97;198,244 R:150,232;150,160 T:245,140;step_out',
 bp10:'All the way, no bounce|_ fig:55,235;catch;me fig:245,235;catch;o;flip P:88,160;214,160 T:150,268;no_bounce',
 bp11:'Catch and face the basket|h m:215,205 x:165,140 o:55,215 p:55,215;215,205 L:215,205;160,66',
 bp12:'Rebound, then out wide|h m:180,100 x:58,110 o:255,190 p:70,215;144,62 p:156,62;180,100 P:180,100;255,190',
@@ -1617,6 +1631,12 @@ const WARM_G={
  t10:'Ask a grown-up to draw the pitch. Point to your spot for a goal kick, a throw-in and a corner.',
  t11:'Sit on the floor and let a grown-up pull you up, then swap. Hold the wrist and lean back.',
  m10:'A grown-up tells you three things to do. Look at them the whole time, then do all three from memory.',
+ k1:'A grown-up throws the ball softly at your tummy. Catch it and pull it in tight. 10 times.',
+ k2:'Roll the ball to a target across the room, stepping towards it as you let go. 5 times with each hand.',
+ k3:'Bounce on your toes. When a grown-up says "Shot!", freeze with your knees bent and hands out. 10 times.',
+ k4:'A grown-up throws the ball up. Shout "Keeper!" before you catch it, loud enough for the next room. 10 times.',
+ k5:'A grown-up pretends to kick, and sometimes really rolls it. Stay up until the ball moves. 10 times.',
+ k6:'Put down two shoes as your goal. When a grown-up walks in with the ball, take three steps out, then stop and get set. 8 times.',
  bp10:'Throw chest passes to a grown-up without letting the ball bounce. After 5 good ones, take a step back.',
  bp11:'Catch a pass with your back to a target. Turn on one foot until you face it, knees bent. 10 times.',
  bp12:'Throw the ball up, jump and catch it, then turn and pass to a grown-up at your side. 10 times.',
@@ -1978,32 +1998,42 @@ function level(stars){let i=0;LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});const 
 function streak(k){let n=0;for(let i=k.sessions.length-1;i>=0;i--){if(k.sessions[i].goals.some(g=>g.result==='did'))n++;else break}return n}
 function catStats(k){const s={};CATS.forEach(c=>s[c.id]={did:0,almost:0,not:0,tried:0});k.sessions.forEach(se=>se.goals.forEach(g=>{if(!s[g.cat])return;s[g.cat].tried++;s[g.cat][g.result]++}));return s}
 const ageGoals=k=>SPORTS[sportOf(k)].goals.filter(g=>k.age>=g.a[0]&&k.age<=g.a[1]);
-function pool(k,type){return ageGoals(k).filter(g=>!type||!g.only||g.only===type).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
+// In goal, a player gets keeper goals plus these, which make sense from there. No dribbling past people or shooting.
+const KEEP_OK=new Set(['p2','p3','p4','p5','p10','p12','t1','t4','t7','t9','t11','m2','m3','m4','m5','m6','m7','m8','m9','m10']);
+const isKeep=id=>GOALS_FB.some(g=>g[0]===id&&g[6]==='keep');
+// Players whose favourite position is Goalkeeper start with the in-goal choice on.
+const keepsGoal=k=>k.pos==='Goalkeeper'&&hasKeep(k);
+const hasKeep=k=>ageGoals(k).some(g=>g.only==='keep');
+function pool(k,type,gk){return ageGoals(k).filter(g=>g.only==='keep'?gk:(!gk||KEEP_OK.has(g.id))&&(!type||!g.only||g.only===type)).concat((k.customGoals||[]).map(c=>({...c,custom:true})))}
 function findGoal(k,id){return SPORTS[sportOf(k)].goals.find(g=>g.id===id)||(k.customGoals||[]).map(c=>({...c,custom:true})).find(g=>g.id===id)}
 const OWNTIP='You added this one.';
 const toSG=(g,k)=>{const st=g.custom?1:stepOf(k,g.id),x=atStep(g,st);return{gid:g.id,t:x.t,cat:g.cat,tip:g.custom?OWNTIP:x.tip||'',retry:!!g.retry,custom:!!g.custom,result:null,...(st>1?{st}:{})}};
 // A goal the player has started and can still take further. It comes round twice as often, so the next step is not weeks away.
 const climbing=(k,id)=>maxStep(id)>1&&k.sessions.some(s=>s.goals.some(g=>g.gid===id&&g.result==='did'))&&!(k.sessions.reduce((n,s)=>n+s.goals.filter(g=>g.gid===id&&g.st===maxStep(id)&&g.result==='did').length,0)>=2);
-function suggest(k,type){
- const picked=[],used=new Set(),recent=new Set();
+function suggest(k,type,gk){
+ const P=pool(k,type,gk),picked=[],used=new Set(),recent=new Set();
  k.sessions.slice(-2).forEach(s=>s.goals.forEach(g=>{if(g.result==='did')recent.add(g.gid)}));
  const last=k.sessions[k.sessions.length-1];
- if(last){const r=last.goals.find(g=>g.result!=='did');const gg=r&&findGoal(k,r.gid);if(gg&&!(type&&gg.only&&gg.only!==type)){picked.push({...gg,retry:true});used.add(gg.cat)}}
+ if(last){const r=last.goals.find(g=>g.result!=='did');const gg=r&&findGoal(k,r.gid);if(gg&&(!gg.only||P.some(g=>g.id===gg.id))&&(!gk||P.some(g=>g.id===gg.id))){picked.push({...gg,retry:true});used.add(gg.cat)}}
  const cu=(k.customGoals||[]).filter(c=>!recent.has(c.id)&&!used.has(c.cat)&&!picked.some(p=>p.id===c.id));
  if(cu.length){const c=rand(cu);picked.push({...c,custom:true});used.add(c.cat)}
+ // Two keeper goals when the player is in goal, the ones not done lately first.
+ if(gk){const kp=P.filter(g=>g.only==='keep'&&!picked.some(p=>p.id===g.id)).sort((a,b)=>recent.has(a.id)-recent.has(b.id)||Math.random()-.5);while(kp.length&&picked.length<3&&picked.filter(g=>g.only==='keep').length<2)picked.push(kp.shift());if(picked.some(g=>g.only==='keep'))used.add('def')}
  const st=catStats(k);
  while(picked.length<3){
-  let c=pool(k,type).filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
-  if(!c.length)c=pool(k,type).filter(g=>!picked.some(p=>p.id===g.id));
+  let c=P.filter(g=>!used.has(g.cat)&&!recent.has(g.id)&&!picked.some(p=>p.id===g.id));
+  if(!c.length)c=P.filter(g=>!picked.some(p=>p.id===g.id));
   if(!c.length)break;
   const fo=k.focus||[];const g=weighted(c,c.map(g=>(fo.includes(g.cat)?2.5:1)*(climbing(k,g.id)?2:1)/(1+st[g.cat].did)));picked.push(g);used.add(g.cat);
  }
  return picked.map(g=>toSG(g,k));
 }
-function swapGoal(k,goals,i,type){
+function swapGoal(k,goals,i,type,gk){
  const ids=goals.map(g=>g.gid),cats=goals.filter((_,j)=>j!==i).map(g=>g.cat);
- let c=pool(k,type).filter(g=>!ids.includes(g.id)&&!cats.includes(g.cat)&&g.cat!==goals[i].cat);
- if(!c.length)c=pool(k,type).filter(g=>!ids.includes(g.id));
+ const P=pool(k,type,gk);
+ let c=P.filter(g=>!ids.includes(g.id)&&isKeep(goals[i].gid)&&g.only==='keep');
+ if(!c.length)c=P.filter(g=>!ids.includes(g.id)&&!cats.includes(g.cat)&&g.cat!==goals[i].cat);
+ if(!c.length)c=P.filter(g=>!ids.includes(g.id));
  if(c.length)goals[i]=toSG(rand(c),k);
 }
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
@@ -2240,7 +2270,7 @@ function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$
  c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
 // A real goal for the age a parent taps, drawn on the board, with the tip that comes with it. The age carries into setup.
 let WA={age:null,n:0};
-const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
+const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
 const waBody=()=>{const {k,g}=waGoal();return `<div class="board">${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
 const wAge=()=>`<div class="wage" id="age"><h2>How old is your player?</h2>
   <div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="wage" data-a="${a}" aria-pressed="${a===(WA.age||8)}">${a===(WA.age||8)?MV('age'):''}${a}</button>`).join('')}</div>
@@ -2590,7 +2620,8 @@ function vPlan(){const k=kid();const p=UI.plan;
  if(!p.goals){return `<div class="top">${PITCH}<div class="lab">Plan</div><h1 style="margin-top:6px">What's next?</h1><p>Choose your next session.</p></div>
  <div class="types">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}" aria-pressed="${p.type===id}">${p.type===id?MV('type'):''}${t.n}</button>`).join('')}</div>
  <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When is it?</div><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${p.day===d?'on':''}" data-act="pday" data-d="${d}">${d===0?'Today':d===1?'Tomorrow':dayChip(d)}</button>`).join('')}<button class="chip ${p.day==null?'on':''}" data-act="pday" data-d="">Not sure yet</button></div>
-  ${p.day!=null?`<label class="f" for="ptime">${p.type==='game'?SPORT.t.kickoff[0].toUpperCase()+SPORT.t.kickoff.slice(1):'Start'} time</label><input class="in tm" id="ptime" type="time" value="${esc(p.time||'10:00')}">`:''}</div>
+  ${p.day!=null?`<label class="f" for="ptime">${p.type==='game'?SPORT.t.kickoff[0].toUpperCase()+SPORT.t.kickoff.slice(1):'Start'} time</label><input class="in tm" id="ptime" type="time" value="${esc(p.time||'10:00')}">`:''}
+  ${hasKeep(k)?`<div class="lab" style="margin:16px 0 10px">Going in goal?</div><button class="chip ${p.gk?'on':''}" data-act="pkeep" aria-pressed="${!!p.gk}">I'm in goal this time</button>`:''}</div>
  <button class="btn" data-mt="pg" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-mt="pb" data-act="nav" data-s="home">Back</button>`}
  const sel=p.sel??1;
  return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'No date yet':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Swipe through them. Not feeling one? Swap it.</p></div>
@@ -2720,7 +2751,7 @@ function changed(k,pm){const last=k.sessions[k.sessions.length-1];if(!last)retur
   :`<p class="mut" style="margin:0">Goals ${nm} hasn't done yet come round again. The second try shows up here next to the first.</p>`}</div>
  <div class="card"><h2>Ask ${nm} about ${when} ${what}</h2><p class="askq">${esc(goalName(pick))}</p><p>${pick.result==='did'?`${nm} did this one. Ask to see how.`:pick.result==='almost'?`${nm} almost got this one. Ask what was missing.`:'This one was hard. Ask what got in the way.'}${tip&&tip!==OWNTIP?' '+esc(tip):''}</p></div>`}
 // A goal in the library, with its harder steps and the one this player is on.
-function libRow(k,g){const n=stepOf(k,g.id),top=maxStep(g.id);return `<div class="lib"><b>${esc(g.t)}</b><div>${esc(g.tip)}</div>${top>1?`<ol class="lsteps" start="2">${STEPS[g.id].map((s,i)=>`<li${n===i+2?' class="on"':''}>${esc(s[0])}${n===i+2?`<em>${esc(k.name)} is on this step</em>`:''}</li>`).join('')}</ol>`:''}</div>`}
+function libRow(k,g){const n=stepOf(k,g.id),top=maxStep(g.id);return `<div class="lib"><b>${esc(g.t)}</b>${g.only==='keep'?'<div><span class="tag">When in goal</span></div>':''}<div>${esc(g.tip)}</div>${top>1?`<ol class="lsteps" start="2">${STEPS[g.id].map((s,i)=>`<li${n===i+2?' class="on"':''}>${esc(s[0])}${n===i+2?`<em>${esc(k.name)} is on this step</em>`:''}</li>`).join('')}</ol>`:''}</div>`}
 function vParent(){const k=kid();const tab=UI.ptab||'progress';
  const tabs=[['progress','Progress'],['rewards','Rewards'],['goals','Goals'],['settings','Settings']];
  let body='';
@@ -2945,22 +2976,23 @@ const ACT={
  pick:d=>{DB.cur=d.id;save();go('home')},
  swto:d=>{const i=DB.kids.indexOf(kid()),j=DB.kids.findIndex(x=>x.id===d.id);if(j<0||j===i)return;swGo(d.id,j>i?1:-1,true)},
  switch:()=>{DB.cur=null;save();go('pick')},
- plan:()=>{const n=kid().next;const up=n&&n.at>Date.now();
-  go('plan',{plan:up?{type:n.type,day:dayDiff(n.at),time:hhmm(n.at),goals:null}:{type:null,day:0,time:pad2(Math.min(20,new Date().getHours()+1))+':00',goals:null},tips:false})},
- replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,day:a.at?Math.max(0,dayDiff(a.at)):null,time:a.at?hhmm(a.at):'10:00',goals:a.goals},tips:false})},
+ plan:()=>{const n=kid().next;const up=n&&n.at>Date.now(),gk=keepsGoal(kid());
+  go('plan',{plan:up?{type:n.type,day:dayDiff(n.at),time:hhmm(n.at),goals:null,gk}:{type:null,day:0,time:pad2(Math.min(20,new Date().getHours()+1))+':00',goals:null,gk},tips:false})},
+ replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,day:a.at?Math.max(0,dayDiff(a.at)):null,time:a.at?hhmm(a.at):'10:00',goals:a.goals,gk:!!a.gk},tips:false})},
  ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
+ pkeep:()=>{readPlanTime();UI.plan.gk=!UI.plan.gk;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
  warm:(d,el)=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];const on=a.warm[+d.i]=!a.warm[+d.i];save();el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);if(on)buzz(12);const c=$('.wtog .wc');if(c)c.textContent=`${a.goals.filter((_,j)=>a.warm[j]).length} of ${a.goals.length} done`},
- pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();UI.plan.goals=k.firstPicks&&!k.sessions.length?k.firstPicks:suggest(k,UI.plan.type);UI.plan.sel=1;render();window.scrollTo(0,0);handDeal()},
+ pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();const gk=!!UI.plan.gk;UI.plan.goals=k.firstPicks&&!k.sessions.length&&k.firstPicks.some(g=>isKeep(g.gid))===gk?k.firstPicks:suggest(k,UI.plan.type,gk);UI.plan.sel=1;render();window.scrollTo(0,0);handDeal()},
  pback:()=>{UI.plan.goals=null;render()},
  swap:d=>{const p=UI.plan;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
-  const doit=()=>{swapGoal(kid(),p.goals,i,p.type);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
+  const doit=()=>{swapGoal(kid(),p.goals,i,p.type,p.gk);render();const n=document.querySelector(`.gc[data-i="${i}"]`);if(n&&!RM())n.animate([{translate:'0 70px',opacity:0},{translate:'0 0',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
   if(el&&!RM()){el.classList.add('out');setTimeout(doit,260)}else doit()},
  psel:d=>handSet(+d.i),
  tips:()=>{UI.tips=!UI.tips;render()},
  lock:()=>{const k=kid();const p=UI.plan;const at=atFrom(p.day,p.time);const old=k.active;
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
-  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});const art=$('.gc[aria-pressed=true] .art');if(art)art.dataset.m='goal';if(k.firstPicks)delete k.firstPicks;save();buzz(12);go('home',{bi:p.sel??1})},
+  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,...(p.gk?{gk:true}:{}),warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});const art=$('.gc[aria-pressed=true] .art');if(art)art.dataset.m='goal';if(k.firstPicks)delete k.firstPicks;save();buzz(12);go('home',{bi:p.sel??1})},
  btab:d=>boardSet(+d.i),
  bplay:()=>playDia($('.bdw .dia')),
  bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u)},
@@ -3052,7 +3084,7 @@ const ACT={
   if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
    if(o.fm)k.note={from:o.role||'',text:o.fm,date:Date.now()};
-   useSport(k.sport);k.firstPicks=suggest(k,'any');
+   useSport(k.sport);k.firstPicks=suggest(k,'any',keepsGoal(k));
    DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
    Stats.track('player_created',{sport:k.sport,has_reward:!!o.rn,focus_skills:k.focus.length,adding_player:!!o.add,players:DB.kids.length});
    if(DB.pin){o.step=6;obAnim(1);return}
