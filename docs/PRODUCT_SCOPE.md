@@ -16,7 +16,8 @@ Kids aged 5 to 12 at local clubs often get little individual coaching or feedbac
 
 ## MVP features
 - Player profiles (several kids per device), emoji avatar, age, position
-- Goal library of ~60 goals per sport across 6 skills: Passing, Dribbling, Shooting, Defending, Teamwork, Mindset
+- Goal library of ~70 goals per sport across 6 skills: Passing, Dribbling, Shooting, Defending, Teamwork, Mindset
+- 6 football goals for goalkeepers, only used when the player says they are in goal that day. They count as Defending
 - Harder steps on 20 of the goals (`STEPS` in `index.html`). Two "Did it" answers bring the next step, two "Not yet" in a row bring back the one before. The step is worked out from past check-ins, so a goal id must never be reused or removed
 - Session planner with 3 age-matched goals + swap
 - Post-session check-in with stars
