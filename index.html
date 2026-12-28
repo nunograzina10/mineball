@@ -950,7 +950,7 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .first3 b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
 .first3 .fg span{font-size:14px;line-height:1.35;color:var(--mut);display:block;margin-top:2px}
 @media (min-width:960px){
-.wroot>.wwhy{grid-row:4}.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-row:5}.wdemo+.wsec>p{grid-row:6}.wroot>.wdemo,.wdemo+.wsec>.wrows{grid-row:7}.wdemo+.wsec>.wlev{grid-column:main;grid-row:8}.wsec+.wsec{grid-row:9}.wsec+.wsec>h2,.wsec+.wsec>p{grid-row:auto}.wroot>.wend{grid-row:10}.wroot>.wsite{grid-row:11}
+.wroot>.wwhy{grid-row:4}.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-row:5}.wdemo+.wsec>p{grid-row:6}.wroot>.wdemo,.wdemo+.wsec>.wrows{grid-row:7}.wdemo+.wsec>.wlev{grid-column:1/-1;grid-row:8}.wsec+.wsec{grid-row:9}.wsec+.wsec>h2,.wsec+.wsec>p{grid-row:auto}.wroot>.wend{grid-row:10}.wroot>.wsite{grid-row:11}
 .wroot>.wage{grid-column:main;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;margin:24px 0 72px;align-content:start}
 .wage h2{font-size:56px}.wlook{min-height:0;margin-bottom:12px}.wage h2,.wage .ages{grid-column:1}.wage .board{grid-column:2;grid-row:1/6;margin:0;height:420px;border-radius:18px 18px 18px 6px}
 }
@@ -987,27 +987,28 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .wweek{height:300vh;height:290svh;margin-bottom:40px}
 .wpin{position:sticky;top:0;height:100vh;height:100svh;padding:16px 0}
 }
-@media (prefers-reduced-motion:no-preference) and (max-width:959px) and (min-height:580px),(prefers-reduced-motion:no-preference) and (min-width:960px) and (min-height:740px){
-.wlevp{position:sticky;top:44px}.wlev::after{content:"";display:block;height:80vh}
-}
-/* ===== Welcome: the levels. Level 1 is the bottom rung and the top level is the biggest. Gold climbs from the bottom as you scroll ===== */
-.wlev{margin:44px 0 0}
-.wlev h3{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1;margin:0 0 14px}
-.wlev ol{list-style:none;margin:0;padding:0}
-.wlev li{display:flex;align-items:baseline;gap:12px;padding:4px 0}
-.wlev li i{flex:none;width:22px;font-style:normal;font-family:var(--disp);font-weight:700;font-size:20px;color:var(--mut);font-variant-numeric:tabular-nums;transition:color .22s}
-.wlev li.got i{color:var(--gold)}
-.wlev li b{position:relative;font-family:var(--disp);font-weight:700;font-size:calc(22px + var(--i)*2.6px);line-height:.98;color:#564a78}
-.wlev li b::after{content:attr(data-t);position:absolute;inset:0;color:var(--gold);clip-path:inset(-.2em var(--p,100%) -.2em 0)}
-.wlev li span{flex:none;margin-left:auto;font-size:13px;color:var(--mut);transition:color .22s}
-.wlev li.got span{color:var(--ink)}
+/* ===== Welcome: the levels. Leo walks through all ten, drawn on a canvas. Drag him along or tap a number ===== */
+.wlev{margin:52px 0 0}
+.wlev h3{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;margin:0 0 16px;text-wrap:balance}
+.wlpic{position:relative;height:330px;margin:0 -18px;overflow:hidden;background:#1a1238;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.wlpic:active{cursor:grabbing}
+.wlpic canvas{display:block;width:100%;height:100%}
+.wlpic span{position:absolute;left:0;right:0;bottom:11px;text-align:center;font-size:14px;font-weight:600;color:#cfc8e2;pointer-events:none;transition:opacity .22s}
+.wlpic.used span{opacity:0}
+.wlt{margin:16px 0 12px}
+.wlt b{display:block;font-family:var(--disp);font-weight:700;font-size:min(36px,9.1vw);line-height:1;color:var(--gold);white-space:nowrap}
+.wlt i{font-style:normal}
+.wlt span{display:block;margin-top:6px;font-size:16px;color:var(--mut);font-variant-numeric:tabular-nums}
+.wlgo{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));isolation:isolate}
+.wlgo::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:10%;border-radius:12px 12px 12px 4px;background:var(--g);transform:translateX(calc(var(--p,0)*100%))}
+.wlgo button{height:48px;font-family:var(--disp);font-weight:700;font-size:22px;color:var(--mut);border-radius:12px 12px 12px 4px}
+.wlgo button.got{color:var(--gold)}.wlgo button[aria-pressed=true]{color:#fff}
 /* Medals turn once like a tossed coin, and the skill bars fill once */
 .wshelf{perspective:500px}
 .wshelf.spin .medal{animation:wcoin .9s cubic-bezier(.2,.7,.2,1) both}
 .wshelf.spin div:nth-child(2) .medal{animation-delay:.08s}.wshelf.spin div:nth-child(3) .medal{animation-delay:.16s}.wshelf.spin div:nth-child(4) .medal{animation-delay:.24s}.wshelf.spin div:nth-child(5) .medal{animation-delay:.32s}
 @keyframes wcoin{from{transform:rotateY(-540deg)}}
 .wsk .wtr i{transition-duration:.7s}.wpanel.wait .wtr i{transform:scaleX(0)!important}
-@media (prefers-reduced-motion:reduce){.wlev li b{color:var(--ink)}.wlev li b::after{content:none}}
 @media (max-width:959px) and (max-height:720px){.whero{min-height:0}.whero h1{font-size:50px}.whero .wsport{margin-top:14px}.wsport+h1{margin-top:18px}.wair{min-height:190px;margin:8px 0 14px}}
 @media (min-width:960px){
 .whero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:32px;grid-template-rows:auto auto auto auto auto 1fr;min-height:max(100svh,680px)}
@@ -1025,8 +1026,9 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .wtilt .pc-back{padding:26px 28px}.wtilt .pc-back h3{font-size:36px;margin:10px 0 18px}.wtilt .pc-g{padding:16px 0;font-size:18px}
 .wsteps{grid-column:1;grid-row:3;margin:0;max-width:480px}
 .wweek .wcap{grid-column:1;grid-row:4;font-size:19px!important;max-width:36ch;margin-top:18px!important}
-.wdemo+.wsec>.wlev{margin-top:88px}.wlevp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);column-gap:60px;align-items:start}.wlev h3{font-size:56px;line-height:.95;max-width:6em}
-.wlev li{gap:20px}.wlev li i{width:34px;font-size:28px}.wlev li b{font-size:calc(26px + var(--i)*5.2px)}.wlev li span{font-size:17px;margin-left:0}
+.wdemo+.wsec>.wlev{display:grid;grid-template-columns:subgrid;margin-top:96px}.wlev>*{grid-column:main}.wlev h3{font-size:56px;line-height:.95;margin-bottom:28px;max-width:14em}
+.wlev .wlpic{grid-column:1/-1;height:min(480px,58vh);min-height:340px;margin:0}
+.wlbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:60px;align-items:center;margin-top:24px}.wlt{margin:0}.wlt b{font-size:48px}.wlgo button{height:56px;font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -2623,6 +2625,112 @@ return{
  fit(){if(host?.isConnected){fit();if(!raf)draw()}}
 }})();
 
+// ---------- Welcome: the ten levels ----------
+// Leo walks through the ten levels, from the touchline to the statue outside the stadium. Dragging the picture walks him,
+// the numbers send him to a level, and he walks the whole way once when the picture first comes on screen.
+// Everything is drawn flat on a 2D canvas, only while he is moving. One unit is Leo's height and y goes down.
+const CLIMB=(()=>{
+const GAP=3.1,C={back:'#1a1238',far:'#231949',floor:'#2b1f57',edge:'#3d2e78',a:'#34276b',b:'#46368c',c:'#6352b3',d:'#120c26',cream:'#efe9fb',gold:'#e8c26a',deep:'#b8913a',skin:'#c98f68',hair:'#2a1a1c'};
+let host=null,cv,c,W=0,H=0,k=1,dpr=1,p=0,sport='football',go=null,raf=0,drag=null,timers=[],shown=-1;
+const D=Math.PI/180,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ss=t=>{t=clamp(t);return t*t*(3-2*t)};
+// ---- drawing helpers
+const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+const poly=(pts,f)=>{c.fillStyle=f;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+const line=(pts,s,w,dash)=>{c.strokeStyle=s;c.lineWidth=w;c.lineCap=dash?'butt':'round';c.lineJoin='round';c.setLineDash(dash||[]);c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])};
+const disc=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+const type=(t,x,y,s,f)=>{c.save();c.translate(x,y);c.scale(s/100,s/100);c.fillStyle=f;c.font='700 100px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';c.fillText(t,0,0);c.restore()};
+const ball=(x,y,r,f=C.gold)=>{disc(x,y,r,f);const s=C.d,w=r*.16;if(sport==='football'){c.fillStyle=s;c.beginPath();for(let i=0;i<5;i++){const a=i*72*D-Math.PI/2;c.lineTo(x+Math.cos(a)*r*.4,y+Math.sin(a)*r*.4)}c.fill();for(let i=0;i<5;i++){const a=i*72*D-Math.PI/2;line([[x+Math.cos(a)*r*.4,y+Math.sin(a)*r*.4],[x+Math.cos(a)*r*.86,y+Math.sin(a)*r*.86]],s,w)}}
+ else{line([[x-r*.95,y],[x+r*.95,y]],s,w);line([[x,y-r*.95],[x,y+r*.95]],s,w);for(const q of [-1,1]){c.beginPath();c.arc(x+q*r*1.25,y,r*.85,q>0?125*D:-55*D,q>0?235*D:55*D);c.strokeStyle=s;c.lineWidth=w;c.stroke()}}};
+const star=(x,y,r,f)=>{const q=[];for(let i=0;i<10;i++){const a=i*36*D-Math.PI/2,m=i%2?r*.42:r;q.push([x+Math.cos(a)*m,y+Math.sin(a)*m])}poly(q,f)};
+const cup=(x,y,s,f=C.gold)=>{c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=f;c.lineWidth=.16;for(const q of [-1,1]){c.beginPath();c.ellipse(q*.42,-.98,.24,.27,0,0,7);c.stroke()}c.fillStyle=f;c.beginPath();c.moveTo(-.46,-1.4);c.lineTo(.46,-1.4);c.bezierCurveTo(.46,-.7,.26,-.55,.09,-.48);c.lineTo(.09,-.24);c.lineTo(.32,-.2);c.lineTo(.32,0);c.lineTo(-.32,0);c.lineTo(-.32,-.2);c.lineTo(-.09,-.24);c.lineTo(-.09,-.48);c.bezierCurveTo(-.26,-.55,-.46,-.7,-.46,-1.4);c.fill();c.restore()};
+const shirtAt=(x,y,s,f,num,nf)=>{c.save();c.translate(x-s/2,y);c.scale(s/24,s/24);c.fillStyle=f;c.fill(new Path2D(SHIRT[sport]));c.restore();if(num)type(num,x,y+s*.66,s*.36,nf)};
+// ---- a player. Angles are in degrees from straight down, and a positive one points right. a: two arms, l: two legs.
+const STAND={a:[-14,-8,14,8],l:[-7,-3,7,3]};
+const at=(x,y,g,n)=>[x+Math.sin(g*D)*n,y+Math.cos(g*D)*n];
+function man(x,y,s,q,o={}){const kit=o.kit||C.b,skin=o.skin||C.skin,one=o.one,bb=sport==='basketball',f=v=>one||v;
+ c.save();c.translate(x,y);c.scale(s,s);const T=.215,S=.2,U=.15,F=.14,[a,b,d,e]=q.l,drop=Math.max(Math.cos(a*D)*T+Math.cos(b*D)*S,Math.cos(d*D)*T+Math.cos(e*D)*S)+.035,ln=q.n||0;
+ const hip=[0,-drop],nk=[Math.sin(ln*D)*.29,-drop-Math.cos(ln*D)*.29],hands=[];
+ const leg=(sx,g,h)=>{const h0=[sx,hip[1]],kn=at(...h0,g,T),an=at(...kn,h,S);line([h0,kn,an],f(skin),.085);if(!bb)line([at(...kn,h,.06),an],f(o.sock||kit),.088);else line([at(...kn,h,.13),an],f(C.cream),.086);line([h0,at(...h0,g,bb?.2:.13)],f(o.shorts||(bb?kit:C.cream)),.125);line([[an[0]-.01,an[1]],[an[0]+(q.f===0?0:.05),an[1]+.004]],f(o.boot||C.cream),.07)};
+ leg(-.05,a,b);leg(.05,d,e);
+ const arm=(sx,g,h)=>{const s0=[nk[0]+sx,nk[1]+.045],el=at(...s0,g,U),ha=at(...el,h,F);line([s0,el,ha],f(skin),.062);if(!bb)line([s0,at(...s0,g,.08)],f(kit),.088);if(o.band&&sx>0){line([at(...s0,g,.045),at(...s0,g,.09)],C.gold,.105,[1,0])}hands.push(ha)};
+ const behind=q.b;if(behind){arm(-.105,q.a[0],q.a[1]);arm(.105,q.a[2],q.a[3])}
+ line([[nk[0],nk[1]-.05],[nk[0],nk[1]+.02]],f(skin),.075);
+ poly([[nk[0]-.125,nk[1]+.02],[nk[0]-.05,nk[1]-.012],[nk[0]+.05,nk[1]-.012],[nk[0]+.125,nk[1]+.02],[hip[0]+.105,hip[1]+.03],[hip[0]-.105,hip[1]+.03]],f(kit));
+ if(o.num)type(o.num,(nk[0]+hip[0])/2+(o.cap?-.035:0),(nk[1]+hip[1])/2+.075,o.cap?.17:.2,o.numC||C.cream);if(o.cap)type('C',nk[0]+.066,nk[1]+.12,.15,C.gold);
+ if(!behind){arm(-.105,q.a[0],q.a[1]);arm(.105,q.a[2],q.a[3])}
+ const hx=nk[0]+Math.sin(ln*D)*.12+(q.h||0),hy=nk[1]-.135;disc(hx,hy,.1,f(skin));if(!one){c.fillStyle=o.hair||C.hair;c.beginPath();c.arc(hx,hy-.006,.106,176*D,372*D);c.quadraticCurveTo(hx+.02,hy-.045,hx-.105,hy);c.fill()}else disc(hx,hy-.015,.105,one);
+ c.restore();return hands.map(h=>[x+h[0]*s,y+h[1]*s])}
+// ---- poses
+const P={hold:{a:[-22,42,22,-42],l:[-8,-3,8,3]},sit:{a:[12,55,30,62],l:[74,2,86,4],n:-4},ready:{a:[-28,20,150,170],l:[-10,-4,10,4]},proud:{a:[-38,48,38,-48],l:[-10,-4,10,4]},pass:{a:[-62,-40,58,85],l:[-24,-34,34,12],n:-8},point:{a:[-42,46,112,108],l:[-10,-4,12,5]},lift:{a:[-158,-184,158,184],l:[-10,-4,10,4],b:1},wave:{a:[-30,-14,140,176],l:[-9,-3,9,3]},cut:{a:[-20,20,150,172],l:[-16,2,34,-12]},statue:{a:[-46,44,152,166],l:[-14,-4,26,-30]},look:{a:[-14,-6,14,6],l:[-7,-3,7,3],h:.018}};
+const mates=(x,n,q,s,o={})=>{for(let i=0;i<n;i++)man(x+i*.36,0,s*(1-(i%2)*.05),q,{one:i%2?C.b:C.c,...o})};
+// The stand behind fills up as the levels go by.
+const fans=(x,w,rows,gold)=>{for(let r=rows-1;r>=0;r--){const y=-.62-r*.2;rect(x,y+.06,w,.2,r%2?C.a:'#2d2160');for(let i=0;i<w/.17;i++){const h=Math.abs(Math.sin((i+1)*12.9+r*78.2)*43758.5)%1,fx=x+.085+i*.17,fy=y-.02-h*.03;disc(fx,fy,.048,h>.5?C.b:C.c);if(gold&&h>.5){line([[fx-.045,fy+.052],[fx+.045,fy+.052]],C.gold,.04)}}}};
+const bench=()=>{poly([[-.95,-1.02],[.95,-1.02],[1.08,-.86],[1.08,0],[1.02,0],[1.02,-.84],[-.95,-.84]],C.b);rect(-.95,-.86,.06,.86,C.b);rect(-.86,-.8,1.88,.55,C.a);rect(-.85,-.245,1.8,.05,C.c);for(const x of [-.75,.8])rect(x,-.2,.05,.2,C.c);for(const x of [-.55,.45])man(x,0,.92,P.sit,{one:C.c})};
+const tunnel=()=>{poly([[-1.05,0],[-1.05,-1.55],[1.05,-1.55],[1.05,0],[.72,0],[.72,-1.22],[-.72,-1.22],[-.72,0]],C.b);rect(-.72,-1.22,1.44,1.22,C.d);line([[-.72,0],[-.72,-1.22],[.72,-1.22],[.72,0]],C.gold,.035);mates(-.47,2,STAND,.8);man(.5,0,.8,STAND,{one:C.b})};
+const official=()=>{man(-.62,0,1.12,{a:[-10,-4,120,160],l:[-7,-3,7,3]},{one:C.c});c.save();c.translate(-.24,-1.1);rect(-.2,-.17,.4,.34,C.d);c.strokeStyle=C.gold;c.lineWidth=.025;c.strokeRect(-.2,-.17,.4,.34);type('8',0,.115,.33,C.gold);c.restore()};
+// Each level: how Leo stands (q), how far off the ground (y), what is drawn behind him (back) and what he holds or has in front (front).
+// Gold marks the one thing that is new at that level.
+const FOOT=[
+ {q:P.hold,held:1,back(){for(let i=0;i<3;i++){rect(-1.2+i*.82,-.42,.78,.42,i%2?C.a:C.b)}for(const x of [-1.05,1.05])line([[x,0],[x+.05,-.95]],C.c,.025);poly([[1.1,-.95],[1.1,-.7],[.82,-.8]],C.c)},front(h){ball((h[0][0]+h[1][0])/2,h[0][1]-.005,.105)}},
+ {q:P.sit,y:0,back:bench,o:{numC:C.gold}},
+ {q:P.ready,back:official,o:{}},
+ {q:P.proud,back:tunnel},
+ {q:P.pass,back(){man(1.05,0,.92,{a:[-60,-40,60,40],l:[-26,-10,26,-20]},{one:C.c});man(-.85,0,.92,{a:[-40,-10,40,60],l:[-22,-30,20,4]},{one:C.b})},front(h,on){c.strokeStyle=C.gold;c.lineWidth=.024;c.setLineDash([.06,.045]);c.beginPath();c.moveTo(.26,-.1);c.quadraticCurveTo(.6,-1.35*on,.96,-.3);c.stroke();c.setLineDash([]);const t=.62*on;ball(.26*(1-t)**2+1.2*t*(1-t)+.96*t*t,-.1*(1-t)**2-2.7*on*t*(1-t)-.3*t*t,.075)}},
+ {q:P.point,back(){mates(-1.05,2,STAND,.94);man(.98,0,.94,STAND,{one:C.c})},o:{band:1}},
+ {q:P.lift,held:1,y:.2,back(){rect(-1,-.2,2,.2,C.b);rect(-1,-.2,2,.03,C.c);for(const [x,o] of [[-.7,C.c],[-.38,C.b],[.42,C.b],[.74,C.c]])man(x,-.2,.86,{a:[-150,-168,150,168],l:[-9,-3,9,3],b:1},{one:o})},front(h){cup((h[0][0]+h[1][0])/2,Math.min(h[0][1],h[1][1])+.03,.3)}},
+ {q:P.wave,back(){fans(-1.25,2.5,5,1);rect(-1.25,-.46,2.5,.46,C.b)}},
+ {q:P.proud,x:.66,back(){rect(-1.1,-1.72,2.2,1.72,C.a);c.strokeStyle=C.gold;c.lineWidth=.045;for(const x of [-.72,.72])rect(x-.24,-1.32,.48,.62,C.d);rect(-.4,-1.62,.8,.98,C.d);c.strokeRect(-.4,-1.62,.8,.98);shirtAt(0,-1.56,.66,KIT0,'8',C.cream);cup(-.72,-.8,.24,C.c);cup(.72,-.8,.24,C.c)}},
+ {q:P.statue,y:.52,gold:1,back(){rect(-1.35,-1.5,2.7,1.5,C.a);rect(-1.45,-1.62,2.9,.14,C.b);for(let i=0;i<5;i++){const x=-1.08+i*.54;c.fillStyle=C.d;c.beginPath();c.arc(x,-.78,.17,Math.PI,0);c.lineTo(x+.17,0);c.lineTo(x-.17,0);c.fill()}for(let i=0;i<6;i++)rect(-1.36+i*.54,-1.4,.03,.3,C.b);poly([[-.38,0],[-.33,-.46],[.33,-.46],[.38,0]],C.c);rect(-.37,-.52,.74,.07,C.cream);type('LEO 8',0,-.18,.19,C.d)},front(){man(.84,0,.72,{...P.hold,h:-.02},{kit:C.b,skin:'#8d5b3e'});ball(.84,-.41,.08,C.cream)},prop(h){ball(.17,-.52-.065,.07)}}];
+const HOOP=[
+ {q:P.hold,held:1,back(){for(let i=0;i<9;i++)line([[-1.2+i*.3,0],[-1.2+i*.3,-.8]],C.a,.016);line([[-1.25,-.8],[1.25,-.8]],C.a,.03);line([[.86,0],[.86,-1.55]],C.b,.06);rect(.52,-1.82,.62,.44,C.c);line([[.42,-1.42],[.72,-1.42]],C.cream,.03);line([[.44,-1.4],[.5,-1.2],[.64,-1.2],[.7,-1.4]],C.cream,.014)},front(h){ball((h[0][0]+h[1][0])/2,h[0][1]-.005,.115)}},
+ {q:P.sit,back(){for(let i=-2;i<3;i++){rect(i*.42-.16,-.62,.32,.28,C.a);rect(i*.42-.17,-.245,.36,.045,C.c);for(const x of [-.14,.14])rect(i*.42+x,-.2,.025,.2,C.c)}for(const x of [-.84,-.42,.42,.84])man(x,0,.92,P.sit,{one:C.c})},o:{numC:C.gold}},
+ {q:P.ready,back(){rect(-1.05,-.42,1.3,.42,C.b);rect(-1.09,-.46,1.38,.05,C.c);for(const x of [-.82,-.02])man(x,-.2,.8,STAND,{one:C.c});rect(-1.05,-.42,1.3,.42,C.b);rect(-1.09,-.46,1.38,.05,C.c);line([[-.42,-.46],[-.42,-1.1]],C.c,.035);rect(-.66,-1.56,.48,.48,C.d);c.strokeStyle=C.gold;c.lineWidth=.025;c.strokeRect(-.66,-1.56,.48,.48);type('8',-.42,-1.17,.42,C.gold)},x:.48},
+ {q:P.proud,back:tunnel},
+ {q:P.pass,back(){man(1.05,0,.96,{a:[62,80,74,90],l:[-24,-6,26,-14]},{one:C.c});man(-.85,0,.96,{a:[-70,-120,70,120],l:[-24,-4,24,4]},{one:C.b})},front(h,on){line([[h[1][0]+.04,h[1][1]],[.62,-.07],[.98,-.5]],C.gold,.024,[.06,.045]);const t=.55*on,x0=h[1][0]+.04,y0=h[1][1];if(t<.45)ball(x0+(.62-x0)*t/.45,y0+(-.07-y0)*t/.45,.09);else ball(.62+.36*(t-.45)/.55,-.07-.43*(t-.45)/.55-.02,.09)}},
+ {q:P.point,back(){mates(-1.05,2,STAND,1);man(.98,0,1,STAND,{one:C.c})},o:{cap:1}},
+ {q:P.wave,back(){star(0,-.84,.98,C.a);c.save();c.globalAlpha=1;star(0,-.84,.86,C.gold);star(0,-.84,.78,C.d);c.restore()}},
+ {q:P.lift,held:1,back(){fans(-1.25,2.5,5,0);rect(-1.25,-.46,2.5,.46,C.b)},front(h){const x=(h[0][0]+h[1][0])/2,y=Math.min(h[0][1],h[1][1])+.03;rect(x-.09,y-.09,.18,.09,C.deep);poly([[x-.05,y-.09],[x+.05,y-.09],[x+.02,y-.26],[x-.02,y-.26]],C.gold);ball(x,y-.33,.095)}},
+ {q:P.cut,y:.72,back(){line([[1.02,0],[1.02,-2.02]],C.b,.08);rect(.3,-2.5,.86,.62,C.c);rect(.52,-2.2,.3,.24,C.a);for(const x of [-.34,.3])line([[x*.6,-1.02],[x,0]],C.cream,.035);for(let i=1;i<5;i++){const y=-i*.2,w=.34-.12*i/5;line([[-w,y],[w,y]],C.cream,.028)}},front(h){line([[.08,-1.9],[.5,-1.9]],C.cream,.04);for(let i=0;i<5;i++)line([[.1+i*.095,-1.88],[.18+i*.055,-1.6]],C.gold,.018);for(let i=1;i<3;i++)line([[.1+i*.03,-1.88+i*.1],[.48-i*.03,-1.88+i*.1]],C.gold,.016)}},
+ {q:P.look,x:-.42,back(){fans(-1.35,2.7,4,0);rect(-1.35,-.46,2.7,.46,C.b);line([[-1.35,-2.15],[1.35,-2.15]],C.b,.07);for(let i=0;i<9;i++)line([[-1.35+i*.3,-2.15],[-1.2+i*.3,-2.4],[-1.05+i*.3,-2.15]],C.b,.03);for(const x of [-.98,1.06]){rect(x-.2,-2.1,.4,.62,C.a);type('8',x,-1.66,.4,C.b)}},front(h,on){const y=-2.05+(1-on)*.75;for(const x of [-.2,.3])line([[x,-2.15],[x,y+.08]],C.cream,.014);shirtAt(.05,y,.98,C.gold,'8',C.d)}}];
+// The kid who carries the balls now looks up at him.
+const LAST=HOOP[9].front;HOOP[9].front=(h,on)=>{LAST(h,on);man(.62,0,.72,{...P.hold,h:-.02},{kit:C.b,skin:'#8d5b3e'});ball(.62,-.41,.085,C.cream)};
+// ---- the frame
+const SET=()=>sport==='football'?FOOT:HOOP;
+function draw(){if(!cv)return;const S=SET(),x0=W/2/k,gy=H*.86;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=C.back;c.fillRect(0,0,W,H);
+ const world=(dx)=>c.setTransform(k*dpr,0,0,k*dpr,(W/2+dx*k)*dpr,gy*dpr);
+ // Far away, the ground they play at gets bigger from level to level.
+ world(-p*GAP*.4);for(let i=-6;i<20;i++){const x=i*.9,l=clamp(x/(GAP*.4),0,9),h=.35+l*.155;rect(x-.46,-h,.92,h,C.far);if(i%3===0){line([[x,0],[x,-h-.5]],C.far,.05);rect(x-.2,-h-.66,.4,.2,C.far)}}
+ c.setTransform(dpr,0,0,dpr,0,0);rect(0,gy,W,H-gy,C.floor);rect(0,gy,W,2,C.edge);
+ const near=i=>Math.abs(i-p)*GAP<x0+1.6;
+ S.forEach((s,i)=>{if(!near(i))return;world((i-p)*GAP);const on=1-ss((Math.abs(i-p)-.08)/.42);s.back?.(on)});
+ // Leo: his pose at the nearest level, a walk in between.
+ const i=Math.min(8,Math.floor(p)),f=p-i,A=S[i],B=S[i+1],w=ss(f/.3)*ss((1-f)/.3),t=ss((f-.25)/.5),n=Math.round(p),N=S[n],on=1-ss((Math.abs(n-p)-.08)/.3);
+ const ph=f*Math.PI*2*2,sw=Math.sin(ph),co=Math.cos(ph),WALK={a:[-30*sw,-30*sw+16,30*sw,30*sw+16],l:[28*sw,28*sw-22*Math.max(0,co),-28*sw,-28*sw-22*Math.max(0,-co)],n:4};
+ const be=(a,b,d)=>{const m=mix(a,b,t);return mix(m,d,w)},q={a:[0,1,2,3].map(j=>be(A.q.a[j],B.q.a[j],WALK.a[j])),l:[0,1,2,3].map(j=>be(A.q.l[j],B.q.l[j],WALK.l[j])),n:be(A.q.n||0,B.q.n||0,WALK.n),h:be(A.q.h||0,B.q.h||0,0),b:N.q.b&&on>.3};
+ const lift=(N.y||0)*on,s=.86+.026*p,X=(N.x||0)*on;world(0);
+ const g=N.gold?ss((on-.45)/.5):0,o={kit:KIT0,num:p<.5?'':'8',...(on>.35?N.o:null)};let hands=man(X,-lift,s,q,o);if(g){c.save();c.globalAlpha=g;man(X,-lift,s,q,{one:C.gold,num:'8',numC:C.deep});c.restore()}
+ S.forEach((e,j)=>{if(!near(j)||!e.front)return;const v=1-ss((Math.abs(j-p)-.08)/.42);const mine=j===n;world(e.held&&mine?0:(j-p)*GAP);c.save();if(e.gold||e.q===P.look||e.q===P.cut)c.globalAlpha=1;else c.globalAlpha=mine?on:0;e.front(mine?hands:[[0,0],[0,0]],v);c.restore();if(e.prop&&mine){c.save();c.globalAlpha=g;e.prop();c.restore()}});
+ say()}
+// The name, the stars and the marker under the numbers follow him.
+function say(){const box=host.parentNode,n=Math.round(p),i=Math.min(8,Math.floor(p)),st=Math.round(mix(LEVELS[i][0],LEVELS[i+1][0],p-i));box.querySelector('.wlgo').style.setProperty('--p',p.toFixed(3));box.querySelector('[data-st]').textContent=st;
+ if(n===shown)return;shown=n;box.querySelector('.wlt b').textContent=LEVELS[n][1];box.querySelector('[data-lv]').textContent=n+1;box.querySelectorAll('.wlgo button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===n);b.classList.toggle('got',j<=n)})}
+// ---- time
+function tick(now){raf=0;if(!host?.isConnected||!go)return;go.t0??=now;const f=clamp((now-go.t0)/go.ms);p=mix(go.from,go.to,go.lin?f:ss(f));draw();if(f<1)raf=requestAnimationFrame(tick);else{const d=go.done;go=null;d?.()}}
+function walk(to,ms,done){to=clamp(to,0,9);cancelAnimationFrame(raf);if(RM()||Math.abs(to-p)<.002){go=null;raf=0;p=to;draw();done?.();return}go={from:p,to,ms:ms||Math.min(2600,420+Math.abs(to-p)*330),done};raf=requestAnimationFrame(tick)}
+function stop(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);raf=0;go=null}
+function fit(){const b=host.getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);k=H/2.75;draw()}
+addEventListener('resize',()=>{if(host?.isConnected)fit()});
+document.addEventListener('pointerdown',e=>{if(!host||!host.contains(e.target)||e.button)return;stop();drag={id:e.pointerId,x:e.clientX,p,on:false,v:0,lx:e.clientX,lt:e.timeStamp}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.on&&Math.abs(dx)<6)return;if(!drag.on){drag.on=true;host.classList.add('used')}const dt=Math.max(1,e.timeStamp-drag.lt);drag.v=.6*drag.v+.4*(e.clientX-drag.lx)/dt;drag.lx=e.clientX;drag.lt=e.timeStamp;p=clamp(drag.p-dx/(GAP*k)*1.35,0,9);draw()},{passive:true});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;const v=e.timeStamp-d.lt>90?0:d.v;let to=Math.round(p-v*.55);if(d.on&&Math.round(p)===Math.round(d.p)&&Math.abs(v)>.25)to=Math.round(d.p)-Math.sign(v);walk(to)};
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+return{
+ mount(el,sp){stop();drag=null;host=el;if(!el)return;if(sp!==sport)sport=sp;shown=-1;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');c=cv.getContext('2d');el.prepend(cv);fit();document.fonts?.load('700 20px "Barlow Condensed"').then(()=>{if(host===el&&!raf)draw()}).catch(()=>{})},
+ to(i){stop();host.classList.add('used');walk(i)},
+ // The whole way once: a short stop at each level, and a longer look at the last.
+ play(){const next=i=>{if(i>9)return;timers.push(setTimeout(()=>walk(i,620,()=>next(i+1)),i===1?500:300))};stop();p=0;draw();next(1)}
+}})();
+
 // ---------- Screens ----------
 const MV=n=>`<i class="mv" data-m="${n}" aria-hidden="true"></i>`;
 function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}${WORDMARK()}</span><div>
@@ -2658,16 +2766,12 @@ function wShow(i){if(i===WK)return;const from=WK;WK=i;const c=$('.wweek .pcard')
  c.querySelector('.pc-front').outerHTML=pcFront(wLeo(i===2?14:6),{streak:i===2?4:3,foil:1});c.classList.remove('flip');if(i===2){countUp(c.querySelector('[data-pcs]'),6,14,700);setTimeout(()=>{if(WK===2)foil(c)},420)}}
 function wStep(d){const i=+d.i,w=$('.wweek');if(!wPinned()){WK=-2;wShow(i);return}
  const r=w.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*[.27,.56,.88][i],behavior:'smooth'})}
-// Everything on the welcome page that follows the scroll: the camera over the pitch, Leo's match day and the levels.
+// Everything on the welcome page that follows the scroll: the camera over the pitch and Leo's match day.
 let WSC=false;
 function wScroll(){WSC=false;if(UI.screen!=='welcome')return;const vh=innerHeight,w=$('.wweek');if(!w||RM())return;
  const hero=$('.whero').getBoundingClientRect();if(hero.bottom>0)SCENE.look(WMX,Math.min(1,Math.max(0,-hero.top/hero.height))*1.1+WMY);
  const r=w.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
-  if(wPinned()){wShow(p<.12?-1:p<.42?0:p<.72?1:2);const q=p<.12?p/.12:p<.42?(p-.12)/.3:p<.72?(p-.42)/.3:(p-.72)/.28;w.style.setProperty('--tilt',((.5-q)*16).toFixed(2)+'deg')}}
- // The levels fill from the bottom rung up. Where the list can hold still it does, and the scroll does the climbing.
- const lv=$('.wlev'),lp=$('.wlevp');if(!lv)return;const o=lv.getBoundingClientRect(),q=lp.getBoundingClientRect();if(o.top>vh*1.5||o.bottom<-vh)return;
- const cs=getComputedStyle(lp),up=cs.position==='sticky'?(parseFloat(cs.top)-o.top)/Math.max(1,o.height-q.height):(vh-q.bottom)/Math.max(1,vh*.9-q.height),f=Math.min(1,Math.max(0,up*1.12))*LEVELS.length;
- lp.querySelectorAll('li').forEach(li=>{const v=Math.min(1,Math.max(0,f-li.dataset.l));li.style.setProperty('--p',(100-v*100).toFixed(1)+'%');li.classList.toggle('got',v>=1)})}
+  if(wPinned()){wShow(p<.12?-1:p<.42?0:p<.72?1:2);const q=p<.12?p/.12:p<.42?(p-.12)/.3:p<.72?(p-.42)/.3:(p-.72)/.28;w.style.setProperty('--tilt',((.5-q)*16).toFixed(2)+'deg')}}}
 addEventListener('scroll',()=>{if(!WSC&&UI.screen==='welcome'){WSC=true;requestAnimationFrame(wScroll)}},{passive:true});
 addEventListener('resize',()=>{if(UI.screen==='welcome')wScroll()});
 // With a mouse, the camera leans a little towards the pointer.
@@ -2725,7 +2829,10 @@ function vWelcome(){WS={on:[false,false,false]};WK=-1;const fresh=PREVSCR!=='wel
   <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns ${RESULTS.did.s} stars, Almost earns ${RESULTS.almost.s}, and Not yet still earns ${RESULTS.not.s}. All three done adds a bonus ${BONUS}.</span></div></div>
   <div class="wrow"><div><b>${numw(BADGES.length,1)} ${plural(BADGES.length,'medal')} to earn</b><span>These are five of them.</span></div></div>
   <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div></div>
-  <div class="wlev"><div class="wlevp"><h3>${numw(LEVELS.length,1)} levels to climb</h3><ol reversed>${LEVELS.map(([n,t],i)=>`<li style="--i:${i}" data-l="${i}"><i>${i+1}</i><b data-t="${t}">${t}</b><span>${n?n+' stars':'Start here'}</span></li>`).reverse().join('')}</ol></div></div>
+  <div class="wlev"><h3>${numw(LEVELS.length,1)} levels, from ${LEVELS[0][1]} to ${LEVELS.at(-1)[1]}</h3>
+   <div class="wlpic"><span>Drag to walk Leo up the levels</span></div>
+   <div class="wlbar"><p class="wlt"><b>${LEVELS[0][1]}</b><span>Level <i data-lv>1</i>, <i data-st>0</i> stars</span></p>
+   <div class="wlgo" role="group" aria-label="Levels">${LEVELS.map(([n,t],i)=>`<button type="button" data-act="wlevel" data-i="${i}" aria-pressed="${!i}" aria-label="Level ${i+1}, ${t}, ${n} stars">${i+1}</button>`).join('')}</div></div></div>
  </div>
  <div class="wsec" id="parents"><h2>For you</h2><p>You don't need to be a coach to help.</p>
   <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
@@ -2759,10 +2866,10 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
 let WPLAYED=false,WSCROLL=null,WTIMERS=[];
 function wStop(){if(WSCROLL){removeEventListener('scroll',WSCROLL);WSCROLL=null}WTIMERS.forEach(clearTimeout);WTIMERS=[]}
 let WIO=null,WSEEN={};
-// Three things on the page play once, when they first come on screen: the goal for this age, the medals and the skill bars.
-function wArm(){if(WIO){WIO.disconnect();WIO=null}wStop();if(UI.screen!=='welcome'){SCENE.mount(null);return}
- pcHint();SCENE.mount($('.wscene'),SPORT.id);wScroll();
- if('IntersectionObserver'in window&&!RM()){const hero=$('.whero'),once={'.wage .board':()=>playDia($('#wab .dia')),'.wshelf':el=>el.classList.add('spin'),'.wpanel':el=>el.classList.remove('wait')};
+// Four things on the page play once, when they first come on screen: the goal for this age, the medals, Leo's walk and the skill bars.
+function wArm(){if(WIO){WIO.disconnect();WIO=null}wStop();if(UI.screen!=='welcome'){SCENE.mount(null);CLIMB.mount(null);return}
+ pcHint();SCENE.mount($('.wscene'),SPORT.id);CLIMB.mount($('.wlpic'),SPORT.id);wScroll();
+ if('IntersectionObserver'in window&&!RM()){const hero=$('.whero'),once={'.wage .board':()=>playDia($('#wab .dia')),'.wshelf':el=>el.classList.add('spin'),'.wlpic':()=>CLIMB.play(),'.wpanel':el=>el.classList.remove('wait')};
   WIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero){SCENE.show(e.isIntersecting);return}if(e.intersectionRatio<.6)return;WIO.unobserve(e.target);WSEEN[e.target.dataset.once]=true;once[e.target.dataset.once](e.target)}),{threshold:[0,.6]});
   WIO.observe(hero);for(const q in once){const el=$(q);if(!el||WSEEN[q])continue;el.dataset.once=q;if(q==='.wpanel')el.classList.add('wait');WIO.observe(el)}}
  if(WPLAYED)return;
@@ -3461,6 +3568,7 @@ const ACT={
  welcome:()=>go('welcome'),
  wtick:(d,el)=>wTick(d,el),
  wstep:d=>wStep(d),
+ wlevel:d=>{if(WIO)WIO.unobserve($('.wlpic'));WSEEN['.wlpic']=true;CLIMB.to(+d.i)},
  wshoot:()=>{const p=WPT;WPT=null;WSHOT=true;$('.wshoot').classList.add('used');SCENE.shoot(p?.x,p?.y)},
  wage:d=>{WA={age:+d.a,n:0};waSet()},
  wmore:()=>{WA.n++;waSet()},
