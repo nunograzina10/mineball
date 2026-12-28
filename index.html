@@ -1854,7 +1854,7 @@ const MB_CONFIG={
  feedbackEmail:'support@myneball.com',  // Where the feedback form sends to.
  // PostHog usage stats, EU cloud. Paste the Project API key (starts with phc_) from PostHog, Settings, Project, General.
  // While it's empty, nothing loads and nobody is asked about stats.
- posthogKey:'',
+ posthogKey:'phc_qruKzMSdY6dqMRCR843uwPa3Sbk9QsxiySHB7kPp4Txk',
  posthogHost:'https://eu.i.posthog.com',
  posthogBeforeChoice:false  // true: count anonymous visits, in memory only, before a grown-up answers. false: nothing until they say yes.
 };
@@ -2008,7 +2008,7 @@ const Stats={ready:false,full:false,view:null,id:null,
    autocapture:false,capture_pageview:false,capture_pageleave:false,disable_surveys:true,respect_dnt:true,
    mask_all_text:true,mask_all_element_attributes:true,disable_session_recording:true,
    session_recording:{maskAllInputs:true,maskTextSelector:'*'}});
-  posthog.register({app:'mineball'});this.ready=true;this.full=yes;this.view=null;this.who();this.screen()},
+  posthog.register({app:'myneball'});this.ready=true;this.full=yes;this.view=null;this.who();this.screen()},
  // Called from the consent strip and from Settings.
  set(yes){try{localStorage.setItem(STATS_KEY,yes?'yes':'no')}catch(e){}
   if(yes){if(this.ready&&!this.full){posthog.set_config({persistence:'localStorage'});this.full=true;this.who();this.screen(true)}else this.start();this.track('stats_allowed')}
