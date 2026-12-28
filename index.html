@@ -263,7 +263,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 /* Welcome */
 .whero{position:relative;overflow:hidden;background:var(--g);color:var(--cream);margin:0 -18px;padding:calc(20px + env(safe-area-inset-top)) 22px 40px;border-radius:0 0 34px 8px}
 .whero .pitch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.13}
-.whero>*:not(.pitch):not(.wmow):not(.wplay){position:relative}
+:where(.whero>*:not(.pitch)){position:relative}
 .wm{display:block;height:1.1em;width:auto;flex:none;overflow:visible}
 .blab .wm{height:17px;color:var(--cream)}
 .wbrand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:21px}
@@ -397,29 +397,10 @@ details[open] summary .chev{transform:rotate(90deg)}
 @keyframes wstamp{0%{transform:scale(1.9) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
 @keyframes wring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 @keyframes wthud{0%{transform:none}40%{transform:translateY(3px)}100%{transform:none}}
-/* Welcome background: mown-grass stripes drift slowly and a chalk passing move replays behind the headline. Paused off screen, still under reduced motion. */
-.wmow,.wplay{position:absolute;inset:0;pointer-events:none}
-.wmow{overflow:hidden}
-.wmow svg{position:absolute;top:0;left:0;width:calc(100% + 88px);height:100%;animation:wmow 16s linear infinite}
-@keyframes wmow{from{transform:none}to{transform:translateX(-88px)}}
-.wplay svg{width:100%;height:100%;opacity:.3}
-.wplay .ln{fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.wplay .pl{fill:none;stroke:var(--cream);stroke-width:2}
-.wplay .op{fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;opacity:.7}
-.wplay .bl{fill:var(--gold);offset-path:path("M318 70 Q252 120 236 214 Q262 318 334 352");offset-distance:100%;offset-rotate:0deg}
-.wplay .l1{animation:wl1 9s cubic-bezier(.4,0,.2,1) infinite}
-.wplay .l2{animation:wl2 9s cubic-bezier(.4,0,.2,1) infinite}
-.wplay .bl{animation:wbl 9s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes wl1{0%,8%{stroke-dashoffset:1;opacity:1}22%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes wl2{0%,30%{stroke-dashoffset:1;opacity:1}44%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes wbl{0%{offset-distance:0%;opacity:0}6%,8%{offset-distance:0%;opacity:1}22%,30%{offset-distance:50%;opacity:1}44%,80%{offset-distance:100%;opacity:1}92%,100%{offset-distance:100%;opacity:0}}
-.whero.wpause .wmow svg,.whero.wpause .wplay *{animation-play-state:paused}
-[data-skin=midnight] .wplay .ln,[data-skin=midnight] .wplay .pl,[data-skin=midnight] .wplay .op{stroke:var(--neon)}
-[data-skin=midnight] .wplay svg{opacity:.4}
 /* The header has no bottom edge: its colour, stripes and chalk lines fade out into the page */
 .whero{background:none;border-radius:0}
 .whero::before{content:"";position:absolute;inset:0;background:var(--wbg,var(--g))}
-.whero::before,.whero .pitch,.whero .wmow,.whero .wplay{-webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 100%);mask-image:linear-gradient(to bottom,#000 48%,transparent 100%)}
+.whero::before,.whero .pitch,.wscene{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
 /* ===== In-app flow: sections are open, ruled and spaced, not boxed ===== */
 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 26px;margin:0}
 .top+.card,.tabs+.card,.types+.card,.tabs+.pbody>.card:first-child{border-top:0;padding-top:6px}
@@ -534,10 +515,6 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .wsteps button{flex:1;min-height:60px;padding:8px 10px;border:1px solid rgba(var(--cr),.2);border-radius:12px 12px 4px 4px;text-align:left;color:rgba(var(--cr),.7);font-size:13px;font-weight:600}
 .wsteps button b{display:block;font-family:var(--disp);font-size:22px;line-height:1;color:var(--cream)}
 .wsteps button[aria-pressed=true]{border-color:var(--gh2);background:rgba(var(--cr),.08)}
-.wsteps button.nudge{animation:wnudge .9s cubic-bezier(.3,.7,.3,1) 1}
-@keyframes wnudge{40%{transform:translateY(-6px);border-color:var(--gh2);background:rgba(var(--cr),.1)}100%{transform:none}}
-[data-skin=midnight] .wsteps button.nudge{animation-name:wnudgeN}
-@keyframes wnudgeN{40%{transform:translateY(-6px);border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.45)}100%{transform:none}}
 .wcap{min-height:44px;margin:10px 0 18px!important;font-size:14px!important}
 /* Mini card in the player form and at the end of onboarding */
 .mcard{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;margin:2px 0 8px;padding:14px;border-radius:18px 18px 18px 6px;background:var(--tbg,var(--g));color:var(--cream)}
@@ -746,8 +723,8 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .tk-stub .tabs button.on{color:#fff}.tk-stub .tabs .mv{background:var(--g2)}
 .tk-stub .price b{color:var(--cream)}.tk-stub .mut{color:rgba(var(--cr),.7)!important}
 .tk-stub.torn{transform:translate(26px,54px) rotate(13deg);opacity:0}
-.whero .pc-front{background:var(--g2)}
-[data-skin=midnight] .whero .pc-front{background:#271960}
+.wweek .pc-front{background:var(--g2)}
+[data-skin=midnight] .wweek .pc-front{background:#271960}
 [data-skin=midnight] .gc[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 22px rgba(176,107,255,.35)}
 [data-skin=midnight] .wsteps button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.35)}
 [data-skin=midnight] .ladder .me{box-shadow:0 0 18px rgba(232,194,106,.35)}
@@ -815,9 +792,6 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wcta{grid-column:1;grid-row:5;display:flex;flex-wrap:wrap;gap:12px}
 .whero .wcta .btn{width:auto;margin:0;padding-inline:30px}
 .whero .wcta p.wkid{flex-basis:100%;text-align:left;margin-top:8px}
-.whero>.pcard{grid-column:2;grid-row:2/6;margin:20px 0 0;justify-self:center;width:330px;height:396px}
-.whero>.wsteps{grid-column:2;grid-row:2/7;align-self:start;margin-top:438px}
-.whero .wplay{left:auto;right:max(0px,calc(50vw - 620px));width:640px}
 .wroot>.whero{grid-row:1}
 .wroot>.wwhy{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:80px;align-items:start;margin:0 0 64px}
 .wwhy h2{font-size:56px;margin-bottom:16px;max-width:9em}
@@ -976,9 +950,75 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .first3 b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
 .first3 .fg span{font-size:14px;line-height:1.35;color:var(--mut);display:block;margin-top:2px}
 @media (min-width:960px){
-.wroot>.wwhy{grid-row:3}.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-row:4}.wdemo+.wsec>p{grid-row:5}.wroot>.wdemo,.wdemo+.wsec>.wrows{grid-row:6}.wsec+.wsec{grid-row:7}.wsec+.wsec>h2,.wsec+.wsec>p{grid-row:auto}.wroot>.wend{grid-row:8}.wroot>.wsite{grid-row:9}
-.wroot>.wage{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;margin:24px 0 72px;align-content:start}
+.wroot>.wwhy{grid-row:4}.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-row:5}.wdemo+.wsec>p{grid-row:6}.wroot>.wdemo,.wdemo+.wsec>.wrows{grid-row:7}.wdemo+.wsec>.wlev{grid-column:main;grid-row:8}.wsec+.wsec{grid-row:9}.wsec+.wsec>h2,.wsec+.wsec>p{grid-row:auto}.wroot>.wend{grid-row:10}.wroot>.wsite{grid-row:11}
+.wroot>.wage{grid-column:main;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;margin:24px 0 72px;align-content:start}
 .wage h2{font-size:56px}.wlook{min-height:0;margin-bottom:12px}.wage h2,.wage .ages{grid-column:1}.wage .board{grid-column:2;grid-row:1/6;margin:0;height:420px;border-radius:18px 18px 18px 6px}
+}
+/* ===== Welcome header: a floodlit pitch or court in 3D, with a ball to shoot ===== */
+.whero{display:flex;flex-direction:column;min-height:max(100vh,700px);min-height:max(100svh,700px);padding-bottom:26px}
+.whero .wsport{align-self:flex-start}
+.whero .wbrand,.whero .wsport,.whero .wcta{z-index:2}
+.whero h1{z-index:1;pointer-events:none}
+.whero .pitch{display:none}.whero.nogl .pitch{display:block;inset:auto 0 150px;height:50%;opacity:.5!important}.whero.nogl .wshoot{display:none}
+.wscene{position:absolute;inset:0;pointer-events:none}.wscene canvas{display:block;width:100%;height:100%}
+.wair{flex:1;min-height:210px;margin:14px 0 18px;pointer-events:none}
+.whero .wlead{display:none}
+.wshoot{position:absolute!important;border-radius:14px 14px 14px 4px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.wshoot span{position:absolute;white-space:nowrap;font-size:13px;font-weight:600;color:rgba(var(--cr),.75);transition:opacity .22s}
+.wshoot.used span{opacity:0}
+.whero .wcta .btn{margin-top:0}.whero .wcta .btn.out{margin-top:8px}.whero .wcta p.wkid{margin-top:12px}
+/* The floodlights come on once, when the page opens */
+.wdark h1{animation:wlights .55s linear both}
+@keyframes wlights{0%,17%{opacity:.16}18%,32%{opacity:.9}33%,48%{opacity:.32}49%,100%{opacity:1}}
+/* ===== Welcome: a match day, told by Leo's card ===== */
+.wweek h2{font-family:var(--disp);font-weight:700;font-size:40px;line-height:.95;margin:0;text-wrap:balance}
+.wpin{display:flex;flex-direction:column;justify-content:center;padding:36px 0 28px}
+.wtilt{perspective:900px}.wtilt .pcard{transform:rotateY(var(--tilt,0deg));margin-top:20px}
+.wweek .pc-in{transition-duration:.6s}
+.wweek .wcap{margin-bottom:0!important;font-size:16px!important;line-height:1.45;color:#cfc8e2;min-height:70px}
+.wsteps button{position:relative;transition:color .22s,border-color .22s}
+.pc-back.land .rk{animation:wland .34s cubic-bezier(.3,1.4,.5,1) both}
+.pc-back.land .pc-g:nth-of-type(2) .rk{animation-delay:.42s}.pc-back.land .pc-g:nth-of-type(3) .rk{animation-delay:.62s}.pc-back.land .pc-g:nth-of-type(4) .rk{animation-delay:.82s}
+@keyframes wland{from{transform:scale(2.1) rotate(-14deg);opacity:0}}
+@media (prefers-reduced-motion:no-preference) and (min-height:600px){
+.wweek{height:300vh;height:290svh;margin-bottom:40px}
+.wpin{position:sticky;top:0;height:100vh;height:100svh;padding:16px 0}
+}
+/* ===== Welcome: the levels. Each name is bigger than the last and fills with gold as it is passed ===== */
+.wlev{margin:44px 0 0}
+.wlev h3{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1;margin:0 0 14px}
+.wlev ol{list-style:none;margin:0;padding:0}
+.wlev li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:5px 0}
+.wlev li b{position:relative;font-family:var(--disp);font-weight:700;font-size:calc(25px + var(--i)*3.7px);line-height:.98;color:#564a78}
+.wlev li b::after{content:attr(data-t);position:absolute;inset:0;color:var(--gold);clip-path:inset(-.2em var(--p,100%) -.2em 0)}
+.wlev li span{flex:none;font-size:13px;color:var(--mut);transition:color .22s}
+.wlev li.got span{color:var(--ink)}
+/* Medals turn once like a tossed coin, and the skill bars fill once */
+.wshelf{perspective:500px}
+.wshelf.spin .medal{animation:wcoin .9s cubic-bezier(.2,.7,.2,1) both}
+.wshelf.spin div:nth-child(2) .medal{animation-delay:.08s}.wshelf.spin div:nth-child(3) .medal{animation-delay:.16s}.wshelf.spin div:nth-child(4) .medal{animation-delay:.24s}.wshelf.spin div:nth-child(5) .medal{animation-delay:.32s}
+@keyframes wcoin{from{transform:rotateY(-540deg)}}
+.wsk .wtr i{transition-duration:.7s}.wpanel.wait .wtr i{transform:scaleX(0)!important}
+@media (prefers-reduced-motion:reduce){.wlev li b{color:var(--ink)}.wlev li b::after{content:none}}
+@media (max-width:959px) and (max-height:720px){.whero{min-height:0}.whero h1{font-size:50px}.whero .wsport{margin-top:14px}.wsport+h1{margin-top:18px}.wair{min-height:190px;margin:8px 0 14px}}
+@media (min-width:960px){
+.whero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:32px;grid-template-rows:auto auto auto auto auto 1fr;min-height:max(100svh,680px)}
+.whero>.wsport{margin-top:clamp(28px,8vh,90px)}
+.whero .wlead{display:block;grid-column:1;grid-row:4;max-width:34ch;margin:0 0 30px;font-size:19px}
+.whero>h1,.wsport+h1{font-size:clamp(66px,6.5vw,88px)}
+.wair{grid-column:2;grid-row:2/7;align-self:stretch;margin:10px clamp(-120px,calc((1080px - 100vw)/3),0px) 40px 0;min-height:0}
+.whero .wcta .btn.out{margin-top:0}
+.wroot>.wweek{grid-column:main;grid-row:2}
+.wpin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:80px}
+.wweek h2{grid-column:1;grid-row:2;font-size:72px;margin-bottom:34px}
+.wtilt{grid-column:2;grid-row:1/6;align-self:center;justify-self:center}
+.wtilt .pcard{width:400px;height:480px;margin:0}
+.wtilt .pc-name{top:210px}.wtilt .pc-name b{font-size:72px}.wtilt .pc-num{font-size:270px}.wtilt .kit{scale:1.25;transform-origin:0 0}
+.wtilt .pc-back{padding:26px 28px}.wtilt .pc-back h3{font-size:36px;margin:10px 0 18px}.wtilt .pc-g{padding:16px 0;font-size:18px}
+.wsteps{grid-column:1;grid-row:3;margin:0;max-width:480px}
+.wweek .wcap{grid-column:1;grid-row:4;font-size:19px!important;max-width:36ch;margin-top:18px!important}
+.wdemo+.wsec>.wlev{margin-top:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);column-gap:60px;align-items:start}.wlev h3{font-size:56px;line-height:.95;max-width:6em;position:sticky;top:18vh}
+.wlev li{justify-content:flex-start;gap:24px}.wlev li b{font-size:calc(32px + var(--i)*7px)}.wlev li span{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -2349,7 +2389,7 @@ const mcard=(k,o={})=>{const sub=[k.pos&&k.pos!=='Not sure yet'?k.pos:null,SPORT
 // whichever face is nearer, and a quick flick carries it over. A tap without a drag turns it over. Under reduced motion the
 // card does not follow the finger, and a long enough drag turns it over at once.
 let PCT=null;
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('.pcard');if(!c||PCT)return;if(c.closest('.whero'))pcSeen();PCT={c,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,dx:0,v:0,t:performance.now()}});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.pcard');if(!c||PCT)return;if(c.closest('.wweek'))pcSeen();PCT={c,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,dx:0,v:0,t:performance.now()}});
 document.addEventListener('pointermove',e=>{if(!PCT||e.pointerId!==PCT.id)return;const dx=e.clientX-PCT.x,dy=e.clientY-PCT.y;
  if(!PCT.on){if(Math.abs(dx)<8||Math.abs(dy)>Math.abs(dx)*1.3){if(Math.abs(dy)>12)PCT=null;return}PCT.on=true;PCT.c.classList.add('tilting');PCT.c.classList.remove('peek');
   PCT.k=180/(PCT.c.offsetWidth*.85);PCT.fl=PCT.c.classList.contains('flip')?180:0;try{PCT.c.setPointerCapture(e.pointerId)}catch(_){}}
@@ -2368,6 +2408,164 @@ function savedOn(b,t){if(!b||b.classList.contains('saved'))return;const was=b.in
 function countUp(el,from,to,ms){if(!el)return;if(RM()||to<=from){el.textContent=el.dataset.pre!=null?el.dataset.pre+to:to;return}const t0=performance.now();
  const tick=t=>{const v=Math.round(from+(to-from)*Math.min(1,(t-t0)/ms));el.textContent=(el.dataset.pre||'')+v;if(v<to)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
+// ---------- Welcome scene ----------
+// The welcome header is a real 3D pitch or court, drawn with WebGL and no library. The ball is struck, the net moves, and the
+// ball comes back to the front. It plays when the page opens, when the sport is switched, when the ball is tapped, and every
+// 9 seconds while the header is on screen. Between shots nothing is drawn. Under reduced motion one still frame is shown.
+// World units are roughly metres: x right, y up, z away from the camera.
+const SCENE=(()=>{
+const BR=.25,FB={ball:[0,BR,2.9],w:4.7,h:2.15,z:10.4,d:1.35},BB={ball:[-.62,BR,2.9],hoop:[.62,2.2,6.3],r:.42,bz:6.86,bw:1.75,b0:2.02,b1:3.14};
+const FLY={football:.6,basketball:1.5},DONE={football:2.75,basketball:3.7},HOP=.5;
+let cv=null,gl=null,dead=false,P={},buf,N=0,V=new Float32Array(9e4),host=null,sp='football',old=null,ro=null;
+let W=0,H=0,dpr=1,from=null,quiet=[-1,1,1e4,2e4],view={f:500,cx:200,hy:300},cam={x:0,y:1,z:0},goalCam={x:0,y:0},R=[1,0,0,0,1,0,0,0,1];
+let shotT=null,aim=[1.5,1.62],trailA=0,swapT=null,lightT=null,last=0,raf=0,visible=true,timer=null,prev=null,lit=false,nShots=0;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ss=t=>{t=clamp(t);return t*t*(3-2*t)};
+const VS=`#version 300 es
+in vec2 p;in vec4 c;uniform vec2 uS;out vec4 vc;void main(){vc=c;gl_Position=vec4(p.x/uS.x*2.-1.,1.-p.y/uS.y*2.,0.,1.);}`;
+const FLAT=`#version 300 es
+precision mediump float;in vec4 vc;out vec4 o;void main(){o=vec4(vc.rgb*vc.a,vc.a);}`;
+// Floor: every pixel below the horizon is traced back to the ground and coloured from the markings there.
+const FLOOR=`#version 300 es
+precision highp float;in vec4 vc;out vec4 o;uniform vec2 uS;uniform float uD,uF,uCx,uHy,uL,uWipe,uK0,uK1;uniform vec4 uQ;uniform vec3 uCam;uniform vec4 uB;
+float ln(float d,float w,float a){return 1.-smoothstep(w,w+a,abs(d));}
+float box(vec2 p,vec2 c,vec2 b){vec2 d=abs(p-c)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+vec4 fb(vec2 g,float a){float s=smoothstep(-.02-a,.02+a,sin(g.y*3.14159/1.25)*.4);vec3 c=mix(vec3(.150,.093,.345),vec3(.196,.125,.430),s);
+ float l=max(ln(g.y-${FB.z.toFixed(2)},.045,a),ln(box(g,vec2(0.,${FB.z.toFixed(2)}),vec2(3.3,1.7)),.04,a));
+ l=max(l,ln(box(g,vec2(0.,${FB.z.toFixed(2)}),vec2(6.2,5.)),.04,a));l=max(l,ln(length(g-vec2(0.,2.9)),.1,a)*step(.3,uB.y+length(uB.xz-vec2(0.,2.9))));
+ l=max(l,ln(length(g-vec2(0.,3.9))-2.6,.035,a)*step(g.y,5.4));return vec4(c,l);}
+vec4 bb(vec2 g,float a){float w=.32,i=floor(g.x/w),j=floor(g.y/2.6+fract(sin(i*12.98)*437.)*7.);float n=fract(sin(i*41.3+j*17.7)*4375.5);
+ vec3 c=mix(vec3(.170,.108,.372),vec3(.222,.142,.455),n);float e=min(fract(g.x/w),1.-fract(g.x/w))*w;c*=1.-.35*(1.-smoothstep(.004,.012+a,e));
+ vec2 h=vec2(${BB.hoop[0].toFixed(2)},${BB.hoop[2].toFixed(2)});float k=box(g,vec2(h.x,5.6),vec2(1.25,2.));c=mix(c,vec3(.300,.165,.640),(1.-smoothstep(0.,a,k))*.75);
+ float l=max(ln(k,.035,a),ln(g.y-7.6,.045,a));l=max(l,ln(length(g-vec2(h.x,3.6))-1.25,.035,a));l=max(l,ln(length(g-h)-4.5,.04,a)*step(g.y,7.6));return vec4(c,l);}
+void main(){vec2 s=vec2(gl_FragCoord.x,uS.y*uD-gl_FragCoord.y)/uD;float v=s.y-uHy;if(v<1.)discard;float z=uF*uCam.y/v;vec2 g=vec2((s.x-uCx)*z/uF+uCam.x,z+uCam.z);
+ float a=length(vec2(dFdx(g.x),dFdy(g.y)))*.8;float r=length(g-vec2(0.,2.9));float k=r<uWipe?uK1:uK0;vec4 q=k<.5?fb(g,a):bb(g,a);
+ vec2 m=(g-vec2(0.,5.8))/vec2(5.4,6.6);float pool=1.-smoothstep(.15,1.05,length(m));
+ q.a*=mix(.16,1.,smoothstep(uQ.x-uQ.y,uQ.x+uQ.y,s.x))*(1.-.8*smoothstep(uQ.z,uQ.w,s.y));
+ vec3 c=mix(q.rgb*(.55+.75*pool),vec3(.80,.75,.98),q.a*(.25+.6*pool));
+ c+=vec3(.69,.42,1.)*(1.-smoothstep(0.,.22,abs(r-uWipe)))*step(uWipe,20.)*.8;
+ float hgt=uB.y-uB.w,sr=uB.w*(1.05+hgt*.55);vec2 off=g-uB.xz-vec2(.35,.12)*(.25+hgt);c*=1.-.72*(1.-smoothstep(sr*.35,sr*1.25,length(off*vec2(1.,1.15))))/(1.+hgt*.9);
+ float al=(1.-smoothstep(9.,17.,z))*mix(.55,1.,pool)*(.2+.8*uL)*smoothstep(1.,14.,v);o=vec4(c*uL*al,al);}`;
+// Ball: a lit sphere. The football's panels come from the 12 pentagon and 20 hexagon centres, the basketball's seams from circles.
+const BALL=`#version 300 es
+precision highp float;in vec4 vc;out vec4 o;uniform mat3 uR;uniform float uL,uKn,uKo,uW,uG;
+vec4 fb(vec3 n,float px){vec3 a=abs(n);const float g=1.618034;vec3 q=vec3(dot(a,vec3(0.,1.,g)),dot(a,vec3(g,0.,1.)),dot(a,vec3(1.,g,0.)))/1.902113;
+ float p=max(q.x,max(q.y,q.z))/2.3274,h1=0.,h2=0.;vec3 t[7]=vec3[7](vec3(1.,1.,1.),vec3(1./g,0.,g),vec3(g,1./g,0.),vec3(0.,g,1./g),vec3(-1./g,0.,g),vec3(g,-1./g,0.),vec3(0.,g,-1./g));
+ for(int i=0;i<7;i++){float d=dot(a,t[i])/1.7320508/2.2673;if(d>h1){h2=h1;h1=d;}else if(d>h2)h2=d;}
+ float pe=p-h1,se=min(abs(pe),max(h1-h2,p>h1?1.:0.));float w=.006+px*.35;
+ vec3 c=mix(vec3(.955,.94,.985),vec3(.29,.145,.70),smoothstep(-w,w,pe-.004));float s=1.-smoothstep(.004,.010+px*.5,se);return vec4(mix(c,vec3(.16,.10,.34),s*.75),s);}
+vec4 bb(vec3 n,float px){float d=min(abs(n.x),abs(n.y));float c=abs(abs(n.x)-(.50+.36*n.z*n.z*n.z*n.z+.10*n.y*n.y));d=min(d,c*.82);
+ vec3 k=vec3(.835,.585,.215);k*=.965+.07*sin(n.x*95.)*sin(n.y*95.)*sin(n.z*95.)*(1.-smoothstep(.01,.03,px));float s=1.-smoothstep(.020,.030+px,d);return vec4(mix(k,vec3(.13,.07,.20),s),s);}
+void main(){vec2 u=vc.xy*2.24-1.12;float r=length(u),e=fwidth(r);if(r>1.+e)discard;float z=sqrt(max(0.,1.-r*r));vec3 v=vec3(u,z),n=uR*v;
+ bool nw=(u.y*.5+.5)>1.-uW;vec4 q=(nw?uKn:uKo)<.5?fb(n,e):bb(n,e);
+ vec3 L=normalize(vec3(-.42,.78,.48));float d=dot(v,L),k=clamp(d*.62+.38,0.,1.);vec3 c=q.rgb*(vec3(.17,.12,.36)+vec3(.95,.92,.97)*k*k*1.02);
+ float rim=pow(1.-z,2.6)*clamp(dot(v,normalize(vec3(.85,.25,-.35)))+.35,0.,1.);c+=vec3(.55,.33,1.)*rim*1.1;
+ c+=vec3(.20,.11,.45)*clamp(-v.y,0.,1.)*.5*(1.-uG);c*=1.-uG*.55*smoothstep(.1,-1.,u.y);
+ float sp=pow(clamp(dot(reflect(-L,v),vec3(0.,0.,1.)),0.,1.),uKn<.5?34.:16.);c+=vec3(1.,.97,.92)*sp*(uKn<.5?.42:.22)*(1.-q.a*.6);
+ float al=1.-smoothstep(1.-e,1.+e*.3,r);o=vec4(c*uL*al,al);}`;
+function prog(fs){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+ gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}}
+function setup(){P={flat:prog(FLAT),floor:prog(FLOOR),ball:prog(BALL)};buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,24,8);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+function boot(){if(cv||dead)return !dead;cv=document.createElement('canvas');try{gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl)throw Error('no webgl2');setup();
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;gl.lost=true});cv.addEventListener('webglcontextrestored',()=>{setup();gl.lost=false;wake()})}catch(e){dead=true;cv=null;gl=null}return !dead}
+// ---- geometry, all pushed as screen-space triangles
+const proj=p=>{const z=p[2]-cam.z;return[view.cx+view.f*(p[0]-cam.x)/z,view.hy-view.f*(Math.max(0,p[1])-cam.y)/z,view.f/z]};
+const vtx=(x,y,c,a)=>{if(N+6>V.length)return;V[N++]=x;V[N++]=y;V[N++]=c[0];V[N++]=c[1];V[N++]=c[2];V[N++]=a};
+const quad=(a,b,c,d,k,al)=>{for(const q of [a,b,c,a,c,d])vtx(q[0],q[1],k,al)};
+function seg(p,q,w,c,a,a2=a,w2=w,min=.55){const A=proj(p),B=proj(q),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;let h=w*A[2]/2,k=w2*B[2]/2;if(h<min){a*=h/min;h=min}if(k<min){a2*=k/min;k=min}
+ const P0=[A[0]+nx*h,A[1]+ny*h],P1=[A[0]-nx*h,A[1]-ny*h],Q0=[B[0]+nx*k,B[1]+ny*k],Q1=[B[0]-nx*k,B[1]-ny*k];vtx(...P0,c,a);vtx(...P1,c,a);vtx(...Q0,c,a2);vtx(...P1,c,a);vtx(...Q1,c,a2);vtx(...Q0,c,a2)}
+function flush(){if(!N)return;gl.useProgram(P.flat.p);gl.uniform2f(P.flat.u.uS,W,H);gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,N/6);N=0}
+const CREAM=[.957,.941,1],NET=[.72,.63,.95],DIM=[.52,.42,.80],GOLD=[.91,.76,.416];
+// ---- the two shots. ballAt gives the ball's place t seconds after the shot starts.
+function ballAt(t,s=sp){
+ if(s==='football'){const B=FB.ball;if(t==null||t<=0)return B;const T=FLY.football,E=[aim[0],aim[1],FB.z+FB.d*.86],bend=aim[0]>0?-.95:.95;
+  if(t<T){const u=t/T;return[mix(B[0],E[0],u)+bend*4*u*(1-u)*.5,mix(B[1],E[1],u)+.55*4*u*(1-u),mix(B[2],E[2],u)]}
+  const d=t-T,fall=Math.max(0,d-.12);let y=E[1]-5.4*fall*fall;const td=Math.sqrt((E[1]-BR)/5.4);if(fall>td){const k=fall-td;y=BR+Math.max(0,1.5*k-5.4*k*k)}
+  const give=.34*Math.exp(-d*5)*Math.sin(Math.min(d*13,3.1)),q=clamp((d-.62)/1.5),e=1-(1-q)**2.6;return[mix(E[0]*(1-.06*clamp(d*2)),B[0],e),Math.max(BR,y),mix(E[2]+give-.22*clamp(d*2),B[2],e)]}
+ const B=BB.ball,h=BB.hoop;if(t==null||t<=0)return B;if(t<HOP){const u=t/HOP;return[B[0],BR+.62*4*u*(1-u),B[2]]}
+ const T=FLY.basketball;if(t<T){const u=(t-HOP)/(T-HOP);return[mix(B[0],h[0],u),mix(B[1],h[1],u)+1.42*4*u*(1-u),mix(B[2],h[2],u)]}
+ const d=t-T;if(d<.3){const u=d/.3;return[h[0],h[1]-.62*u,h[2]]}const y0=h[1]-.62-BR,g=6.2,v0=2.0,a=(-v0+Math.sqrt(v0*v0+4*g*y0))/(2*g);let k=d-.3,y;
+ if(k<a)y=y0-v0*k-g*k*k;else{k-=a;let v=Math.sqrt(4*g*.78);y=0;for(let i=0;i<4;i++){const D=v/g;if(k<D){y=v*k-g*k*k;break}k-=D;v*=.62}}
+ const q=clamp((d-.3-a)/(DONE.basketball-T-.3-a)),e=1-(1-q)**1.9;return[mix(h[0],B[0],e),BR+Math.max(0,y),mix(h[2],B[2],e)]}
+const hitAge=()=>shotT==null?9:shotT-FLY[sp];
+function goalFB(g){const w=FB.w/2,z=FB.z,Y=y=>y*g,d=hitAge(),am=sp==='football'&&d>0?.62*Math.exp(-d*3.6)*Math.cos(d*11):0,hx=aim[0],hy=aim[1];
+ const back=(u,v)=>{const x=mix(-w,w,u),y=FB.h*v,q=Math.exp(-((x-hx)**2*1.1+(y-hy)**2*1.5));return[x*(1-.02*(1-v)),Y(y*.985),z+mix(FB.d,.62*FB.d,v**3)+am*q]};
+ const nu=26,nv=13;for(let i=0;i<=nu;i++)for(let j=0;j<nv;j++)seg(back(i/nu,j/nv),back(i/nu,(j+1)/nv),.013,NET,.62);
+ for(let j=0;j<=nv;j++)for(let i=0;i<nu;i++)seg(back(i/nu,j/nv),back((i+1)/nu,j/nv),.013,NET,.62);
+ for(let i=0;i<=nu;i++)seg([mix(-w,w,i/nu),Y(FB.h),z],back(i/nu,1),.013,NET,.45);
+ for(const s of [0,1]){for(let j=0;j<=nv;j++)seg([s?w:-w,Y(FB.h*j/nv),z],back(s,j/nv),.013,NET,.5);for(let k=1;k<5;k++){for(let j=0;j<nv;j++){const m=v=>{const b=back(s,v),x=s?w:-w;return[mix(x,b[0],k/5),Y(FB.h*v),mix(z,b[2],k/5)]};seg(m(j/nv),m((j+1)/nv),.013,NET,.45)}}}
+ for(const s of [-w,w]){seg([s,0,z],[s,Y(FB.h),z],.13,CREAM,1);seg([s+.035,0,z],[s+.035,Y(FB.h),z],.045,DIM,.8)}
+ seg([-w-.065,Y(FB.h),z],[w+.065,Y(FB.h),z],.13,CREAM,1);seg([-w,Y(FB.h)-.035,z],[w,Y(FB.h)-.035,z],.045,DIM,.8)}
+// The hoop is drawn in two halves, so the ball drops between the back and the front of the net.
+function hoopBack(g){const [x,,z]=BB.hoop,o=(1-g)*-4,b0=BB.b0+o,b1=BB.b1+o,w=BB.bw/2,bz=BB.bz,q=(X,Y)=>proj([X,Y,bz]);
+ seg([x,Math.min(-.0,b1),bz+.5],[x,b0+.3,bz+.5],.16,DIM,1);if(b1<=0)return;
+ quad(q(x-w,b0),q(x+w,b0),q(x+w,b1),q(x-w,b1),[.20,.125,.44],.94);const fr=(a,b,c,d,t,k)=>{const P=[[a,b],[c,b],[c,d],[a,d]];P.forEach((p,i)=>{const n=P[(i+1)%4],dx=Math.sign(n[0]-p[0])*t/2,dy=Math.sign(n[1]-p[1])*t/2;seg([p[0]-dx,p[1]-dy,bz],[n[0]+dx,n[1]+dy,bz],t,k,1)})};
+ fr(x-w,b0,x+w,b1,.065,CREAM);fr(x-.33,b0+.24,x+.33,b0+.72,.05,CREAM);ring(g,1)}
+function ring(g,back){const [x,y0,z]=BB.hoop,o=(1-g)*-4,y=y0+o,r=BB.r,n=28,d=sp==='basketball'?hitAge():9;if(y<=0)return;const pt=(a,h)=>{const u=h/5,open=d>-.05&&d<.4?.10*Math.sin(clamp((d+.05)/.45)*Math.PI)*Math.sin(u*Math.PI):0;
+  const flick=d>.2?.20*Math.exp(-(d-.2)*4.5)*Math.sin((d-.2)*17)*u*u:0;const rr=r*(1-.42*u**.8)+open;return[x+Math.cos(a)*rr+flick*.45,y-.56*u+Math.abs(flick)*.9,z+Math.sin(a)*rr]};
+ const m=14;for(let h=0;h<5;h++)for(let i=0;i<m;i++){const a=(i+(h%2)/2)/m*Math.PI*2;for(const s of [-.5,.5]){const b=a+s/m*Math.PI*2,md=(a+b)/2;if((Math.sin(md)>0)===!!back)seg(pt(a,h),pt(b,h+1),.02,CREAM,back?.5:.9)}}
+ if(back)seg([x,y,z+r],[x,y,BB.bz],.12,GOLD,1);
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1.15)/n*Math.PI*2;if((Math.sin((a+b)/2)>0)===!!back)seg([x+Math.cos(a)*r,y,z+Math.sin(a)*r],[x+Math.cos(b)*r,y,z+Math.sin(b)*r],.055,GOLD,1)}}
+// The shot's line, in the gold the app uses for the part a goal asks for.
+function trail(){if(trailA<=.01)return;const a0=sp==='football'?0:HOP,T=FLY[sp],end=shotT==null?T:Math.min(T,Math.max(a0,shotT)),n=44;if(end<=a0)return;
+ for(let i=0;i<n;i++){const a=mix(a0,end,i/n),b=mix(a0,end,(i+1)/n);seg(ballAt(a+1e-4),ballAt(Math.max(1e-4,b-1e-4)),.02+.035*i/n,GOLD,trailA*(.12+.88*i/n),trailA*(.12+.88*(i+1)/n),.02+.035*(i+1)/n,.8)}}
+function mul(a,b){const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return o}
+function turn(ax,an){const L=Math.hypot(...ax);if(!L||!an)return;const [x,y,z]=ax.map(v=>v/L),c=Math.cos(an),s=Math.sin(an),t=1-c;R=mul([t*x*x+c,t*x*y-s*z,t*x*z+s*y,t*x*y+s*z,t*y*y+c,t*y*z-s*x,t*x*z-s*y,t*y*z+s*x,t*z*z+c],R)}
+// Fit the ball and the goal into the gap the layout leaves for them.
+function fit(){if(!host||!gl)return;const hero=host.parentNode,hb=hero.getBoundingClientRect(),air=hero.querySelector('.wair').getBoundingClientRect(),h1=hero.querySelector('h1');W=hb.width;H=hb.height;dpr=Math.min(2,devicePixelRatio||1);
+ const cw=Math.round(W*dpr),ch=Math.round(H*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;gl.viewport(0,0,cw,ch)}
+ const a={l:air.left-hb.left,r:air.right-hb.left,t:air.top-hb.top,b:air.bottom-hb.top};cam={x:0,y:1.02,z:0};
+ if(sp==='basketball'&&a.l<h1.getBoundingClientRect().right-hb.left-40&&air.width>W*.7){const r=document.createRange();r.selectNodeContents(h1);const q=[...r.getClientRects()],l=q[q.length-1];if(l&&l.right-hb.left<W*.5)a.t-=l.height*1.05}
+ const B=(sp==='football'?FB:BB).ball,pts=[[B[0]-BR*1.1,0,B[2]-.1],[B[0]+BR*1.1,0,B[2]-.1]];if(sp==='football')pts.push([-FB.w/2,FB.h+.08,FB.z],[FB.w/2,FB.h+.08,FB.z]);else pts.push([BB.hoop[0]-BB.bw/2,BB.b1,BB.bz],[BB.hoop[0]+BB.bw/2,BB.b1,BB.bz]);
+ const q=pts.map(p=>[(p[0]-cam.x)/p[2],-(p[1]-cam.y)/p[2]]),x0=Math.min(...q.map(p=>p[0])),x1=Math.max(...q.map(p=>p[0])),y0=Math.min(...q.map(p=>p[1])),y1=Math.max(...q.map(p=>p[1]));
+ const f=Math.min((a.r-a.l)/(x1-x0),(a.b-a.t)/(y1-y0));view={f,cx:(a.l+a.r)/2-f*(x0+x1)/2,hy:a.b-f*y1};
+ if(sp==='basketball'&&W<960)view.cx=a.r-f*x1-6;
+ // The markings go quiet behind the words: left of the scene on a laptop, below the ball on a phone.
+ quiet=air.width<W*.7?[a.l-20,150,1e4,2e4]:[-1,1,a.b-6,a.b+50];
+ const s=hero.querySelector('.wshoot');if(s){const t=view.hy+f*y0,l=view.cx+f*x0;Object.assign(s.style,{left:Math.max(0,l)+'px',top:Math.max(t,air.top-hb.top)+'px',width:Math.min(W,f*(x1-x0))+'px',height:a.b-Math.max(t,air.top-hb.top)+'px'});
+  const p=proj(B),e=s.querySelector('span');e.style.left=p[0]+BR*p[2]+22-Math.max(0,l)+'px';e.style.bottom='6px'}}
+function draw(){if(!gl||gl.lost||!W)return;const k=swapT==null?1:swapT,L=lightT==null?1:lightT<.1?.15:lightT<.18?.85:lightT<.27?.3:lightT<.36?.95:1,rest=ballAt(shotT),m=ss(k/.7),b=from?rest.map((v,i)=>mix(from.b[i],v,m)):rest,to=view;
+ if(from)view={f:mix(from.v.f,to.f,m),cx:mix(from.v.cx,to.cx,m),hy:mix(from.v.hy,to.hy,m)};
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const full=c=>{const w=[[0,0],[W,0],[W,H],[0,H]];quad(...w,c,1)};
+ full([0,0,0]);const F=P.floor;gl.useProgram(F.p);gl.uniform2f(F.u.uS,W,H);gl.uniform1f(F.u.uD,dpr);gl.uniform1f(F.u.uF,view.f);gl.uniform1f(F.u.uCx,view.cx);gl.uniform1f(F.u.uHy,view.hy);gl.uniform1f(F.u.uL,L);gl.uniform4f(F.u.uQ,...quiet);
+ gl.uniform1f(F.u.uWipe,swapT==null?99:16*ss(k*1.15)**1.4);gl.uniform1f(F.u.uK1,sp==='football'?0:1);gl.uniform1f(F.u.uK0,(old||sp)==='football'?0:1);gl.uniform3f(F.u.uCam,cam.x,cam.y,cam.z);gl.uniform4f(F.u.uB,b[0],b[1],b[2],BR);
+ gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,N/6);N=0;
+ const down=swapT==null?0:1-clamp(k/.38)**2,back=1-(1-clamp((k-.3)/.6)),up=swapT==null?1:1-(1-back)**3;
+ const mine=sp==='football',goal=()=>{if(old==='football'&&down>.02)goalFB(down);if(old==='basketball'&&down>.02){hoopBack(down);ring(down,0)}if(mine){if(up>.02)goalFB(up)}else hoopBack(up)};
+ goal();trail();const behind=!mine&&shotT!=null&&shotT>FLY.basketball-.12&&shotT<FLY.basketball+.42;if(!mine&&!behind)ring(up,0);flush();
+ const q=proj(b),r=BR*q[2]*1.12,sq=!mine&&shotT!=null&&b[1]<BR+.05&&shotT>.02&&shotT<DONE.basketball-.5?.9:1;for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]])vtx(q[0]+(u*2-1)*r*(2-sq),q[1]-(v*2-1)*r*sq,[u,v,0],1);
+ const X=P.ball;gl.useProgram(X.p);gl.uniform2f(X.u.uS,W,H);gl.uniformMatrix3fv(X.u.uR,false,R);gl.uniform1f(X.u.uL,L);gl.uniform1f(X.u.uKn,mine?0:1);gl.uniform1f(X.u.uKo,(old||sp)==='football'?0:1);gl.uniform1f(X.u.uW,swapT==null?1:ss(k*1.6));gl.uniform1f(X.u.uG,clamp(1-(b[1]-BR)*1.6));
+ gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);N=0;
+ if(behind){ring(up,0);flush()}view=to}
+// ---- time
+function step(dt){let busy=false;
+ if(lightT!=null){lightT+=dt;busy=true;if(lightT>.55){lightT=null;kick()}}
+ if(swapT!=null){swapT+=dt/.95;busy=true;turn([1,.3,0],dt*5*(1-clamp(swapT)));if(swapT>=1){swapT=null;old=from=null;kick()}}
+ if(shotT!=null){const a=ballAt(shotT);shotT+=dt;const b=ballAt(shotT),air=shotT<FLY[sp];busy=true;
+  if(air)turn(sp==='football'?[-1,aim[0]>0?-.9:.9,.2]:[1,0,.05],dt*(sp==='football'?17:shotT<HOP?2:9));else{const dx=b[0]-a[0],dz=b[2]-a[2];turn([-dz,0,-dx].map(v=>-v),Math.hypot(dx,dz)/BR*(b[1]>BR+.02?.6:1))}
+  if(shotT>DONE[sp])shotT=null;trailA=1}
+ else if(trailA>.42){trailA=Math.max(.42,trailA-dt*.9);busy=true}
+ const tx=goalCam.x,ty=1.02+goalCam.y,e=1-Math.exp(-dt*9);if(Math.abs(tx-cam.x)+Math.abs(ty-cam.y)>.002){cam.x+=(tx-cam.x)*e;cam.y+=(ty-cam.y)*e;busy=true}
+ return busy}
+function tick(now){raf=0;if(!host||!host.isConnected)return;const dt=Math.min(.04,(now-last)/1000||.016);last=now;const busy=step(dt);draw();if(busy&&visible)raf=requestAnimationFrame(tick)}
+function wake(){if(!raf&&host&&gl&&!gl.lost){last=performance.now();raf=requestAnimationFrame(tick)}}
+const AIMS=[[1.55,1.6],[-1.6,.62],[-1.5,1.66],[1.62,.55]];
+function kick(at){if(RM()||!gl)return;aim=at||AIMS[nShots%AIMS.length];nShots++;shotT=0;trailA=0;again();wake()}
+function again(){clearTimeout(timer);timer=setTimeout(()=>{if(host?.isConnected&&visible&&!document.hidden&&shotT==null&&swapT==null)kick();else again()},DONE[sp]*1000+9000)}
+return{
+ // Called after every render of the welcome screen. The canvas outlives the render, so a sport switch can animate.
+ mount(el,sport){if(!el){host=null;clearTimeout(timer);cancelAnimationFrame(raf);raf=0;return}if(!boot()){el.parentNode.classList.add('nogl');return}
+  host=el;el.append(cv);const was=sp,first=!lit,v0=view,b0=ballAt(shotT);sp=sport;from=null;goalCam={x:0,y:0};fit();shotT=null;clearTimeout(timer);
+  if(RM()){lit=true;old=null;swapT=lightT=null;trailA=.7;R=[1,0,0,0,1,0,0,0,1];turn([1,.4,0],.5);draw();return}
+  if(first){lit=true;turn([1,.4,0],.5);lightT=0;trailA=0;el.parentNode.classList.add('wdark')}
+  else if(was!==sport){old=was;from={v:v0,b:b0};swapT=0;trailA=0;lightT=null}else{old=null;swapT=null;lightT=null;setTimeout(()=>{if(host===el&&shotT==null)kick()},350)}
+  if(ro)ro.disconnect();if('ResizeObserver'in window){ro=new ResizeObserver(()=>{if(host===el){fit();if(!raf)draw()}});ro.observe(el.parentNode)}
+  wake()},
+ shoot(x,y){if(shotT!=null&&shotT<FLY[sp]+.5||swapT!=null||lightT!=null)return;let at=null;if(sp==='football'&&x!=null){const b=cv.getBoundingClientRect(),z=FB.z,X=(x-b.left-view.cx)*z/view.f+cam.x,Y=cam.y-(y-b.top-view.hy)*z/view.f;if(Math.abs(X)<FB.w/2+.2&&Y>0&&Y<FB.h+.2)at=[clamp(X,-1.95,1.95),clamp(Y,.35,1.8)]}kick(at)},
+ look(x,y){if(RM()||!gl)return;goalCam.x=x;goalCam.y=y;wake()},
+ show(v){visible=v;if(v)wake()},
+ fit(){if(host?.isConnected){fit();if(!raf)draw()}}
+}})();
+
 // ---------- Screens ----------
 const MV=n=>`<i class="mv" data-m="${n}" aria-hidden="true"></i>`;
 function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}${WORDMARK()}</span><div>
@@ -2381,28 +2579,42 @@ let WS={on:[false,false,false]};
 const wStars=()=>WS.on.filter(Boolean).length*RESULTS.did.s+(WS.on.every(Boolean)?BONUS:0);
 let PREVSCR=null;
 // The welcome card: Leo's card, and three tabs that turn it to each moment of the week.
-const wLeo=()=>({name:'Leo',num:8,kit:KIT0,sport:SPORT.id,stars:14,pos:SPORT.t.pos});
+const wLeo=(stars=14)=>({name:'Leo',num:8,kit:KIT0,sport:SPORT.id,stars,pos:SPORT.t.pos});
 const wBack=i=>i===1?pcBack('How it went',`After ${SPORT.t.when}`,WDEMO(),['did','almost','did']):pcBack("Leo's three goals",SPORT.t.when,WDEMO());
 const wCaps=()=>[`Before each training or ${SPORT.t.match}, your kid gets three things to try.`,'Afterwards they say how each one went, with you beside them.','Even Not yet earns a star. Stars count towards the next level and your reward.'];
 // Until someone turns Leo's card over, it half turns on its own now and then, so people see it can be flipped.
 // It starts 1.5 seconds after the card is fully on screen, repeats every 7 seconds, and stops for good after the first tap, drag or tab.
 // Never under reduced motion or in a hidden tab.
 let PCSEEN=false,PCHT=null;
-function pcSeen(){PCSEEN=true;clearTimeout(PCHT);const c=$('.whero .pcard');if(c)c.classList.remove('peek')}
+function pcSeen(){PCSEEN=true;clearTimeout(PCHT);const c=$('.wweek .pcard');if(c)c.classList.remove('peek')}
 function pcHint(wait=1500){clearTimeout(PCHT);if(PCSEEN||RM()||UI.screen!=='welcome')return;
- PCHT=setTimeout(()=>{const c=$('.whero .pcard');if(!c||PCSEEN)return;const b=c.getBoundingClientRect();
+ PCHT=setTimeout(()=>{const c=$('.wweek .pcard');if(!c||PCSEEN)return;const b=c.getBoundingClientRect();
   if(!document.hidden&&!c.classList.contains('flip')&&!c.classList.contains('tilting')&&b.top>=0&&b.bottom<=innerHeight){c.classList.remove('peek');void c.offsetWidth;c.classList.add('peek');c.addEventListener('animationend',()=>c.classList.remove('peek'),{once:true});pcHint(7000)}
   else pcHint(1500)},wait)}
-// The Before, After and Stars tabs lift one after another, a moment after the card's half turn, until one of them is tapped.
-let WSSEEN=false,WSHT=null;
-function stepHint(wait=3300){clearTimeout(WSHT);if(WSSEEN||RM()||UI.screen!=='welcome')return;
- WSHT=setTimeout(()=>{const bs=[...document.querySelectorAll('.wsteps button')];if(!bs.length||WSSEEN)return;const b=bs[0].parentNode.getBoundingClientRect();
-  if(!document.hidden&&b.top>=0&&b.bottom<=innerHeight){bs.forEach((x,i)=>setTimeout(()=>{if(WSSEEN)return;x.classList.remove('nudge');void x.offsetWidth;x.classList.add('nudge');x.addEventListener('animationend',()=>x.classList.remove('nudge'),{once:true})},i*240));stepHint(7000)}
-  else stepHint(1500)},wait)}
-function wStep(d){const i=+d.i;pcSeen();WSSEEN=true;clearTimeout(WSHT);const c=$('.whero .pcard');if(!c)return;
- document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===d.i));$('#wcap').textContent=wCaps()[i];
- if(i<2){c.querySelector('.pc-back').outerHTML=wBack(i);c.classList.add('flip');return}
- c.classList.remove('flip');countUp(c.querySelector('[data-pcs]'),6,14,700)}
+// The match day: scrolling past Leo's card turns it to each moment, and the tabs do the same. -1 is the front, before anything has happened.
+let WK=-1,WPT=null,WSHOT=false;
+const wPinned=()=>{const p=$('.wpin');return p&&getComputedStyle(p).position==='sticky'};
+function wShow(i){if(i===WK)return;const from=WK;WK=i;const c=$('.wweek .pcard');if(!c)return;if(i>=0)pcSeen();
+ document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const cap=$('#wcap');cap.textContent=wCaps()[Math.max(0,i)];if(i>=0)slideIn([cap],0,8);
+ if(i===0||i===1){c.querySelector('.pc-back').outerHTML=wBack(i);c.querySelector('.pc-back').classList.toggle('land',i===1);c.classList.add('flip');return}
+ // Leo starts the day on 6 stars. The match earns 3, 2 and 3 more, enough for the next level.
+ c.querySelector('.pc-front').outerHTML=pcFront(wLeo(i===2?14:6),{streak:i===2?4:3,foil:1});c.classList.remove('flip');if(i===2){countUp(c.querySelector('[data-pcs]'),6,14,700);setTimeout(()=>{if(WK===2)foil(c)},420)}}
+function wStep(d){const i=+d.i,w=$('.wweek');if(!wPinned()){WK=-2;wShow(i);return}
+ const r=w.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*[.27,.56,.88][i],behavior:'smooth'})}
+// Everything on the welcome page that follows the scroll: the camera over the pitch, Leo's match day and the levels.
+let WSC=false;
+function wScroll(){WSC=false;if(UI.screen!=='welcome')return;const vh=innerHeight,w=$('.wweek');if(!w||RM())return;
+ const hero=$('.whero').getBoundingClientRect();if(hero.bottom>0)SCENE.look(WMX,Math.min(1,Math.max(0,-hero.top/hero.height))*1.1+WMY);
+ const r=w.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
+  if(wPinned()){wShow(p<.12?-1:p<.42?0:p<.72?1:2);const q=p<.12?p/.12:p<.42?(p-.12)/.3:p<.72?(p-.42)/.3:(p-.72)/.28;w.style.setProperty('--tilt',((.5-q)*16).toFixed(2)+'deg')}}
+ const line=vh*.68;document.querySelectorAll('.wlev li').forEach(li=>{const b=li.getBoundingClientRect();if(b.bottom<-vh||b.top>vh*2)return;const f=Math.min(1,Math.max(0,(line-b.top)/b.height));li.style.setProperty('--p',(100-f*100).toFixed(1)+'%');li.classList.toggle('got',f>=1)})}
+addEventListener('scroll',()=>{if(!WSC&&UI.screen==='welcome'){WSC=true;requestAnimationFrame(wScroll)}},{passive:true});
+addEventListener('resize',()=>{if(UI.screen==='welcome')wScroll()});
+// With a mouse, the camera leans a little towards the pointer.
+let WMX=0,WMY=0;
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||UI.screen!=='welcome'||scrollY>innerHeight)return;WMX=(e.clientX/innerWidth-.5)*.24;WMY=(.5-e.clientY/innerHeight)*.12;if(!WSC){WSC=true;requestAnimationFrame(wScroll)}},{passive:true});
+document.addEventListener('pointerdown',e=>{WPT=e.target.closest('.wshoot')?{x:e.clientX,y:e.clientY}:null});
+document.addEventListener('keydown',()=>{WPT=null});
 // A real goal for the age a parent taps, drawn on the board, with the tip that comes with it. The age carries into setup.
 let WA={age:null,n:0};
 const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
@@ -2412,25 +2624,26 @@ const wAge=()=>`<div class="wage" id="age"><h2>How old is your player?</h2>
   <div id="wab" style="display:contents">${waBody()}</div><div><button type="button" class="link" data-act="wmore">Show another goal for this age</button></div></div>`;
 function waSet(){const was=mRects();document.querySelectorAll('.ages button').forEach(b=>{const on=+b.dataset.a===(WA.age||8);b.setAttribute('aria-pressed',on);b.querySelector('.mv')?.remove();if(on)b.insertAdjacentHTML('afterbegin',MV('age'))});
  $('#wab').innerHTML=waBody();mPlay(was);slideIn([...document.querySelectorAll('#wab .say,#wab .wlook')],0,8);playDia($('#wab .dia'))}
-function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';const kit=KIT0;
+function vWelcome(){WS={on:[false,false,false]};WK=-1;const fresh=PREVSCR!=='welcome';const kit=KIT0;
  const medals=SPORT.shelf;const T=SPORT.t;
  return `<div class="wroot${fresh?' win':''}">
- <div class="whero">${PITCH}<div class="wmow" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="wmowp" width="88" height="10" patternUnits="userSpaceOnUse">${SPORT.id==='basketball'?[0,22,44,66].map(x=>`<rect x="${x}" width="1.5" height="10" style="fill:rgba(var(--cr),.07)"/>`).join(''):'<rect width="44" height="10" fill="rgba(var(--cr),.035)" style="fill:rgba(var(--cr),.035)"/>'}</pattern></defs><rect width="100%" height="100%" fill="url(#wmowp)"/></svg></div>
-  <div class="wplay" aria-hidden="true"><svg viewBox="0 0 390 560" preserveAspectRatio="xMaxYMin slice">
-   <path class="ln l1" pathLength="1" d="M318 70 Q252 120 236 214"/><path class="ln l2" pathLength="1" d="M236 214 Q262 318 334 352"/>
-   <circle class="pl" cx="318" cy="70" r="9"/><circle class="pl" cx="236" cy="214" r="9"/><circle class="pl" cx="334" cy="352" r="9"/>
-   <path class="op" d="M262 126l12 12M274 126l-12 12M290 282l12 12M302 282l-12 12"/>
-   <circle class="bl" r="4.5"/></svg></div>
+ <div class="whero">${PITCH}<div class="wscene" aria-hidden="true"></div>
   <div class="wbrand"><span class="wball">${BADGE()}</span>${WORDMARK()}<small>For players aged 5 to 12</small></div>
   <div class="wsport" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button data-act="wsport" data-v="${x.id}" class="${x===SPORT?'on':''}" aria-pressed="${x===SPORT}">${x===SPORT?MV('wsport'):''}${I(x.ball)}${x.n}</button>`).join('')}</div>
   <h1>Three things to try at every training and ${T.match}.</h1>
-  ${pcard(wLeo(),wBack(0),{streak:4})}
-  <div class="wsteps" role="group" aria-label="A week with Mine Ball">${['Before','After','Stars'].map((n,i)=>`<button type="button" data-act="wstep" data-i="${i}" aria-pressed="false"><b>${i+1}</b>${n}</button>`).join('')}</div>
-  <p class="wcap" id="wcap" aria-live="polite">Before each training or ${T.match}, your kid gets three things to try. Afterwards they say how it went and earn stars towards a reward you picked.</p>
+  <p class="wlead">Before each training or ${T.match}, your kid gets three things to try. Afterwards they say how it went and earn stars towards a reward you picked.</p>
+  <div class="wair"></div>
+  <button type="button" class="wshoot${WSHOT?' used':''}" data-act="wshoot" aria-label="Take a shot"><span>Tap to shoot</span></button>
   <div class="wcta"><button class="btn" data-act="auth" data-m="up">Add your kid</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
+ <div class="wweek" id="week"><div class="wpin">
+  <h2>How a ${T.match} day goes</h2>
+  <div class="wtilt">${pcard(wLeo(6),wBack(0),{streak:3,foil:1})}</div>
+  <div class="wsteps" role="group" aria-label="A ${T.match} day with Mine Ball">${['Before','After','Stars'].map((n,i)=>`<button type="button" data-act="wstep" data-i="${i}" aria-pressed="false"><b>${i+1}</b>${n}</button>`).join('')}</div>
+  <p class="wcap" id="wcap" aria-live="polite">${wCaps()[0]}</p>
+ </div></div>
  ${wAge()}
  <div class="wwhy" id="why"><h2>What your kid gets out of it</h2>
   <p>A coach has a whole team to watch, so your kid can come home without knowing what to work on. Mine Ball gives them three things to try each time and keeps track of how they went.</p>
@@ -2444,8 +2657,9 @@ function vWelcome(){WS={on:[false,false,false]};const fresh=PREVSCR!=='welcome';
  <div class="wsec" id="player"><h2>For your kid</h2>
   <div class="wrows"><div class="wrow"><div><b>Short enough to remember</b><span>One sentence each, like "${T.short}".</span></div></div>
   <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns ${RESULTS.did.s} stars, Almost earns ${RESULTS.almost.s}, and Not yet still earns ${RESULTS.not.s}. All three done adds a bonus ${BONUS}.</span></div></div>
-  <div class="wrow"><div><b>${numw(LEVELS.length,1)} ${plural(LEVELS.length,'level')} and ${numw(BADGES.length)} ${plural(BADGES.length,'medal')}</b><span>From ${LEVELS[0][1]} up to ${LEVELS[LEVELS.length-1][1]}, with medals like these on the way.</span></div></div>
+  <div class="wrow"><div><b>${numw(BADGES.length,1)} ${plural(BADGES.length,'medal')} to earn</b><span>These are five of them.</span></div></div>
   <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div></div>
+  <div class="wlev"><h3>${numw(LEVELS.length,1)} levels to climb</h3><ol>${LEVELS.map(([n,t],i)=>`<li style="--i:${i}"><b data-t="${t}">${t}</b><span>${n?n+' stars':'Everyone starts here'}</span></li>`).join('')}</ol></div>
  </div>
  <div class="wsec" id="parents"><h2>For you</h2><p>You don't need to be a coach to help.</p>
   <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
@@ -2468,7 +2682,7 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
  return `<footer class="wsite">
  <div class="wsb"><div class="wsn">${BADGE()}${WORDMARK()}</div><p>Three goals before every training and ${SPORT.t.match}, for football and basketball players aged 5 to 12. A parent or guardian sets it up and holds the account.</p></div>
  <nav class="wsl" aria-label="Site">
-  <div><h3>The app</h3><a href="#why">What your kid gets</a><a href="#try">Try it with Leo</a><a href="#player">For your kid</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
+  <div><h3>The app</h3><a href="#week">How a ${SPORT.t.match} day goes</a><a href="#why">What your kid gets</a><a href="#try">Try it with Leo</a><a href="#player">For your kid</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
   <div><h3>Your account</h3><button data-act="auth" data-m="up">Add your kid</button><button data-act="auth" data-m="in">Sign in</button>${MB_CONFIG.stripePortalLink?`<a href="${esc(MB_CONFIG.stripePortalLink)}" rel="noopener">Manage billing</a>`:''}</div>
   <div><h3>Help</h3><span class="wsm">Write to us at ${mail}</span><button data-act="fb" data-from="site">Send feedback</button><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
   <div><h3>Legal</h3><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Notice</a><a href="privacy.html#storage">Cookies and storage</a></div>
@@ -2478,9 +2692,14 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
 // Plays the three ticks and the medal once, the first time the card is fully scrolled into view. A tap before then cancels it.
 let WPLAYED=false,WSCROLL=null,WTIMERS=[];
 function wStop(){if(WSCROLL){removeEventListener('scroll',WSCROLL);WSCROLL=null}WTIMERS.forEach(clearTimeout);WTIMERS=[]}
-let WIO=null;
-function wArm(){pcHint();stepHint();if(WIO){WIO.disconnect();WIO=null}const hero=$('.whero');if(hero&&'IntersectionObserver'in window){WIO=new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('wpause',!e.isIntersecting)));WIO.observe(hero)}
- wStop();if(WPLAYED||UI.screen!=='welcome')return;
+let WIO=null,WSEEN={};
+// Three things on the page play once, when they first come on screen: the goal for this age, the medals and the skill bars.
+function wArm(){if(WIO){WIO.disconnect();WIO=null}wStop();if(UI.screen!=='welcome'){SCENE.mount(null);return}
+ pcHint();SCENE.mount($('.wscene'),SPORT.id);wScroll();
+ if('IntersectionObserver'in window&&!RM()){const hero=$('.whero'),once={'.wage .board':()=>playDia($('#wab .dia')),'.wshelf':el=>el.classList.add('spin'),'.wpanel':el=>el.classList.remove('wait')};
+  WIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero){SCENE.show(e.isIntersecting);return}if(e.intersectionRatio<.6)return;WIO.unobserve(e.target);WSEEN[e.target.dataset.once]=true;once[e.target.dataset.once](e.target)}),{threshold:[0,.6]});
+  WIO.observe(hero);for(const q in once){const el=$(q);if(!el||WSEEN[q])continue;el.dataset.once=q;if(q==='.wpanel')el.classList.add('wait');WIO.observe(el)}}
+ if(WPLAYED)return;
  WSCROLL=()=>{const c=$('.wdemo');if(!c){wStop();return}const b=c.getBoundingClientRect();
   if(scrollY<60||b.bottom>innerHeight-16||b.top<0)return;
   wStop();WPLAYED=true;const gap=RM()?0:560;
@@ -3176,6 +3395,7 @@ const ACT={
  welcome:()=>go('welcome'),
  wtick:(d,el)=>wTick(d,el),
  wstep:d=>wStep(d),
+ wshoot:()=>{const p=WPT;WPT=null;WSHOT=true;$('.wshoot').classList.add('used');SCENE.shoot(p?.x,p?.y)},
  wage:d=>{WA={age:+d.a,n:0};waSet()},
  wmore:()=>{WA.n++;waSet()},
  pcflip:(d,el)=>{pcSeen();el.classList.toggle('flip')},
