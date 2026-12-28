@@ -202,7 +202,6 @@ details[open] summary .chev{transform:rotate(90deg)}
 .lib{padding:10px 0 10px 36px;border-top:1px solid var(--line)}
 .lsteps{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.4;color:var(--mut)}.lsteps li{padding:2px 0}.lsteps li.on{color:var(--ink);font-weight:600}.lsteps em{display:block;font-style:normal;font-weight:500;color:var(--accd)}
 .lib b{font-weight:600;font-size:14px}.lib div{font-size:13px;color:var(--mut)}
-
 .steps-bar{display:flex;gap:6px;margin:4px 0 18px}.steps-bar i{flex:1;height:4px;border-radius:99px;background:rgba(var(--cr),.2)}.steps-bar i.on{background:var(--gold)}
 .authtabs{display:flex;background:rgba(var(--cr),.1);border-radius:12px;padding:4px;margin-top:22px}
 .authtabs button{flex:1;padding:10px 0;border-radius:9px;font-weight:600;font-size:14px;color:rgba(var(--cr),.65)}
@@ -294,61 +293,9 @@ details[open] summary .chev{transform:rotate(90deg)}
 .wsport+h1{margin-top:26px}
 [data-skin=midnight] .wsport button.on{background:var(--g);color:#fff;box-shadow:0 0 14px rgba(176,107,255,.55)}
 .whero p{margin:0;font-size:17px;line-height:1.45;color:rgba(var(--cr),.78);max-width:31ch}
-.wdemo{position:relative;z-index:1;background:var(--sf);border:1px solid var(--line);border-radius:24px 24px 24px 10px;padding:16px 16px 14px;margin:-70px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.22)}
-.wdh{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.wdh .kit{width:44px;height:44px}
-.wdh b{display:block;font-weight:600;line-height:1.2}.wdh span{font-size:13px;color:var(--mut)}
-.wstars{margin-left:auto;text-align:right;line-height:1}
-.wstars b{display:inline-flex;align-items:center;gap:5px;font-family:var(--disp);font-size:30px;font-weight:700;color:var(--gold)}
-.wstars b svg.i{width:20px;height:20px;fill:currentColor;stroke-width:1.4}
-.wstars b span{font-size:inherit;color:inherit;font-variant-numeric:tabular-nums;min-width:1.1ch}
-.wstars>span{display:block;font-size:11px;margin-top:3px}
-.wstars.bump b{animation:wbump .26s cubic-bezier(.3,1.6,.5,1)}
-@keyframes wbump{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
-.wgoal{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 2px;border-top:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.3}
-.wgoal:first-of-type{border-top:0}
 .wnum{flex:none;width:24px;align-self:flex-start;font-family:var(--disp);font-weight:700;font-size:38px;line-height:.86;text-align:center;color:transparent;-webkit-text-stroke:1.3px var(--mut);font-variant-numeric:tabular-nums;transition:color .22s,-webkit-text-stroke-color .22s}
-.wgoal.on .wnum{color:var(--gold);-webkit-text-stroke-color:var(--gold)}
-.wgoal .tx{flex:1}.wgoal .tx small{display:block;font-size:12px;font-weight:600;margin-bottom:1px;color:var(--g2)}
-.wgoal .tx span{transition:color .22s}
-.wck{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--acci);transition:background .22s,border-color .22s,transform .12s}
-.wck svg.i{width:17px;height:17px;stroke-width:2.6}
-.wck path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .22s .05s}
-.wgoal:active .wck{transform:scale(.88)}
-.wgoal.on .wck{background:var(--gold);border-color:var(--gold)}
-.wgoal.on .wck path{stroke-dashoffset:0}
-.wgoal.on .tx span{color:var(--mut)}
 .wplus{position:absolute;right:4px;top:4px;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--gold);pointer-events:none;animation:wplus .55s ease-out forwards}
 @keyframes wplus{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
-.wfoot{display:flex;align-items:center;gap:12px;min-height:54px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
-.wfoot .medal{width:44px;height:44px;margin:0;flex:none}.wfoot .medal svg.i{width:21px;height:21px}
-.wfoot b{display:block;font-size:14px;color:var(--ink)}
-.wfoot.won{animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
-/* Right under the hero: what a parent gets from it, before any feature detail */
-.wwhy{margin:6px 0 0}
-.wwhy h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 10px;text-wrap:balance}
-.wwhy>p{margin:0;font-size:16px;line-height:1.5;color:var(--mut)}
-.wwi{margin-top:18px}
-.wwr{padding:12px 0 12px 16px;border-left:3px solid #3a2f5c;margin-top:10px}
-.wwr b{display:block;font-family:var(--disp);font-weight:700;font-size:24px;line-height:1.05}
-.wwr span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--mut)}
-.wwhy+.wdemo{margin-top:28px}
-.wsec{margin:32px 0 0}
-.wsec h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 6px}
-.wsec>p{margin:0 0 18px;color:var(--mut);font-size:15px}
-.wrow{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
-.wrow>svg.i{width:24px;height:24px;margin-top:1px;color:var(--gold)}
-.wrow b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}.wrow span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
-.wshelf{display:flex;justify-content:space-between;gap:6px;padding:18px 0 4px;border-top:1px solid var(--line)}
-.wshelf div{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--mut);line-height:1.25}
-.wshelf .medal{width:52px;height:52px;margin:0 auto 7px}.wshelf .medal svg.i{width:24px;height:24px}
-.wpanel{background:var(--sf);border:1px solid var(--line);border-radius:10px 22px 22px 22px;padding:16px 18px 12px;margin-bottom:6px}
-.wpanel .lab{display:flex;align-items:center;gap:6px;margin-bottom:12px}.wpanel .lab svg.i{width:15px;height:15px}
-.wsk{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:5px 0}
-.wsk em{font-style:normal;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
-.wsk .wtr{height:7px;border-radius:99px;background:var(--track);overflow:hidden}
-.wsk .wtr i{display:block;height:100%;border-radius:99px;background:var(--g2);transform-origin:left;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.wsk.up .wtr i{background:var(--gold)}.wsk.up em{color:var(--gold)}
 /* Closing block: the headline, what's free, the paid upgrade underneath, then the actions */
 .wend{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 .wend h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 22px}
@@ -387,30 +334,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 /* entrance, plays once when the welcome screen opens */
 .win .wbrand .wball{animation:wbadge .34s cubic-bezier(.2,.8,.2,1) both}
 @keyframes wbadge{from{transform:translateY(-10px) scale(.86);opacity:0}to{transform:none;opacity:1}}
-.win .wdemo{animation:wrise .32s cubic-bezier(.2,.8,.2,1) .08s both}
-.win .wgoal{animation:wdeal .28s cubic-bezier(.2,.8,.2,1) both}
-.win .wgoal:nth-of-type(1){animation-delay:.2s}.win .wgoal:nth-of-type(2){animation-delay:.27s}.win .wgoal:nth-of-type(3){animation-delay:.34s}
-@keyframes wrise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-@keyframes wdeal{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
 [data-skin=midnight] .whero{--wbg:#1d1240}
-[data-skin=midnight] .wdemo{border-color:#3a2f5c;box-shadow:0 24px 50px rgba(0,0,0,.55)}
-[data-skin=midnight] .wgoal.on .wck{box-shadow:0 0 12px rgba(232,194,106,.55)}
-[data-skin=midnight] .wgoal .tx small{color:var(--gh2)}
-[data-skin=midnight] .wgoal.on .wnum{text-shadow:0 0 12px rgba(232,194,106,.45)}
-[data-skin=midnight] .wstars.lit b{text-shadow:0 0 14px rgba(232,194,106,.6)}
-[data-skin=midnight] .wfoot.won .medal{box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 0 18px rgba(232,194,106,.55)}
-[data-skin=midnight] .wsk .wtr i{background:var(--g2)}
-[data-skin=midnight] .wsk.up .wtr i{background:var(--gold);box-shadow:0 0 10px rgba(232,194,106,.5)}
-[data-skin=midnight] .wfoot.won b{color:#fff}
-/* Perfect Day moment: the medal lands like a stamp */
-.wfoot .medal{position:relative}
-.wring{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);pointer-events:none;opacity:0}
-.m-stamp .medal{animation:wstamp .42s cubic-bezier(.3,1.4,.5,1) both}
-.m-stamp .wring{animation:wring .55s ease-out .22s both}
-.wdemo.wthud{animation:wthud .18s ease-out .2s}
-@keyframes wstamp{0%{transform:scale(1.9) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
-@keyframes wring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.1);opacity:0}}
-@keyframes wthud{0%{transform:none}40%{transform:translateY(3px)}100%{transform:none}}
 /* The header has no bottom edge: its colour, stripes and chalk lines fade out into the page */
 .whero{background:none;border-radius:0}
 .whero::before{content:"";position:absolute;inset:0;background:var(--wbg,var(--g))}
@@ -491,45 +415,10 @@ details[open] summary .chev{transform:rotate(90deg)}
 input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;appearance:none}
 [data-skin=midnight] input[type=date].in,[data-skin=midnight] input[type=time].in{color-scheme:dark}
 /* Player card: the kid's own card, used on the welcome screen, in onboarding and as the home header. */
-.pcard{display:block;width:310px;max-width:100%;height:372px;margin:22px auto 0;perspective:900px;touch-action:pan-y;padding:0;color:var(--cream);text-align:left;-webkit-user-select:none;user-select:none}
-.pc-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.pcard.tilting .pc-in{transition:none}
-.pc-face{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px 22px 22px 8px;overflow:hidden;background:var(--tbg,var(--g));border:1.5px solid rgba(var(--cr),.16);padding:16px 18px}
-.pc-back{transform:rotateY(180deg);background:var(--sf);color:var(--ink)}
-.pc-face .pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.08;pointer-events:none}
 .pc-num{position:absolute;right:-6px;top:30px;font-family:var(--disp);font-weight:700;font-size:200px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(var(--cr),.2);pointer-events:none;font-variant-numeric:tabular-nums}
-.pc-sport{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(var(--cr),.7)}
-.pc-sport svg.i{width:18px;height:18px}
-.pc-face .kit{position:absolute;left:18px;top:52px}
-.pc-name{position:absolute;left:18px;right:18px;top:170px}
-.pc-name b{display:block;font-family:var(--disp);font-weight:700;font-size:54px;line-height:.9;overflow-wrap:anywhere}
-.pc-name span{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--gold)}
-.pc-stats{position:absolute;left:18px;right:18px;bottom:58px;display:grid;grid-template-columns:1.4fr 1fr 1fr;padding-top:10px;border-top:1px solid rgba(var(--cr),.16);font-size:12px;color:rgba(var(--cr),.66)}
-.pc-stats b{display:block;font-family:var(--disp);font-weight:700;font-size:32px;line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
-.pc-stats .lead b{font-size:40px;color:var(--gold)}
-.pc-xp{position:absolute;left:18px;right:18px;bottom:18px;font-size:12px;color:rgba(var(--cr),.66)}
-.pc-xp .bar{margin-top:6px}
-.pc-back h3{font-family:var(--disp);font-size:28px;line-height:1;margin:6px 0 10px}
-.pc-back .pc-sport{color:var(--mut)}
-.pc-g{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.28}
-.pc-g .wnum{width:20px;font-size:30px}
-.pc-g .tx{flex:1}.pc-g small{display:block;font-size:12px;font-weight:600;margin-bottom:2px}
-.pc-g .rk{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent}
-.pc-g .rk svg.i{width:15px;height:15px;stroke-width:2.6}
-.pc-g .rk.did{background:var(--gold);border-color:var(--gold);color:var(--acci)}
-.pc-g .rk.almost{border-color:var(--gold);color:var(--gold)}
-.pcard.flip .pc-in{transform:rotateY(180deg)}
-.pcard.peek .pc-in{animation:pcpeek 1.5s cubic-bezier(.45,0,.3,1) 1}
-@keyframes pcpeek{0%{transform:none}35%{transform:rotateY(-24deg) rotateX(3deg)}55%{transform:rotateY(-20deg) rotateX(2deg)}100%{transform:none}}
-.pcard:focus-visible{outline:none}.pcard:focus-visible .pc-face{outline:2px solid var(--gold);outline-offset:3px}
 .foil{position:absolute;top:-20%;bottom:-20%;left:-90px;width:44px;background:rgba(var(--gr),.3);transform:skewX(-18deg);pointer-events:none;opacity:0}
 .foil.go{animation:foil .9s ease-out 1}
 @keyframes foil{0%{opacity:1;left:-90px}100%{opacity:1;left:110%}}
-.wsteps{display:flex;gap:6px;margin:18px 0 0}
-.wsteps button{flex:1;min-height:60px;padding:8px 10px;border:1px solid rgba(var(--cr),.2);border-radius:12px 12px 4px 4px;text-align:left;color:rgba(var(--cr),.7);font-size:13px;font-weight:600}
-.wsteps button b{display:block;font-family:var(--disp);font-size:22px;line-height:1;color:var(--cream)}
-.wsteps button[aria-pressed=true]{border-color:var(--gh2);background:rgba(var(--cr),.08)}
-.wcap{min-height:44px;margin:10px 0 18px!important;font-size:14px!important}
 /* Mini card in the player form and at the end of onboarding */
 .mcard{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;margin:2px 0 8px;padding:14px;border-radius:18px 18px 18px 6px;background:var(--tbg,var(--g));color:var(--cream)}
 .mcard .pc-num{top:-14px;right:8px;font-size:112px}
@@ -737,12 +626,9 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .tk-stub .tabs button.on{color:#fff}.tk-stub .tabs .mv{background:var(--g2)}
 .tk-stub .price b{color:var(--cream)}.tk-stub .mut{color:rgba(var(--cr),.7)!important}
 .tk-stub.torn{transform:translate(26px,54px) rotate(13deg);opacity:0}
-.wweek .pc-front{background:var(--g2)}
-[data-skin=midnight] .wweek .pc-front{background:#271960}
 [data-skin=midnight] .gc[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 22px rgba(176,107,255,.35)}
-[data-skin=midnight] .wsteps button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.35)}
 [data-skin=midnight] .ladder .me{box-shadow:0 0 18px rgba(232,194,106,.35)}
-[data-skin=midnight] .pc-stats .lead b,[data-skin=midnight] .home-top .hstars{text-shadow:0 0 14px rgba(232,194,106,.4)}
+[data-skin=midnight] .home-top .hstars{text-shadow:0 0 14px rgba(232,194,106,.4)}
 /* ===== Laptop and desktop. The phone layout above stays as it is; from 960px wide the screens get room.
    Headers run the full width, the player's tabs move to a rail on the left, and the welcome page becomes a two-column landing page. ===== */
 .nbrand{display:none}
@@ -802,32 +688,11 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .whero>.wbrand{grid-column:1/-1;font-size:24px}
 .whero>.wsport{grid-column:1;grid-row:2;justify-self:start;margin-top:48px}
 .whero>h1,.wsport+h1{grid-column:1;grid-row:3;font-size:88px;max-width:none;margin:28px 0 24px;text-wrap:balance}
-.whero p.wcap{grid-column:1;grid-row:4;max-width:34ch;min-height:3em;margin:0 0 30px!important;font-size:19px!important}
 .wcta{grid-column:1;grid-row:5;display:flex;flex-wrap:wrap;gap:12px}
 .whero .wcta .btn{width:auto;margin:0;padding-inline:30px}
 .whero .wcta p.wkid{flex-basis:100%;text-align:left;margin-top:8px}
 .wroot>.whero{grid-row:1}
-.wroot>.wwhy{grid-column:main;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:80px;align-items:start;margin:0 0 64px}
-.wwhy h2{font-size:56px;margin-bottom:16px;max-width:9em}
-.wwhy>p{grid-column:1;font-size:19px;max-width:32ch}
-.wwhy>h2{grid-column:1}
-.wwi{grid-column:2;grid-row:1/3;margin:0}
-.wwr:first-child{margin-top:0}
-.wwr b{font-size:28px}.wwr span{font-size:16px}
-.wroot>.wwhy+.wdemo{margin-top:0}
-/* The player and grown-up sections share one structure: heading across the top, the example on the left, the points on the right */
-.wdemo+.wsec{display:contents}
-.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-column:main;grid-row:3;margin:0 0 6px;padding-top:24px;border-top:1px solid var(--line)}
-.wdemo+.wsec>p{grid-column:main;grid-row:4}
-.wdemo+.wsec>p,.wsec+.wsec>p{margin:0 0 24px;font-size:17px}
-.wroot>.wdemo{grid-column:main-start/mid;grid-row:5;align-self:start;margin:0 40px 0 0}
-.wdemo+.wsec>.wrows{grid-column:mid/main-end;grid-row:5;align-self:start;margin-left:40px}
-.wsec+.wsec{grid-column:main;grid-row:6;margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:start}
-.wsec+.wsec>h2,.wsec+.wsec>p{grid-column:1/-1;grid-row:auto}
-.wsec+.wsec>.wpanel{grid-column:1;margin:0}
-.wsec+.wsec>.wrows{grid-column:2}
-.wsec h2,.wend h2{font-size:48px}
-.wrows>.wrow:first-child{border-top:0;padding-top:4px}
+.wend h2{font-size:48px}
 .wroot>.wend{grid-column:main;grid-row:7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;align-items:center;margin-top:64px}
 .wend h2{max-width:11em;margin-bottom:30px}
 .wfree>b{font-size:88px}
@@ -947,16 +812,9 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .askq{margin:0;font-family:var(--disp);font-weight:700;font-size:28px;line-height:1.08;text-wrap:balance}
 .askq+p{margin:10px 0 0;color:#cfc8e2;font-size:15px}
 .skl .few{color:var(--mut);font-weight:500}
-/* ===== Welcome: one goal for the age you tap ===== */
-.wage{margin:8px 0 44px}
-.wage h2{font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;margin:0 0 14px;text-wrap:balance}
 .ages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
 .ages button{position:relative;isolation:isolate;height:52px;font-family:var(--disp);font-weight:700;font-size:26px;color:var(--mut);border-radius:12px 12px 12px 4px}
 .ages button[aria-pressed=true]{color:#fff}.ages .mv{box-shadow:0 0 14px rgba(176,107,255,.55)}
-.wage .board{height:250px;margin:12px -18px 0;background:#1d1240}
-.wage .say{padding-top:16px;min-height:104px}
-.wlook{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:#cfc8e2;min-height:5.6em}
-.wlook b{color:var(--ink)}
 /* ===== Setup: the first three goals, on the ready card ===== */
 .first3 .fg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .first3 .fg:first-child{border-top:0}
@@ -964,9 +822,7 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .first3 b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
 .first3 .fg span{font-size:14px;line-height:1.35;color:var(--mut);display:block;margin-top:2px}
 @media (min-width:960px){
-.wroot>.wwhy{grid-row:4}.wdemo+.wsec>h2,.wsec+.wsec>h2{grid-row:5}.wdemo+.wsec>p{grid-row:6}.wroot>.wdemo,.wdemo+.wsec>.wrows{grid-row:7}.wdemo+.wsec>.wlev{grid-column:1/-1;grid-row:8}.wsec+.wsec{grid-row:9}.wsec+.wsec>h2,.wsec+.wsec>p{grid-row:auto}.wroot>.wend{grid-row:10}.wroot>.wsite{grid-row:11}
-.wroot>.wage{grid-column:main;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px;margin:24px 0 72px;align-content:start}
-.wage h2{font-size:56px}.wlook{min-height:0;margin-bottom:12px}.wage h2,.wage .ages{grid-column:1}.wage .board{grid-column:2;grid-row:1/6;margin:0;height:420px;border-radius:18px 18px 18px 6px}
+.wroot>.wend{grid-row:10}.wroot>.wsite{grid-row:11}
 }
 /* ===== Welcome header: a floodlit pitch or court in 3D, with a ball to shoot ===== */
 .whero{display:flex;flex-direction:column;min-height:max(100vh,700px);min-height:max(100svh,700px);padding-bottom:26px}
@@ -987,24 +843,10 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 /* The floodlights come on once, when the page opens */
 .wdark h1{animation:wlights .55s linear both}
 @keyframes wlights{0%,17%{opacity:.16}18%,32%{opacity:.9}33%,48%{opacity:.32}49%,100%{opacity:1}}
-/* ===== Welcome: a match day, told by Leo's card ===== */
-.wweek h2{font-family:var(--disp);font-weight:700;font-size:40px;line-height:.95;margin:0;text-wrap:balance}
-.wpin{display:flex;flex-direction:column;justify-content:center;padding:36px 0 28px}
-.wtilt{perspective:900px}.wtilt .pcard{transform:rotateY(var(--tilt,0deg));margin-top:20px}
-.wweek .pc-in{transition-duration:.6s}
-.wweek .wcap{margin-bottom:0!important;font-size:16px!important;line-height:1.45;color:#cfc8e2;min-height:70px}
-.wsteps button{position:relative;transition:color .22s,border-color .22s}
-.pc-back.land .rk{animation:wland .34s cubic-bezier(.3,1.4,.5,1) both}
-.pc-back.land .pc-g:nth-of-type(2) .rk{animation-delay:.42s}.pc-back.land .pc-g:nth-of-type(3) .rk{animation-delay:.62s}.pc-back.land .pc-g:nth-of-type(4) .rk{animation-delay:.82s}
-@keyframes wland{from{transform:scale(2.1) rotate(-14deg);opacity:0}}
 @media (prefers-reduced-motion:no-preference) and (min-height:600px){
-.wweek{height:300vh;height:290svh;margin-bottom:40px}
-.wpin{position:sticky;top:0;height:100vh;height:100svh;padding:16px 0}
 }
 /* ===== Welcome: the levels. Leo walks through all ten in 3D. Drag him along or tap a number ===== */
-.wlev{margin:52px 0 0}
-.wlev h3{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;margin:0 0 16px;text-wrap:balance}
-.wlpic{position:relative;height:380px;margin:0 -18px;overflow:hidden;background:#1d123e;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.wlpic{position:relative;height:330px;margin:0 -18px;overflow:hidden;background:#1d123e;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .wlpic:active{cursor:grabbing}.wlpic.nogl{display:none}
 .wlpic canvas{display:block;width:100%;height:100%}
 .wlpic span{position:absolute;left:0;right:0;bottom:11px;text-align:center;font-size:14px;font-weight:600;color:#cfc8e2;pointer-events:none;transition:opacity .22s}
@@ -1017,12 +859,6 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .wlgo::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:10%;border-radius:12px 12px 12px 4px;background:var(--g);transform:translateX(calc(var(--p,0)*100%))}
 .wlgo button{height:48px;font-family:var(--disp);font-weight:700;font-size:22px;color:var(--mut);border-radius:12px 12px 12px 4px}
 .wlgo button.got{color:var(--gold)}.wlgo button[aria-pressed=true]{color:#fff}
-/* Medals turn once like a tossed coin, and the skill bars fill once */
-.wshelf{perspective:500px}
-.wshelf.spin .medal{animation:wcoin .9s cubic-bezier(.2,.7,.2,1) both}
-.wshelf.spin div:nth-child(2) .medal{animation-delay:.08s}.wshelf.spin div:nth-child(3) .medal{animation-delay:.16s}.wshelf.spin div:nth-child(4) .medal{animation-delay:.24s}.wshelf.spin div:nth-child(5) .medal{animation-delay:.32s}
-@keyframes wcoin{from{transform:rotateY(-540deg)}}
-.wsk .wtr i{transition-duration:.7s}.wpanel.wait .wtr i{transform:scaleX(0)!important}
 @media (max-width:959px) and (max-height:720px){.whero{min-height:0}.whero h1{font-size:50px}.whero .wsport{margin-top:14px}.wsport+h1{margin-top:18px}.wair{min-height:190px;margin:8px 0 14px}}
 @media (min-width:960px){
 .whero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:32px;grid-template-rows:auto auto auto auto auto 1fr;min-height:max(100svh,680px)}
@@ -1031,18 +867,77 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .whero>h1,.wsport+h1{font-size:clamp(66px,6.5vw,88px)}
 .wair{grid-column:2;grid-row:2/7;align-self:stretch;margin:10px clamp(-120px,calc((1080px - 100vw)/3),0px) 40px 0;min-height:0}
 .whero .wcta .btn.out{margin-top:0}
-.wroot>.wweek{grid-column:main;grid-row:2}
-.wpin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:80px}
-.wweek h2{grid-column:1;grid-row:2;font-size:72px;margin-bottom:34px}
-.wtilt{grid-column:2;grid-row:1/6;align-self:center;justify-self:center}
-.wtilt .pcard{width:400px;height:480px;margin:0}
-.wtilt .pc-name{top:210px}.wtilt .pc-name b{font-size:72px}.wtilt .pc-num{font-size:270px}.wtilt .kit{scale:1.25;transform-origin:0 0}
-.wtilt .pc-back{padding:26px 28px}.wtilt .pc-back h3{font-size:36px;margin:10px 0 18px}.wtilt .pc-g{padding:16px 0;font-size:18px}
-.wsteps{grid-column:1;grid-row:3;margin:0;max-width:480px}
-.wweek .wcap{grid-column:1;grid-row:4;font-size:19px!important;max-width:36ch;margin-top:18px!important}
-.wdemo+.wsec>.wlev{display:grid;grid-template-columns:subgrid;margin-top:96px}.wlev>*{grid-column:main}.wlev h3{font-size:56px;line-height:.95;margin-bottom:28px;max-width:14em}
-.wlev .wlpic{grid-column:1/-1;height:min(540px,62vh);min-height:360px;margin:0}
 .wlbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:60px;align-items:center;margin-top:24px}.wlt{margin:0}.wlt b{font-size:48px}.wlgo button{height:56px;font-size:28px}
+}
+/* ===== Welcome: the sections under the header ===== */
+.wsec{margin:68px 0 0;min-width:0}
+.wroot>.wplay{margin-top:28px}
+.wsec h2{font-family:var(--disp);font-weight:700;font-size:40px;line-height:.98;margin:0;text-wrap:balance}
+.wst p{margin:12px 0 0;font-size:17px;line-height:1.45;color:#cfc8e2;max-width:36ch;text-wrap:pretty}
+.wrows p{margin:0;padding:16px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--mut)}
+.wrows b{display:block;margin-bottom:3px;font-family:var(--disp);font-weight:700;font-size:23px;line-height:1.05;color:var(--ink)}
+/* Leo's card: the shirt and the stars on top, the three goals under them */
+.wpc{margin-top:24px;border-radius:22px 22px 22px 8px;overflow:hidden;background:var(--sf);border:1.5px solid rgba(var(--cr),.16)}
+.wph{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px;background:#271960;color:var(--cream)}
+.wph .pc-num{right:88px;top:-14px;font-size:170px}
+.wph>*:not(.pc-num):not(.foil){position:relative}
+.wpn{flex:1;min-width:0}.wpn b{display:block;font-family:var(--disp);font-weight:700;font-size:44px;line-height:.9}
+.wpn span{display:block;margin-top:5px;font-size:14px;font-weight:600;color:rgba(var(--cr),.78)}
+.wps{text-align:center;min-width:64px;color:var(--gold)}
+.wps b{display:block;font-family:var(--disp);font-weight:700;font-size:60px;line-height:.85;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(232,194,106,.4)}
+.wps span{font-size:13px;font-weight:600}
+.wpb{padding:4px 18px 0}
+.wpg+.wpg,.wpe{border-top:1px solid var(--line)}
+.wpq{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 0;text-align:left;font-weight:600;font-size:16px;line-height:1.28;color:var(--mut);transition:color .12s}
+.wpg.on .wpq{color:var(--ink)}
+.wpq .wnum{align-self:center}.wpg.on .wnum{-webkit-text-stroke-color:var(--gh2)}
+.wpq .tx{flex:1}
+.wpr b,.wpa span{display:inline-flex;align-items:center;gap:3px;color:var(--gold);font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums}
+.wpr{flex:none;min-width:44px;text-align:center;font-size:12px;line-height:1.2}.wpr b{display:flex;justify-content:center;font-size:24px;line-height:1}.wpr svg.i{width:18px;height:18px;fill:currentColor}
+.wpa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0 16px}
+.wpa button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;border:1.5px solid #4a3d73;border-radius:12px 12px 12px 4px;font-weight:600;font-size:15px;color:var(--ink);transition:transform .12s,background .12s,border-color .12s}
+.wpa button:active{transform:scale(.96);background:rgba(var(--cr),.08)}
+.wpa button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 14px rgba(176,107,255,.45)}
+.wpa span{font-size:19px;line-height:1}.wpa svg.i{width:14px;height:14px;fill:currentColor}
+.wpq:focus-visible,.wpa button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wpe{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:80px}
+.wpe p{margin:0;font-weight:600;font-size:15px;line-height:1.35}.wpe .link{flex:none;min-height:44px}
+.wpx{padding:12px 18px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.wpx .bar{margin-top:7px}
+.wpf{position:fixed;z-index:60;pointer-events:none;color:var(--gold)}.wpf svg.i{display:block;width:22px;height:22px;fill:currentColor}
+/* What's different: the usual question, and the one Myneball gives a parent */
+.wdiff dl{margin:26px 0 30px}
+.wdiff dl div+div{margin-top:22px}
+.wdiff dt{font-size:14px;font-weight:600;color:var(--mut)}
+.wdiff dd{margin:6px 0 0;font-family:var(--disp);font-weight:700;font-size:min(58px,14.6vw);line-height:.92;text-wrap:balance}
+.wdiff dd.old{color:transparent;-webkit-text-stroke:1.3px var(--mut)}
+/* For parents: a real goal for the age they tap */
+.wage{margin:24px 0 26px}
+.wage h3{margin:0 0 8px;font-family:var(--body);font-size:15px;font-weight:600;color:var(--ink)}
+.wage .board{height:230px;margin:12px -18px 0;background:#1d1240}
+.wage .say{padding-top:16px;min-height:96px}
+.wage .say h2{font-size:28px}
+.wlook{margin:10px 0 6px;font-size:15px;line-height:1.5;color:#cfc8e2;min-height:4.5em}
+.wlook b{color:var(--ink)}
+.wkids .wlev{margin-top:24px}
+.wroot>.wend{margin-top:64px}.wroot .wend h2{margin-bottom:22px}
+@media (min-width:960px){
+.wroot>.wsec{grid-column:main;grid-row:auto;margin-top:136px}
+.wroot>.wplay{margin-top:56px}.wroot>.wsite{grid-row:auto}
+.wsec h2{font-size:64px}.wst p{font-size:19px;margin-top:20px}
+.wplay{display:grid;grid-template-columns:minmax(0,1fr) 480px;column-gap:80px;align-items:center}
+.wpc{margin:0}.wph{padding:24px 26px}.wpb{padding:6px 26px 0}.wpx{padding:14px 26px 24px}.wpq{font-size:18px;min-height:72px}.wph .pc-num{right:104px}
+.wpa button:hover{background:rgba(var(--cr),.06)}
+.wdiff h2{max-width:12em}
+.wdiff dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:56px;margin:48px 0 52px}.wdiff dl div+div{margin:0}
+.wdiff dt{font-size:16px}.wdiff dd{font-size:80px;margin-top:10px}
+.wrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px}.wrows p{font-size:16px}.wrows b{font-size:26px;margin-bottom:6px}
+.wroot>.wkids{grid-column:full;display:grid;grid-template-columns:subgrid}
+.wkids>.wst{grid-column:main}.wkids h2{max-width:13em}.wkids>.wlev{grid-column:full;display:grid;grid-template-columns:subgrid;margin-top:40px}
+.wlev>*{grid-column:main}.wlev .wlpic{grid-column:full;height:min(540px,62vh);min-height:360px;margin:0}
+.wpar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:80px}
+.wpar>.wst,.wpar>.wrows{grid-column:1}.wpar>.wst{align-self:end}.wpar>.wrows{display:block;align-self:start;margin-top:36px}
+.wage{grid-column:2;grid-row:1/3;margin:0}.wage .board{height:320px;margin:14px 0 0;border-radius:18px 18px 18px 6px}
+.wroot .wend h2{margin-bottom:30px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1334,9 +1229,7 @@ const SPORTS={
   levels:[[0,'Ball Kid'],[10,'Squad Player'],[25,'Super Sub'],[45,'Starter'],[70,'Playmaker'],[100,'Captain'],[140,'Cup Winner'],[190,'Fan Favourite'],[250,'Club Legend'],[320,'Statue Outside the Stadium']],
   badges:{},
   demo:[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}],
-  skills:[['pass','Passing',52],['drib','Dribbling',38],['shoot','Shooting',61],['def','Defending',44],['mind','Mindset',70]],
-  shelf:[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Matchday Regular']],
-  t:{kickoff:'kick-off',end:'final whistle',field:'pitch',match:'match',kit:'kit',kitC:'Kit colour',num:'Shirt number',ball:'A new football',pro:'Watch a pro match',when:"Saturday's match",pos:'Midfielder',fan:'young footballers',short:'Dribble using both feet',young:'Have 2 shots at goal',older:'Make a pass that gets past a defender'}},
+  t:{kickoff:'kick-off',end:'final whistle',field:'pitch',match:'match',kit:'kit',kitC:'Kit colour',num:'Shirt number',ball:'A new football',pro:'Watch a pro match',when:"Saturday's match",ask:'Did you look up while dribbling?',pos:'Midfielder',fan:'young footballers',short:'Dribble using both feet',young:'Have 2 shots at goal',older:'Make a pass that gets past a defender'}},
  basketball:{id:'basketball',n:'Basketball',ball:'bball',pitch:PITCH_BB,
   cats:[
    {id:'pass',name:'Passing',i:'pass',c:'#1c2a3d',t:'#9dbfe6'},
@@ -1424,9 +1317,7 @@ const SPORTS={
   levels:[[0,'Rookie'],[10,'Squad Player'],[25,'Sixth Player'],[45,'Starter'],[70,'Playmaker'],[100,'Captain'],[140,'All-Star'],[190,'MVP'],[250,'Champion'],[320,'Jersey in the Rafters']],
   badges:{first:['bball','Tip-Off'],hat:['arc','Three-Pointer'],match:['court','Game Day','Finish a game'],tour:['trophy','Starting Five','Finish 5 games'],pass:['target','Dime Dropper'],drib:['shoe','Ankle Breaker','5 ball-handling goals'],shoot:['hoop','Nothing but Net'],def:['lock','Lockdown','5 defending goals']},
   demo:[{cat:'drib',sk:'Ball handling',t:'Dribble with your eyes up 3 times'},{cat:'shoot',sk:'Shooting',t:'Use the backboard on a layup'},{cat:'mind',sk:'Mindset',t:'After a missed shot, take a big breath and get back on defence'}],
-  skills:[['pass','Passing',52],['drib','Ball handling',38],['shoot','Shooting',61],['def','Defending',44],['mind','Mindset',70]],
-  shelf:[['bball','Tip-Off'],['shoe','Ankle Breaker'],['lock','Lockdown'],['hoop','Nothing but Net'],['trophy','Starting Five']],
-  t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",pos:'Guard',fan:'young basketball players',short:'Make 3 bounce passes',young:'Take 2 shots at the basket',older:'Throw a skip pass across to the open side'}}
+  t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",ask:'Did you keep your eyes up while dribbling?',pos:'Guard',fan:'young basketball players',short:'Make 3 bounce passes',young:'Take 2 shots at the basket',older:'Throw a skip pass across to the open side'}}
 };
 const sportOf=k=>SPORTS[k?.sport]?k.sport:'football';
 // ---------- The chalkboard: a short name and a drawing for every goal ----------
@@ -2413,36 +2304,9 @@ document.addEventListener('keydown',e=>{const s=$('.jsheet');if(!s)return;if(e.k
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}${g.st>1?`<span class="tag">Step ${g.st} of ${maxStep(g.gid)}</span>`:''}`;
 // ---------- Player card ----------
-// The player's own card: shirt number, name, level, stars and the bar to the next level. The back carries the three goals.
 const pcNum=n=>`<span class="pc-num" aria-hidden="true">${+n||''}</span>`;
-function pcFront(k,o={}){const l=level(k.stars);const st=o.streak??streak(k);
- return `<div class="pc-face pc-front">${PITCH}${pcNum(k.num)}<div class="pc-sport">${I(SPORT.ball)}${SPORT.n}</div>${kitBadge(k,96)}
-  <div class="pc-name"><b>${esc(k.name)}</b><span>Level ${l.n} · ${l.title}</span></div>
-  <div class="pc-stats"><div class="lead"><b data-pcs>${k.stars}</b>stars</div><div><b>${st}</b>in a row</div><div><b>${l.n}</b>level</div></div>
-  <div class="pc-xp"><div class="row between"><span>${l.to?`To Level ${l.n+1}`:'Top level'}</span><span>${l.to?`${k.stars} of ${l.to}`:''}</span></div><div class="bar"><i data-pcb style="width:${l.pct}%"></i></div></div>${o.foil?'<span class="foil"></span>':''}</div>`}
-function pcBack(title,sub,goals,res){return `<div class="pc-face pc-back"><div class="pc-sport">${I(SPORT.ball)}${sub}</div><h3>${title}</h3>
- ${goals.map((g,i)=>`<div class="pc-g"><span class="wnum" aria-hidden="true">${i+1}</span><div class="tx"><small style="color:${CAT[g.cat].t}">${CAT[g.cat].name}</small>${esc(g.t)}</div>${res?`<span class="rk ${res[i]}">${res[i]==='did'?I('check'):res[i]==='almost'?'<b aria-hidden="true">½</b>':''}<span class="sr">${RESULTS[res[i]].n}</span></span>`:''}</div>`).join('')}</div>`}
-const pcard=(k,back,o={})=>`<button type="button" class="pcard${o.flip?' flip':''}" data-act="pcflip" aria-label="${esc(k.name)}'s player card. Turn it over.">
- <span class="pc-in">${pcFront(k,o)}${back}</span></button>`;
 const mcard=(k,o={})=>{const sub=[k.pos&&k.pos!=='Not sure yet'?k.pos:null,SPORT.n].filter(Boolean).join(' · ');
  return `<div class="mcard${o.big?' big':''}">${pcNum(k.num)}${kitBadge(k,o.big?72:60)}<div><b data-mc="name">${esc(k.name)||'Your player'}</b><span data-mc="sub">${esc(sub)}</span></div>${o.foil?'<span class="foil"></span>':''}</div>`};
-// Drag a card sideways and it turns with the finger, about half a turn for a drag across the card. On release it settles on
-// whichever face is nearer, and a quick flick carries it over. A tap without a drag turns it over. Under reduced motion the
-// card does not follow the finger, and a long enough drag turns it over at once.
-let PCT=null;
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('.pcard');if(!c||PCT)return;if(c.closest('.wweek'))pcSeen();PCT={c,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,dx:0,v:0,t:performance.now()}});
-document.addEventListener('pointermove',e=>{if(!PCT||e.pointerId!==PCT.id)return;const dx=e.clientX-PCT.x,dy=e.clientY-PCT.y;
- if(!PCT.on){if(Math.abs(dx)<8||Math.abs(dy)>Math.abs(dx)*1.3){if(Math.abs(dy)>12)PCT=null;return}PCT.on=true;PCT.c.classList.add('tilting');PCT.c.classList.remove('peek');
-  PCT.k=180/(PCT.c.offsetWidth*.85);PCT.fl=PCT.c.classList.contains('flip')?180:0;try{PCT.c.setPointerCapture(e.pointerId)}catch(_){}}
- const now=performance.now();PCT.v=(dx-PCT.dx)/Math.max(1,now-PCT.t);PCT.t=now;PCT.dx=dx;e.preventDefault();if(RM())return;
- PCT.a=PCT.fl+dx*PCT.k;PCT.c.querySelector('.pc-in').style.transform=`rotateY(${PCT.a}deg) rotateX(${Math.max(-8,Math.min(8,-dy/10))}deg)`},{passive:false});
-function pcEnd(e){if(!PCT||(e&&e.pointerId!==PCT.id))return;const p=PCT;PCT=null;if(!p.on)return;SUPPRESS=true;setTimeout(()=>SUPPRESS=false,60);
- const inn=p.c.querySelector('.pc-in');p.c.classList.remove('tilting');
- if(RM()){if(Math.abs(p.dx)>p.c.offsetWidth*.35)p.c.classList.toggle('flip');inn.style.transform='';return}
- const a=p.a??p.fl,end=Math.round((a+Math.max(-1.2,Math.min(1.2,p.v))*p.k*110)/180)*180;
- inn.style.transform=`rotateY(${end}deg)`;
- setTimeout(()=>{if(PCT&&PCT.c===p.c)return;inn.style.transition='none';p.c.classList.toggle('flip',(((end/180)%2)+2)%2===1);inn.style.transform='';void inn.offsetWidth;inn.style.transition=''},360)}
-document.addEventListener('pointerup',pcEnd);document.addEventListener('pointercancel',pcEnd);
 function foil(el){const f=el&&el.querySelector('.foil');if(!f||RM())return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 // A save is confirmed on the button that was pressed.
 function savedOn(b,t){if(!b||b.classList.contains('saved'))return;const was=b.innerHTML;b.classList.add('saved');b.innerHTML=I('check')+t;setTimeout(()=>{if(b.isConnected){b.classList.remove('saved');b.innerHTML=was}},1600)}
@@ -2896,39 +2760,40 @@ function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}${WORDMA
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${a==='parent'?MV('nav'):''}${I('lock')}Grown-ups</button>
 </div></nav>`}
 
-const WDEMO=()=>SPORT.demo,WSK=()=>SPORT.skills;
-let WS={on:[false,false,false]};
-const wStars=()=>WS.on.filter(Boolean).length*RESULTS.did.s+(WS.on.every(Boolean)?BONUS:0);
 let PREVSCR=null;
-// The welcome card: Leo's card, and three tabs that turn it to each moment of the week.
-const wLeo=(stars=14)=>({name:'Leo',num:8,kit:KIT0,sport:SPORT.id,stars,pos:SPORT.t.pos});
-const wBack=i=>i===1?pcBack('How it went',`After ${SPORT.t.when}`,WDEMO(),['did','almost','did']):pcBack("Leo's three goals",SPORT.t.when,WDEMO());
-const wCaps=()=>[`Before each training or ${SPORT.t.match}, your kid gets three things to try.`,'Afterwards they say how each one went, with you beside them.','Even Not yet earns a star. Stars count towards the next level and your reward.'];
-// Until someone turns Leo's card over, it half turns on its own now and then, so people see it can be flipped.
-// It starts 1.5 seconds after the card is fully on screen, repeats every 7 seconds, and stops for good after the first tap, drag or tab.
-// Never under reduced motion or in a hidden tab.
-let PCSEEN=false,PCHT=null;
-function pcSeen(){PCSEEN=true;clearTimeout(PCHT);const c=$('.wweek .pcard');if(c)c.classList.remove('peek')}
-function pcHint(wait=1500){clearTimeout(PCHT);if(PCSEEN||RM()||UI.screen!=='welcome')return;
- PCHT=setTimeout(()=>{const c=$('.wweek .pcard');if(!c||PCSEEN)return;const b=c.getBoundingClientRect();
-  if(!document.hidden&&!c.classList.contains('flip')&&!c.classList.contains('tilting')&&b.top>=0&&b.bottom<=innerHeight){c.classList.remove('peek');void c.offsetWidth;c.classList.add('peek');c.addEventListener('animationend',()=>c.classList.remove('peek'),{once:true});pcHint(7000)}
-  else pcHint(1500)},wait)}
-// The match day: scrolling past Leo's card turns it to each moment, and the tabs do the same. -1 is the front, before anything has happened.
-let WK=-1,WPT=null,WSHOT=false;
-const wPinned=()=>{const p=$('.wpin');return p&&getComputedStyle(p).position==='sticky'};
-function wShow(i){if(i===WK)return;const from=WK;WK=i;const c=$('.wweek .pcard');if(!c)return;if(i>=0)pcSeen();
- document.querySelectorAll('.wsteps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const cap=$('#wcap');cap.textContent=wCaps()[Math.max(0,i)];if(i>=0)slideIn([cap],0,8);
- if(i===0||i===1){c.querySelector('.pc-back').outerHTML=wBack(i);c.querySelector('.pc-back').classList.toggle('land',i===1);c.classList.add('flip');return}
- // Leo starts the day on 6 stars. The match earns 3, 2 and 3 more, enough for the next level.
- c.querySelector('.pc-front').outerHTML=pcFront(wLeo(i===2?14:6),{streak:i===2?4:3,foil:1});c.classList.remove('flip');if(i===2){countUp(c.querySelector('[data-pcs]'),6,14,700);setTimeout(()=>{if(WK===2)foil(c)},420)}}
-function wStep(d){const i=+d.i,w=$('.wweek');if(!wPinned()){WK=-2;wShow(i);return}
- const r=w.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*[.27,.56,.88][i],behavior:'smooth'})}
-// Everything on the welcome page that follows the scroll: the camera over the pitch and Leo's match day.
+const wLeo=()=>({name:'Leo',num:8,kit:KIT0,sport:SPORT.id,stars:WPS,pos:SPORT.t.pos});
+// Leo's card on the welcome page. One goal is open at a time, and an answer sends its stars up to the count, fills the bar and opens
+// the next goal. Scoring is the app's own, bonus included. Leo starts on 4 stars, so two or three good answers reach Level 2.
+const WPS=4;let WP={r:[null,null,null],open:0};
+const wpStars=()=>WPS+WP.r.reduce((n,r)=>n+(r?RESULTS[r].s:0),0)+(WP.r.every(r=>r==='did')?BONUS:0);
+const wpEnd=()=>{const n=wpStars(),l=level(n);return (WP.r.every(r=>r==='did')?`All three done, so ${BONUS} bonus stars. `:'')+(l.n>1?`Leo is now a ${l.title}.`:`${l.to-n} more ${plural(l.to-n,'star')} to Level ${l.n+1}.`)};
+const wpRow=(g,i)=>{const r=WP.r[i],on=WP.open===i;return `<div class="wpg${on?' on':''}" data-m="wpg${i}">
+  <button type="button" class="wpq" data-act="wopen" data-i="${i}" aria-expanded="${on}"><span class="wnum" aria-hidden="true">${i+1}</span><span class="tx">${esc(g.t)}</span>${r?`<span class="wpr"><b>${RESULTS[r].s}${I('star')}</b><span class="sr">${plural(RESULTS[r].s,'star')}, </span>${RESULTS[r].n}</span>`:''}</button>
+  ${on?`<div class="wpa" role="group" aria-label="How did it go?">${Object.entries(RESULTS).map(([id,x])=>`<button type="button" data-act="wans" data-r="${id}" aria-pressed="${r===id}">${x.n}<span>${x.s}${I('star')}<span class="sr">${plural(x.s,'star')}</span></span></button>`).join('')}</div>`:''}</div>`};
+const wpRows=()=>SPORT.demo.map(wpRow).join('')+(WP.open<0?`<div class="wpe"><p>${wpEnd()}</p><button type="button" class="link" data-act="wagain">Start again</button></div>`:'');
+const wpXp=()=>{const n=wpStars(),l=level(n);return{t:l.to?`To Level ${l.n+1}`:'Top level',c:l.to?`${n} of ${l.to}`:'',l,n}};
+const wpCard=()=>{const x=wpXp();return `<div class="wpc" id="wpc">
+  <div class="wph">${pcNum(8)}${kitBadge(wLeo(),64)}<div class="wpn"><b>Leo</b><span id="wpl">Level ${x.l.n}, ${x.l.title}</span></div><div class="wps"><b id="wpn">${x.n}</b><span>stars</span></div><span class="foil"></span></div>
+  <div class="wpb" id="wpb">${wpRows()}</div>
+  <div class="wpx" data-m="wpx"><div class="row between"><span id="wpt">${x.t}</span><span id="wpo">${x.c}</span></div><div class="bar"><i id="wpi" style="width:${x.l.pct}%"></i></div></div>
+  <p class="sr" id="wpv" aria-live="polite"></p></div>`};
+// Rows glide to their new places, and the keyboard focus stays inside the card.
+function wpDraw(from){const kb=document.activeElement?.matches(':focus-visible')&&$('#wpb').contains(document.activeElement),was=mRects(),old=level(from);$('#wpb').innerHTML=wpRows();mPlay(was);
+ const x=wpXp();$('#wpt').textContent=x.t;$('#wpo').textContent=x.c;$('#wpl').textContent=`Level ${x.l.n}, ${x.l.title}`;$('#wpi').style.width=x.l.pct+'%';
+ countUp($('#wpn'),from,x.n,420);if(x.l.n>old.n)foil($('#wpc'));
+ if(from!==x.n)$('#wpv').textContent=`${x.n} stars. ${WP.open<0?wpEnd():''}`;
+ if(kb)(WP.open<0?$('[data-act=wagain]'):$('.wpg.on .wpq'))?.focus({preventScroll:true})}
+function wpOpen(i){if(WP.open===i)return;WP.open=i;wpDraw(wpStars())}
+function wpAnswer(r,el){const i=WP.open,from=wpStars(),b=el.getBoundingClientRect();WP.r[i]=r;const n=WP.r.findIndex(x=>!x);WP.open=n;buzz(12);wpDraw(from);
+ if(RM())return;const t=$('#wpn').getBoundingClientRect();
+ for(let j=0;j<RESULTS[r].s;j++){const f=document.createElement('span');f.className='wpf';f.innerHTML=I('star');f.style.cssText=`left:${b.left+b.width/2-11}px;top:${b.top+b.height/2-11}px`;document.body.append(f);
+  f.animate([{transform:'none',opacity:1},{transform:`translate(${t.left+t.width/2-b.left-b.width/2}px,${t.top+t.height/2-b.top-b.height/2}px) scale(.7)`,opacity:1}],{duration:420,delay:j*70,easing:EASE,fill:'backwards'}).finished.finally(()=>f.remove())}}
+function wpAgain(){WP={r:[null,null,null],open:0};wpDraw(WPS)}
+let WPT=null,WSHOT=false;
+// The camera over the pitch follows the scroll.
 let WSC=false;
-function wScroll(){WSC=false;if(UI.screen!=='welcome')return;const vh=innerHeight,w=$('.wweek');if(!w||RM())return;
- const hero=$('.whero').getBoundingClientRect();if(hero.bottom>0)SCENE.look(WMX,Math.min(1,Math.max(0,-hero.top/hero.height))*1.1+WMY);
- const r=w.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-vh)));
-  if(wPinned()){wShow(p<.12?-1:p<.42?0:p<.72?1:2);const q=p<.12?p/.12:p<.42?(p-.12)/.3:p<.72?(p-.42)/.3:(p-.72)/.28;w.style.setProperty('--tilt',((.5-q)*16).toFixed(2)+'deg')}}}
+function wScroll(){WSC=false;const h=$('.whero');if(!h||RM())return;const r=h.getBoundingClientRect();
+ if(r.bottom>0)SCENE.look(WMX,Math.min(1,Math.max(0,-r.top/r.height))*1.1+WMY)}
 addEventListener('scroll',()=>{if(!WSC&&UI.screen==='welcome'){WSC=true;requestAnimationFrame(wScroll)}},{passive:true});
 addEventListener('resize',()=>{if(UI.screen==='welcome')wScroll()});
 // With a mouse, the camera leans a little towards the pointer.
@@ -2946,13 +2811,12 @@ document.addEventListener('pointerup',wDrop);document.addEventListener('pointerc
 let WA={age:null,n:0};
 const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
 const waBody=()=>{const {k,g}=waGoal();return `<div class="board">${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
-const wAge=()=>`<div class="wage" id="age"><h2>How old is your player?</h2>
+const wAge=()=>`<div class="wage"><h3>How old is your player?</h3>
   <div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="wage" data-a="${a}" aria-pressed="${a===(WA.age||8)}">${a===(WA.age||8)?MV('age'):''}${a}</button>`).join('')}</div>
-  <div id="wab" style="display:contents">${waBody()}</div><div><button type="button" class="link" data-act="wmore">Show another goal for this age</button></div></div>`;
+  <div id="wab">${waBody()}</div><button type="button" class="link" data-act="wmore">Show another goal for this age</button></div>`;
 function waSet(){const was=mRects();document.querySelectorAll('.ages button').forEach(b=>{const on=+b.dataset.a===(WA.age||8);b.setAttribute('aria-pressed',on);b.querySelector('.mv')?.remove();if(on)b.insertAdjacentHTML('afterbegin',MV('age'))});
  $('#wab').innerHTML=waBody();mPlay(was);slideIn([...document.querySelectorAll('#wab .say,#wab .wlook')],0,8);playDia($('#wab .dia'))}
-function vWelcome(){WS={on:[false,false,false]};WK=-1;const fresh=PREVSCR!=='welcome';const kit=KIT0;
- const medals=SPORT.shelf;const T=SPORT.t;
+function vWelcome(){WP={r:[null,null,null],open:0};const fresh=PREVSCR!=='welcome',T=SPORT.t;
  return `<div class="wroot${fresh?' win':''}">
  <div class="whero">${PITCH}<div class="wscene" aria-hidden="true"></div>
   <div class="wbrand"><span class="wball">${BADGE()}</span>${WORDMARK()}<small>For players aged 5 to 12</small></div>
@@ -2965,46 +2829,29 @@ function vWelcome(){WS={on:[false,false,false]};WK=-1;const fresh=PREVSCR!=='wel
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
- <div class="wweek" id="week"><div class="wpin">
-  <h2>How a ${T.match} day goes</h2>
-  <div class="wtilt">${pcard(wLeo(6),wBack(0),{streak:3,foil:1})}</div>
-  <div class="wsteps" role="group" aria-label="A ${T.match} day with Myneball">${['Before','After','Stars'].map((n,i)=>`<button type="button" data-act="wstep" data-i="${i}" aria-pressed="false"><b>${i+1}</b>${n}</button>`).join('')}</div>
-  <p class="wcap" id="wcap" aria-live="polite">${wCaps()[0]}</p>
- </div></div>
- ${wAge()}
- <div class="wwhy" id="why"><h2>What your kid gets out of it</h2>
-  <p>A coach has a whole team to watch, so your kid can come home without knowing what to work on. Myneball gives them three things to try each time and keeps track of how they went.</p>
-  <div class="wwi">  <div class="wwr"><b>A bad ${T.match} still earns stars</b><span>Did it is worth ${RESULTS.did.s}, Almost ${RESULTS.almost.s} and Not yet ${RESULTS.not.s}.</span></div></div></div>
- <div class="wdemo" id="try" aria-label="Try it with a sample player">
-  <div class="wdh">${kitBadge({kit,num:8,sport:SPORT.id},44)}<div><b>Leo, 8</b><span>${T.when}</span></div>
-   <div class="wstars" id="wst" aria-live="polite"><b>${I('star')}<span id="wsn">0</span></b><span>stars</span></div></div>
-  ${WDEMO().map((g,i)=>`<button class="wgoal" data-act="wtick" data-i="${i}" role="checkbox" aria-checked="false"><span class="wnum" aria-hidden="true">${i+1}</span><div class="tx"><small>${g.sk}</small><span>${g.t}</span></div><span class="wck">${I('check')}</span></button>`).join('')}
-  <div class="wfoot" id="wft"><span>Try it. Tap a goal once Leo has done it.</span></div>
- </div>
- <div class="wsec" id="player"><h2>For your kid</h2>
-  <div class="wrows"><div class="wrow"><div><b>Short enough to remember</b><span>One sentence each, like "${T.short}".</span></div></div>
-  <div class="wrow"><div><b>Stars for trying, as well as doing</b><span>Did it earns ${RESULTS.did.s} stars, Almost earns ${RESULTS.almost.s}, and Not yet still earns ${RESULTS.not.s}. All three done adds a bonus ${BONUS}.</span></div></div>
-  <div class="wrow"><div><b>${numw(BADGES.length,1)} ${plural(BADGES.length,'medal')} to earn</b><span>These are five of them.</span></div></div>
-  <div class="wshelf">${medals.map(([i,n])=>`<div><div class="medal">${I(i)}</div>${n}</div>`).join('')}</div></div>
-  <div class="wlev"><h3>${numw(LEVELS.length,1)} levels, from ${LEVELS[0][1]} to ${LEVELS.at(-1)[1]}</h3>
-   <div class="wlpic"><span>Drag to walk Leo up the levels</span></div>
+ <section class="wsec wplay" id="play"><div class="wst"><h2>Leo just played. How did it go?</h2>
+  <p>These were Leo's three goals for ${T.when}. Tap how each one went, the way your kid would.</p></div>
+  ${wpCard()}</section>
+ <section class="wsec wdiff" id="different"><h2>Something better to ask on the way home</h2>
+  <dl><div><dt>The usual question</dt><dd class="old">Did you win?</dd></div><div><dt>With Myneball</dt><dd>${T.ask}</dd></div></dl>
+  <div class="wrows"><p><b>Your kid can manage it alone</b>A result takes the whole team. Each goal is one thing your kid can try, whatever the score.</p>
+  <p><b>Nobody gets ranked</b>There are no league tables. Players only move up their own levels.</p>
+  <p><b>No adverts and no chat</b>Nobody can contact your kid through Myneball.</p></div></section>
+ <section class="wsec wkids" id="kid"><div class="wst"><h2>For your kid, a bad ${T.match} still earns stars</h2>
+  <p>Not yet is worth a star too. Stars add up to ${numw(LEVELS.length)} levels, and there are ${BADGES.length} medals to find on the way.</p></div>
+  <div class="wlev"><div class="wlpic"><span>Drag to walk Leo up the levels</span></div>
    <div class="wlbar"><p class="wlt"><b>${LEVELS[0][1]}</b><span>Level <i data-lv>1</i>, <i data-st>0</i> stars</span></p>
-   <div class="wlgo" role="group" aria-label="Levels">${LEVELS.map(([n,t],i)=>`<button type="button" data-act="wlevel" data-i="${i}" aria-pressed="${!i}" aria-label="Level ${i+1}, ${t}, ${n} stars">${i+1}</button>`).join('')}</div></div></div>
- </div>
- <div class="wsec" id="parents"><h2>For you</h2><p>You don't need to be a coach to help.</p>
-  <div class="wpanel"><div class="lab">Leo's progress by skill, behind your PIN</div>
-   ${WSK().map(([id,n,v])=>`<div class="wsk" data-sk="${id}"><span>${n}</span><div class="wtr"><i style="transform:scaleX(${v/100})"></i></div><em>${v}%</em></div>`).join('')}</div>
-  <div class="wrows"><div class="wrow"><div><b>See what they're good at, and what needs work</b><span>With a Season Ticket, every session is broken down by skill.</span></div></div>
-  <div class="wrow"><div><b>One tip with every goal</b><span>A line on what to look for, or how to help at home.</span></div></div>
-  <div class="wrow"><div><b>Rewards you choose</b><span>Pick dinner at 30 stars, for example. They watch the bar fill up.</span></div></div>
-  <div class="wrow"><div><b>No email for kids</b><span>The account is yours. Players only see their goals, stars and medals.</span></div></div></div>
- </div>
- <div class="wend" id="price"><div class="wpitch"><h2>When's their next training?</h2>
-  <div class="wfree"><b>Free</b><div><strong>for one player</strong><span>Every goal, check-in, star and medal. No card needed.</span></div></div>
-  <p class="wup">More than one kid playing? The Season Ticket covers them all for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p></div>
+   <div class="wlgo" role="group" aria-label="Levels">${LEVELS.map(([n,t],i)=>`<button type="button" data-act="wlevel" data-i="${i}" aria-pressed="${!i}" aria-label="Level ${i+1}, ${t}, ${n} stars">${i+1}</button>`).join('')}</div></div></div></section>
+ <section class="wsec wpar" id="parents"><div class="wst"><h2>For you, no coaching needed</h2>
+  <p>Every goal comes with a drawing and one thing to look for from the side.</p></div>
+  ${wAge()}
+  <div class="wrows"><p><b>You choose the reward</b>Pick dinner at 30 stars, for example. The app keeps count.</p>
+  <p><b>The account is yours</b>Kids don't need an email, and your side is behind a PIN.</p></div></section>
+ <section class="wsec wend" id="price"><div class="wpitch"><h2>When's their next training?</h2>
+  <div class="wfree"><b>Free</b><div><strong>for one player</strong><span>Every goal, star and medal. No card needed.</span></div></div>
+  <p class="wup">The Season Ticket covers all your kids and shows progress by skill, for ${euro(PRICE.month)} a month or ${euro(PRICE.year)} a year.</p></div>
   <div class="wgo"><button class="btn" data-act="auth" data-m="up">Add your kid</button>
-  <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
-  ${signedIn()?'':`<button class="link" data-act="demo">Or look around with Leo's full profile</button>`}</div></div>
+  ${signedIn()?'':`<button class="link" data-act="demo">Or look around with Leo's full profile</button>`}</div></section>
  ${siteFoot()}
  </div>`}
 // Site footer on the welcome page. The company details live in LEGAL, next to MB_CONFIG.
@@ -3012,39 +2859,20 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
  return `<footer class="wsite">
  <div class="wsb"><div class="wsn">${BADGE()}${WORDMARK()}</div><p>Three goals before every training and ${SPORT.t.match}, for football and basketball players aged 5 to 12. A parent or guardian sets it up and holds the account.</p></div>
  <nav class="wsl" aria-label="Site">
-  <div><h3>The app</h3><a href="#week">How a ${SPORT.t.match} day goes</a><a href="#why">What your kid gets</a><a href="#try">Try it with Leo</a><a href="#player">For your kid</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
+  <div><h3>The app</h3><a href="#play">Try it with Leo</a><a href="#different">What's different</a><a href="#kid">For your kid</a><a href="#parents">For parents</a><a href="#price">Free and Season Ticket</a></div>
   <div><h3>Your account</h3><button data-act="auth" data-m="up">Add your kid</button><button data-act="auth" data-m="in">Sign in</button>${MB_CONFIG.stripePortalLink?`<a href="${esc(MB_CONFIG.stripePortalLink)}" rel="noopener">Manage billing</a>`:''}</div>
   <div><h3>Help</h3><span class="wsm">Write to us at ${mail}</span><button data-act="fb" data-from="site">Send feedback</button><a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
   <div><h3>Legal</h3><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Notice</a><a href="privacy.html#storage">Cookies and storage</a></div>
  </nav>
  <p class="wsc">&copy; ${new Date().getFullYear()} ${LEGAL.company.startsWith('[')?`<span class="ph">${esc(LEGAL.company)}</span>`:esc(LEGAL.company)}. Run from Portugal.</p>
  </footer>`}
-// Plays the three ticks and the medal once, the first time the card is fully scrolled into view. A tap before then cancels it.
-let WPLAYED=false,WSCROLL=null,WTIMERS=[];
-function wStop(){if(WSCROLL){removeEventListener('scroll',WSCROLL);WSCROLL=null}WTIMERS.forEach(clearTimeout);WTIMERS=[]}
 let WIO=null,WSEEN={};
-// Four things on the page play once, when they first come on screen: the goal for this age, the medals, Leo's walk and the skill bars.
-function wArm(){if(WIO){WIO.disconnect();WIO=null}wStop();if(UI.screen!=='welcome'){SCENE.mount(null);CLIMB.mount(null);return}
- pcHint();SCENE.mount($('.wscene'),SPORT.id);CLIMB.mount($('.wlpic'),SPORT.id);wScroll();
- if('IntersectionObserver'in window&&!RM()){const hero=$('.whero'),once={'.wage .board':()=>playDia($('#wab .dia')),'.wshelf':el=>el.classList.add('spin'),'.wlpic':()=>CLIMB.play(),'.wpanel':el=>el.classList.remove('wait')};
+// Two things on the page play once, when they first come on screen: the goal for the chosen age and Leo's walk up the levels.
+function wArm(){if(WIO){WIO.disconnect();WIO=null}if(UI.screen!=='welcome'){SCENE.mount(null);CLIMB.mount(null);return}
+ SCENE.mount($('.wscene'),SPORT.id);CLIMB.mount($('.wlpic'),SPORT.id);wScroll();
+ if('IntersectionObserver'in window&&!RM()){const hero=$('.whero'),once={'.wage .board':()=>playDia($('#wab .dia')),'.wlpic':()=>CLIMB.play()};
   WIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero){SCENE.show(e.isIntersecting);return}if(e.intersectionRatio<.6)return;WIO.unobserve(e.target);WSEEN[e.target.dataset.once]=true;once[e.target.dataset.once](e.target)}),{threshold:[0,.6]});
-  WIO.observe(hero);for(const q in once){const el=$(q);if(!el||WSEEN[q])continue;el.dataset.once=q;if(q==='.wpanel')el.classList.add('wait');WIO.observe(el)}}
- if(WPLAYED)return;
- WSCROLL=()=>{const c=$('.wdemo');if(!c){wStop();return}const b=c.getBoundingClientRect();
-  if(scrollY<60||b.bottom>innerHeight-16||b.top<0)return;
-  wStop();WPLAYED=true;const gap=RM()?0:560;
-  [0,1,2].forEach(i=>WTIMERS.push(setTimeout(()=>{const g=document.querySelector(`.wgoal[data-i="${i}"]`);if(g&&!WS.on[i])wTick({i},g,true)},180+i*gap)))};
- addEventListener('scroll',WSCROLL,{passive:true})}
-function wTick(d,el,auto){if(!auto){WPLAYED=true;wStop()}const i=+d.i;const was=WS.on.every(Boolean);WS.on[i]=!WS.on[i];const on=WS.on[i];const all=WS.on.every(Boolean);
- el.classList.toggle('on',on);el.setAttribute('aria-checked',on);
- if(on&&!RM()){const f=document.createElement('span');f.className='wplus';f.textContent='+3';el.appendChild(f);setTimeout(()=>f.remove(),600)}
- const st=$('#wst');$('#wsn').textContent=wStars();st.classList.toggle('lit',wStars()>0);st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump');
- const sk=document.querySelector(`.wsk[data-sk="${WDEMO()[i].cat}"]`);if(sk){const base=WSK().find(x=>x[0]===WDEMO()[i].cat)[2];const v=on?base+8:base;sk.querySelector('i').style.transform=`scaleX(${v/100})`;sk.querySelector('em').textContent=v+'%';sk.classList.toggle('up',on)}
- const ft=$('#wft');
- const demo=$('.wdemo');demo.classList.remove('wthud');
- if(all&&!was){ft.className='wfoot m-stamp';ft.innerHTML=`<div class="medal">${I('star')}<span class="wring"></span></div><div><b>Perfect Day medal</b>All three done, plus ${BONUS} bonus stars. Leo's skill bars just moved too.</div>`;
-  void demo.offsetWidth;demo.classList.add('wthud')}
- else if(!all){const n=WS.on.filter(Boolean).length;ft.className='wfoot';ft.innerHTML=`<span>${n?`${n} of 3 done. ${3-n===1?'One to go.':'Keep going.'}`:'Try it. Tap a goal once Leo has done it.'}</span>`}}
+  WIO.observe(hero);for(const q in once){const el=$(q);if(!el||WSEEN[q])continue;el.dataset.once=q;WIO.observe(el)}}}
 
 function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
  const head=(t,sub,tabs)=>`<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="${UI.pinReset?'pinback':'welcome'}" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab blab">${BADGE()}${WORDMARK()}</div></div>
@@ -3261,7 +3089,7 @@ function swGo(id,dir,focus){const w=$('#swp');const done=()=>{DB.cur=id;save();U
  setTimeout(done,150)}
 function swStep(dir,focus){const i=DB.kids.indexOf(kid());const t=DB.kids[i+dir];if(t)swGo(t.id,dir,focus)}
 let SW=null;
-const SWNO='.board,.btabs,.pcard,.stk,.kidbar,input,select,textarea,.nav,.demobar,.jsheet';
+const SWNO='.board,.btabs,.stk,.kidbar,input,select,textarea,.nav,.demobar,.jsheet';
 function swPeek(side,x){const el=document.createElement('div');el.className='swpk '+side;el.setAttribute('aria-hidden','true');
  el.innerHTML=`${kitBadge(x,44)}<b>${esc(x.name)}</b>`;const a=$('#app').getBoundingClientRect();el.style[side==='l'?'left':'right']=(side==='l'?a.left:innerWidth-a.right)+8+'px';document.body.appendChild(el);return el}
 document.addEventListener('pointerdown',e=>{if(UI.screen!=='home'||DB.kids.length<2||e.pointerType==='mouse'||!e.isPrimary||SW||e.target.closest(SWNO))return;
@@ -3723,13 +3551,13 @@ const ACT={
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
  reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null,...(acc?.cloud&&DB.synced?{synced:DB.synced}:{})};save();go('welcome')},
  welcome:()=>go('welcome'),
- wtick:(d,el)=>wTick(d,el),
- wstep:d=>wStep(d),
+ wopen:d=>wpOpen(+d.i),
+ wans:(d,el)=>wpAnswer(d.r,el),
+ wagain:()=>wpAgain(),
  wlevel:d=>{if(WIO)WIO.unobserve($('.wlpic'));WSEEN['.wlpic']=true;CLIMB.to(+d.i)},
  wshoot:()=>{const p=WPT;WPT=null;WSHOT=true;$('.wshoot').classList.add('used');SCENE.shoot(p?.x,p?.y)},
  wage:d=>{WA={age:+d.a,n:0};waSet()},
  wmore:()=>{WA.n++;waSet()},
- pcflip:(d,el)=>{pcSeen();el.classList.toggle('flip')},
  auth:d=>{UI.pinReset=null;if(d.m==='up'||d.m==='in')Stats.track(d.m==='up'?'signup_started':'signin_started',{from:UI.screen});if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
   if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
