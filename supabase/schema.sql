@@ -1,4 +1,4 @@
--- Mine Ball database. Run once in the Supabase SQL editor.
+-- Myneball database. Run once in the Supabase SQL editor.
 -- Row-level security means each parent can only read and write their own family.
 
 -- One row per parent account. The whole family (players, sessions, rewards, PIN) is stored as JSON.

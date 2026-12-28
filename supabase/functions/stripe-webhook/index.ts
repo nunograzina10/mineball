@@ -1,4 +1,4 @@
-// Stripe webhook for Mine Ball Premium.
+// Stripe webhook for Myneball Premium.
 // Deploy: supabase functions deploy stripe-webhook --no-verify-jwt
 // Secrets (set with `supabase secrets set`, never committed):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET

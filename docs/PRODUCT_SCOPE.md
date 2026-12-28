@@ -1,4 +1,4 @@
-# Mine Ball: MVP product scope
+# Myneball: MVP product scope
 
 ## Problem
 Kids aged 5 to 12 at local clubs often get little individual coaching or feedback. They lack clear, small things to work on, and parents (who usually aren't coaches) don't know how to help or whether their kid is improving.
