@@ -32,7 +32,7 @@ This is a standing rule for Mine Ball. Check every change against this list befo
 - **The welcome page.** The owner asked for it to feel premium and animated in both sports. Its motion has four parts, and nothing else on the page moves by itself.
   - **The header scene** (`SCENE` in `index.html`) is a real 3D pitch or court. The floodlights come on once, then the ball is shot and rolls or bounces back. It shoots again when tapped, when the sport is switched, and 9 seconds after the last shot while the header is on screen. The gold line is the path of the shot, the same gold the chalkboard uses. Switching sport lowers one goal, raises the other and repaints the floor and ball. It is drawn in WebGL with no library, only while something is moving, and it stops off screen and in a hidden tab. Without WebGL the flat pitch lines show instead.
   - **Leo's match day** holds in place while the reader scrolls. The scroll turns the card to Before, After and Stars, and the tabs do the same.
-  - **The levels** fill with gold as they are scrolled past, and each name is larger than the last.
+  - **The levels** are a ladder read from the bottom: level 1 is the smallest and sits lowest, the top level is the biggest and sits highest. The list holds in place and gold climbs it as the reader scrolls.
   - **Played once on arrival:** the drawing for the chosen age, the five medals turning over and the skill bars filling.
   - The light and shade on the ball, the floor and the medals are allowed because they are objects. The header still fades into the page at the bottom through a mask, which removes an edge. Don't add other gradients.
   - Under reduced motion the header is one still frame, nothing is held in place and the levels are plain text.
