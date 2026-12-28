@@ -143,7 +143,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .note{display:flex;gap:14px;align-items:flex-start;background:var(--gold2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .note svg.i{color:var(--accd);margin-top:2px}
 .note q{display:block;font-family:var(--disp);font-size:21px;font-weight:600;line-height:1.15;quotes:none;margin-top:4px}
-label.f,.fl2{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:16px}
 .in:focus{outline:none;border-color:var(--g);background:var(--sf)}
 .kits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
@@ -739,17 +739,28 @@ body.jlock{overflow:hidden}
 .jhead{display:flex;gap:14px;align-items:center}
 .jhead h2{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;margin:0 0 4px;outline:0}
 .jhead p{margin:0;max-width:30ch}
-.jprev{flex:none;width:96px;height:96px;display:grid;place-items:center;border-radius:50%;background:var(--cream)}
+.jhead{position:relative;margin:-30px -20px 0;height:196px;overflow:hidden;border-radius:22px 22px 0 0;background:#1d1240;touch-action:none}
+.jhead::after{content:"";position:absolute;inset:auto 0 0;height:62px;background:#2a1a61;border-top:1px solid #4f3da0}
+.jgrab{z-index:2}.jhead h2{position:absolute;left:20px;top:28px;z-index:1;color:#fff}
+.jfig{position:absolute;inset:12px 0 4px;z-index:1;display:grid;place-items:center}.jfig svg{height:180px;width:auto;overflow:visible}.jfig text{font-family:var(--disp)}
+.jturn{position:absolute;right:12px;bottom:10px;z-index:2;min-height:44px;padding:0 8px;font-weight:600;font-size:14px;color:#c7a8ff}
+.jtabs{margin:14px 0 12px}.jbody{min-height:min(480px,calc(94vh - 370px))}
+.jopt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.jopt button{padding:0 0 7px;border-radius:12px 12px 12px 4px;background:#1d1240;border:1px solid #3a2f5c;overflow:hidden;font-weight:600;font-size:12px;line-height:1.1;color:#b9aedb}
+.jopt svg{display:block;width:100%;aspect-ratio:1.3;margin-bottom:6px;background:#2a1a61}
+.jopt.eyes{grid-template-columns:repeat(3,1fr)}.jopt.eyes svg{aspect-ratio:1.5}
+.jopt button[aria-pressed=true]{border-color:var(--neon);color:#fff;box-shadow:0 0 0 1px var(--neon),0 0 12px rgba(176,107,255,.4)}
+.jsw{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;gap:8px 4px}.jsw.six{grid-template-columns:repeat(6,44px)}
+.jsw .sw{width:44px;height:44px;border-color:#17112a;box-shadow:0 0 0 1px #4a3d6e}.jsw .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--neon),0 0 10px rgba(176,107,255,.5)}
+.jbody h3{font-size:14px;font-weight:600;margin:14px 0 8px}
+.jopt .bare{padding:0}.jopt .bare svg{margin:0}
+.mkme{min-height:44px;font-size:14px}.lvl+.mkme,h1+.mkme{display:flex;margin:0 0 -10px}
 .jnum{display:flex;gap:8px;align-items:stretch}
 .jnum .in{text-align:center;font-family:var(--disp);font-weight:700;font-size:26px;padding:6px 8px}
 .jnum button{flex:none;width:54px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .jnum button:active{transform:scale(.94)}
 [data-skin=midnight] .jnum button{border-color:#3a2f5c}
-.jwho{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.jwho button{padding:0 0 9px;border-radius:14px 14px 14px 4px;background:#1d1240;border:1px solid #3a2f5c;overflow:hidden;font-family:var(--disp);font-weight:700;font-size:19px;line-height:1;color:var(--mut)}
-.jwho svg{display:block;width:100%;height:84px;margin-bottom:8px;background:#2a1a61}.jwho text{font-family:var(--disp)}
-.jwho button[aria-pressed=true]{border-color:var(--neon);color:#fff;box-shadow:0 0 14px rgba(176,107,255,.45)}
-.jbtns{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:1;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:8px -20px calc(-18px - env(safe-area-inset-bottom));padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:var(--sf)}
+.jbtns{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:3;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:8px -20px calc(-18px - env(safe-area-inset-bottom));padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:var(--sf)}
 [data-skin=midnight] .jbtns{background:#17112a}
 .jbtns .btn{min-height:52px}
 /* Colour wheel */
@@ -1545,7 +1556,7 @@ const drawId=g=>g.st>1&&DRAW[g.gid+'_'+g.st]?g.gid+'_'+g.st:g.gid;
 const goalName=g=>{const d=DRAW[drawId(g)];return d?d.split('|')[0]:g.t};
 const BALLF='<circle class="bl" r="8"/><path class="bs" d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1Z"/>';
 const BALLB='<circle class="bl" r="8.500"/><path class="bs ln" d="M-8.500 0H8.500M0 -8.500V8.500M-6 -6Q-1.500 0 -6 6M6 -6Q1.500 0 6 6"/>';
-// The players: one jointed body drawn from code, in three builds with their own faces and manners.
+// The players: one jointed body drawn from code. Every kid has the same body. Hair, eyes and skin are theirs to choose.
 // The ground is at y 214, a player is about 122 tall and faces right.
 // Angles are in degrees. 0 is straight down and a positive angle swings forward. Knees and elbows only store how far they are bent.
 const FIG=(()=>{
@@ -1576,7 +1587,7 @@ function planted(c,t){const inn=clamp((t-c.t0)/.09),out=clamp((t-(c.t1-(c.roll||
 
 const base={x:60,h:55,gy:0,lt:4,ut:4,hd:0,tw:7,hw:4,nt:0,nk:0,np:0,na:1,ft:0,fk:0,fp:0,fa:1,ns:-8,ne:25,nw:8,nb:1,fs:8,fe:25,fw:8,fb:1,mouth:0,lift:0,nzk:1,nza:1,fzk:.94,fza:.92,nze:1,nzw:1,fze:.94,fzw:.92};
 
-// Each player has their own build. Everything drawn after use() has that build.
+// Grown-ups are taller. Everything drawn after use() has that size.
 function use(b){body=b;const k=b.leg||1;TH=29*k;SH=28.5*k;UA=19*(b.arm||1);FA=18.5*(b.arm||1);LEG=57.5*k-51;SP=b.spine||1}
 function pose(mv,t){const v={...base,...mv.at(t)};
  // Bodies stretch on the way up and squash on the way down.
@@ -1605,6 +1616,7 @@ const wire=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const blend=(a,b,k)=>{const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(mix(v,B[i],k)).toString(16).padStart(2,'0')).join('')};
 const shade=(c,k)=>blend(c,'#1a0b48',k),light=(c,k)=>blend(c,'#ffffff',k);
+const deep=(c,k)=>blend(c,'#2c0f16',k);
 // Skin darkens towards a warm red brown, never grey.
 const warm=(c,k)=>blend(c,'#5c1a34',k);
 const along=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
@@ -1670,82 +1682,121 @@ function build(j,c,mv){const {v}=j,g=c.girth||1,lg=LEGW(c.limb||1),ar=ARMW(c.lim
  const nk=plus(j.chest,turn([.4,-1],v.ut)),nt=plus(j.head,turn([-2.4,8],v.hd)),NT=tube(nk,along(nk,nt,.5),nt,()=>[4.6*(c.limb||1),4.8*(c.limb||1)],1,1,1);
  const H=head(j,c);
  const fa=arm('f',v.fist>.5),fl=leg('f'),nl=leg('n'),na=arm('n',v.fist>.5||(c.pump&&j.joy>.4));
- add(shirt+pelvis+band(NT,0,1)+H.edge);
+ add(shirt+pelvis+band(NT,0,1));
  const m=along(j.waist,j.chest,.6),sc=String(c.num).length>1?.78:1.02;
+ // The number is on the back, so it only shows when the player has turned round.
  // The crease between the legs, so the shorts stay one garment.
  o.mid=fa+fl+fillP(pelvis,shade(c.shorts,.16))+nl+fillP(band(NT,0,1),warm(c.skin,.26))+fillP(shirt,c.kit)+fillP(dark,shade(c.kit,.3))
   +wire(`M${pt(P(1,8,4))}Q${pt(P(1,3,4))} ${pt(P(1,.6,8))}`,shade(c.kit,.36),1.5)
-  +`<text transform="translate(${pt(plus(m,[v.tw*.12+1.8,0]))}) rotate(${r1(A[1])}) skewX(-5) scale(${c.flip?-sc:sc} 1)" y="7.4" text-anchor="middle" style="font:700 21px var(--disp)" fill="${c.nr}">${c.num}</text>`
-  +wire(`M${pt(back[0])}Q${pt(P(2,2.6,-1.6))} ${pt(front[5])}`,c.trim,2.4)+H.art;
+  +(!c.rear||c.num===''?'':`<text transform="translate(${pt(plus(m,[v.tw*.12+1.8,0]))}) rotate(${r1(A[1])}) skewX(-5) scale(${c.flip?-sc:sc} 1)" y="10" text-anchor="middle" style="font:700 21px var(--disp)" fill="${c.nr}">${c.num}</text>`)
+  +wire(`M${pt(back[0])}Q${pt(P(2,2.6,c.rear?-5.4:-1.6))} ${pt(front[5])}`,c.trim,2.4)+H.art;
  o.near=na;return o}
 
 // Hair that hangs is worked out from where the head was a moment ago, so it trails behind and swings past.
+const blob=(B,j,k0=.4)=>{const k=clamp(j.sway*k0,-4,4),u=clamp(j.bob*.35,-4,4);return B.map(([x,y,q])=>{const f=clamp((-y-2)/18),X=r1(x-k*f),Y=r1(y-u*f);return `M${r1(X-q)} ${Y}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`}).join('')};
+const stub=(x,y,X,Y,q)=>{const L=Math.hypot(X-x,Y-y),a=(Y-y)/L*q,b=-(X-x)/L*q;return `M${r1(x+a)} ${r1(y+b)}L${r1(X+a)} ${r1(Y+b)}A${q} ${q} 0 0 1 ${r1(X-a)} ${r1(Y-b)}L${r1(x-a)} ${r1(y-b)}A${q} ${q} 0 0 1 ${r1(x+a)} ${r1(y+b)}Z`};
+// Hair pulled tight to the head, for everything that is tied up.
+const TIED='M-10.6 4.6C-15 -4 -14 -15.6 -4 -18.4C4 -20.4 12.8 -16.4 13 -6.6C13 -5 12.4 -4.4 11.8 -5.6C10.4 -10.4 5 -11.4 1.6 -13C.6 -9 -3 -6 -6 -4C-6.4 -1 -6.4 2 -7.4 6.4C-7.8 8.6 -9.8 7.4 -10.6 4.6Z';
+const PART='M-9.6 7C-14.6 5 -15.4 -5 -13 -11C-10 -18.6 -2 -20.6 4 -19.8C11 -18.8 14.6 -13 13.8 -5.6C13.6 -3.6 12.6 -3.2 12 -4.8C11 -9.4 7.4 -11.6 4.4 -14C2 -9.6 -2.4 -7.6 -5.4 -4.4C-5.6 0 -5.4 3 -6.4 6.4C-7 8.2 -8.4 7.8 -9.6 7Z';
+// front sits over the forehead. hang is hair that falls: where it starts on the head, two points further down, how wide it is, and tie for a band at the end.
 const HAIR={
- crop:()=>({back:'',front:'M-10.4 1C-13.6 -7 -12.4 -16.6 -2 -18.2C6 -19.2 12.4 -15.8 13 -9.4C10.6 -9.6 9 -12.6 6 -12.2C1 -11.6 -2.6 -12.4 -5 -8.8C-6 -6 -5.4 -3 -6.8 -1.4C-7.6 -.6 -9.4 1.8 -10.4 1Z',shine:'M-8 -12.4C-5 -15.6 1 -16.6 6 -15.2'}),
- flop:(j,c)=>{const k=clamp(j.sway*.5,-7,7),u=clamp(j.bob*.35,-5,5),b=`M-11.4 3C-15.6 -6 -14.6 -17 -5 -19.6C-1 -${r1(24+u*.5)} 8 -${r1(24+u*.5)} ${r1(13-k*.5)} -${r1(19+u*.5)}C${r1(18-k)} -${r1(17+u)} ${r1(20-k)} -${r1(11.6+u)} ${r1(17-k)} -${r1(9+u)}C15 -11.4 12.6 -11.4 10.4 -10.8C7 -9.6 3 -9 -1.4 -10.6C-1 -7.4 -3.4 -5.6 -5.2 -5C-6.2 -2.4 -6.4 0 -7 2.6C-8 4.6 -10.4 5 -11.4 3Z`;
-  return {back:'',front:b,shine:`M-7 -13.6C-3 -17.6 4 -18.6 9 -16.4M-3 -11C0 -13 3.4 -13.6 6.4 -13`}},
- afro:(j,c)=>{const k=clamp(j.sway*.4,-4,4),u=clamp(j.bob*.35,-4,4),B=[[-11,-2,5.4],[-13.4,-9,6.4],[-9.6,-16.4,7],[-2.4,-20.4,7.2],[5.6,-20.2,6.8],[12,-15.6,6],[13.4,-9.6,4.4],[1,-13,8.4],[-6,-9,7.4],[7.6,-13,7]];
-  const d=B.map(([x,y,q])=>{const f=clamp((-y-2)/18);const X=r1(x-k*f),Y=r1(y-u*f);return `M${r1(X-q)} ${Y}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`}).join('');
-  return {back:'',front:d,shine:`M-12 -13C-11 -17 -7.6 -18.4 -6 -17.6M-1 -21.6C1 -24 5 -24.2 7 -22.4M11 -17.6C13 -18 14.6 -16 14.4 -14.4M-3 -12C-1 -14.4 2.4 -14.4 4 -12.6`}},
- pony:(j,c)=>({back:'',front:'M-10.6 4.6C-15 -4 -14 -15.6 -4 -18.4C4 -20.4 12.8 -16.4 13 -6.6C13 -5 12.4 -4.4 11.8 -5.6C10.4 -10.4 5 -11.4 1.6 -13C.6 -9 -3 -6 -6 -4C-6.4 -1 -6.4 2 -7.4 6.4C-7.8 8.6 -9.8 7.4 -10.6 4.6Z',shine:'M-9.4 -8.6C-7.6 -13 -3 -15.6 2.4 -15.4',strap:'M-12.6 -5.4C-8 -10 -2 -13.4 5 -16.6'})};
-function head(j,c){const {v}=j,h=j.head,m=v.mouth,s=1.2*(c.head||1),sk=c.skin,dk=warm(sk,.24),line=warm(sk,.75),X=HAIR[c.hairStyle](j,c);
+ buzz:()=>({front:'M-10.4 1.4C-12.8 -7 -11.4 -15.2 -1.4 -16.2C6.6 -16.8 11.8 -13.6 12.3 -7.6C10 -10.2 7.4 -11.2 4 -11.2C0 -11.2 -4.4 -10.4 -5.8 -6.4C-6.4 -4 -6 -2.4 -7 -.8C-7.8 .4 -9.2 2.4 -10.4 1.4Z',shine:'M-7.4 -11.8C-5 -14 0 -14.8 4.4 -14'}),
+ crop:()=>({front:'M-10.4 1C-13.6 -7 -12.4 -16.6 -2 -18.2C6 -19.2 12.4 -15.8 13 -9.4C10.6 -9.6 9 -12.6 6 -12.2C1 -11.6 -2.6 -12.4 -5 -8.8C-6 -6 -5.4 -3 -6.8 -1.4C-7.6 -.6 -9.4 1.8 -10.4 1Z',shine:'M-8 -12.4C-5 -15.6 1 -16.6 6 -15.2'}),
+ flop:j=>{const k=clamp(j.sway*.5,-7,7),u=clamp(j.bob*.35,-5,5);return{front:`M-11.4 3C-15.6 -6 -14.6 -17 -5 -19.6C-1 -${r1(24+u*.5)} 8 -${r1(24+u*.5)} ${r1(13-k*.5)} -${r1(19+u*.5)}C${r1(18-k)} -${r1(17+u)} ${r1(20-k)} -${r1(11.6+u)} ${r1(17-k)} -${r1(9+u)}C15 -11.4 12.6 -11.4 10.4 -10.8C7 -9.6 3 -9 -1.4 -10.6C-1 -7.4 -3.4 -5.6 -5.2 -5C-6.2 -2.4 -6.4 0 -7 2.6C-8 4.6 -10.4 5 -11.4 3Z`,shine:'M-7 -13.6C-3 -17.6 4 -18.6 9 -16.4M-3 -11C0 -13 3.4 -13.6 6.4 -13'}},
+ spikes:j=>{const k=clamp(j.sway*.35,-4,4),u=clamp(j.bob*.3,-4,4),T=(x,y)=>r1(x-k)+' '+r1(y-u);return{front:`M-10.6 2C-13.4 -3 -13.6 -8 -12.6 -11Q-15 -13.4 ${T(-17.4,-17)}Q-13 -17.2 -10.4 -16.4Q-11.4 -20.6 ${T(-10.6,-24.4)}Q-7 -21.6 -4.6 -18.8Q-3.4 -23.4 ${T(-.4,-27)}Q1.8 -23 3 -19.4Q6 -22.6 ${T(10.4,-24.8)}Q10.4 -20.6 10 -17.6Q13 -18.2 ${T(17,-17)}Q14 -13.4 13 -8.8C10.6 -11.4 8 -12 5 -11.6C1 -11.2 -2.4 -11.6 -5 -8.4C-6 -5.6 -5.8 -2.6 -7 -.6C-8 1 -9.6 3.4 -10.6 2Z`,shine:'M-9 -11.6C-6.6 -14.6 -3 -15.8 1 -15.6M4.6 -15.8L8 -16'}},
+ afro:j=>({front:blob([[-11,-2,5.4],[-13.4,-9,6.4],[-9.6,-16.4,7],[-2.4,-20.4,7.2],[5.6,-20.2,6.8],[12,-15.6,6],[13.4,-9.6,4.4],[1,-13,8.4],[-6,-9,7.4],[7.6,-13,7]],j),shine:'M-12 -13C-11 -17 -7.6 -18.4 -6 -17.6M-1 -21.6C1 -24 5 -24.2 7 -22.4M11 -17.6C13 -18 14.6 -16 14.4 -14.4M-3 -12C-1 -14.4 2.4 -14.4 4 -12.6'}),
+ twists:j=>{const k=clamp(j.sway*.8,-6,6),u=clamp(j.bob*.5,-5,5),S=[[-9,-9,-14.6,1.4],[-10,-13,-17.6,-5.6],[-7.6,-16.4,-14.6,-14.6],[-3,-18,-8,-22.6],[2,-18.4,1.4,-24.4],[7,-17,10.6,-21.8],[10.6,-13.6,16.4,-15],[11,-11,16,-7.4],[5,-14,8.6,-8.4],[-1,-14,.4,-8.4],[-6,-9,-8.4,3.4]];return{front:HAIR.buzz().front+S.map(([x,y,X,Y])=>stub(x,y,X-k,Y-u,2.7)).join(''),shine:S.map(([x,y,X,Y])=>`M${r1(mix(x,X-k,.35))} ${r1(mix(y,Y-u,.35)-.6)}L${r1(mix(x,X-k,.8))} ${r1(mix(y,Y-u,.8)-.6)}`).join('')}},
+ bob:j=>{const k=clamp(j.sway*.5,-4,4);return{front:`M${r1(-12.4-k)} 12.6C-17 8 -16 -4 -14 -10C-11 -18.4 -4 -20.4 2 -20C10 -19.6 14.6 -14.4 14 -6.4C9.4 -8.6 3 -8 -2.4 -10.4C-3 -6.6 -4.8 -4.4 -5.4 -1C-5.6 4 -3.6 8 ${r1(-4.4-k)} 12.4C-6.4 14.6 -10.4 14.4 ${r1(-12.4-k)} 12.6Z`,shine:'M-10.6 -9C-8 -14.4 -2 -16.6 4 -16M-11.8 3C-11.6 6 -11 8 -10 10',back:`M8 -8C14.6 -8 14 6 ${r1(12.4-k)} 11.6C10 13 7 12 6 10Z`}},
+ long:()=>({front:PART,shine:'M-10 -8.4C-8 -13.6 -3.6 -16.4 1.4 -16.4',hang:[{at:[-9,-5],mid:[-3.4,13],end:[-3,27],w:t=>[7-2.6*t*t,6.4-2.4*t*t]}],back:'M8 -8C15 -8 14.6 8 13.6 16C11 18.6 8 17 6 12Z'}),
+ curls:j=>({front:blob([[-12,1,5.4],[-13.4,-6,6.2],[-10.6,-13.4,6.6],[-4.4,-18.4,6.4],[3,-19.4,6.2],[9.8,-15.6,5.6],[12.6,-10,4],[0,-13.4,6.4],[-6.4,-9,5.6],[6,-14,5.6]],j)+blob([[-13.4,8,6],[-11.4,14.6,6],[-14.6,20,5.4],[-8.4,20.4,4.8]],{sway:0,bob:0}),shine:'M-12.6 -10C-11.6 -13.6 -9 -15 -7.4 -14.4M-3 -19.4C-1 -21.4 2 -21.6 4 -20.4M-15 7C-14.6 5 -13 4.4 -11.6 4.8M-13.6 15C-13 13 -11.4 12.6 -10 13.2',back:blob([[12.6,4,4.6],[13,11,4.8],[11,17,4.4]],{sway:0,bob:0})}),
+ pony:()=>({front:TIED,shine:'M-9.4 -8.6C-7.6 -13 -3 -15.6 2.4 -15.4',strap:'M-12.6 -5.4C-8 -10 -2 -13.4 5 -16.6',hang:[{at:[-12,-7],mid:[-9,2],end:[-9,17],w:t=>[4.6*(1-.75*t*t)+.5,4.6*(1-.75*t*t)+.5]}]}),
+ plaits:()=>({front:PART,shine:'M-10 -8.4C-8 -13.6 -3.6 -16.4 1.4 -16.4',plait:1,hang:[{at:[-9.4,4],mid:[-4,14],end:[-3,29],w:t=>{const w=3.5-.9*t+.8*Math.abs(Math.sin(t*Math.PI*4));return[w,w]},tie:1},{at:[9.4,6],mid:[2.4,12],end:[1,22],w:t=>{const w=3.1-.8*t+.7*Math.abs(Math.sin(t*Math.PI*4));return[w,w]},tie:1,far:1}]}),
+ puffs:j=>({front:TIED+blob([[-13.6,-16,5.6],[-9.4,-20.6,5.4],[-15.6,-21,5.4],[-11.4,-25,5]],j,.7),back:blob([[8.4,-20.4,5],[12.6,-18,4.8],[13,-23,4.8]],j,.7),shine:'M-7 -10C-5 -13.4 -1 -15.4 3 -15.4M-15.8 -21.4C-14.8 -24 -12.6 -25.4 -10.6 -25',strap:'M-12.4 -11.6L-7 -16.4'})};
+// The back of the head: the same hair, with no face under it.
+const NAPE={buzz:4,crop:6,flop:6,spikes:6,afro:7,twists:6,bob:14,long:14,curls:14,pony:6,plaits:7,puffs:6};
+function head(j,c){const {v}=j,h=j.head,m=v.mouth,s=1.2*(c.head||1),sk=c.skin,dk=warm(sk,.24),line=warm(sk,.75),X=(HAIR[c.hairStyle]||HAIR.crop)(j,c),ny=NAPE[c.hairStyle]||6;
  const T=`translate(${pt(h)}) rotate(${r1(v.hd*.9)}) scale(${r1(s)} ${r1(s*(1+(j.sq-1)*.6))})`;
- const face=c.chin==='round'?'M-10.6 -3C-11 -14.6 11 -15 12 -5C12.4 -2.4 13 0 13 3C12.8 10.4 7.4 13.6 2 13.4C-5.4 13 -10.4 6 -10.6 -3Z':c.chin==='long'?'M-10 -3C-10.4 -14.6 10.6 -15 11.4 -5C11.8 -2 12.4 0 12.2 3C11.8 9.6 9 14.8 5 15C-1 15 -9.6 7 -10 -3Z':'M-10 -3C-10.4 -14.6 10.6 -15 11.4 -5C11.8 -2 12.6 .6 12.2 3.4C11.4 9 8 13.4 4 13.4C-2.4 13.2 -9.6 6.4 -10 -3Z';
+ const face='M-10 -3C-10.4 -14.6 10.6 -15 11.4 -5C11.8 -2 12.6 .6 12.2 3.4C11.4 9 8 13.4 4 13.4C-2.4 13.2 -9.6 6.4 -10 -3Z';
  const ear='M-6.4 .6C-10.4 -1.6 -11.8 6.4 -6.8 6.8Z';
- let tail='';if(X.strap){const p=j.trail,W=t=>[4.6*(1-.75*t*t)+.5,4.6*(1-.75*t*t)+.5];const U=tube(p[0],p[1],p[2],W,1,1,1,.8);tail=band(U,0,1,.5,.8)}
+ const cap=`M-11.4 ${ny-6}C-14 -8 -12 -18.2 0 -18.4C10 -18.4 14 -10 12.8 ${ny-6}C12 ${ny} 7 ${ny+2} .8 ${ny+2}C-6 ${ny+2} -10.6 ${ny} -11.4 ${ny-6}Z`;
+ // Falling hair is worked out in the open, so gravity pulls it down whatever the head does.
+ const H=(X.hang||[]).map(g=>{const [a,b,d]=j.past.map(q=>plus(q[0],turn([g.at[0]*s,g.at[1]*s],q[1]))),e=[a,plus([mix(a[0],b[0],.8),mix(a[1],b[1],.8)],[g.mid[0]*s,g.mid[1]*s]),plus([mix(a[0],d[0],.72),mix(a[1],d[1],.72)],[g.end[0]*s,g.end[1]*s])];
+  const U=tube(e[0],e[1],e[2],g.w,1.05,1.05,1.05,.8),n=U.C.length-2;return{d:band(U,0,1,.5,.8),far:g.far,line:poly([along(e[0],e[1],.35),along(e[1],e[2],.1),along(e[1],e[2],.6)]),tie:g.tie?poly([U.F[n],U.B[n]]):'',U}});
+ const tails=f=>H.filter(h=>!!h.far===f).map(h=>fillP(h.d,f?deep(c.hair,.26):c.hair)+(X.plait?wire([.2,.4,.6,.8].map(t=>poly([at(h.U,h.U.F,t-.06),at(h.U,h.U.C,t),at(h.U,h.U.B,t-.06)])).join(''),deep(c.hair,.45),1.2):wire(h.line,light(c.hair,.24),1.6))+(h.tie?wire(h.tie,c.kit,3.2):'')).join('');
  // Eyes follow the ball. Lids and brows carry the mood.
- const g=j.gaze||[1,0],bl=v.blink||0,foc=clamp(m*.9+(c.focus||0)),lid=clamp((c.lid||0)+bl),E=(x,y,rx,ry,k)=>{const top=y-ry+ry*2*lid*.5;return `<g><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r1(ry*(1-bl*.9))}" fill="#fff"/><ellipse cx="${r1(x+g[0]*rx*.42)}" cy="${r1(y+g[1]*ry*.4)}" rx="${r1(rx*.62)}" ry="${r1(ry*.6*(1-bl*.9))}" fill="${c.eye||'#24123f'}"/><circle cx="${r1(x+g[0]*rx*.42+rx*.2)}" cy="${r1(y+g[1]*ry*.4-ry*.24)}" r="${r1(rx*.2*(1-bl))}" fill="#fff"/>${lid>.04&&bl<.5?`<path d="M${x-rx-.4} ${r1(y-ry-.6)}H${x+rx+.4}V${r1(top)}Q${x} ${r1(top-.7)} ${x-rx-.4} ${r1(top+.4)}Z" fill="${sk}"/>`:''}${wire(`M${r1(x-rx+.1)} ${r1(top+ry*.4)}Q${x} ${r1(top-ry*.18)} ${r1(x+rx-.1)} ${r1(top+ry*.4)}`,EDGE,1.05)}</g>`};
+ const g=j.gaze||[1,0],bl=v.blink||0,foc=clamp(m*.9+(c.focus||0)),Y=EYES[c.eyeType]||EYES.round,lid=clamp((Y.lid||0)+bl);
+ const E=(x,y,rx,ry,out)=>{if(out>0)x-=rx*((Y.w||1)-1)+.3;rx*=Y.w||1;const xr=x+rx+(out>0?-.1:.4);ry*=Y.h||1;const top=y-ry+ry*2*lid*.5,ix=r1(x+g[0]*rx*.4),iy=r1(y+g[1]*ry*.34),ir=Math.min(rx*.66,ry*.72),sq=1-bl*.9,o=out*rx;
+  // The outer corner is on the left for the near eye and on the right for the far one.
+  const white=Y.tilt?`M${r1(x+o)} ${r1(y-ry*Y.tilt)}Q${r1(x+o*.1)} ${r1(y-ry*1.5)} ${r1(x-o)} ${r1(y+ry*.08)}Q${r1(x)} ${r1(y+ry*1.5)} ${r1(x+o)} ${r1(y-ry*Y.tilt)}Z`:'';
+  return `<g>${white&&bl<.5?fillP(white,'#fff'):`<ellipse cx="${x}" cy="${y}" rx="${r1(rx)}" ry="${r1(ry*sq)}" fill="#fff"/>`}<ellipse cx="${ix}" cy="${iy}" rx="${r1(ir)}" ry="${r1(ir*1.12*sq)}" fill="${c.eye}"/><ellipse cx="${ix}" cy="${iy}" rx="${r1(ir*.55)}" ry="${r1(ir*.64*sq)}" fill="#160a26"/><circle cx="${r1(ix+ir*.34)}" cy="${r1(iy-ir*.4)}" r="${r1(ir*.32*(1-bl))}" fill="#fff"/>`
+  +(lid>.04&&bl<.5?`<path d="M${r1(x-rx-.4)} ${r1(y-ry-.6)}H${r1(xr)}V${r1(top)}Q${x} ${r1(top-.7)} ${r1(x-rx-.4)} ${r1(top+.4)}Z" fill="${sk}"/>`:'')
+  +(Y.cheek&&bl<.5?fillP(`M${r1(x-rx-.5)} ${r1(y+ry+.8)}V${r1(y+ry*.75)}Q${x} ${r1(y+ry*.05)} ${r1(xr)} ${r1(y+ry*.75)}V${r1(y+ry+.8)}Z`,sk)+wire(`M${r1(x-rx+.2)} ${r1(y+ry*.7)}Q${x} ${r1(y+ry*.1)} ${r1(xr-.6)} ${r1(y+ry*.7)}`,warm(sk,.5),.9):'')
+  +(white&&bl<.5?wire(`M${r1(x+o*1.1)} ${r1(y-ry*Y.tilt)}Q${r1(x+o*.1)} ${r1(y-ry*1.5)} ${r1(x-o)} ${r1(y+ry*.08)}`,EDGE,1.3):wire(`M${r1(x-rx+.1)} ${r1(top+ry*.4)}Q${x} ${r1(top-ry*.18)} ${r1(x+rx-.1)} ${r1(top+ry*.4)}`,EDGE,Y.lash?1.5:1.05))
+  +(Y.lash&&bl<.5?wire([[.98,-.3,1.65,-.62],[.82,-.68,1.4,-1.1],[.5,-.94,.86,-1.44]].map(q=>`M${r1(x+o*q[0])} ${r1(y+ry*q[1])}L${r1(x+o*q[2])} ${r1(y+ry*q[3])}`).join(''),EDGE,1.1):'')+'</g>'};
  const by=r1(-6.9-m*.9-(c.brow||0)),B=(x0,x1,dir)=>wire(`M${x0} ${r1(by+(dir>0?-foc*.6:foc*1))}Q${(x0+x1)/2} ${r1(by-1.5)} ${x1} ${r1(by+(dir>0?foc*1:-foc*.6))}`,shade(c.hair,.15),c.browW||1.9);
  const joy=j.joy||0,big=Math.max(m,joy*(c.laugh||.6));let mouth;
  if(c.tongue&&big>.04&&big<.55&&!joy)mouth=wire('M2.6 7.4Q6 9.6 10 7',line,1.4)+fillP('M6.4 8.6C6.6 11.6 10 11.4 9.6 7.7Z','#e0567a')+wire('M6.4 8.6C6.6 11.6 10 11.4 9.6 7.7',line,.9);
- else if(big>.12){const o=2+big*5.2;mouth=`<path d="M1.6 6.2Q6 7.6 10.8 5.6Q${r1(11+big*.4)} ${r1(6+o)} 6.4 ${r1(6.6+o)}Q2 ${r1(6.4+o)} 1.6 6.2Z" fill="#4c0f2a" stroke="${line}" stroke-width="1" stroke-linejoin="round"/>`+fillP(`M2 6.5Q6 7.7 10.6 5.9Q10.6 ${r1(7+big*.8)} 6.4 ${r1(8.2+big*.8)}Q2.6 ${r1(8+big*.6)} 2 6.5Z`,'#fff')+(c.gap?fillP(`M6.2 7L7.6 6.9L7.4 ${r1(8.6+big*.8)}L6.3 ${r1(8.6+big*.8)}Z`,'#4c0f2a'):'')+(big>.5?fillP(`M3.4 ${r1(5+o)}Q6.4 ${r1(3+o)} 9 ${r1(5+o)}Q7 ${r1(6.4+o)} 6.4 ${r1(6.2+o)}Q4.4 ${r1(6.4+o)} 3.4 ${r1(5+o)}Z`,'#e0567a'):'')}
- else mouth=c.smirk?wire('M3.4 8Q7.6 9.4 10.8 5.8',line,1.5)+wire('M10.2 5.2Q11.4 5.4 11.4 6.6',line,1.1):wire('M2.8 7Q6.4 10.4 10.4 6.6',line,1.5);
+ else if(big>.12){const o=2+big*5.2;mouth=`<path d="M1.6 6.2Q6 7.6 10.8 5.6Q${r1(11+big*.4)} ${r1(6+o)} 6.4 ${r1(6.6+o)}Q2 ${r1(6.4+o)} 1.6 6.2Z" fill="#4c0f2a" stroke="${line}" stroke-width="1" stroke-linejoin="round"/>`+fillP(`M2 6.5Q6 7.7 10.6 5.9Q10.6 ${r1(7+big*.8)} 6.4 ${r1(8.2+big*.8)}Q2.6 ${r1(8+big*.6)} 2 6.5Z`,'#fff')+(big>.5?fillP(`M3.4 ${r1(5+o)}Q6.4 ${r1(3+o)} 9 ${r1(5+o)}Q7 ${r1(6.4+o)} 6.4 ${r1(6.2+o)}Q4.4 ${r1(6.4+o)} 3.4 ${r1(5+o)}Z`,'#e0567a'):'')}
+ else mouth=wire('M2.8 7Q6.4 10.4 10.4 6.6',line,1.5);
  const W=x=>`<g transform="${T}">${x}</g>`;
- const art=(tail?fillP(tail,c.hair)+wire(poly(tail?[along(j.trail[0],j.trail[1],.35),along(j.trail[1],j.trail[2],.1),along(j.trail[1],j.trail[2],.6)]:[]),light(c.hair,.24),1.6):'')+W(fillP(ear,sk)+fillP(face,sk)
+ if(c.rear)return{edgeArt:H.map(h=>`<path d="${h.d}"/>`).join('')+`<g transform="${T}">${[face,cap,X.front,X.back||''].map(d=>`<path d="${d}"/>`).join('')}</g>`,
+  art:W(fillP(face,dk)+(X.back?fillP(X.back,c.hair):'')+fillP(cap,c.hair)+fillP(X.front,c.hair)+wire(X.shine,light(c.hair,.24),1.7)+(X.strap?wire(X.strap,c.kit,3.2):''))+tails(true)+tails(false)};
+ const art=tails(true)+(X.back?W(fillP(X.back,deep(c.hair,.26))):'')+tails(false)+W(fillP(ear,sk)+fillP(face,sk)
   +fillP('M-9.6 0C-8 8 -3 12.6 2.6 13.2C-1 10.6 -4 6 -5 .6L-7 -5Z',dk)+wire('M-8.4 1.6C-9.6 2 -9.4 5 -7.6 5',warm(sk,.45),1.1)
   +`<ellipse cx="1" cy="5" rx="2.6" ry="1.5" fill="${blend(sk,'#ff4d5e',.22)}"/><ellipse cx="11" cy="4.4" rx="1.4" ry="1.3" fill="${blend(sk,'#ff4d5e',.22)}"/>`
-  +E(3,-1,3,4*(c.eyes||1),0)+E(10.1,-1.2,2.1,3.7*(c.eyes||1),1)+B(.4,5.4,1)+B(8.7,12,-1)
-  +wire(c.nose==='wide'?'M6.6 3.4Q8 5.2 9.6 3.4':c.nose==='long'?'M7.6 -.6Q10.4 3.4 7.4 3.8':'M7 3Q9 4.2 9 2',warm(sk,.55),1.5)
-  +(c.freckles?[[-.2,3.2],[1.6,3.6],[.6,5],[10.8,3],[12,3.6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".55" fill="${warm(sk,.4)}"/>`).join(''):'')+(c.plaster?`<path d="M-1.6 4.4L2.6 3.2L3.2 5.2L-1 6.4Z" fill="#f6f2ff"/>`:'')
+  +E(3,-1,3,4,-1)+E(10.1,-1.2,2.1,3.7,1)+B(.4,5.4,1)+B(8.7,12,-1)
+  +wire('M7 3Q9 4.2 9 2',warm(sk,.55),1.5)
+  
   +mouth+fillP(X.front,c.hair)+wire(X.shine,light(c.hair,.24),1.7)+(X.strap?wire(X.strap,c.kit,3.2):''));
  const S=(d)=>`<g transform="${T}">${`<path d="${d}"/>`}</g>`;
- return {edge:'',edgeArt:(tail?`<path d="${tail}"/>`:'')+S(face)+S(ear)+S(X.front),art}}
+ return {edgeArt:H.map(h=>`<path d="${h.d}"/>`).join('')+S(face)+S(ear)+S(X.front)+(X.back?S(X.back):''),art}}
 
-function ballArt(kind,b){const s=(kind==='bb'?1.2:1)*(b.z||1);return `<g transform="translate(${r1(b.x)} ${r1(b.y)}) rotate(${r1(b.r||0)}) scale(${s})">`+(kind==='bb'
+// How big each ball is, from the middle to the edge. About a sixth of a kid's height across, like the real thing.
+const BALLR={fb:11,bb:12.4};
+function ballArt(kind,b){const s=BALLR[kind]/(kind==='bb'?8:7.6)*(b.z||1);return `<g transform="translate(${r1(b.x)} ${r1(b.y)}) rotate(${r1(b.r||0)}) scale(${s})">`+(kind==='bb'
  ?'<circle r="9.4" fill="#0c0620"/><circle r="8" fill="#fff"/><path d="M-8 0H8M0 -8V8M-5.7 -5.7Q-1.4 0 -5.7 5.7M5.7 -5.7Q1.4 0 5.7 5.7" fill="none" stroke="#1a1036" stroke-width="1.1"/>'
  :'<circle r="9" fill="#0c0620"/><circle r="7.6" fill="#fff"/><path d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1ZM-1.6 -7.4L0 -5.4L1.6 -7.4ZM7.4 -1.8L5.2 -1.6L6.2 1.6L7.6 1.2ZM-7.4 -1.8L-5.2 -1.6L-6.2 1.6L-7.6 1.2ZM3 7L3.4 4.8L5.6 5.2ZM-3 7L-3.4 4.8L-5.6 5.2Z" fill="#1a1036"/>')+'</g>'}
 const shadow=(x,y,w)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(Math.max(2,w))}" ry="${r1(Math.max(.8,w*.16))}" fill="#120a30"/>`;
 
 function figure(mv,t,c,ball){const j=pose(mv,t),e=.02,a0=mv.at(t-e),a1=mv.at(t+e);j.t=t;j.vx=(a1.x-a0.x)/(2*e);j.vy=(a1.h-a0.h)/(2*e);
- const p1=pose(mv,Math.max(0,t-.07)),p2=pose(mv,Math.max(0,t-.14)),z=1.2*(c.head||1),tie=p=>plus(p.head,turn([-12*z,-7*z],p.v.hd*.9)),a=tie(j),b=tie(p1),d=tie(p2);
- j.sway=j.head[0]-p1.head[0];j.bob=j.head[1]-p1.head[1];
- j.trail=[a,plus([mix(a[0],b[0],.8),mix(a[1],b[1],.8)],[-9*z,2*z]),plus([mix(a[0],d[0],.72),mix(a[1],d[1],.72)],[-9*z,17*z])];
+ const p1=pose(mv,Math.max(0,t-.07)),p2=pose(mv,Math.max(0,t-.14));
+ j.sway=j.head[0]-p1.head[0];j.bob=j.head[1]-p1.head[1];j.past=[j,p1,p2].map(q=>[q.head,q.v.hd*.9]);
  j.joy=j.v.joy||0;
  if(ball){const q=ball(t,j),dx=q.x-j.head[0],dy=q.y-j.head[1],L=Math.hypot(dx,dy)||1,A=-j.v.hd*.9,g=turn([dx/L,dy/L],A),w=1-j.joy;j.gaze=[mix(.55,clamp(g[0],-.3,1),w),mix(-.05,clamp(g[1],-1,1),w)]}
  const k=(t*1000%2300)/1000;j.v.blink=k>1.55&&k<1.67&&j.v.mouth<.5?1:j.v.shut||0;
  const o=build(j,c,mv),off=clamp(j.v.lift/50,0,.5);
  return {j,shadow:shadow(j.v.x+2,G+j.v.gy+1.5,27*(1-off)),
   back:`<g fill="${EDGE}" stroke="${EDGE}" stroke-width="4" stroke-linejoin="round">${o.edge.split(/(?=M)/).filter(Boolean).map(d=>`<path d="${d}"/>`).join('')}${head(j,c).edgeArt}</g>`+o.mid,front:o.near}}
-return {G,LEG:()=>LEG,use,flow,curve,tracks,pose,figure,ballArt,shadow,mix,clamp,smooth,ankleFrom,plus,down,turn,sin,cos,r1,pt,shade}})();
+return {G,BALLR,HAIR,LEG:()=>LEG,use,flow,curve,tracks,pose,figure,ballArt,shadow,mix,clamp,smooth,ankleFrom,plus,down,turn,sin,cos,r1,pt,shade}})();
 
-// The players. Build, face and manner all differ, so each one is recognisable from the outline alone.
-const PLAYERS=[
- // Leo: tall and loose, floppy hair, sticks his tongue out when he concentrates. Points to the sky.
- {name:'Leo',skin:'#e9b08a',hair:'#5a3220',eye:'#3a2414',hairStyle:'flop',chin:'long',nose:'long',leg:1.07,arm:1.08,spine:1.04,girth:.9,limb:.88,head:.98,lid:.2,brow:-.3,smirk:1,tongue:1,point:1,laugh:.35,plaster:1,
-  act:(d,mv)=>({fs:148+5*Math.sin(d*7),fe:6,fw:0,fb:1.05,ns:-42,ne:112,nw:20,lt:-6,ut:-8,hd:-14,tw:10,mouth:.1})},
- // Tomás: short, strong, big hair and a gap in his teeth. Laughs with his whole body.
- {name:'Tomás',skin:'#8f5835',hair:'#2f1b2c',eye:'#1f0f14',hairStyle:'afro',chin:'round',nose:'wide',leg:.9,arm:.96,spine:.95,girth:1.2,limb:1.2,head:1.1,eyes:1.06,browW:2.4,gap:1,laugh:1,
-  act:(d,mv)=>({ns:-152-10*Math.sin(d*14),ne:-0+14,fs:150+10*Math.sin(d*14),fe:10,lt:-5,ut:-8,hd:-14,tw:11,mouth:1,dip:4+4*Math.sin(d*14)})},
- // Inês: quick and determined, headband and ponytail. One hard fist pump, eyes still on the game.
- {name:'Inês',skin:'#f3c3a0',hair:'#a8501f',eye:'#2c4a35',hairStyle:'pony',chin:'point',nose:'small',leg:1,arm:1,spine:.98,girth:.94,limb:.95,head:1.02,eyes:1.05,focus:.5,browW:2,freckles:1,pump:1,laugh:.75,
-  act:(d,mv)=>{const p=Math.exp(-Math.max(0,d-.3)*3)*Math.sin(d*16);return{ns:16+24*p,ne:104+10*p,fs:-30,fe:92,lt:6+5*p,ut:8+4*p,hd:2,tw:7,mouth:.8,dip:3+3*p}}}];
-
+// Eye shapes. w and h stretch the eye, lid lowers the eyelid, tilt lifts the outer corner, cheek pushes up from below.
+const EYES={round:{},big:{w:1.14,h:1.14},almond:{w:1.18,h:.86,tilt:.16},sleepy:{w:1.06,lid:.42},smiling:{w:1.08,h:.96,cheek:1},lashes:{w:1.06,h:1.04,lash:1}};
+// Everything a kid can choose. The order is the order on screen, so add new ones at the end of a list: a saved look keeps the number.
+const LOOKS={
+ hair:[['crop','Short'],['pony','Ponytail'],['flop','Floppy'],['long','Long'],['afro','Afro'],['plaits','Plaits'],['spikes','Spiky'],['bob','Bob'],['twists','Twists'],['curls','Curly'],['buzz','Buzz cut'],['puffs','Puffs']],
+ hairC:[['#1f1722','Black'],['#3d2418','Dark brown'],['#6b3d22','Brown'],['#a0683a','Light brown'],['#dcae58','Blond'],['#f0d99c','Pale blond'],['#c4551f','Ginger'],['#7d2a22','Dark red'],['#e36aa6','Pink'],['#3f8fd8','Blue']],
+ eyes:[['round','Round'],['big','Big'],['almond','Almond'],['sleepy','Sleepy'],['smiling','Smiling'],['lashes','Long lashes']],
+ eyeC:[['#4a2614','Dark brown'],['#87501f','Brown'],['#a88432','Hazel'],['#3f8a52','Green'],['#2f79c4','Blue'],['#76899c','Grey']],
+ skin:[['#fbdcc4','Very light'],['#f3c3a0','Light'],['#e2a984','Light tan'],['#cb9263','Tan'],['#ad7446','Light brown'],['#8a5433','Brown'],['#653a24','Dark brown'],['#472819','Very dark']]};
+const PARTS=['hair','hairC','eyes','eyeC','skin'];
+// A look is saved as five numbers, one for each part, such as 2-2-0-1-1.
+const readLook=s=>{const n=String(s??'').split('-').map(Number);return n.length===PARTS.length&&n.every((v,i)=>Number.isInteger(v)&&v>=0&&v<LOOKS[PARTS[i]].length)?n:null};
+const drawnAs=s=>{const [h,hc,e,ec,k]=readLook(s)||[2,2,0,1,1];return{hairStyle:LOOKS.hair[h][0],hair:LOOKS.hairC[hc][0],eyeType:LOOKS.eyes[e][0],eye:LOOKS.eyeC[ec][0],skin:LOOKS.skin[k][0]}};
+// Looks for teammates, opponents, and kids who haven't made their own player yet.
+const CAST=['2-2-0-1-1','4-0-1-0-5','1-6-0-3-1','0-4-0-4-0','5-0-5-0-6','6-1-2-0-2','3-3-5-2-1','8-0-0-0-4','9-1-1-1-3','7-0-2-0-2','10-0-3-0-6','11-0-1-0-5'];
+// Four ways to celebrate, a different one from goal to goal.
+const CHEERS=[
+ {point:1,laugh:.6,f:d=>({fs:148+5*Math.sin(d*7),fe:6,fw:0,fb:1.05,ns:-42,ne:112,nw:20,lt:-6,ut:-8,hd:-14,tw:10,mouth:.4})},
+ {laugh:1,f:d=>({ns:-152-10*Math.sin(d*14),ne:14,fs:150+10*Math.sin(d*14),fe:10,lt:-5,ut:-8,hd:-14,tw:11,mouth:1,dip:4+4*Math.sin(d*14)})},
+ {pump:1,laugh:.75,f:d=>{const p=Math.exp(-Math.max(0,d-.3)*3)*Math.sin(d*16);return{ns:16+24*p,ne:104+10*p,fs:-30,fe:92,lt:6+5*p,ut:8+4*p,hd:2,tw:7,mouth:.8,dip:3+3*p}}},
+ // Turns round and points both hands at the number.
+ {rear:1,laugh:.8,f:d=>{const b=3*Math.sin(d*11);return{ns:-104+b,ne:166,nw:0,fs:104-b,fe:-166,fw:0,npt:1,fpt:1,lt:-2,ut:-3,hd:-6,tw:10,mouth:.8,dip:2+1.4*Math.sin(d*11)}}}];
 
 // ---------- The stage: every goal played by the players ----------
 // The board is seen from the side line, like a match on television. X runs along the pitch, attacking to the right, Z is how near the camera
 // something is (150 is the middle) and H is height. A scene is a cast, what each one does and when, where the ball is, and the chalk lines.
 const STAGE=(()=>{
-const {G,tracks,mix,clamp,smooth,ankleFrom,sin,cos,r1,pt,pose,figure,ballArt,use}=FIG,K=2,ZK=.58,VX=280,TAU=Math.PI*2;
+const {G,tracks,mix,clamp,smooth,ankleFrom,sin,cos,r1,pt,pose,figure,ballArt,use,BALLR}=FIG,K=2,ZK=.58,VX=280,TAU=Math.PI*2;
 const proj=(X,Z,H=0)=>{const s=1+(Z-150)*.0014;return [VX+(X-VX)*s,G+(Z-150)*ZK-H*s,s]};
 const vals=tr=>t=>{const v={};for(const k in tr)v[k]=tr[k](t);return v};
 
@@ -1841,8 +1892,8 @@ const DO={
  five:{a:-.42,b:.5,in:.2,out:.22,f:keyed([[-.42,{h:52,fs:150,fe:40,lt:-6,ut:-6}],[0,{h:56,fs:122,fe:14,fw:14,lt:6,ut:4,hd:-4,ns:-24,ne:40,mouth:1,nP:18,nY:-9}],[.16,{h:54,fs:112,fe:26,fw:20,mouth:1}],[.5,{h:54.5,fs:40,fe:40,mouth:.6}]])},
  clasp:{a:-.4,b:1.2,in:.26,out:.26,f:t=>({fs:52+(t>.05&&t<1?5*Math.sin(t*15):0),fe:32,fw:0,lt:6,ut:8,hd:3,ns:-10,ne:22,mouth:.25})},
  stepover:{a:-.34,b:.36,in:.1,out:.12,f:keyed([[-.34,{h:50,fX:4,fY:-8,fP:0,lt:10,tw:12}],[-.12,{h:47,fX:24,fY:-30,fP:10,lt:16,ut:4,hd:22,ns:46,ne:50,fs:-40,fe:60,tw:-6}],[.06,{h:46,fX:42,fY:-20,fP:-6,lt:16,ut:14,tw:16,ns:-30,fs:50}],[.2,{h:45,fX:30,fY:-6,fP:0,lt:20}],[.36,{h:49,fX:12,lt:14}]])},
- sole:{a:-.3,b:.55,in:.12,out:.16,f:keyed([[-.3,{h:52,fX:10,fY:-8}],[-.04,{h:54,fX:17,fY:-20,fP:-10,lt:-4,ut:4,hd:18,ns:-40,ne:40,fs:42,fe:46}],[.55,{h:54,fX:17,fY:-20,fP:-10,lt:-2,hd:4}]])},
- pull:{a:-.3,b:.4,in:.12,out:.14,f:keyed([[-.3,{h:52,fX:12,fY:-10}],[-.05,{h:54,fX:23,fY:-23,fP:-8,lt:-4,ut:6,hd:18,ns:-40,ne:40,fs:42,fe:46}],[.2,{h:52,fX:2,fY:-20,fP:14,lt:2}],[.4,{h:52,fX:4,fY:-6,fP:0}]])},
+ sole:{a:-.3,b:.55,in:.12,out:.16,f:keyed([[-.3,{h:52,fX:10,fY:-8}],[-.04,{h:54,fX:20,fY:-27,fP:-10,lt:-4,ut:4,hd:18,ns:-40,ne:40,fs:42,fe:46}],[.55,{h:54,fX:20,fY:-27,fP:-10,lt:-2,hd:4}]])},
+ pull:{a:-.3,b:.4,in:.12,out:.14,f:keyed([[-.3,{h:52,fX:12,fY:-10}],[-.05,{h:54,fX:25,fY:-28,fP:-8,lt:-4,ut:6,hd:18,ns:-40,ne:40,fs:42,fe:46}],[.2,{h:52,fX:4,fY:-26,fP:14,lt:2}],[.4,{h:52,fX:4,fY:-6,fP:0}]])},
  look:{a:-.2,b:.6,in:.16,out:.18,f:t=>({hd:-24+12*Math.sin(t*9),ut:-4,mouth:.15,gaze:1})},
  dip:{a:0,b:.5,in:.14,out:.2,f:()=>({h:42,lt:18})}};
 // Running, side steps and standing all come from the distance covered, so a planted foot stays where it landed.
@@ -1855,22 +1906,23 @@ function gait(D,w,q){const o={},S=STEP;for(const [s,off] of [['n',0],['f',.5]]){
 function slide(D){const o={...LOW,ns:58,ne:60,fs:94,fe:46},u=((D/26)%1+1)%1,a=u<.5?smooth(u*2):1-smooth(u*2-1);o.fX=10+13*a;o.nX=-22+7*a;o.fY=-6-(u<.5?6*Math.sin(u*TAU):0);o.nY=-6-(u>=.5?6*Math.sin((u-.5)*TAU):0);o.h=43+1.5*a;return o}
 
 // ---- Cast ----
-const EXTRA=[{...PLAYERS[1],skin:'#e2a984',hair:'#c98a3c',hairStyle:'crop',chin:'round',gap:0,girth:1.04,limb:1.02,leg:.98},{...PLAYERS[2],skin:'#7a4a2e',hair:'#1f1420',freckles:0,eye:'#1f0f14'},{...PLAYERS[0],skin:'#c98f63',hair:'#241821',plaster:0,hairStyle:'crop'},{...PLAYERS[1],skin:'#d39a6d',hair:'#3a2030',gap:0,girth:1.05,limb:1.05,leg:.97}];
-const COACH={name:'Coach',skin:'#dba37c',hair:'#3b2a3a',eye:'#24123f',hairStyle:'crop',chin:'long',nose:'long',leg:1.3,arm:1.22,spine:1.24,girth:1.14,limb:1.08,head:1.02,lid:.1,laugh:.5,long:1};
+const COACH={...drawnAs('0-1-0-1-2'),leg:1.3,arm:1.22,spine:1.24,girth:1.14,limb:1.08,head:1.02,laugh:.5,long:1};
+const GROWN=['0-1-0-1-2','7-3-0-1-1','10-0-0-0-5','1-0-2-0-3'];
 const lum=c=>{const h=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return .3*h[0]+.59*h[1]+.11*h[2]};
 // The whole kit from one shirt colour. A very dark shirt is lifted a little so it stands out from the board.
 function kitOut(kit,nr){const pale=lum(kit)>200,k=lum(kit)<40?'#3a3650':kit;return{kit:k,nr,sock:k,trim:pale?'#6b3df0':lum(kit)>150?'#1d1836':'#f6f2ff',shorts:pale?'#4a3d80':'#f6f2ff',boot:'#f6f2ff',flash:'#b9acd8'}}
 // The other team always wears the opposite of the player's shirt: chalk grey against a colour, dark against a pale one.
 const rival=kit=>lum(kit)>165?{kit:'#4b3a8c',nr:'#e6defa',sock:'#4b3a8c',trim:'#cfc4ee',shorts:'#2a1d58',boot:'#e6defa',flash:'#8d7bd0'}:{kit:'#cdc5e4',nr:'#3a2d6b',sock:'#cdc5e4',trim:'#3a2d6b',shorts:'#3a2d6b',boot:'#f6f2ff',flash:'#8d7bd0'};
 const STAFF={kit:'#6d5fa6',nr:'none',sock:'#2d2452',trim:'#d9d2ec',shorts:'#2d2452',boot:'#e6defa',flash:'#8d7bd0'};
-const cast=(a,L)=>{if(a.who==='g')return{...COACH,...STAFF,num:'',...(a.look||{})};const mine=a.who!=='x',me=L.look%3;
- const b=a.who==='me'?PLAYERS[me]:mine&&L.named?(a.n?(me===2?EXTRA[1]:PLAYERS[2]):PLAYERS[me===1?0:1]):mine?[PLAYERS[(me+1+(L.mixup||0)%2)%3],PLAYERS[(me+2-(L.mixup||0)%2)%3],...EXTRA.slice((L.mixup||0)%4),...EXTRA][a.n%6]:EXTRA[(a.n+(L.mixup||0))%4];
- const num=a.who==='me'?L.num:mine?[4,9,6,2,7][a.n%5]+(String([4,9,6,2,7][a.n%5])===String(L.num)?1:0):[5,3,11,2][a.n%4];return{...b,...(mine?kitOut(L.kit,L.nr):rival(L.kit)),num}};
+// Teammates and opponents never share the player's hair, so the player is easy to follow. Someone called Rui is a boy and Ana is a girl.
+const cast=(a,L)=>{const mix=L.mixup||0;if(a.who==='g')return{...COACH,...drawnAs(GROWN[mix%4]),...STAFF,num:'',...(a.look||{})};const mine=a.who!=='x',my=String(L.look).split('-')[0],pool=CAST.filter(c=>c.split('-')[0]!==my),named=L.named&&mine&&a.who!=='me'&&(a.n?['3-3-5-2-1','1-6-0-3-1']:['0-4-0-4-0','6-1-2-0-2']).find(c=>c.split('-')[0]!==my);
+ const b=drawnAs(a.who==='me'?L.look:named||pool[(mix*5+(mine?0:6)+a.n)%pool.length]);
+ const num=a.who==='me'?L.num:mine?[4,9,6,2,7][a.n%5]+(String([4,9,6,2,7][a.n%5])===String(L.num)?1:0):[5,3,11,2][a.n%4];return{...b,tongue:a.who==='me',...(mine?kitOut(L.kit,L.nr):rival(L.kit)),num}};
 
 // ---- A scene ----
 const easeRun=(u,a=.16)=>{u=clamp(u);return u<a?u*u/(2*a)/(1-a):u>1-a?1-(1-u)**2/(2*a)/(1-a):(u-a/2)/(1-a)};
 class Scene{
- constructor(sp){this.bb=sp==='basketball';this.A=[];this.B=[];this.L=[];this.T=[];this.props=[];this.dur=0;this.count={};this.focus=[]}
+ constructor(sp){this.bb=sp==='basketball';this.R=BALLR[this.bb?'bb':'fb'];this.A=[];this.B=[];this.L=[];this.T=[];this.props=[];this.dur=0;this.count={};this.focus=[]}
  add(who,X,o={}){const w=who==='q'?'o':who,n=this.count[w]=(this.count[w]??-1)+1,a={who:w,n,ring:who==='q',X,Z:150,face:who==='x'||who==='g'?-1:1,stand:who==='x'?'low':'idle',S:[],D:[],F:[],...o};this.A.push(a);return a}
  upTo(t){this.dur=Math.max(this.dur,t);return t}
  // Along a line of [X,Z] points.
@@ -1879,12 +1931,15 @@ class Scene{
  // One action, at one moment.
  act(a,t,name,o={}){const d=DO[name];a.D.push({t,a:d.a,b:o.b??d.b,in:d.in,out:d.out,f:o.other?(u=>SWAP(d.f(u))):d.f,bb:d.bb});this.upTo(t+Math.min(.5,d.b));return t}
  pose(a,t,name,len=99,o={}){a.D.push({t,a:0,b:len,in:o.in??.22,out:.24,f:u=>poseAt(name,u),amp:o.amp});this.upTo(t+Math.min(len,.9));return t}
- joy(a,t){a.D.push({t,a:0,b:99,in:.26,out:.2,joy:1,f:u=>{const b=PLAYERS[a.look3??0].act(u,{}),o={...IDLE,...b,joy:1};o.h=IDLE.h-(b.dip||0);delete o.dip;if(PLAYERS[a.look3??0].point)o.fpt=1;return o}});this.upTo(t+1.15)}
+ joy(a,t){a.D.push({t,a:0,b:99,in:.26,out:.2,joy:1,f:u=>{const C=this.cheer(),b=C.f(u),o={...IDLE,...b,joy:1};o.h=IDLE.h-(b.dip||0);delete o.dip;if(C.point)o.fpt=1;return o}});this.upTo(t+1.15)}
+ cheer(){return CHEERS[(this.mixup||0)%CHEERS.length]}
+ // How far someone has turned their back: 0 is facing us, 1 is showing the number. They do it to celebrate, and when they run away from us.
+ rear(a,t){const j=a.D.find(d=>d.joy);if(j&&this.cheer().rear&&t>=j.t)return smooth((t-j.t-.12)/.2);if(!a.away)return 0;let s=0;for(let i=-3;i<=3;i++)s+=a.away[clamp(Math.round(t*30)+i,0,a.away.length-1)];return s/7}
  turn(a,t,dir,t1=99){a.F.push([t,t1,dir])}
  // Where someone is. Kicks and jumps carry the body forward, and it stays there.
- path(a,t){let p=[a.X,a.Z],D=0,v=0,q=1,m='run',dx=0;for(const s of a.S){if(t<s.t0){break}const u=(t-s.t0)/(s.t1-s.t0),e=easeRun(u)*s.L,P=s.pts,c=s.c;let i=1;while(i<P.length-1&&c[i]<e)i++;const f=c[i]-c[i-1]?clamp((e-c[i-1])/(c[i]-c[i-1])):1;p=[mix(P[i-1][0],P[i][0],f),mix(P[i-1][1],P[i][1],f)];D+=e;
-   if(u<1){v=s.L/(s.t1-s.t0)*clamp(Math.min(u,1-u)/.16*1.1+.12);q=s.q;m=s.mode;dx=P[i][0]-P[i-1][0]}else{v=0;dx=0}}
-  return{p,D,v,q,m,dx}}
+ path(a,t){let p=[a.X,a.Z],D=0,v=0,q=1,m='run',dx=0,dz=0;for(const s of a.S){if(t<s.t0){break}const u=(t-s.t0)/(s.t1-s.t0),e=easeRun(u)*s.L,P=s.pts,c=s.c;let i=1;while(i<P.length-1&&c[i]<e)i++;const f=c[i]-c[i-1]?clamp((e-c[i-1])/(c[i]-c[i-1])):1;p=[mix(P[i-1][0],P[i][0],f),mix(P[i-1][1],P[i][1],f)];D+=e;
+   if(u<1){v=s.L/(s.t1-s.t0)*clamp(Math.min(u,1-u)/.16*1.1+.12);q=s.q;m=s.mode;dx=P[i][0]-P[i-1][0];dz=P[i][1]-P[i-1][1]}else{v=0;dx=dz=0}}
+  return{p,D,v,q,m,dx,dz}}
  lean(d,u){const o=d.f(Math.min(u,d.b)).ox||0;return o<0?Math.max(-12,o)*smooth((u-d.a)/.15):o}
  root(a,t,ball){const r=this.path(a,t).p;let X=r[0],Z=r[1];for(const d of a.D){if(t<d.t+d.a)continue;const o=this.lean(d,t-d.t);if(o&&!(ball&&o<0))X+=o*this.side(a,d.t)}
   if(a.shift){const s=a.shift(t);X+=s[0];Z+=s[1]}return[X,Z]}
@@ -1896,8 +1951,8 @@ class Scene{
  // Which way everyone faces, and how much a waiting player shifts towards the ball. Worked out once, when the scene is ready.
  settle(){this.B.sort((a,b)=>a.t-b.t);this.dur=Math.max(this.dur,1)+.25;const n=Math.ceil(this.dur*30)+2;this.A.forEach(a=>a.D.sort((x,y)=>x.t-y.t));
   const bx=t=>{let b=this.B[0];for(const c of this.B)if(c.t<=t)b=c;if(!b)return null;if(b.a)return this.path(b.a,t).p;const i=this.B.indexOf(b),pr=this.B[i-1],from=pr?.a?this.path(pr.a,b.t).p:pr?.to?pr.to(b.t):[0,150],to=b.to(b.t1);return[mix(from[0],to[0],clamp((t-b.t)/(b.t1-b.t))),mix(from[1],to[1],clamp((t-b.t)/(b.t1-b.t)))]};
-  for(const a of this.A){a.dir=[];let d=a.face;for(let i=0;i<n;i++){const t=i/30,q=this.path(a,t),f=a.F.find(f=>t>=f[0]&&t<=f[1]),b=a.fixed?null:bx(t);
-    if(f)d=f[2];else if(q.v>20&&q.m==='run'){if(Math.abs(q.dx)>.6)d=Math.sign(q.dx)}else if(b&&!(this.held(a,t)))if(Math.abs(b[0]-q.p[0])>14)d=Math.sign(b[0]-q.p[0]);a.dir.push(d)}
+  for(const a of this.A){a.dir=[];a.away=[];let d=a.face;for(let i=0;i<n;i++){const t=i/30,q=this.path(a,t),f=a.F.find(f=>t>=f[0]&&t<=f[1]),b=a.fixed?null:bx(t);
+    if(f)d=f[2];else if(q.v>20&&q.m==='run'){if(Math.abs(q.dx)>.6)d=Math.sign(q.dx)}else if(b&&!(this.held(a,t)))if(Math.abs(b[0]-q.p[0])>14)d=Math.sign(b[0]-q.p[0]);a.dir.push(d);a.away.push(q.v>40&&q.m==='run'&&q.dz<-Math.abs(q.dx)*1.2&&!this.held(a,t)?1:0)}
    if(a.who==='x'&&!a.S.length&&!a.fixed&&!a.still)a.shift=(()=>{const c=[];let x=0,z=0;for(let i=0;i<n;i++){const b=bx(i/30)||[a.X,a.Z],k=a.keeper?.3:.16,m=a.keeper?34:13;x+=(clamp((b[0]-a.X)*.1,-10,10)-x)*.08;z+=(clamp((b[1]-a.Z)*k,-m,m)-z)*.1;c.push([x,z])}return t=>{const u=clamp(t*30,0,n-1.001),i=Math.floor(u);return[mix(c[i][0],c[i+1][0],u-i),mix(c[i][1],c[i+1][1],u-i)]}})()}
   this.view();return this}
  facing(a,t){let s=0;for(let i=-1;i<=1;i++)s+=a.dir[clamp(Math.round(t*30)+i,0,a.dir.length-1)];return s/3}
@@ -1915,23 +1970,23 @@ class Scene{
  side2(b,u){const X=h=>h?(h==='f'?31:12):22,n=this.B[this.B.indexOf(b)+1];return mix(X(b.hand),X(n&&n.how===b.how&&n.a===b.a?n.hand:b.hand),u)}
  move(a,t0,dir,s,L){const cache=new Map(),at=t=>{let v=cache.get(t);if(!v){v=this.body(a,t,dir);v.x=dir*this.root(a,t)[0]/s;v.y0=v.air||0;v.h+=v.air||0;cache.set(t,v)}return v};
   return{at,foot:(k,t,v)=>({a:[v.x+v[k+'X'],G+v[k+'Y']-v.y0],p:v[k+'P']}),
-   hands:(k,t,j)=>{const v=j.v;if(v.hb>.01){const b=[j.chest[0]+v.bx,j.chest[1]+v.by],g=v.nze>1.03?1:smooth((-v.by-5)/25);return k==='n'?{w:v.hb,p:[b[0]+mix(-11,-8.4,g),b[1]+mix(5,12,g)],a:mix(84,160,g)}:{w:v.hb,p:[b[0]+mix(-3,-3,g),b[1]+mix(10,9,g)],a:mix(104,150,g)}}
-    const d=v.dh;if(d&&v.db>.01&&(d.hand||'n')===k)return{w:v.db*(1-v.hb),p:[v.x+d.x-5,G-v.y0-Math.max(d.y,d.H*.62)-23],a:66};return null}}}
+   hands:(k,t,j)=>{const v=j.v;if(v.hb>.01){const b=[j.chest[0]+v.bx,j.chest[1]+v.by],g=v.nze>1.03?1:smooth((-v.by-5)/25);return k==='n'?{w:v.hb,p:[b[0]+mix(-14,-10,g),b[1]+mix(6,15,g)],a:mix(84,160,g)}:{w:v.hb,p:[b[0]+mix(-3,-3,g),b[1]+mix(13,12,g)],a:mix(104,150,g)}}
+    const d=v.dh;if(d&&v.db>.01&&(d.hand||'n')===k)return{w:v.db*(1-v.hb),p:[v.x+d.x-5,G-v.y0-Math.max(d.y,d.H*.62)-28],a:66};return null}}}
  handBall(j){return[j.chest[0]+j.v.bx,j.chest[1]+j.v.by]}
  // The ball at one moment: where it is on the ground, how high, and who has it.
  owned(b,t,J){const a=b.a,dir=this.facing(a,t),[X,Z]=this.root(a,t,1),q=this.path(a,t);
-  if(b.how==='feet'||b.how==='still'){const w=smooth(q.v/70),u=((q.D/STEP)%1+1)%1,k=25+w*(5+13*Math.sin(Math.PI*u));const e=b.t<=0?1:smooth((t-b.t)/.2),off=b.off?b.off(t-b.t):0;return{X:X+dir*(mix(23,k,w)+off)*1,Z:Z+3,H:7.6,r:(X+k)*7.5,z:1}}
-  if(b.how==='drib'||b.how==='drib2'){const d=this.bounce(a,t,b);return{X:X+dir*d.x,Z:Z+3,H:d.y+10,r:t*200*dir,z:1}}
+  if(b.how==='feet'||b.how==='still'){const w=smooth(q.v/70),u=((q.D/STEP)%1+1)%1,k=28+w*(5+13*Math.sin(Math.PI*u));const e=b.t<=0?1:smooth((t-b.t)/.2),off=b.off?b.off(t-b.t):0;return{X:X+dir*(mix(27,k,w)+off),Z:Z+3,H:BALLR.fb,r:(X+k)*7.5,z:1}}
+  if(b.how==='drib'||b.how==='drib2'){const d=this.bounce(a,t,b);return{X:X+dir*d.x,Z:Z+3,H:d.y+BALLR.bb,r:t*200*dir,z:1}}
   const j=J||this.joints(a,t),p=this.handBall(j),s=proj(0,Z)[2],sd=this.side(a,t);return{X:X+sd*p[0]-X/s,Z,H:G-p[1],r:0,z:1,held:1}}
  joints(a,t){const s=proj(0,this.root(a,t)[1])[2],dir=this.side(a,t);use(a.c||{});return pose(this.move(a,t,dir,s),t)}
  ball(t,J){let i=-1;for(let k=0;k<this.B.length;k++)if(this.B[k].t<=t+1e-6)i=k;if(i<0)return null;const b=this.B[i];
   if(b.a)return this.owned(b,t,J);
-  if(b.t1<=b.t)b.t1=b.t+.01;const pr=this.B[i-1],nx=this.B[i+1],from=b.from||=(pr?pr.a?this.owned(pr,b.t):this.ballEnd(pr,b.t):{X:b.to(b.t)[0],Z:b.to(b.t)[1],H:8}),to=nx?.a&&!b.end&&Math.abs(nx.t-b.t1)<.02?(b.dest||=this.owned(nx,nx.t+.001)):(()=>{const q=b.to(b.t1);return{X:q[0],Z:q[1],H:q[2]??8}})();
+  if(b.t1<=b.t)b.t1=b.t+.01;const pr=this.B[i-1],nx=this.B[i+1],from=b.from||=(pr?pr.a?this.owned(pr,b.t):this.ballEnd(pr,b.t):{X:b.to(b.t)[0],Z:b.to(b.t)[1],H:this.R}),to=nx?.a&&!b.end&&Math.abs(nx.t-b.t1)<.02?(b.dest||=this.owned(nx,nx.t+.001)):(()=>{const q=b.to(b.t1);return{X:q[0],Z:q[1],H:q[2]??this.R}})();
   if(t>=b.t1)return this.ballEnd(b,t,to);const u=(t-b.t)/(b.t1-b.t);
-  if(b.bounce){const m=.6,fl=10;const H=u<m?mix(from.H,fl,u/m)+14*Math.sin(Math.PI*u/m)*.6:mix(fl,to.H,(u-m)/(1-m))+16*Math.sin(Math.PI*(u-m)/(1-m));return{X:mix(from.X,to.X,u),Z:mix(from.Z,to.Z,u),H,r:u*400,z:1}}
+  if(b.bounce){const m=.6,fl=this.R;const H=u<m?mix(from.H,fl,u/m)+14*Math.sin(Math.PI*u/m)*.6:mix(fl,to.H,(u-m)/(1-m))+16*Math.sin(Math.PI*(u-m)/(1-m));return{X:mix(from.X,to.X,u),Z:mix(from.Z,to.Z,u),H,r:u*400,z:1}}
   const k=b.arc||this.bb||b.fast?u:1-(1-u)**1.35;return{X:mix(from.X,to.X,k),Z:mix(from.Z,to.Z,k),H:mix(from.H,to.H,k)+4*(b.arc||0)*u*(1-u),r:(to.X-from.X)*k*(this.bb?1.5:5),z:1}}
  // After a shot the ball drops out of the net or off the rim and settles.
- ballEnd(b,t,to){const q=to||(()=>{const p=b.to(b.t1);return{X:p[0],Z:p[1],H:p[2]??8}})(),d=t-b.t1,R=this.bb?10:7.6;if(q.H<=R+2)return{...q,H:R,r:0,z:1,X:q.X+(b.roll||0)*(1-Math.exp(-d*2.5))};
+ ballEnd(b,t,to){const q=to||(()=>{const p=b.to(b.t1);return{X:p[0],Z:p[1],H:p[2]??this.R}})(),d=t-b.t1,R=this.R;if(q.H<=R+2)return{...q,H:R,r:0,z:1,X:q.X+(b.roll||0)*(1-Math.exp(-d*2.5))};
   const g=620,v0=this.bb?120:20,tf=(-v0+Math.sqrt(v0*v0+2*g*(q.H-R)))/g,H=d<tf?q.H-v0*d-.5*g*d*d:R+Math.max(0,150*(d-tf)-.5*g*(d-tf)**2);return{X:q.X+(b.net||0)*(1-Math.exp(-d*8)),Z:q.Z,H,r:d*60,z:1}}
  // ---- Lines, captions and camera ----
  line(pts,k,t0=0,t1=0,o={}){this.L.push({pts,k,t0,t1,...o})}
@@ -1985,20 +2040,20 @@ function render(sc,t,L,o={}){ready();const done=o.done;sc.A.forEach(a=>{a.c=cast
  // Where the ball is on screen. A held ball comes from the hands of whoever has it.
  const screen=(b)=>{if(!b)return null;const [x,y,s]=proj(b.X,b.Z,b.H);return{x,y,s,Z:b.Z,H:b.H,r:b.r||0,gx:proj(b.X,b.Z)}};
  const order=[...sc.A].sort((a,b)=>(B0&&B0.a===b)-(B0&&B0.a===a));
- for(const a of order){const [X,Z]=sc.root(a,t),[x,y,s]=proj(X,Z),side=sc.side(a,t),turnv=sc.facing(a,t),mv=sc.move(a,t,side,s);a.c.flip=side<0;use(a.c);
+ for(const a of order){const [X,Z]=sc.root(a,t),[x,y,s]=proj(X,Z),side=sc.side(a,t),turnv=sc.facing(a,t),mv=sc.move(a,t,side,s);rv=sc.rear(a,t),ch=sc.cheer();a.c.flip=side<0;a.c.rear=rv>.5;a.c.laugh=ch.laugh;a.c.pump=ch.pump;use(a.c);
   const owner=B0&&B0.a===a,lx=side*X/s;let jj=null;
   const look=(tt,j)=>{if(owner){if(B0.how==='hold'||B0.how==='hug'){const p=sc.handBall(j);return{x:p[0],y:p[1]}}return{x:j.v.x+24,y:G-20}}if(a.gaze){const q=a.gaze(t);return{x:lx+side*(q[0]-X)/s,y:G-(q[2]??90)}}if(!ballAt)return{x:j.head[0]+40,y:j.head[1]};return{x:lx+side*(ballAt.x-x)/s,y:G+(ballAt.y-y)/s}};
   // Someone who is only waiting is redrawn a few times a second. Everyone else, every frame.
-  const busy=done||owner||a.who==='me'||a.S.some(q=>t>q.t0-.15&&t<q.t1+.25)||a.D.some(d=>t>d.t+d.a&&t<d.t+Math.min(d.b,.7))||Math.abs(turnv)<.99,ck=busy?'':`${L.look},${L.num},${L.kit},${L.nr},${side},${Math.floor(t*7+a.n*.37)}`;
+  const busy=done||owner||a.who==='me'||a.S.some(q=>t>q.t0-.15&&t<q.t1+.25)||a.D.some(d=>t>d.t+d.a&&t<d.t+Math.min(d.b,.7))||Math.abs(turnv)<.99||(rv>0&&rv<1),ck=busy?'':`${L.look},${L.num},${L.kit},${L.nr},${side},${rv>.5},${Math.floor(t*7+a.n*.37)}`;
   let c=busy?null:a.memo;if(!c||c.ck!==ck){const f=figure(mv,t,a.c,look),j=f.j;c={ck,f,j,lx,head:[j.head[0]-lx,j.head[1]-G],air:j.v.air||0};if(!busy)a.memo=c}
   const f=c.f;if(owner){if(B0.how==='hold'||B0.how==='hug'){const p=sc.handBall(c.j);ballAt={x:x+side*(p[0]-lx)*s,y:y+(p[1]-G)*s,s,Z,H:G-p[1],r:0,held:1}}else ballAt=screen(sc.owned(B0,t))}
   else if(!ballAt&&B0)ballAt=screen(sc.ball(t));
-  const flip=side*Math.max(.55,Math.abs(turnv)),tf=`translate(${r1(x)} ${r1(y)}) scale(${r1(s*flip)} ${r1(s)}) translate(${r1(-c.lx)} ${-G})`;
+  const flip=side*Math.max(.55,Math.min(Math.abs(turnv),Math.abs(2*rv-1))),tf=`translate(${r1(x)} ${r1(y)}) scale(${r1(s*flip)} ${r1(s)}) translate(${r1(-c.lx)} ${-G})`;
   shadows.push(`<g transform="${tf}">${FIG.shadow(c.lx+2,G+1.5,27*(1-clamp(c.air/50,0,.5)))}</g>`+(a.ring?`<ellipse class="au" fill="none" cx="${r1(x)}" cy="${r1(y+2)}" rx="${r1(32*s)}" ry="${r1(9*s)}"/>`:''));
   const ba=owner&&ballAt.held?`<g transform="translate(${r1(lx+side*(ballAt.x-x)/s)} ${r1(G+(ballAt.y-y)/s)})">${ballArt(bk,{x:0,y:0,z:1})}</g>`:'';
   a.scr=[x+side*c.head[0]*s,y+c.head[1]*s,s];items.push({z:Z,k:a.who+a.n,tf,b:f.back+ba+f.front})}
  if(B0&&!ballAt)ballAt=screen(sc.ball(t));
- if(ballAt&&!ballAt.held){const g=ballAt.gx,k=clamp(ballAt.H/200);shadows.push(FIG.shadow(g[0]+2,g[1]+2,11*(1-k*.6)*g[2]));items.push({z:ballAt.Z+2,k:'ball',tf:`translate(${r1(ballAt.x)} ${r1(ballAt.y)}) scale(${r1(ballAt.s)})`,b:ballArt(bk,{x:0,y:0,r:ballAt.r,z:1})})}
+ if(ballAt&&!ballAt.held){const g=ballAt.gx,k=clamp(ballAt.H/200);shadows.push(FIG.shadow(g[0]+2,g[1]+2,15*(1-k*.6)*g[2]));items.push({z:ballAt.Z+2,k:'ball',tf:`translate(${r1(ballAt.x)} ${r1(ballAt.y)}) scale(${r1(ballAt.s)})`,b:ballArt(bk,{x:0,y:0,r:ballAt.r,z:1})})}
  sc.props.forEach((p,i)=>items.push({z:p.Z,k:'prop'+i,tf:'',b:p.art||=PROPS[p.k](p)}));
  let back='',front='';const hit=sc.hit,d=hit?t-hit.t:0;
  if(sc.net){const g=goalNet(sc.net==='own',hit?.p,done?0:d);back+=g.back;front+=g.front}
@@ -2043,7 +2098,7 @@ function compile(src0,sp,id){const src=mirror(src0),sc=new Scene(sp),bb=sc.bb,P=
  const starts=G0.flat().find(m=>'pd'.includes(m.lo));if(!own&&!loose&&starts){own=near(starts.o[0],30);if(!own){const [X,Z]=W(...starts.o[0]);sc.B.push({t:0,t1:.001,to:()=>[X,Z,bb?120:8]});}}
  if(own&&ballP)own.face=Math.sign(W(...ballP)[0]-own.X)||own.face;
  if(own)sc.give(own,0,keep?'hold':bb&&G0.flat().find(m=>m.lo==='d'&&dist(m.o[0],own.at)<30)===starts&&starts?.lo==='d'?'drib':0);
- if(loose){const [X,Z]=W(...loose);sc.B.push({t:0,t1:.001,to:()=>[X,Z,8]})}
+ if(loose){const [X,Z]=W(...loose);sc.B.push({t:0,t1:.001,to:()=>[X,Z,11]})}
  let key=null;
  for(const g of G0){const mv=g.filter(m=>!m.still);
   for(const m of g.filter(m=>m.still)){const gl=bd==='g'||bd==='G',pts=m.o.map(([x,y])=>gl&&(bd==='g'?y<52:y>250)?[...spot(x,y,bd==='G').slice(0,2).map((v,i)=>i?v:bd==='G'?OWNX:GOALX),spot(x,y,bd==='G')[2]]:W(x,y));
@@ -2088,7 +2143,7 @@ function compile(src0,sp,id){const src=mirror(src0),sc=new Scene(sp),bb=sc.bb,P=
 const N=n=>Array.from({length:n},(_,i)=>i);
 const stay=(s,a,how,o={})=>{const b={t:0,a,how,...o};s.B.push(b);return b};
 const flat=(a,b,h=2)=>[[a,150,h],[b,150,h]];
-const strike=(s,who,to,{t=.7,foot,name='pass',k=.42,cap,X=230}={})=>{if(cap)s.cap(cap);s.act(who,t,name,{other:foot});s.fly(t,t+k,to?()=>[...s.root(to,t+k),8]:()=>[X,150,8]);s.line(flat(who.X+30,to?to.X-(to.face*24):X),'ch au',t,t+k,{head:1});if(to){s.give(to,t+k);s.act(to,t+k,'trap')}s.key=s.key||t+.02;return t+k};
+const strike=(s,who,to,{t=.7,foot,name='pass',k=.42,cap,X=230}={})=>{if(cap)s.cap(cap);s.act(who,t,name,{other:foot});s.fly(t,t+k,to?()=>[...s.root(to,t+k),11]:()=>[X,150,11]);s.line(flat(who.X+30,to?to.X-(to.face*24):X),'ch au',t,t+k,{head:1});if(to){s.give(to,t+k);s.act(to,t+k,'trap')}s.key=s.key||t+.02;return t+k};
 const toss=(s,a,b,t,{name='chest',bounce,k=.5,arc=6,au=1,line=1}={})=>{s.act(a,t,name);s.fly(t,t+k,()=>[...s.root(b,t+k),90],{bounce,arc});s.give(b,t+k,'hold');s.act(b,t+k,'grab');
  if(line){const f=b.X>a.X?1:-1,x0=a.X+f*40,x1=b.X-f*36,h=88,P=bounce?N(25).map(i=>{const u=i/24;return[mix(x0,x1,u),150,u<.6?mix(h,8,u/.6)+10*Math.sin(Math.PI*u/.6)*.6:mix(8,80,(u-.6)/.4)+14*Math.sin(Math.PI*(u-.6)/.4)]}):N(17).map(i=>[mix(x0,x1,i/16),150,h+4*arc*(i/16)*(1-i/16)]);s.line(P,'ch'+(au?' au':''),t,t+k,{head:1,over:1})}s.key=s.key||t+.06;return t+k};
 const jumper=(s,a,t,rim,{joy=1}={})=>{s.hoop=[rim,150,150];s.act(a,t,'leap');const k=.8;s.fly(t,t+k,()=>[rim,150,150],{arc:44,end:1});s.hit={t:t+k,p:[rim,150,150]};s.line(N(25).map(i=>{const u=i/24;return[mix(a.X+20,rim,u),150,mix(150,150,u)+176*u*(1-u)]}),'ch au',t,t+k,{head:1,over:1});s.upTo(t+k+.3);if(joy)s.joy(a,t+k+.15);s.key=t+.02;return t+k};
@@ -2107,10 +2162,10 @@ const ACTS={
  p5:(s,c)=>{const [m,o]=pair(s,82);s.give(m,0);strike(s,m,o,{foot:1,cap:c||'your other foot'})},
  s2:(s,c)=>{s.bd='g';s.net='opp';const m=s.add('me',215);s.give(m,0);const t=.85;s.act(m,t,'shot');s.cap(c||'laces');s.fly(t,t+.32,()=>[GOALX+16,130,70],{arc:4,fast:1,net:10,end:1});s.hit={t:t+.32,p:[GOALX+16,130,70]};s.line(N(20).map(i=>[mix(240,GOALX+14,i/19),mix(150,130,i/19),mix(8,70,i/19)]),'ch au',t,t+.32,{head:1});s.key=t+.03;s.joy(m,t+.85)},
  s9:s=>{ACTS.s2(s,'plant foot next to the ball');s.L.unshift({pts:N(25).map(i=>[238+17*Math.cos(i/24*TAU),150+30*Math.sin(i/24*TAU)]),k:'ch au',t0:0,t1:0});s.key=.8},
- f2:s=>{const m=s.add('me',190,{stand:'low'}),x=s.add('x',400,{face:-1});s.give(x,0);s.run(x,.2,262,{v:140});m.stand='low';s.act(x,1.45,'stepover');s.act(m,2,'poke');s.fly(2,2.5,()=>[150,205,8],{end:1});s.key=1.3;s.cap('stay up')},
+ f2:s=>{const m=s.add('me',190,{stand:'low'}),x=s.add('x',400,{face:-1});s.give(x,0);s.run(x,.2,262,{v:140});m.stand='low';s.act(x,1.45,'stepover');s.act(m,2,'poke');s.fly(2,2.5,()=>[150,205,11],{end:1});s.key=1.3;s.cap('stay up')},
  f10:s=>{const m=s.add('me',X0,{stand:'toes'});s.line([[X0-46,150,2],[X0-46,150,26]],'ch au',0,0,{head:1});s.line([[X0+44,150,2],[X0+44,150,26]],'ch au',0,0,{head:1});s.upTo(2.2);s.cap('on your toes');s.key=.6},
  f11:s=>{const m=s.add('me',180,{stand:'low'}),x=s.add('x',410,{face:-1});s.give(x,0);s.go(x,.2,1.6,curveOf([[410,150],[360,190],[320,110],[278,150]]));s.line([[204,150,96],[248,150,14]],'ch lk au',1.2,1.6,{head:1,over:1});s.go(m,.5,1.6,[[180,150],[160,150]],'slide');m.F.push([0,99,1]);s.key=1.5;s.cap('eyes on the ball')},
- f12:s=>{const m=s.add('me',185,{stand:'low'}),x=s.add('x',300,{face:-1});s.give(x,0);s.act(x,.8,'drive');s.act(m,1,'poke');s.fly(.8,1,()=>[218,150,8],{fast:1});s.B.push({t:1,t1:1.5,to:()=>[300,235,8],end:1});s.line([[214,150,2],[214,150,34]],'ch au',.6,.9);s.upTo(1.9);s.key=.98;s.cap('foot side-on')},
+ f12:s=>{const m=s.add('me',185,{stand:'low'}),x=s.add('x',300,{face:-1});s.give(x,0);s.act(x,.8,'drive');s.act(m,1,'poke');s.fly(.8,1,()=>[218,150,11],{fast:1});s.B.push({t:1,t1:1.5,to:()=>[300,235,11],end:1});s.line([[214,150,2],[214,150,34]],'ch au',.6,.9);s.upTo(1.9);s.key=.98;s.cap('foot side-on')},
  t1:s=>{const [m,o]=pair(s,37);s.act(m,.75,'five');s.act(o,.75,'five');s.key=.8;s.upTo(1.7);const c=[X0,150,122];s.line([[X0-10,150,150],[X0-15,150,162]],'ch au',.75,.85,{over:1});s.line([[X0,150,153],[X0,150,167]],'ch au',.75,.85,{over:1});s.line([[X0+10,150,150],[X0+15,150,162]],'ch au',.75,.85,{over:1})},
  t4:(s,c='Next one!')=>{const o=s.add('o',285,{face:-1,still:1}),m=s.add('me',150);s.pose(o,0,'sad',1.7);s.run(m,.2,184,{v:120});s.pose(m,.8,'arm');s.say(m,c,1);s.pose(o,1.8,'cheer');s.key=1.4;s.upTo(2.6)},
  t9:s=>{const [m,o]=pair(s,52);s.pose(m,.45,'up');s.pose(o,.3,'cheer');s.key=.9;s.upTo(2)},
@@ -2129,7 +2184,7 @@ const ACTS={
  k1:(s,c)=>{const m=s.add('me',200,{stand:'low'});s.B.push({t:0,t1:.35,to:()=>[420,150,60],end:1});s.B[0].from={X:420,Z:150,H:60};s.fly(.35,.85,()=>[232,150,70],{fast:1,arc:3});s.give(m,.85,'hug');s.act(m,.85,'hug');s.line(flat(410,250,66),'ch',.35,.85,{head:1,over:1});s.cap(c||'both hands behind it');s.key=1.3;s.upTo(2.1)},
  k1_3:s=>{const m=s.add('me',150,{stand:'low'}),o=s.add('o',370,{face:-1});s.B.push({t:0,t1:.2,to:()=>[290,150,110],end:1});s.B[0].from={X:290,Z:150,H:110};s.fly(.2,.6,()=>[182,150,70],{fast:1});s.give(m,.6,'hug');s.act(m,.6,'hug');s.pose(o,1,'high');m.gaze=t=>t>1.1?[370,150,110]:[182,150,70];s.line([[176,150,108],[330,150,122]],'ch lk au',1.2,1.7,{head:1,over:1});s.key=1.7;s.upTo(2.4)},
  k3:s=>{const m=s.add('me',165,{stand:'low'}),x=s.add('x',395,{face:-1});s.give(x,0);s.pose(m,0,'idle',.5);s.pose(m,.45,'toes');s.act(x,2.1,'drive');s.line([[128,150,2],[128,150,26]],'ch au',.4,.6,{head:1});s.line([[204,150,2],[204,150,26]],'ch au',.4,.6,{head:1});s.key=1;s.cap('set before the shot')},
- k5:s=>{s.bd='G';s.net='own';const m=s.add('me',130,{stand:'low'}),x=s.add('x',420,{face:-1});s.give(x,0);s.run(x,.2,275,{v:130});s.act(x,1.7,'drive');s.act(m,1.95,'stretch');s.fly(1.7,2,()=>[158,150,70],{fast:1});s.B.push({t:2,t1:2.4,to:()=>[225,245,8],end:1});s.key=1.35;s.cap('stay up')},
+ k5:s=>{s.bd='G';s.net='own';const m=s.add('me',130,{stand:'low'}),x=s.add('x',420,{face:-1});s.give(x,0);s.run(x,.2,275,{v:130});s.act(x,1.7,'drive');s.act(m,1.95,'stretch');s.fly(1.7,2,()=>[158,150,70],{fast:1});s.B.push({t:2,t1:2.4,to:()=>[225,245,11],end:1});s.key=1.35;s.cap('stay up')},
  // Basketball
  bp3:s=>{const m=s.add('me',165),o=s.add('o',330,{face:-1});s.give(o,0);s.pose(m,.1,'hands',1.15);toss(s,o,m,.85);s.key=.78;s.upTo(1.9)},
  bp4:(s,c)=>{const [m,o]=pair(s,82);s.give(m,0);toss(s,m,o,.7,{name:'low',bounce:1,k:.62});s.cap(c||'3 times');s.key=1;s.upTo(1.9)},
@@ -2166,15 +2221,16 @@ const MADE={};
 function make(id,sp){const key=sp+':'+id;if(MADE[key])return MADE[key];ready();let src=(DRAW[id]||DRAW._mind).split('|')[1]||'',at=id;if(src[0]==='='){at=src.slice(1);src=DRAW[at].split('|')[1]||''}
  let sc;if(ACTS[at]){sc=new Scene(sp);sc.id=at;ACTS[at](sc)}else{sc=compile(src,sp,at)}
  sc.mixup=[...at].reduce((n,c)=>n*31+c.charCodeAt(0)>>>0,7)%12;sc.me=sc.me||sc.A.find(a=>a.who==='me');sc.settle();sc.key=Math.min(sc.key??sc.dur/2,sc.dur);return MADE[key]=sc}
-const frame=(sc,t,L,o={})=>{const me=sc.A.find(a=>a.who==='me');if(me&&me.look3!==L.look)me.look3=L.look;const b=sc.box(t,o.asp||.72,o.done),a=render(sc,t,L,o);
+const frame=(sc,t,L,o={})=>{const me=sc.A.find(a=>a.who==='me');const b=sc.box(t,o.asp||.72,o.done),a=render(sc,t,L,o);
  // A card or a sticker is too small for the whole pitch, so it shows the player from close up.
  if(o.near&&me){const [X,Z]=sc.root(me,t),[x,y,s]=proj(X,Z),w=206*s,h=w*(o.asp||.72);return{vb:[x+sc.side(me,t)*18*s-w/2,Math.min(y+14*s-h,me.scr[1]-38*s),w,h],a}}a.over+=words(sc,t,b,o.done);return{vb:b,a}};
-// One player on their own, for choosing who you are.
-const portrait=(L)=>{ready();const a={who:'me',n:0},c=cast(a,L);use(c);const v={...IDLE,ns:-14,ne:30,fs:14,fe:30,mouth:.3,x:60,tongue:0};const f=figure({at:()=>v,foot:(k,t,v)=>({a:[60+v[k+'X'],G+v[k+'Y']],p:0})},.5,{...c,tongue:0,flip:0});const h=f.j.head;return{vb:[h[0]-31,h[1]-34,64,64],art:f.back+f.front}};
+// One player on their own, for choosing how you look. head frames the face, rear shows the number.
+const portrait=(L,o={})=>{ready();const c={...cast({who:'me',n:0},L),tongue:0,rear:o.rear};use(c);const v={...IDLE,ns:-14,ne:30,fs:14,fe:30,mouth:.3,x:60,...(o.rear?{hd:0}:{})};const f=figure({at:()=>v,foot:(k,t,v)=>({a:[60+v[k+'X'],G+v[k+'Y']],p:0})},.5,c),h=f.j.head;
+ return{vb:o.eyes?[h[0]-15,h[1]-15,36,24]:o.head?[h[0]-35,h[1]-37,72,64]:[h[0]-58,G-160,116,172],art:(o.head?'':f.shadow)+f.back+f.front}};
 return{make,frame,join,patch,portrait}})();
 
-// Which of the three players a kid is on the board. They pick one with their shirt. Until then a namesake gets their own, and everyone else always gets the same one.
-const lookOf=k=>{if(k?.look>=0&&k.look<PLAYERS.length)return +k.look;const n=PLAYERS.findIndex(p=>p.name===String(k?.name||'').trim());return n>=0?n:[...String(k?.id||'')].reduce((s,c)=>s+c.charCodeAt(0),0)%PLAYERS.length};
+// How a kid looks on the board. They make their own player from the kit sheet. Until then the sample Leo looks like Leo, and everyone else always gets the same look from the cast.
+const lookOf=k=>readLook(k?.look)?k.look:k?.name==='Leo'?CAST[0]:CAST[[...String(k?.id||'')].reduce((s,c)=>s+c.charCodeAt(0),0)%CAST.length];
 const hexOr=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d;
 const wearing=k=>{const kit=hexOr(k.kit,'#6b3df0');return{look:lookOf(k),num:String(+k.num||''),kit,nr:hexOr(k.numC,autoNum(kit))}};
 const vbOf=v=>v.map(n=>n.toFixed(1)).join(' ');
@@ -2789,7 +2845,7 @@ function markGlitch(){if(!NEON()||CALM.includes(UI.screen))return;document.query
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
 // Football gets a short-sleeved shirt, basketball a sleeveless jersey.
-const SHIRT={football:'M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-.8 1.6-2.2 2.5-3.8 2.5S9 4.6 8.2 3z',basketball:'M8.3 2.6H10c.3 2 1 3.1 2 3.1s1.7-1.1 2-3.1h1.7c0 2.7.9 4.4 2.5 5.3V21H5.8V7.9c1.6-.9 2.5-2.6 2.5-5.3z'};
+const SHIRT={football:'M8.2 3 3 5.8l2 4.6 2.4-1V21h9.2V9.4l2.4 1 2-4.6L15.8 3c-1.1.8-2.4 1.2-3.8 1.2S9.3 3.8 8.2 3z',basketball:'M8.3 2.6H10c.4.8 1.1 1.2 2 1.2s1.6-.4 2-1.2h1.7c0 2.7.9 4.4 2.5 5.3V21H5.8V7.9c1.6-.9 2.5-2.6 2.5-5.3z'};
 // Number colour: the kid's own pick if they made one, otherwise whichever of cream or ink reads better on the shirt.
 const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lumOf=h=>{const [r,g,b]=hexRGB(h).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
@@ -2798,7 +2854,9 @@ function shirt(color,num,size=56,sport,numC){const light=lumOf(color)>.3;const f
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SHIRT[sport]||SHIRT.football}" fill="${color}" stroke="${light?'#b9b5a8':'rgba(0,0,0,.15)'}" stroke-width=".5"/><text x="12" y="15.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${String(num).length>1?6.2:7}" fill="${fg}">${+num||''}</text></svg>`}
 // ed:true makes the shirt a button that opens the jersey editor. Only the player's own screens pass it, never Settings.
 const kitBadge=(k,size=64,ed)=>{const s=shirt(k.kit,k.num,size*.72,sportOf(k),k.numC);
- return ed?`<button type="button" class="kit ked" style="width:${size}px;height:${size}px" data-act="jersey" aria-label="Change my ${SPORT.t.kit} number and colours">${s}</button>`:`<div class="kit" style="width:${size}px;height:${size}px">${s}</div>`};
+ return ed?`<button type="button" class="kit ked" style="width:${size}px;height:${size}px" data-act="jersey" aria-label="Change my player and my ${SPORT.t.kit}">${s}</button>`:`<div class="kit" style="width:${size}px;height:${size}px">${s}</div>`};
+
+const mkMe=k=>PREVIEW||k.demo||readLook(k.look)?'':'<button class="link mkme" data-act="looks">Make your player</button>';
 
 // ---------- Colour wheel ----------
 // One picker edits either the shirt colour or the number colour. The wheel sets hue (around) and strength (out from the
@@ -2831,7 +2889,7 @@ function pkSync(){if(!PK)return;const {d,el,hsv}=PK;const c=pkCol(d);
  const bc=el.querySelector('.cbr canvas'),bx=bc.getContext('2d');for(let i=0;i<bc.width;i++){bx.fillStyle=hsv2hex(hsv.h,hsv.s,.08+.92*i/(bc.width-1));bx.fillRect(i,0,1,2)}
  const rg=el.querySelector('.cbr input');rg.value=Math.round(hsv.v*100);rg.setAttribute('aria-valuetext',`${Math.round(hsv.v*100)} percent bright`);
  const set=d.cmode==='num'?NUMC:KITS;el.querySelector('.cpk-sw').innerHTML=set.map(s=>`<button type="button" class="sw${s===c?' on':''}" style="background:${s}" data-act="pksw" data-c="${s}" aria-label="${d.cmode==='num'?'Number colour':SPORT.t.kitC} ${s}" aria-pressed="${s===c}"></button>`).join('');
- const num=d===UI?($('#num')?.value||10):d.num;document.querySelectorAll('[data-jprev],#app .mcard .kit').forEach(p=>{const z=+p.dataset.jprev||Math.round(p.offsetWidth*.72);p.innerHTML=shirt(d.kit,num,z,d.sport||SPORT.id,d.numC)})}
+ const num=d===UI?($('#num')?.value||10):d.num;document.querySelectorAll('[data-jprev],#app .mcard .kit').forEach(p=>{const z=+p.dataset.jprev||Math.round(p.offsetWidth*.72);p.innerHTML=shirt(d.kit,num,z,d.sport||SPORT.id,d.numC)});if(d===JED)jDraw()}
 // Writes a colour into the draft without moving the wheel's own reading, so a grey or black never throws away the hue.
 function pkPut(c){const d=PK.d;if(d.cmode==='num')d.numC=c;else d.kit=c;pkSync()}
 function pkHSV(){const {h,s,v}=PK.hsv;pkPut(hsv2hex(h,s,v))}
@@ -2849,19 +2907,31 @@ document.addEventListener('input',e=>{if(!PK||!e.target.closest('.cbr'))return;P
 // Tapping the player's shirt on their own screens opens this sheet, so the kid can change the number and both colours
 // without a grown-up's PIN. It slides up from the bottom, and under reduced motion it just appears.
 let JED=null;
-const jWho=()=>PLAYERS.map((p,i)=>{const f=STAGE.portrait({...wearing(JED),look:i});return `<button type="button" data-act="jlook" data-i="${i}" aria-pressed="${i===JED.look}"><svg viewBox="${vbOf(f.vb)}" aria-hidden="true">${f.art}</svg>${p.name}</button>`}).join('');
-function jOpen(){const k=kid();if(!k||$('.jsheet'))return;JED={kit:k.kit,num:k.num,numC:k.numC||null,look:lookOf(k),sport:sportOf(k),cmode:'kit',from:document.activeElement};
- const T=SPORT.t;const s=document.createElement('div');s.className='jsheet';
+// The sheet has four tabs. The kid sees their whole player on top, and turns it round to see the number, which is on the back.
+const JTABS=()=>[['kit',SPORT.t.kit[0].toUpperCase()+SPORT.t.kit.slice(1)],['hair','Hair'],['eyes','Eyes'],['skin','Skin']];
+const jLook=(part,i)=>{const n=JED.look.split('-');n[PARTS.indexOf(part)]=i;return n.join('-')};
+const jAt=part=>+JED.look.split('-')[PARTS.indexOf(part)];
+const jArt=(o,look)=>{const f=STAGE.portrait({...wearing(JED),look:look||JED.look},o);return `<svg viewBox="${vbOf(f.vb)}" aria-hidden="true">${f.art}</svg>`};
+const jTiles=(part,cls,o)=>`<div class="jopt ${cls}" role="group" aria-label="${{hair:'Hair type',eyes:'Eye type',skin:'Skin colour'}[part]}">${LOOKS[part].map((x,i)=>`<button type="button" data-act="jset" data-p="${part}" data-i="${i}" aria-pressed="${i===jAt(part)}"${part==='skin'?` class="bare" aria-label="${x[1]}"`:''}>${jArt(o,jLook(part,i))}${part==='skin'?'':x[1]}</button>`).join('')}</div>`;
+const jDots=(part,name,cls='')=>`<h3>${name}</h3><div class="jsw ${cls}" role="group" aria-label="${name}">${LOOKS[part].map((x,i)=>`<button type="button" class="sw" style="background:${x[0]}" data-act="jset" data-p="${part}" data-i="${i}" aria-label="${x[1]}" title="${x[1]}" aria-pressed="${i===jAt(part)}"></button>`).join('')}</div>`;
+function jBody(){const T=SPORT.t;
+ if(JED.tab==='hair')return jTiles('hair','',{head:1})+jDots('hairC','Hair colour');
+ if(JED.tab==='eyes')return jTiles('eyes','eyes',{head:1,eyes:1})+jDots('eyeC','Eye colour','six');
+ if(JED.tab==='skin')return jTiles('skin','',{head:1});
+ return `<label class="f" for="jnum" style="margin-top:0">${T.num}</label><div class="jnum"><button type="button" data-act="jstep" data-d="-1" aria-label="One less">${I('minus')}</button><input class="in" id="jnum" type="number" min="1" max="99" inputmode="numeric" value="${esc(JED.num)}"><button type="button" data-act="jstep" data-d="1" aria-label="One more">${I('plus')}</button></div>${pkHTML(JED)}`}
+function jDraw(){const e=$('.jfig');if(!e||!JED)return;e.innerHTML=jArt({rear:JED.rear});$('.jturn').textContent=JED.rear?'See the front':'See the back'}
+function jTab(tab){JED.tab=tab;JED.rear=false;PK=null;$('.jbody').innerHTML=jBody();document.querySelectorAll('.jtabs button').forEach(b=>{const on=b.dataset.t===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(tab==='kit')pkMount(JED);jDraw()}
+function jOpen(tab='kit'){const k=kid();if(!k||$('.jsheet'))return;JED={kit:k.kit,num:k.num,numC:k.numC||null,look:lookOf(k),sport:sportOf(k),cmode:'kit',from:document.activeElement};
+ const s=document.createElement('div');s.className='jsheet';
  s.innerHTML=`<div class="jscrim" data-act="jclose"></div><div class="jpanel" role="dialog" aria-modal="true" aria-labelledby="jsh"><span class="jgrab" aria-hidden="true"></span>
-  <div class="jhead"><span class="jprev" data-jprev="96"></span><div><h2 id="jsh" tabindex="-1">My ${T.kit}</h2><p class="mut sm">Pick your number, then drag the dot to choose a colour.</p></div></div>
-  <label class="f" for="jnum">${T.num}</label><div class="jnum"><button type="button" data-act="jstep" data-d="-1" aria-label="One less">${I('minus')}</button><input class="in" id="jnum" type="number" min="1" max="99" inputmode="numeric" value="${JED.num}"><button type="button" data-act="jstep" data-d="1" aria-label="One more">${I('plus')}</button></div>
-  <span class="fl2" id="jwl">Your player on the board</span><div class="jwho" role="group" aria-labelledby="jwl">${jWho()}</div>
-  ${pkHTML(JED)}
-  <div class="jbtns"><button type="button" class="btn out" data-act="jclose">Cancel</button><button type="button" class="btn" data-act="jsave">Save my ${T.kit}</button></div></div>`;
- document.body.appendChild(s);document.body.classList.add('jlock');pkMount(JED);if(!RM())s.classList.add('in');$('#jsh').focus()}
+  <div class="jhead"><h2 id="jsh" tabindex="-1">My player</h2><div class="jfig"></div><button type="button" class="jturn" data-act="jturn"></button></div>
+  <div class="tabs jtabs" role="group" aria-label="What to change">${JTABS().map(([t,n])=>`<button type="button" data-act="jtab" data-t="${t}">${n}</button>`).join('')}</div>
+  <div class="jbody"></div>
+  <div class="jbtns"><button type="button" class="btn out" data-act="jclose">Cancel</button><button type="button" class="btn" data-act="jsave">Save my player</button></div></div>`;
+ document.body.appendChild(s);document.body.classList.add('jlock');jTab(tab);if(!RM())s.classList.add('in');$('#jsh').focus()}
 // Pull the sheet down by its top edge to put it away. It follows the finger and springs back if you change your mind.
 let JD=null;
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.jgrab,.jhead'))return;JD={y:e.clientY,dy:0,v:0,t:performance.now(),id:e.pointerId,p:$('.jpanel')};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.jgrab,.jhead')||e.target.closest('button'))return;JD={y:e.clientY,dy:0,v:0,t:performance.now(),id:e.pointerId,p:$('.jpanel')};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
 document.addEventListener('pointermove',e=>{if(!JD||e.pointerId!==JD.id)return;const dy=Math.max(0,e.clientY-JD.y),now=performance.now();JD.v=(dy-JD.dy)/Math.max(1,now-JD.t);JD.t=now;JD.dy=dy;if(RM())return;JD.p.style.animation='none';JD.p.style.transform=`translateY(${dy}px)`;$('.jscrim').style.opacity=Math.max(.2,1-dy/500)});
 function jdEnd(e){if(!JD||e.pointerId!==JD.id)return;const d=JD;JD=null;if(!d.p.isConnected||!d.dy)return;if(e.type!=='pointercancel'&&(d.dy>120||(d.v>.6&&d.dy>30))){jClose(d.dy);return}
  d.p.style.transform='';$('.jscrim').style.opacity='';if(!RM())d.p.animate([{transform:`translateY(${d.dy}px)`},{transform:'none'}],{duration:220,easing:EASE})}
@@ -2870,7 +2940,7 @@ document.addEventListener('pointerup',jdEnd);document.addEventListener('pointerc
 function shirtHome(r){const to=$('.kit.ked');if(!r||!to||RM())return;const b=to.getBoundingClientRect();if(b.bottom<0)return;to.style.zIndex=2;to.animate([{transform:`translate(${r.left+r.width/2-b.left-b.width/2}px,${r.top+r.height/2-b.top-b.height/2}px) scale(${r.width/b.width})`},{transform:'none'}],{duration:420,easing:EASE}).onfinish=()=>to.style.zIndex=''}
 function jClose(dy){const s=$('.jsheet');if(!s)return;const back=JED?.from;JED=null;PK=$('#app [data-cpk]')?PK:null;document.body.classList.remove('jlock');
  if(RM()){s.remove()}else{s.classList.remove('in');if(dy>0){const p=s.querySelector('.jpanel');p.animate([{transform:`translateY(${dy}px)`},{transform:'translateY(100%)'}],{duration:220,easing:'ease-in',fill:'forwards'});s.querySelector('.jscrim').animate([{opacity:0}],{duration:220,fill:'forwards'})}else s.classList.add('out');s.style.pointerEvents='none';setTimeout(()=>s.remove(),215)}if(back&&document.contains(back))back.focus()}
-document.addEventListener('input',e=>{if(e.target.id!=='jnum'||!JED)return;const n=parseInt(e.target.value,10);if(n>=1&&n<=99){JED.num=n;pkSync()}});
+document.addEventListener('input',e=>{if(e.target.id!=='jnum'||!JED)return;const n=parseInt(e.target.value,10);if(n>=1&&n<=99){JED.num=n;JED.rear=true;pkSync()}});
 document.addEventListener('keydown',e=>{const s=$('.jsheet');if(!s)return;if(e.key==='Escape'){e.preventDefault();jClose();return}
  if(e.key==='Tab'){const f=[...s.querySelectorAll('button,input,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent);const a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
@@ -3462,9 +3532,9 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);const a
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];
  const demo=k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:'';
  // With goals set, the header shrinks to one line and runs straight into the board, so the board gets the room.
- const top=a?`<div class="top home-top flat">${demo}<div class="row between"><div class="row"><span data-m="kit${k.id}">${kitBadge(k,48,!PREVIEW)}</span><div><h1>${esc(k.name)}</h1><div class="lvl">${many?`${k.stars} stars, `:''}Level ${l.n} · ${l.title}</div></div></div>
+ const top=a?`<div class="top home-top flat">${demo}<div class="row between"><div class="row"><span data-m="kit${k.id}">${kitBadge(k,48,!PREVIEW)}</span><div><h1>${esc(k.name)}</h1><div class="lvl">${many?`${k.stars} stars, `:''}Level ${l.n} · ${l.title}</div>${mkMe(k)}</div></div>
   ${many?sibStrip(k):`<span class="hst"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span>`}</div>${noteRoll(k)}</div>`
- :`<div class="top home-top">${PITCH}${pcNum(k.num)}${demo}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px"><span data-m="kit${k.id}">${kitBadge(k,64,!PREVIEW)}</span><div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1></div></div>
+ :`<div class="top home-top">${PITCH}${pcNum(k.num)}${demo}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px"><span data-m="kit${k.id}">${kitBadge(k,64,!PREVIEW)}</span><div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1>${mkMe(k)}</div></div>
  ${sibStrip(k)}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
  <div class="bar" style="margin-top:8px"><i data-bar="lv${l.n}" data-first="0" data-to="${l.pct}" style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>`;
@@ -3742,6 +3812,7 @@ function vPaid(){const p=DB.plan||{};
 // First screen after the grown-up hands the phone over. Everything before this talks to the parent.
 function vHello(){const k=kid();const r=(k.rewards||[]).filter(x=>!x.given).sort((a,b)=>a.stars-b.stars)[0];
  return `<div class="cele hello"><div class="pop" style="display:inline-block">${kitBadge(k,120,true)}</div>
+ <div><button class="link mkme" data-act="looks">${readLook(k.look)?'Change my player':'Make your player'}</button></div>
  <h1>Your turn, ${esc(k.name)}.</h1>
  <p class="mut" style="margin:0 auto 22px;max-width:30ch">Before every training or ${SPORT.t.match} you get three goals to try. Afterwards, say how each one went and collect your stars.</p></div>
  ${r?`<section class="hfirst"><div class="lab" style="color:var(--gold)">Your first reward</div><h2>${esc(r.name)}</h2><div class="bar"><i style="width:0%"></i></div><p class="mut sm" style="margin:0 0 12px">0 of ${r.stars} stars. One session can earn you up to 12.</p></section>`:''}
@@ -3817,11 +3888,14 @@ const ACT={
  fbback:()=>{const from=UI.fb?.from;if(from==='site'){go('welcome');requestAnimationFrame(()=>$('.wsite')?.scrollIntoView())}else go('parent',{ptab:'settings'})},
  wtog:()=>{UI.warmOpen=!UI.warmOpen;UI.warmJust=UI.warmOpen;render();UI.warmJust=false},
  jersey:()=>jOpen(),
+ looks:()=>jOpen('hair'),
+ jtab:d=>{if(JED)jTab(d.t)},
+ jturn:()=>{if(!JED)return;JED.rear=!JED.rear;jDraw()},
+ jset:d=>{if(!JED)return;JED.look=jLook(d.p,+d.i);JED.rear=false;const p=$('.jpanel'),y=p.scrollTop;$('.jbody').innerHTML=jBody();p.scrollTop=y;jDraw();$(`.jbody [data-p=${d.p}][data-i="${+d.i}"]`)?.focus({preventScroll:true});buzz(8)},
  jclose:()=>jClose(),
- jstep:d=>{if(!JED)return;JED.num=Math.max(1,Math.min(99,(+JED.num||10)+ +d.d));$('#jnum').value=JED.num;pkSync()},
- jlook:(d,el)=>{if(!JED)return;JED.look=+d.i;el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));buzz(8)},
- jsave:()=>{const k=kid();if(!k||!JED)return;const n=parseInt($('#jnum').value,10);if(!(n>=1&&n<=99)){toast('Pick a number from 1 to 99');return}
-  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null,look:JED.look});const r=$('.jprev .kit, .jprev svg')?.getBoundingClientRect();save();jClose();render();buzz(12);shirtHome(r)},
+ jstep:d=>{if(!JED)return;JED.num=Math.max(1,Math.min(99,(+JED.num||10)+ +d.d));$('#jnum').value=JED.num;JED.rear=true;pkSync()},
+ jsave:()=>{const k=kid();if(!k||!JED)return;const n=parseInt($('#jnum')?$('#jnum').value:JED.num,10);if(!(n>=1&&n<=99)){toast('Pick a number from 1 to 99');return}
+  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null,look:JED.look});const f=$('.jfig')?.getBoundingClientRect(),r=f&&{left:f.left+f.width/2-32,top:f.top+f.height/2-32,width:64,height:64};save();jClose();render();buzz(12);shirtHome(r)},
  pkmode:d=>{if(!PK)return;PK.d.cmode=d.m;PK.hsv=hex2hsv(pkCol(PK.d));pkSync()},
  pksw:d=>{if(!PK)return;PK.hsv=hex2hsv(d.c);pkPut(d.c)},
  ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
