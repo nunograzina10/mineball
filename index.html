@@ -966,6 +966,9 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .wshoot{position:absolute!important;border-radius:14px 14px 14px 4px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .wshoot span{position:absolute;white-space:nowrap;font-size:13px;font-weight:600;color:rgba(var(--cr),.75);transition:opacity .22s}
 .wshoot.used span{opacity:0}
+.wshoot span{line-height:1.3;text-align:left}
+.wshoot i{position:absolute;border-radius:50%;cursor:grab;touch-action:none}.wshoot i:active{cursor:grabbing}
+.wover{position:absolute!important;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .whero .wcta .btn{margin-top:0}.whero .wcta .btn.out{margin-top:8px}.whero .wcta p.wkid{margin-top:12px}
 /* The floodlights come on once, when the page opens */
 .wdark h1{animation:wlights .55s linear both}
@@ -2417,13 +2420,15 @@ function countUp(el,from,to,ms){if(!el)return;if(RM()||to<=from){el.textContent=
 // The welcome header is a real 3D pitch or court, drawn with WebGL and no library. The ball is struck, the net moves, and the
 // ball comes back to the front. It plays when the page opens, when the sport is switched, when the ball is tapped, and every
 // 9 seconds while the header is on screen. Between shots nothing is drawn. Under reduced motion one still frame is shown.
+// It is filmed like a broadcast: it opens close on the ball, the camera follows the shot, time slows as the ball goes in and the
+// crowd jumps. In football the ball can be dragged to aim.
 // World units are roughly metres: x right, y up, z away from the camera.
 const SCENE=(()=>{
 const BR=.25,FB={ball:[0,BR,2.9],w:4.7,h:2.15,z:10.4,d:1.35},BB={ball:[-.62,BR,2.9],hoop:[.62,2.2,6.3],r:.42,bz:6.86,bw:1.75,b0:2.02,b1:3.14};
 const FLY={football:.6,basketball:1.5},DONE={football:2.75,basketball:3.7},HOP=.5;
-let cv=null,gl=null,dead=false,P={},buf,N=0,V=new Float32Array(9e4),host=null,sp='football',old=null,ro=null;
+let cv=null,gl=null,dead=false,P={},buf,N=0,V=new Float32Array(2.4e5),host=null,sp='football',old=null,ro=null;
 let W=0,H=0,dpr=1,from=null,quiet=[-1,1,1e4,2e4],view={f:500,cx:200,hy:300},cam={x:0,y:1,z:0},goalCam={x:0,y:0},R=[1,0,0,0,1,0,0,0,1];
-let shotT=null,aim=[1.5,1.62],trailA=0,swapT=null,lightT=null,last=0,raf=0,visible=true,timer=null,prev=null,lit=false,nShots=0;
+let shotT=null,aim=[1.5,1.62],trailA=0,swapT=null,lightT=null,last=0,raf=0,visible=true,timer=null,prev=null,lit=false,nShots=0,lean={x:0,y:0},intro=null,cheer=0,wall=0,bits=[],GA=1,mir=false,ov=null,ovOn=false,pull=null,shake=0;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ss=t=>{t=clamp(t);return t*t*(3-2*t)};
 const VS=`#version 300 es
 in vec2 p;in vec4 c;uniform vec2 uS;out vec4 vc;void main(){vc=c;gl_Position=vec4(p.x/uS.x*2.-1.,1.-p.y/uS.y*2.,0.,1.);}`;
@@ -2452,7 +2457,7 @@ void main(){vec2 s=vec2(gl_FragCoord.x,uS.y*uD-gl_FragCoord.y)/uD;float v=s.y-uH
  float al=(1.-smoothstep(9.,17.,z))*mix(.55,1.,pool)*(.2+.8*uL)*smoothstep(1.,14.,v);o=vec4(c*uL*al,al);}`;
 // Ball: a lit sphere. The football's panels come from the 12 pentagon and 20 hexagon centres, the basketball's seams from circles.
 const BALL=`#version 300 es
-precision highp float;in vec4 vc;out vec4 o;uniform mat3 uR;uniform float uL,uKn,uKo,uW,uG;
+precision highp float;in vec4 vc;out vec4 o;uniform mat3 uR;uniform float uA,uL,uKn,uKo,uW,uG;
 vec4 fb(vec3 n,float px){vec3 a=abs(n);const float g=1.618034;vec3 q=vec3(dot(a,vec3(0.,1.,g)),dot(a,vec3(g,0.,1.)),dot(a,vec3(1.,g,0.)))/1.902113;
  float p=max(q.x,max(q.y,q.z))/2.3274,h1=0.,h2=0.;vec3 t[7]=vec3[7](vec3(1.,1.,1.),vec3(1./g,0.,g),vec3(g,1./g,0.),vec3(0.,g,1./g),vec3(-1./g,0.,g),vec3(g,-1./g,0.),vec3(0.,g,-1./g));
  for(int i=0;i<7;i++){float d=dot(a,t[i])/1.7320508/2.2673;if(d>h1){h2=h1;h1=d;}else if(d>h2)h2=d;}
@@ -2466,17 +2471,17 @@ void main(){vec2 u=vc.xy*2.24-1.12;float r=length(u),e=fwidth(r);if(r>1.+e)disca
  float rim=pow(1.-z,2.6)*clamp(dot(v,normalize(vec3(.85,.25,-.35)))+.35,0.,1.);c+=vec3(.55,.33,1.)*rim*1.1;
  c+=vec3(.20,.11,.45)*clamp(-v.y,0.,1.)*.5*(1.-uG);c*=1.-uG*.55*smoothstep(.1,-1.,u.y);
  float sp=pow(clamp(dot(reflect(-L,v),vec3(0.,0.,1.)),0.,1.),uKn<.5?34.:16.);c+=vec3(1.,.97,.92)*sp*(uKn<.5?.42:.22)*(1.-q.a*.6);
- float al=1.-smoothstep(1.-e,1.+e*.3,r);o=vec4(c*uL*al,al);}`;
+ float al=1.-smoothstep(1.-e,1.+e*.3,r);al*=uA;o=vec4(c*uL*al,al);}`;
 function prog(fs){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
  gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}}
 function setup(){P={flat:prog(FLAT),floor:prog(FLOOR),ball:prog(BALL)};buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,24,8);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
 function boot(){if(cv||dead)return !dead;cv=document.createElement('canvas');try{gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl)throw Error('no webgl2');setup();
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;gl.lost=true});cv.addEventListener('webglcontextrestored',()=>{setup();gl.lost=false;wake()})}catch(e){dead=true;cv=null;gl=null}return !dead}
 // ---- geometry, all pushed as screen-space triangles
-const proj=p=>{const z=p[2]-cam.z;return[view.cx+view.f*(p[0]-cam.x)/z,view.hy-view.f*(Math.max(0,p[1])-cam.y)/z,view.f/z]};
+const proj=p=>{const z=p[2]-cam.z;return[view.cx+view.f*(p[0]-cam.x)/z,view.hy-view.f*((mir?-1:1)*Math.max(0,p[1])-cam.y)/z,view.f/z]};
 const vtx=(x,y,c,a)=>{if(N+6>V.length)return;V[N++]=x;V[N++]=y;V[N++]=c[0];V[N++]=c[1];V[N++]=c[2];V[N++]=a};
 const quad=(a,b,c,d,k,al)=>{for(const q of [a,b,c,a,c,d])vtx(q[0],q[1],k,al)};
-function seg(p,q,w,c,a,a2=a,w2=w,min=.55){const A=proj(p),B=proj(q),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;let h=w*A[2]/2,k=w2*B[2]/2;if(h<min){a*=h/min;h=min}if(k<min){a2*=k/min;k=min}
+function seg(p,q,w,c,a,a2=a,w2=w,min=.55){if(p[2]-cam.z<.4||q[2]-cam.z<.4)return;a*=GA;a2*=GA;const A=proj(p),B=proj(q),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;let h=w*A[2]/2,k=w2*B[2]/2;if(h<min){a*=h/min;h=min}if(k<min){a2*=k/min;k=min}
  const P0=[A[0]+nx*h,A[1]+ny*h],P1=[A[0]-nx*h,A[1]-ny*h],Q0=[B[0]+nx*k,B[1]+ny*k],Q1=[B[0]-nx*k,B[1]-ny*k];vtx(...P0,c,a);vtx(...P1,c,a);vtx(...Q0,c,a2);vtx(...P1,c,a);vtx(...Q1,c,a2);vtx(...Q0,c,a2)}
 function flush(){if(!N)return;gl.useProgram(P.flat.p);gl.uniform2f(P.flat.u.uS,W,H);gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,N/6);N=0}
 const CREAM=[.957,.941,1],NET=[.72,.63,.95],DIM=[.52,.42,.80],GOLD=[.91,.76,.416];
@@ -2503,7 +2508,7 @@ function goalFB(g){const w=FB.w/2,z=FB.z,Y=y=>y*g,d=hitAge(),am=sp==='football'&
 // The hoop is drawn in two halves, so the ball drops between the back and the front of the net.
 function hoopBack(g){const [x,,z]=BB.hoop,o=(1-g)*-4,b0=BB.b0+o,b1=BB.b1+o,w=BB.bw/2,bz=BB.bz,q=(X,Y)=>proj([X,Y,bz]);
  seg([x,Math.min(-.0,b1),bz+.5],[x,b0+.3,bz+.5],.16,DIM,1);if(b1<=0)return;
- quad(q(x-w,b0),q(x+w,b0),q(x+w,b1),q(x-w,b1),[.20,.125,.44],.94);const fr=(a,b,c,d,t,k)=>{const P=[[a,b],[c,b],[c,d],[a,d]];P.forEach((p,i)=>{const n=P[(i+1)%4],dx=Math.sign(n[0]-p[0])*t/2,dy=Math.sign(n[1]-p[1])*t/2;seg([p[0]-dx,p[1]-dy,bz],[n[0]+dx,n[1]+dy,bz],t,k,1)})};
+ quad(q(x-w,b0),q(x+w,b0),q(x+w,b1),q(x-w,b1),[.20,.125,.44],.94*GA);const fr=(a,b,c,d,t,k)=>{const P=[[a,b],[c,b],[c,d],[a,d]];P.forEach((p,i)=>{const n=P[(i+1)%4],dx=Math.sign(n[0]-p[0])*t/2,dy=Math.sign(n[1]-p[1])*t/2;seg([p[0]-dx,p[1]-dy,bz],[n[0]+dx,n[1]+dy,bz],t,k,1)})};
  fr(x-w,b0,x+w,b1,.065,CREAM);fr(x-.33,b0+.24,x+.33,b0+.72,.05,CREAM);ring(g,1)}
 function ring(g,back){const [x,y0,z]=BB.hoop,o=(1-g)*-4,y=y0+o,r=BB.r,n=28,d=sp==='basketball'?hitAge():9;if(y<=0)return;const pt=(a,h)=>{const u=h/5,open=d>-.05&&d<.4?.10*Math.sin(clamp((d+.05)/.45)*Math.PI)*Math.sin(u*Math.PI):0;
   const flick=d>.2?.20*Math.exp(-(d-.2)*4.5)*Math.sin((d-.2)*17)*u*u:0;const rr=r*(1-.42*u**.8)+open;return[x+Math.cos(a)*rr+flick*.45,y-.56*u+Math.abs(flick)*.9,z+Math.sin(a)*rr]};
@@ -2513,12 +2518,34 @@ function ring(g,back){const [x,y0,z]=BB.hoop,o=(1-g)*-4,y=y0+o,r=BB.r,n=28,d=sp=
 // The shot's line, in the gold the app uses for the part a goal asks for.
 function trail(){if(trailA<=.01)return;const a0=sp==='football'?0:HOP,T=FLY[sp],end=shotT==null?T:Math.min(T,Math.max(a0,shotT)),n=44;if(end<=a0)return;
  for(let i=0;i<n;i++){const a=mix(a0,end,i/n),b=mix(a0,end,(i+1)/n);seg(ballAt(a+1e-4),ballAt(Math.max(1e-4,b-1e-4)),.02+.035*i/n,GOLD,trailA*(.12+.88*i/n),trailA*(.12+.88*(i+1)/n),.02+.035*(i+1)/n,.8)}}
+// The stands: five rows of people, darker the further back. They jump, arms up, when a shot goes in.
+const FANS=[];{let h=7;const rnd=()=>(h=(h*16807)%2147483647)/2147483647;for(let r=4;r>=0;r--)for(let i=-27;i<=27;i++)FANS.push({x:(i+(r%2)/2+(rnd()-.5)*.35)*.66,y:.42+r*.55,z:14+r*.95,r,s:.88+rnd()*.24,p:rnd()*6.3,f:8+rnd()*4,k:rnd(),c:rnd()})}
+const SKINS=[[.62,.45,.60],[.46,.31,.50],[.76,.58,.68],[.36,.24,.44]],TOPS=[[.30,.19,.60],[.24,.16,.48],[.38,.25,.70],[.44,.34,.72],[.27,.17,.54]];
+function crowd(L){const lvl=.42+.58*L,base=proj([0,.1,13.4+(sp==='basketball'?-2.4:0)])[1];for(const q of FANS){const up=cheer*Math.abs(Math.sin(wall*q.f+q.p))*.34*(.4+q.k),z=q.z+(sp==='basketball'?-2.4:0),A=proj([q.x,q.y+up,z]);const u=A[2]*.30*q.s,x=A[0],y=A[1];if(x<-20||x>W+20)continue;
+  const fade=(1-q.r*.13)*(quiet[0]>0?.06+.94*ss((x-quiet[0]+130)/260):1)*lvl,dim=.92-q.r*.12,t=TOPS[Math.floor(q.c*5)].map(v=>v*dim),k=SKINS[Math.floor(q.k*4)].map(v=>v*dim*.85),b=Math.min(base,y+A[2]*(.75+up));
+  const sh=[[-.98,1.5],[-.86,1.0],[-.55,.70],[.55,.70],[.86,1.0],[.98,1.5]].map(([a,c])=>[x+u*a,y+u*c]);for(let i=1;i<5;i++)for(const v of [sh[0],sh[i],sh[i+1]])vtx(v[0],v[1],t,fade);quad([sh[0][0],b],sh[0],sh[5],[sh[5][0],b],t,fade);
+  if(cheer>.12&&q.k>.3){const h=u*(1.1+1.1*cheer),w=u*.17;for(const e of [-1,1]){const X=x+e*u*.75,Y=y+u*.95,X2=x+e*u*(1.05+.25*Math.sin(wall*q.f+q.p)),Y2=Y-h;quad([X-w,Y],[X2-w,Y2],[X2+w,Y2],[X+w,Y],t,fade)}}
+  for(let i=0;i<12;i++){const a=i/12*6.2832,c=(i+1)/12*6.2832;vtx(x,y,k,fade);vtx(x+Math.cos(a)*u*.52,y+Math.sin(a)*u*.62,k,fade);vtx(x+Math.cos(c)*u*.52,y+Math.sin(c)*u*.62,k,fade)}}
+ // The front board hides the first row's feet.
+ const z=13.4+(sp==='basketball'?-2.4:0),a=proj([-22,0,z]),b=proj([22,.62,z]),x0=quiet[0]>0?Math.max(a[0],quiet[0]-130):a[0];quad([x0,b[1]],[b[0],b[1]],[b[0],a[1]],[x0,a[1]],[.135,.085,.31].map(v=>v*lvl),1);
+ for(let i=0;i<40;i++){const p=proj([-22+i*1.1,.62,z]),q=proj([-20.9+i*1.1,.62,z]);const o=quiet[0]>0?ss((p[0]-quiet[0]+130)/260):1;quad([p[0],p[1]],[q[0],p[1]],[q[0],p[1]+1.6],[p[0],p[1]+1.6],[.52,.40,.86],.75*o*lvl)}}
+// Three gold stars come out of the net with every score, and turf flies up where the ball was struck.
+function burst(){const c=sp==='football'?[aim[0],aim[1],FB.z-.1]:[BB.hoop[0],BB.hoop[1]-.5,BB.hoop[2]-.5],k=sp==='football'?1:.62;[-1,0,1].forEach(i=>bits.push({star:1,p:[...c],v:[(i*1.25+(W>=960?-.7:c[0]>0?-.35:.35))*k,(W>=960?2.3:3.1)*k+(i?0:.6*k),-(W>=960?1.5:2.4)*k],g:5.2*k,t:0,T:1.5,a:i,w:7+i*1.4,s:.30*k*1.25}));cheer=1;shake=1}
+function turf(p,n=12){for(let i=0;i<n;i++){const a=i/n*6.283;bits.push({p:[p[0]+Math.cos(a)*.12,.03,p[2]],v:[Math.cos(a)*(.7+i%3*.35),1.3+(i*7%5)*.3,.5+Math.sin(a)*.6],g:6,t:0,T:.42,s:.009+.004*(i%3)})}}
+function sparks(){for(const q of bits){const u=q.t/q.T,P=proj(q.p);if(q.p[2]-cam.z<.5)continue;const a=1-ss((u-.65)/.35);if(!q.star){const r=q.s*P[2];quad([P[0]-r,P[1]],[P[0],P[1]-r*1.5],[P[0]+r,P[1]],[P[0],P[1]+r],[.62,.50,.95],a*.9);continue}
+  const R0=q.s*P[2]*Math.min(1,q.t*7),sq=Math.cos(q.t*q.w+q.a),ro=q.a*.3+q.t*.8*(q.a||.4);const pt=i=>{const r=i%2?R0*.44:R0,g=i*Math.PI/5-Math.PI/2,x=Math.cos(g)*r*sq,y=Math.sin(g)*r;return[P[0]+x*Math.cos(ro)-y*Math.sin(ro),P[1]+x*Math.sin(ro)+y*Math.cos(ro)]};
+  for(let i=0;i<10;i++){const c=i%2?[.97,.86,.58]:[.80,.62,.27];vtx(P[0],P[1],c,a);vtx(...pt(i),c,a);vtx(...pt(i+1),c,a)}}}
+// Where the camera is at this moment: close to the ball at the opening, then a push in behind the shot.
+function film(b){let x=lean.x,y=1.02+lean.y,z=0;if(intro!=null){const e=(1-clamp(intro/1.25))**3;z+=1.72*e;y-=.46*e;x+=.16*e}
+ if(shotT!=null){const big=W>=960,k=sp==='football'?ss(shotT/.55)*(1-ss((shotT-.98)/.8)):ss((shotT-HOP)/.8)*(1-ss((shotT-FLY.basketball-.35)/.9));
+  if(sp==='football'){z+=k*Math.min(big?1.35:1.5,Math.max(0,b[2]-2.9));x+=k*aim[0]*(big?.34:.2);y+=k*.1}else{z+=k*(big?1:.35);y+=k*(big?.42:.12);x+=k*.12}}
+ cam={x,y,z}}
 function mul(a,b){const o=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return o}
 function turn(ax,an){const L=Math.hypot(...ax);if(!L||!an)return;const [x,y,z]=ax.map(v=>v/L),c=Math.cos(an),s=Math.sin(an),t=1-c;R=mul([t*x*x+c,t*x*y-s*z,t*x*z+s*y,t*x*y+s*z,t*y*y+c,t*y*z-s*x,t*x*z-s*y,t*y*z+s*x,t*z*z+c],R)}
 // Fit the ball and the goal into the gap the layout leaves for them.
 function fit(){if(!host||!gl)return;const hero=host.parentNode,hb=hero.getBoundingClientRect(),air=hero.querySelector('.wair').getBoundingClientRect(),h1=hero.querySelector('h1');W=hb.width;H=hb.height;dpr=Math.min(2,devicePixelRatio||1);
  const cw=Math.round(W*dpr),ch=Math.round(H*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;gl.viewport(0,0,cw,ch)}
- const a={l:air.left-hb.left,r:air.right-hb.left,t:air.top-hb.top,b:air.bottom-hb.top};cam={x:0,y:1.02,z:0};
+ const a={l:air.left-hb.left,r:air.right-hb.left,t:air.top-hb.top,b:air.bottom-hb.top};cam={x:0,y:1.02,z:0};mir=false;
  if(sp==='basketball'&&a.l<h1.getBoundingClientRect().right-hb.left-40&&air.width>W*.7){const r=document.createRange();r.selectNodeContents(h1);const q=[...r.getClientRects()],l=q[q.length-1];if(l&&l.right-hb.left<W*.5)a.t-=l.height*1.05}
  const B=(sp==='football'?FB:BB).ball,pts=[[B[0]-BR*1.1,0,B[2]-.1],[B[0]+BR*1.1,0,B[2]-.1]];if(sp==='football')pts.push([-FB.w/2,FB.h+.08,FB.z],[FB.w/2,FB.h+.08,FB.z]);else pts.push([BB.hoop[0]-BB.bw/2,BB.b1,BB.bz],[BB.hoop[0]+BB.bw/2,BB.b1,BB.bz]);
  const q=pts.map(p=>[(p[0]-cam.x)/p[2],-(p[1]-cam.y)/p[2]]),x0=Math.min(...q.map(p=>p[0])),x1=Math.max(...q.map(p=>p[0])),y0=Math.min(...q.map(p=>p[1])),y1=Math.max(...q.map(p=>p[1]));
@@ -2526,30 +2553,50 @@ function fit(){if(!host||!gl)return;const hero=host.parentNode,hb=hero.getBoundi
  if(sp==='basketball'&&W<960)view.cx=a.r-f*x1-6;
  // The markings go quiet behind the words: left of the scene on a laptop, below the ball on a phone.
  quiet=air.width<W*.7?[a.l-20,150,1e4,2e4]:[-1,1,a.b-6,a.b+50];
+ if(ov){ov.width=cw;ov.height=ch}
  const s=hero.querySelector('.wshoot');if(s){const t=view.hy+f*y0,l=view.cx+f*x0;Object.assign(s.style,{left:Math.max(0,l)+'px',top:Math.max(t,air.top-hb.top)+'px',width:Math.min(W,f*(x1-x0))+'px',height:a.b-Math.max(t,air.top-hb.top)+'px'});
-  const p=proj(B),e=s.querySelector('span');e.style.left=p[0]+BR*p[2]+22-Math.max(0,l)+'px';e.style.bottom='6px'}}
-function draw(){if(!gl||gl.lost||!W)return;const k=swapT==null?1:swapT,L=lightT==null?1:lightT<.1?.15:lightT<.18?.85:lightT<.27?.3:lightT<.36?.95:1,rest=ballAt(shotT),m=ss(k/.7),b=from?rest.map((v,i)=>mix(from.b[i],v,m)):rest,to=view;
+  const p=proj(B),e=s.querySelector('span');e.style.left=p[0]+BR*p[2]+22-Math.max(0,l)+'px';e.style.bottom='6px';const d=s.querySelector('i'),R=BR*p[2]*1.15;Object.assign(d.style,{left:p[0]-R-Math.max(0,l)+'px',bottom:'0',width:2*R+'px',height:2*R+'px'})}}
+function draw(){if(!gl||gl.lost||!W)return;const k=swapT==null?1:swapT,L=lightT==null?1:lightT<.1?.15:lightT<.18?.85:lightT<.27?.3:lightT<.36?.95:1,rest=ballAt(shotT),m=ss(k/.7),mine0=sp==='football',b=from?rest.map((v,i)=>mix(from.b[i],v,m)):[...rest],to=view;
  if(from)view={f:mix(from.v.f,to.f,m),cx:mix(from.v.cx,to.cx,m),hy:mix(from.v.hy,to.hy,m)};
- gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const full=c=>{const w=[[0,0],[W,0],[W,H],[0,H]];quad(...w,c,1)};
+ if(pull){b[0]-=pull.x*.10;b[2]-=pull.y*.16}
+ film(b);
+ // On a laptop the goal may grow towards the edge of the screen, never over the headline.
+ if(mine0&&W>=960&&cam.z>0){const l=c=>view.cx+view.f*(-FB.w/2-.1-c.x)/(FB.z-c.z),d=l({x:lean.x,z:0})-l(cam);if(d>0)view={...view,cx:view.cx+d}}
+ if(shake>.02)view={...view,cx:view.cx+Math.sin(wall*61)*shake*3,hy:view.hy+Math.cos(wall*53)*shake*3};
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);crowd(L);flush();const full=c=>{const w=[[0,0],[W,0],[W,H],[0,H]];quad(...w,c,1)};
  full([0,0,0]);const F=P.floor;gl.useProgram(F.p);gl.uniform2f(F.u.uS,W,H);gl.uniform1f(F.u.uD,dpr);gl.uniform1f(F.u.uF,view.f);gl.uniform1f(F.u.uCx,view.cx);gl.uniform1f(F.u.uHy,view.hy);gl.uniform1f(F.u.uL,L);gl.uniform4f(F.u.uQ,...quiet);
  gl.uniform1f(F.u.uWipe,swapT==null?99:16*ss(k*1.15)**1.4);gl.uniform1f(F.u.uK1,sp==='football'?0:1);gl.uniform1f(F.u.uK0,(old||sp)==='football'?0:1);gl.uniform3f(F.u.uCam,cam.x,cam.y,cam.z);gl.uniform4f(F.u.uB,b[0],b[1],b[2],BR);
  gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,N/6);N=0;
  const down=swapT==null?0:1-clamp(k/.38)**2,back=1-(1-clamp((k-.3)/.6)),up=swapT==null?1:1-(1-back)**3;
  const mine=sp==='football',goal=()=>{if(old==='football'&&down>.02)goalFB(down);if(old==='basketball'&&down>.02){hoopBack(down);ring(down,0)}if(mine){if(up>.02)goalFB(up)}else hoopBack(up)};
+ // A polished court gives back a faint picture of the hoop and the ball.
+ const gloss=(mine?1-ss(k/.6):ss((k-.3)/.7))*(mine&&swapT==null?0:1);
+ if(gloss>.02&&!mine){mir=true;if(W>=960){GA=.17*gloss;hoopBack(up);ring(up,0);flush();GA=1}const q=proj(b),r=BR*q[2]*1.12;ball(q,r,.26*gloss*(1-clamp((b[1]-BR)/2.4)),k,L,b,-1);mir=false}
  goal();trail();const behind=!mine&&shotT!=null&&shotT>FLY.basketball-.12&&shotT<FLY.basketball+.42;if(!mine&&!behind)ring(up,0);flush();
- const q=proj(b),r=BR*q[2]*1.12,sq=!mine&&shotT!=null&&b[1]<BR+.05&&shotT>.02&&shotT<DONE.basketball-.5?.9:1;for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]])vtx(q[0]+(u*2-1)*r*(2-sq),q[1]-(v*2-1)*r*sq,[u,v,0],1);
- const X=P.ball;gl.useProgram(X.p);gl.uniform2f(X.u.uS,W,H);gl.uniformMatrix3fv(X.u.uR,false,R);gl.uniform1f(X.u.uL,L);gl.uniform1f(X.u.uKn,mine?0:1);gl.uniform1f(X.u.uKo,(old||sp)==='football'?0:1);gl.uniform1f(X.u.uW,swapT==null?1:ss(k*1.6));gl.uniform1f(X.u.uG,clamp(1-(b[1]-BR)*1.6));
- gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);N=0;
- if(behind){ring(up,0);flush()}view=to}
+ const q=proj(b),r=BR*q[2]*1.12,sq=!mine&&shotT!=null&&b[1]<BR+.05&&shotT>.02&&shotT<DONE.basketball-.5?.9:1;if(pull)trailPull();ball(q,r,1,k,L,b,sq);
+ if(behind){ring(up,0);flush()}sparks();flush();over(q,r,behind);view=to}
+function ball(q,r,al,k,L,b,sq){const f=sq<0?-1:1;if(sq<0)sq=1;for(const [u,v] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]])vtx(q[0]+(u*2-1)*r*(2-sq),q[1]-f*(v*2-1)*r*sq,[u,v,0],1);const mine=sp==='football';
+ const X=P.ball;gl.useProgram(X.p);gl.uniform2f(X.u.uS,W,H);gl.uniformMatrix3fv(X.u.uR,false,R);gl.uniform1f(X.u.uA,al);gl.uniform1f(X.u.uL,L);gl.uniform1f(X.u.uKn,mine?0:1);gl.uniform1f(X.u.uKo,(old||sp)==='football'?0:1);gl.uniform1f(X.u.uW,swapT==null?1:ss(k*1.6));gl.uniform1f(X.u.uG,clamp(1-(b[1]-BR)*1.6));
+ gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,N),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);N=0}
+// In the air the ball passes in front of the headline: its circle is copied to a second canvas that sits above the words.
+function over(q,r,behind){if(!ov)return;const c=ov.getContext('2d');if(ovOn){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,ov.width,ov.height);ovOn=false}
+ if(shotT==null||shotT>FLY[sp]||behind)return;const R=r/1.12+.5;ovOn=true;c.save();c.beginPath();c.arc(q[0]*dpr,q[1]*dpr,R*dpr,0,7);c.clip();const x=Math.max(0,(q[0]-R)*dpr),y=Math.max(0,(q[1]-R)*dpr),w=2*R*dpr;c.drawImage(cv,x,y,w,w,x,y,w,w);c.restore()}
+// While the ball is dragged, dots show the line the shot will take.
+function trailPull(){for(let i=2;i<22;i++){const p=proj(ballAt(FLY.football*i/22)),r=Math.max(1.3,.035*p[2]);quad([p[0]-r,p[1]],[p[0],p[1]-r],[p[0]+r,p[1]],[p[0],p[1]+r],GOLD,.95)}flush()}
 // ---- time
-function step(dt){let busy=false;
- if(lightT!=null){lightT+=dt;busy=true;if(lightT>.55){lightT=null;kick()}}
+// Time runs at about a quarter speed as the ball reaches the net.
+const slowAt=t=>{if(t==null)return 1;const T=FLY[sp],a=sp==='football'?T-.10:T-.16,b=sp==='football'?T+.20:T+.26;return 1-.74*ss((t-a)/.06)*(1-ss((t-b)/.16))};
+function step(dt){let busy=false;const slow=.45+.55*slowAt(shotT);
+ wall+=dt;if(lightT!=null){lightT+=dt;busy=true;if(lightT>.55)lightT=null}
+ if(intro!=null){intro+=dt;busy=true;turn([.5,1,0],-dt*1.5*(1-clamp(intro/1.25)));if(intro>=1.25){intro=null;kick()}}
+ if(cheer>0){cheer=Math.max(0,cheer-dt/2.6);busy=true}if(shake>0){shake=shake<.02?0:shake*Math.exp(-dt*7);busy=true}
+ if(bits.length){busy=true;for(const q of bits){const e=q.star?slow:1;q.t+=dt*e;q.v[1]-=q.g*dt*e;for(let i=0;i<3;i++)q.p[i]+=q.v[i]*dt*e}bits=bits.filter(q=>q.t<q.T)}
  if(swapT!=null){swapT+=dt/.95;busy=true;turn([1,.3,0],dt*5*(1-clamp(swapT)));if(swapT>=1){swapT=null;old=from=null;kick()}}
- if(shotT!=null){const a=ballAt(shotT);shotT+=dt;const b=ballAt(shotT),air=shotT<FLY[sp];busy=true;
+ if(shotT!=null){const a=ballAt(shotT),t0=shotT,at=sp==='football'?0:HOP;dt*=slowAt(shotT);shotT+=dt;const b=ballAt(shotT),air=shotT<FLY[sp];busy=true;if(t0<=at&&shotT>at&&sp==='football')turf(a);if(t0<FLY[sp]+.03&&shotT>=FLY[sp]+.03)burst();
   if(air)turn(sp==='football'?[-1,aim[0]>0?-.9:.9,.2]:[1,0,.05],dt*(sp==='football'?17:shotT<HOP?2:9));else{const dx=b[0]-a[0],dz=b[2]-a[2];turn([-dz,0,-dx].map(v=>-v),Math.hypot(dx,dz)/BR*(b[1]>BR+.02?.6:1))}
   if(shotT>DONE[sp])shotT=null;trailA=1}
  else if(trailA>.42){trailA=Math.max(.42,trailA-dt*.9);busy=true}
- const tx=goalCam.x,ty=1.02+goalCam.y,e=1-Math.exp(-dt*9);if(Math.abs(tx-cam.x)+Math.abs(ty-cam.y)>.002){cam.x+=(tx-cam.x)*e;cam.y+=(ty-cam.y)*e;busy=true}
+ const e=1-Math.exp(-dt*9);if(Math.abs(goalCam.x-lean.x)+Math.abs(goalCam.y-lean.y)>.002){lean.x+=(goalCam.x-lean.x)*e;lean.y+=(goalCam.y-lean.y)*e;busy=true}
  return busy}
 function tick(now){raf=0;if(!host||!host.isConnected)return;const dt=Math.min(.04,(now-last)/1000||.016);last=now;const busy=step(dt);draw();if(busy&&visible)raf=requestAnimationFrame(tick)}
 function wake(){if(!raf&&host&&gl&&!gl.lost){last=performance.now();raf=requestAnimationFrame(tick)}}
@@ -2559,13 +2606,18 @@ function again(){clearTimeout(timer);timer=setTimeout(()=>{if(host?.isConnected&
 return{
  // Called after every render of the welcome screen. The canvas outlives the render, so a sport switch can animate.
  mount(el,sport){if(!el){host=null;clearTimeout(timer);cancelAnimationFrame(raf);raf=0;return}if(!boot()){el.parentNode.classList.add('nogl');return}
-  host=el;el.append(cv);const was=sp,first=!lit,v0=view,b0=ballAt(shotT);sp=sport;from=null;goalCam={x:0,y:0};fit();shotT=null;clearTimeout(timer);
+  host=el;el.append(cv);if(!ov){ov=document.createElement('canvas');ov.className='wover';ov.setAttribute('aria-hidden','true')}el.parentNode.querySelector('h1').after(ov);pull=null;bits=[];cheer=shake=0;intro=null;const was=sp,first=!lit,v0=view,b0=ballAt(shotT);sp=sport;from=null;goalCam={x:0,y:0};fit();shotT=null;clearTimeout(timer);
   if(RM()){lit=true;old=null;swapT=lightT=null;trailA=.7;R=[1,0,0,0,1,0,0,0,1];turn([1,.4,0],.5);draw();return}
-  if(first){lit=true;turn([1,.4,0],.5);lightT=0;trailA=0;el.parentNode.classList.add('wdark')}
+  if(first){lit=true;turn([1,.4,0],.5);lightT=0;intro=0;trailA=0;const hr=el.parentNode;hr.classList.add('wdark');setTimeout(()=>hr.classList.remove('wdark'),600)}
   else if(was!==sport){old=was;from={v:v0,b:b0};swapT=0;trailA=0;lightT=null}else{old=null;swapT=null;lightT=null;setTimeout(()=>{if(host===el&&shotT==null)kick()},350)}
   if(ro)ro.disconnect();if('ResizeObserver'in window){ro=new ResizeObserver(()=>{if(host===el){fit();if(!raf)draw()}});ro.observe(el.parentNode)}
   wake()},
- shoot(x,y){if(shotT!=null&&shotT<FLY[sp]+.5||swapT!=null||lightT!=null)return;let at=null;if(sp==='football'&&x!=null){const b=cv.getBoundingClientRect(),z=FB.z,X=(x-b.left-view.cx)*z/view.f+cam.x,Y=cam.y-(y-b.top-view.hy)*z/view.f;if(Math.abs(X)<FB.w/2+.2&&Y>0&&Y<FB.h+.2)at=[clamp(X,-1.95,1.95),clamp(Y,.35,1.8)]}kick(at)},
+ shoot(x,y){if(shotT!=null&&shotT<FLY[sp]+.5||swapT!=null||intro!=null)return;let at=null;if(sp==='football'&&x!=null){const b=cv.getBoundingClientRect(),z=FB.z,X=(x-b.left-view.cx)*z/view.f+cam.x,Y=cam.y-(y-b.top-view.hy)*z/view.f;if(Math.abs(X)<FB.w/2+.2&&Y>0&&Y<FB.h+.2)at=[clamp(X,-1.95,1.95),clamp(Y,.35,1.8)]}kick(at)},
+ // Dragging the ball in football. x and y are how far the finger has moved, in ball widths.
+ aimable(){return sp==='football'&&gl&&!RM()&&shotT==null&&swapT==null&&intro==null},
+ aim(x,y){pull={x:clamp(x,-1.6,1.6),y:clamp(-y,0,1.6)};aim=[clamp(x*1.35,-1.95,1.95),clamp(.35-y*.95,.35,1.8)];clearTimeout(timer);trailA=0;if(!raf)draw()},
+ loose(go){if(!pull)return;const a=aim;pull=null;if(go)kick(a);else{again();wake()}},
+ radius(){return view.f*BR/2.9},
  look(x,y){if(RM()||!gl)return;goalCam.x=x;goalCam.y=y;wake()},
  show(v){visible=v;if(v)wake()},
  fit(){if(host?.isConnected){fit();if(!raf)draw()}}
@@ -2623,6 +2675,12 @@ let WMX=0,WMY=0;
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||UI.screen!=='welcome'||scrollY>innerHeight)return;WMX=(e.clientX/innerWidth-.5)*.24;WMY=(.5-e.clientY/innerHeight)*.12;if(!WSC){WSC=true;requestAnimationFrame(wScroll)}},{passive:true});
 document.addEventListener('pointerdown',e=>{WPT=e.target.closest('.wshoot')?{x:e.clientX,y:e.clientY}:null});
 document.addEventListener('keydown',()=>{WPT=null});
+// Dragging the ball aims the shot, and letting go takes it. A drag back to the start cancels.
+let WDR=null;
+document.addEventListener('pointerdown',e=>{if(e.target.matches?.('.wshoot i')&&SCENE.aimable())WDR={id:e.pointerId,x:e.clientX,y:e.clientY,on:false}});
+document.addEventListener('pointermove',e=>{if(!WDR||e.pointerId!==WDR.id)return;const dx=e.clientX-WDR.x,dy=e.clientY-WDR.y;if(!WDR.on&&Math.hypot(dx,dy)<10)return;WDR.on=true;const r=SCENE.radius()*2;SCENE.aim(dx/r,dy/r)},{passive:true});
+const wDrop=e=>{if(!WDR||e.pointerId!==WDR.id)return;const d=WDR;WDR=null;if(!d.on)return;SUPPRESS=true;setTimeout(()=>SUPPRESS=false,60);const go=e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>=18;if(go){WSHOT=true;$('.wshoot')?.classList.add('used');buzz(12)}SCENE.loose(go)};
+document.addEventListener('pointerup',wDrop);document.addEventListener('pointercancel',wDrop);
 // A real goal for the age a parent taps, drawn on the board, with the tip that comes with it. The age carries into setup.
 let WA={age:null,n:0};
 const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&(RM()||moves({gid:g.id,cat:g.cat},k)));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
@@ -2641,7 +2699,7 @@ function vWelcome(){WS={on:[false,false,false]};WK=-1;const fresh=PREVSCR!=='wel
   <h1>Three things to try at every training and ${T.match}.</h1>
   <p class="wlead">Before each training or ${T.match}, your kid gets three things to try. Afterwards they say how it went and earn stars towards a reward you picked.</p>
   <div class="wair"></div>
-  <button type="button" class="wshoot${WSHOT?' used':''}" data-act="wshoot" aria-label="Take a shot"><span>Tap to shoot</span></button>
+  <button type="button" class="wshoot${WSHOT?' used':''}" data-act="wshoot" aria-label="Take a shot"><i></i><span>${SPORT.id==='football'?'Tap to shoot,<br>drag to aim':'Tap to shoot'}</span></button>
   <div class="wcta"><button class="btn" data-act="auth" data-m="up">Add your kid</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
