@@ -48,7 +48,7 @@ Never paste the `service_role` key into `index.html`. It bypasses row-level secu
 
 ## Setting up Stripe (payments)
 
-1. In Stripe, stay in test mode. Create a product "Mine Ball Season Ticket" with two recurring prices: €4.99 monthly and €39.99 yearly.
+1. In Stripe, stay in test mode. Create a product "Myneball Season Ticket" with two recurring prices: €4.99 monthly and €39.99 yearly.
 2. Create a Payment Link for each price. Under After payment, choose to redirect to `https://nunograzina10.github.io/mineball/?checkout=done`.
 3. Paste the two links into `MB_CONFIG.stripeMonthlyLink` and `MB_CONFIG.stripeYearlyLink`. The app adds the parent's user id and email to the link.
 4. Turn on the customer portal and paste its login link into `MB_CONFIG.stripePortalLink`, so parents can cancel.

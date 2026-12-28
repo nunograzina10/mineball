@@ -1,6 +1,6 @@
 # Avoid the "built with AI" look
 
-This is a standing rule for Mine Ball. Check every change against this list before it ships.
+This is a standing rule for Myneball. Check every change against this list before it ships.
 
 ## Visual design
 - **No emojis** anywhere in the UI or content. Use the app's own line-icon set, one consistent style and stroke.
