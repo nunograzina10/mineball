@@ -892,7 +892,7 @@ body[data-screen=welcome]::before{content:"";position:fixed;z-index:-1;left:0;ri
 .wpe p{margin:0;font-weight:600;font-size:15px;line-height:1.35}.wpe .link{flex:none;min-height:44px}
 .wpx{padding:12px 18px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.wpx .bar{margin-top:7px}
 .wpf{position:fixed;z-index:60;pointer-events:none;color:var(--gold)}.wpf svg.i{display:block;width:22px;height:22px;fill:currentColor}
-/* What's different: the usual question, and the one Myneball gives a parent */
+/* What's different: what a parent usually says after watching, and what they can say with Myneball */
 .wdiff dl{margin:24px 0 30px}
 .wdiff dt{font-size:14px;font-weight:600;color:var(--mut)}
 .wdiff dd{margin:0;font-family:var(--disp);font-weight:700}
@@ -1224,7 +1224,7 @@ const SPORTS={
   badges:{},
   demo:[{cat:'drib',sk:'Dribbling',t:'Look up while dribbling 3 times'},{cat:'shoot',sk:'Shooting',t:'Aim for the corners, not the goalkeeper'},{cat:'mind',sk:'Mindset',t:'After a mistake, take a big breath and try again'}],
   shelf:[['whistle','First Whistle'],['wand','Dribble Wizard'],['wall','The Wall'],['rocket','Sharp­shooter'],['trophy','Matchday Regular']],
-  t:{kickoff:'kick-off',end:'final whistle',field:'pitch',match:'match',kit:'kit',kitC:'Kit colour',num:'Shirt number',ball:'A new football',pro:'Watch a pro match',when:"Saturday's match",ask:'Did you look up while dribbling?',pos:'Midfielder',fan:'young footballers',short:'Dribble using both feet',young:'Have 2 shots at goal',older:'Make a pass that gets past a defender'}},
+  t:{kickoff:'kick-off',end:'final whistle',field:'pitch',match:'match',kit:'kit',kitC:'Kit colour',num:'Shirt number',ball:'A new football',pro:'Watch a pro match',when:"Saturday's match",saw:'I saw you look up while you dribbled.',pos:'Midfielder',fan:'young footballers',short:'Dribble using both feet',young:'Have 2 shots at goal',older:'Make a pass that gets past a defender'}},
  basketball:{id:'basketball',n:'Basketball',ball:'bball',pitch:PITCH_BB,
   cats:[
    {id:'pass',name:'Passing',i:'pass',c:'#1c2a3d',t:'#9dbfe6'},
@@ -1313,7 +1313,7 @@ const SPORTS={
   badges:{first:['bball','Tip-Off'],hat:['arc','Three-Pointer'],match:['court','Game Day','Finish a game'],tour:['trophy','Starting Five','Finish 5 games'],pass:['target','Dime Dropper'],drib:['shoe','Ankle Breaker','5 ball-handling goals'],shoot:['hoop','Nothing but Net'],def:['lock','Lockdown','5 defending goals']},
   demo:[{cat:'drib',sk:'Ball handling',t:'Dribble with your eyes up 3 times'},{cat:'shoot',sk:'Shooting',t:'Use the backboard on a layup'},{cat:'mind',sk:'Mindset',t:'After a missed shot, take a big breath and get back on defence'}],
   shelf:[['bball','Tip-Off'],['shoe','Ankle Breaker'],['lock','Lockdown'],['hoop','Nothing but Net'],['trophy','Starting Five']],
-  t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",ask:'Did you keep your eyes up while dribbling?',pos:'Guard',fan:'young basketball players',short:'Make 3 bounce passes',young:'Take 2 shots at the basket',older:'Throw a skip pass across to the open side'}}
+  t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",saw:'I saw you dribble with your eyes up.',pos:'Guard',fan:'young basketball players',short:'Make 3 bounce passes',young:'Take 2 shots at the basket',older:'Throw a skip pass across to the open side'}}
 };
 const sportOf=k=>SPORTS[k?.sport]?k.sport:'football';
 // ---------- The chalkboard: a short name and a drawing for every goal ----------
@@ -2599,9 +2599,9 @@ function vWelcome(){WP={r:[null,null,null],open:0};const fresh=PREVSCR!=='welcom
  <section class="wsec wplay" id="play"><div class="wst"><h2>Leo just played. How did it go?</h2>
   <p>These were Leo's three goals for ${T.when}. Tap how each one went, the way your kid would.</p></div>
   ${wpCard()}</section>
- <section class="wsec wdiff" id="different"><h2>Something better to ask on the way home</h2>
-  <dl><div class="was"><dt>The usual question</dt><dd>Did you win?</dd></div><div class="now"><dt>With Myneball</dt><dd>${T.ask}</dd></div></dl>
-  <div class="wrows"><p><b>Your kid can manage it alone</b>A result takes the whole team. Each goal is one thing your kid can try, whatever the score.</p>
+ <section class="wsec wdiff" id="different"><h2>Something better to say on the way home</h2>
+  <dl><div class="was"><dt>What we usually say</dt><dd>Well played!</dd></div><div class="now"><dt>With Myneball</dt><dd>${T.saw}</dd></div></dl>
+  <div class="wrows"><p><b>You know what to watch for</b>You both see the three goals before ${T.kickoff}, so you can spot the moment your kid tries one.</p>
   <p><b>Nobody gets ranked</b>There are no league tables. Players only move up their own levels.</p>
   <p><b>No adverts and no chat</b>Nobody can contact your kid through Myneball.</p></div></section>
  <section class="wsec wkids" id="kid"><div class="wst"><h2>For your kid, a bad ${T.match} still earns stars</h2>
