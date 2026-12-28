@@ -78,7 +78,9 @@ select * from comps order by granted_at desc;                               -- w
 
 It works before the person signs up. The app picks it up the next time they open it signed in, as long as their email is confirmed. Granting again to the same email replaces the end date.
 
-**Hand out an access code.** Good for a whole club or team:
+**Send an invite link.** The easiest way, and it works from a phone. Open Tickets on [the control centre](DASHBOARD.md), pick how many families and for how long, and share the link. It holds an access code, which the app uses by itself once the grown-up signs in, so nobody types anything.
+
+**Hand out an access code.** Good for a poster or a printed sheet:
 
 ```sql
 select create_access_code(90, 25, 'FC Foz U10 parents');      -- 90 days, up to 25 families

@@ -52,7 +52,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `checkout_started` | Continue to checkout | `interval`, `mode` (stripe or test), `from` |
 | `checkout_declined` | Test card declined | `mode` |
 | `checkout_completed` | Back from Stripe with the plan active, or test payment done | `interval`, `mode` |
-| `access_code_redeemed` | A club or friend code worked | |
+| `access_code_redeemed` | An access code worked | `from` (invite link or typed) |
 | `onboarding_completed` | The phone is handed to the player | `plan` |
 | `goals_locked` | Three goals set for a session | `type`, `sport`, `scheduled`, `replanned` |
 | `session_checked_in` | Check-in finished | `type`, `sport`, `goals_done`, `goals`, `stars`, `level_up`, `new_medals`, `reward_unlocked`, `sessions` |

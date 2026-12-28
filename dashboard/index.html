@@ -140,6 +140,20 @@
 
 <section id="tickets" class="mb-view" hidden>
   <h2>Season Tickets</h2>
+  <div id="invite">
+    <h3>Invite early users</h3>
+    <p class="mb-sub">Families who open your link and add their kid get a Season Ticket for free. No card, and nothing renews.</p>
+    <form id="invite-form" class="mb-form" novalidate>
+      <div><b class="lb">How many families</b><div class="mb-seg" role="radiogroup" aria-label="How many families" id="inv-families"><label><input type="radio" name="inv-families" value="1"><span>1</span></label><label><input type="radio" name="inv-families" value="5"><span>5</span></label><label><input type="radio" name="inv-families" value="10" checked><span>10</span></label><label><input type="radio" name="inv-families" value="25"><span>25</span></label><label><input type="radio" name="inv-families" value="50"><span>50</span></label></div></div>
+      <div><b class="lb">Free for</b><div class="mb-seg" role="radiogroup" aria-label="Free for" id="inv-days"><label><input type="radio" name="inv-days" value="30"><span>30 days</span></label><label><input type="radio" name="inv-days" value="60" checked><span>60 days</span></label><label><input type="radio" name="inv-days" value="90"><span>90 days</span></label><label><input type="radio" name="inv-days" value="365"><span>1 year</span></label></div></div>
+      <div><label class="lb" for="inv-note">Who it's for, so you can tell links apart</label><input id="inv-note" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Rui's team"></div>
+      <div><button type="submit" class="mb-btn">Make the link</button><p class="mb-err" id="inv-error" role="alert"></p></div>
+    </form>
+    <h3 class="gap">Your links</h3>
+    <ul class="mb-inv" id="inv-list"></ul>
+    <p class="mb-sub" id="inv-foot" hidden>Stopping a link closes it to new families. Families already in keep their Season Ticket until it ends.</p>
+    <p class="mb-sr" id="inv-said" role="status"></p>
+  </div>
   <p class="mb-lead">Stripe is in test mode, so these are test subscriptions. If they were real they would bring in <b data-draw="t-value">—</b> a month.</p>
   <div id="plans">
     <h3>What families are on</h3>
