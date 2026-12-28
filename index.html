@@ -124,6 +124,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .opt .dots{display:flex;gap:3px}.opt .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}.opt .dots i.f{opacity:1}
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .type{display:flex;align-items:flex-end;min-height:84px;padding:16px;border-radius:16px;background:var(--sf);border:1px solid var(--line);font-family:var(--disp);font-weight:700;font-size:28px;line-height:1;text-align:left}
+.types.ask{margin-bottom:24px}.types.ask .type{border-color:var(--gh2)}
 .type svg.i{width:26px;height:26px;color:var(--g)}
 .type.on{background:var(--g);color:var(--cream);border-color:var(--g)}.type.on svg.i{color:var(--gold)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -342,7 +343,7 @@ details[open] summary .chev{transform:rotate(90deg)}
 .whero .pitch,.wscene{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
 /* ===== In-app flow: sections are open, ruled and spaced, not boxed ===== */
 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 26px;margin:0}
-.top+.card,.tabs+.card,.types+.card,.tabs+.pbody>.card:first-child{border-top:0;padding-top:6px}
+.top+.card,.tabs+.card,.types+.pmore>.card,.tabs+.pbody>.card:first-child{border-top:0;padding-top:6px}
 .card h2{font-size:26px;margin-bottom:14px}
 .card+.btn,.card+.gap+.btn,.card+.center{margin-top:6px}
 .stats{background:none;border:0;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 6px}
@@ -3606,13 +3607,14 @@ function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);const a
   <div class="bar"><i data-bar="rw${nextR.id}" data-to="${Math.min(100,k.stars/nextR.stars*100)}" style="width:${Math.min(100,k.stars/nextR.stars*100)}%"></i></div>${k.stars>=nextR.stars?'<p class="sm" style="margin:10px 0 0;font-weight:600;color:var(--accd)">Unlocked. Ask your grown-up for it.</p>':''}</div></div>`:''}</div></div></div>
  ${nav('home')}`}
 
+// The first step is one question. The day, the time and the button to the goals only show once training or game is picked.
 function vPlan(){const k=kid();const p=UI.plan;
- if(!p.goals){return `<div class="top">${PITCH}<div class="lab">Plan</div><h1 style="margin-top:6px">What's next?</h1><p>Choose your next session.</p></div>
- <div class="types">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}" aria-pressed="${p.type===id}">${p.type===id?MV('type'):''}${t.n}</button>`).join('')}</div>
- <div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When is it?</div><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${p.day===d?'on':''}" data-act="pday" data-d="${d}">${d===0?'Today':d===1?'Tomorrow':dayChip(d)}</button>`).join('')}<button class="chip ${p.day==null?'on':''}" data-act="pday" data-d="">Not sure yet</button></div>
+ if(!p.goals){return `<div class="top">${PITCH}<div class="lab">Set your goals</div><h1 id="pth" style="margin-top:6px">Training or ${SPORT.t.match}?</h1><p>Pick one first. Your three goals are chosen to fit.</p></div>
+ <div class="types${p.type?'':' ask'}" role="group" aria-labelledby="pth">${Object.entries(TYPES).map(([id,t])=>`<button class="type ${p.type===id?'on':''}" data-act="ptype" data-t="${id}" aria-pressed="${p.type===id}">${p.type===id?MV('type'):''}${t.n}</button>`).join('')}</div>
+ ${p.type?`<div class="pmore"><div class="card" style="margin-top:14px"><div class="lab" style="margin-bottom:10px">When is ${p.type==='game'?'the '+SPORT.t.match:'training'}?</div><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${p.day===d?'on':''}" data-act="pday" data-d="${d}">${d===0?'Today':d===1?'Tomorrow':dayChip(d)}</button>`).join('')}<button class="chip ${p.day==null?'on':''}" data-act="pday" data-d="">Not sure yet</button></div>
   ${p.day!=null?`<label class="f" for="ptime">${p.type==='game'?SPORT.t.kickoff[0].toUpperCase()+SPORT.t.kickoff.slice(1):'Start'} time</label><input class="in tm" id="ptime" type="time" value="${esc(p.time||'10:00')}">`:''}
   ${hasKeep(k)?`<div class="lab" style="margin:16px 0 10px">Going in goal?</div><button class="chip ${p.gk?'on':''}" data-act="pkeep" aria-pressed="${!!p.gk}">I'm in goal this time</button>`:''}</div>
- <button class="btn" data-mt="pg" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-mt="pb" data-act="nav" data-s="home">Back</button>`}
+ <button class="btn" data-mt="pg" data-act="pgoals">Show my goals</button><div class="gap"></div></div>`:''}<button class="btn out" data-mt="pb" data-act="nav" data-s="home">Back</button>`}
  const sel=p.sel??1;
  return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'No date yet':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Swipe through them. Not feeling one? Swap it.</p></div>
  <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="art">${dia(g,k,{deco:true,near:true})}</span><span class="gb"><span class="gn${DRAW[g.gid]?'':' own'}">${esc(goalName(g))}</span>${DRAW[g.gid]?`<span class="gt">${esc(g.t)}</span>`:''}${goalTags(g)?`<span class="cat">${goalTags(g)}</span>`:''}</span></button>`).join('')}</div>
@@ -3984,7 +3986,7 @@ const ACT={
  plan:()=>{const n=kid().next;const up=n&&n.at>Date.now(),gk=keepsGoal(kid());
   go('plan',{plan:up?{type:n.type,day:dayDiff(n.at),time:hhmm(n.at),goals:null,gk}:{type:null,day:0,time:pad2(Math.min(20,new Date().getHours()+1))+':00',goals:null,gk},tips:false})},
  replan:()=>{const a=kid().active;go('plan',{plan:{type:a.type,day:a.at?Math.max(0,dayDiff(a.at)):null,time:a.at?hhmm(a.at):'10:00',goals:a.goals,gk:!!a.gk},tips:false})},
- ptype:d=>{readPlanTime();UI.plan.type=d.t;render()},
+ ptype:d=>{const first=!UI.plan.type;readPlanTime();UI.plan.type=d.t;render();$(`.type[data-t=${d.t}]`)?.focus({preventScroll:true});if(first)slideIn([$('.pmore')],0,-10)},
  pkeep:()=>{readPlanTime();UI.plan.gk=!UI.plan.gk;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
  warm:(d,el)=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];const on=a.warm[+d.i]=!a.warm[+d.i];save();el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);if(on)buzz(12);const c=$('.wtog .wc');if(c)c.textContent=`${a.goals.filter((_,j)=>a.warm[j]).length} of ${a.goals.length} done`},
