@@ -483,7 +483,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .dia .au{stroke:var(--au,#e8c26a)}
 .dia .hole,.dia .bub,.dia .cn{fill:var(--bd,#1d1240)}
 .dia .me{fill:var(--me,#6b3df0);stroke:var(--ch,#f1edfa);stroke-width:2.5}
-.dia .bl{fill:#fff;stroke:#1a1036;stroke-width:1.2}.dia .bs{fill:#1a1036}.dia .bs.ln{fill:none;stroke:#1a1036;stroke-width:1.1}
+.dia .bl{fill:#fff;stroke:#1a1036;stroke-width:1.2}.dia .bl.or{fill:#ee7a2b}.dia .bs{fill:#1a1036}.dia .bs.ln{fill:none;stroke:#1a1036;stroke-width:1.1}
 .dia text{font-family:var(--disp);text-anchor:middle}.dia .nr{font-weight:700;font-size:18px;fill:var(--nr,#fff)}
 .dia .w{font-weight:600;font-size:19px;fill:var(--ch,#f1edfa)}.dia .w.au{stroke:none;font-size:22px;font-weight:700;fill:var(--au,#e8c26a)}
 .st .fl{fill:var(--fl,#2a1a61)}.st .pl{stroke:var(--pl,#4f3da0);stroke-width:1.8}.st .ch{stroke-width:2.6}.st .au{stroke-width:4}.st .th{stroke-width:2.4}
@@ -801,7 +801,7 @@ body.jlock{overflow:hidden}
 .btn.saved path{stroke-dasharray:22;animation:draw .28s .06s ease-out backwards}@keyframes draw{from{stroke-dashoffset:22}}
 /* ===== Second round: things follow the finger, make room, and share one highlight ===== */
 .bdw .board,.hand{touch-action:pan-y}
-.board{position:relative}.board>.dia.nb{position:absolute;inset:0}
+.board{position:relative}.board[data-act],.fa[data-act]{cursor:pointer}.board:focus-visible,.fa:focus-visible{outline-offset:-3px}.board>.dia.nb{position:absolute;inset:0}
 .btabs button{position:relative;isolation:isolate}.btabs button[aria-pressed=true]{background:none;border-color:#3a2f5c}
 .btabs .mv{inset:-3px 0 0;border-radius:0;border-top:3px solid var(--neon);background:rgba(176,107,255,.1)}
 .type,.opt,.wsport button,.authtabs button{position:relative;isolation:isolate}
@@ -850,6 +850,7 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 /* ===== Welcome header: a floodlit pitch or court in 3D, with a ball to shoot ===== */
 .whero{display:flex;flex-direction:column;min-height:max(100vh,700px);min-height:max(100svh,700px);padding-bottom:26px}
 .whero .wsport{align-self:flex-start}
+.whero:not(.nogl){cursor:pointer;touch-action:manipulation}.wcta{cursor:auto}
 .whero .wbrand,.whero .wsport,.whero .wcta{z-index:2}
 .whero h1{z-index:1;pointer-events:none}
 .whero .pitch{display:none}.whero.nogl .pitch{display:block;inset:auto 0 150px;height:50%;opacity:.5!important}.whero.nogl .wshoot{display:none}
@@ -1558,7 +1559,7 @@ const byId=(id,cat,sp)=>{if(DRAW[id])return id;const f=(sp==='basketball'?'b':''
 const drawId=g=>g.st>1&&DRAW[g.gid+'_'+g.st]?g.gid+'_'+g.st:g.gid;
 const goalName=g=>{const d=DRAW[drawId(g)];return d?d.split('|')[0]:g.t};
 const BALLF='<circle class="bl" r="8"/><path class="bs" d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1Z"/>';
-const BALLB='<circle class="bl" r="8.500"/><path class="bs ln" d="M-8.500 0H8.500M0 -8.500V8.500M-6 -6Q-1.500 0 -6 6M6 -6Q1.500 0 6 6"/>';
+const BALLB='<circle class="bl or" r="8.500"/><path class="bs ln" d="M-8.500 0H8.500M0 -8.500V8.500M-6 -6Q-1.500 0 -6 6M6 -6Q1.500 0 6 6"/>';
 // The players: one jointed body drawn from code. Every kid has the same body. Hair, eyes and skin are theirs to choose.
 // The ground is at y 214, a player is about 122 tall and faces right.
 // Angles are in degrees. 0 is straight down and a positive angle swings forward. Knees and elbows only store how far they are bent.
@@ -1781,7 +1782,7 @@ function head(j,c){const {v}=j,h=j.head,m=v.mouth,s=1.2*(c.head||1),sk=c.skin,dk
 // How big each ball is, from the middle to the edge. About a sixth of a kid's height across, like the real thing.
 const BALLR={fb:11,bb:12.4};
 function ballArt(kind,b){const s=BALLR[kind]/(kind==='bb'?8:7.6)*(b.z||1);return `<g transform="translate(${r1(b.x)} ${r1(b.y)}) rotate(${r1(b.r||0)}) scale(${s})">`+(kind==='bb'
- ?'<circle r="9.4" fill="#0c0620"/><circle r="8" fill="#fff"/><path d="M-8 0H8M0 -8V8M-5.7 -5.7Q-1.4 0 -5.7 5.7M5.7 -5.7Q1.4 0 5.7 5.7" fill="none" stroke="#1a1036" stroke-width="1.1"/>'
+ ?'<circle r="9.4" fill="#0c0620"/><circle r="8" fill="#ee7a2b"/><path d="M-8 0H8M0 -8V8M-5.7 -5.7Q-1.4 0 -5.7 5.7M5.7 -5.7Q1.4 0 5.7 5.7" fill="none" stroke="#1a1036" stroke-width="1.1"/>'
  :'<circle r="9" fill="#0c0620"/><circle r="7.6" fill="#fff"/><path d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1ZM-1.6 -7.4L0 -5.4L1.6 -7.4ZM7.4 -1.8L5.2 -1.6L6.2 1.6L7.6 1.2ZM-7.4 -1.8L-5.2 -1.6L-6.2 1.6L-7.6 1.2ZM3 7L3.4 4.8L5.6 5.2ZM-3 7L-3.4 4.8L-5.6 5.2Z" fill="#1a1036"/>')+'</g>'}
 const shadow=(x,y,w)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(Math.max(2,w))}" ry="${r1(Math.max(.8,w*.16))}" fill="#120a30"/>`;
 
@@ -2288,15 +2289,17 @@ const moves=()=>!RM();
 let PLAY=0;
 const LONGEST=4.6;
 function playDia(sv,cb,ms){const id=++PLAY;if(!sv||RM()){if(cb)setTimeout(cb,250);return}if(!sv.classList.contains('st')){playChain(sv,cb,id);return}
- const [sp,gid]=sv.dataset.sc.split(':'),sc=STAGE.make(gid,sp),L=JSON.parse(sv.dataset.w),near=sv.dataset.near?1:0,was=sv.viewBox.baseVal,v0=[was.x,was.y,was.width,was.height],rest=sv.innerHTML;
+ const [sp,gid]=sv.dataset.sc.split(':'),sc=STAGE.make(gid,sp),L=JSON.parse(sv.dataset.w),near=sv.dataset.near?1:0;
+ // A tap halfway through starts again from the still picture.
+ if(sv.back)sv.back();const was=sv.viewBox.baseVal,v0=[was.x,was.y,was.width,was.height],rest=sv.innerHTML;
  // With ms, only the part that matters plays: from just before the key moment to just after it.
  const a=ms?Math.max(0,sc.key-ms*.00055):0,z=ms?Math.min(sc.dur,a+ms*.001):sc.dur,rate=ms?1:Math.max(1,sc.dur/LONGEST),t0=performance.now();let last=0,cost=0;
- const back=()=>{sv.innerHTML=rest;sv.setAttribute('viewBox',vbOf(v0))};
- const step=now=>{if(!sv.isConnected)return;if(id!==PLAY){back();return}const e=Math.max(0,now-t0)/1000,t=Math.min(z,a+e*rate);
+ const back=()=>{sv.back=null;sv.innerHTML=rest;sv.setAttribute('viewBox',vbOf(v0))};sv.back=back;
+ const step=now=>{if(!sv.isConnected)return;if(id!==PLAY){if(sv.back===back)back();return}const e=Math.max(0,now-t0)/1000,t=Math.min(z,a+e*rate);
   // A slow phone draws every other frame instead of falling behind.
   if(t<z&&cost>13&&now-last<30){requestAnimationFrame(step);return}last=now;const c0=performance.now(),f=STAGE.frame(sc,t,L,{near}),u=Math.min(1,e/.24),k=u*u*(3-2*u);
   sv.setAttribute('viewBox',vbOf(f.vb.map((v,i)=>v0[i]+(v-v0[i])*k)));STAGE.patch(sv,f.a);cost=cost*.8+(performance.now()-c0)*.2;
-  if(t<z)requestAnimationFrame(step);else{if(near)setTimeout(()=>{if(sv.isConnected&&id===PLAY)back()},500);if(cb)cb()}};requestAnimationFrame(step)}
+  if(t<z)requestAnimationFrame(step);else{if(near)setTimeout(()=>{if(sv.isConnected&&id===PLAY)back()},500);else sv.back=null;if(cb)cb()}};requestAnimationFrame(step)}
 // The joined-up move after a check-in is flat: only its ball travels.
 function playChain(sv,cb,id){const sc=SCENES[sv.dataset.sc];if(!sc){if(cb)cb();return}
  const T=sc.ms,els=sc.tracks.map(x=>sv.querySelector(`[data-t="${x.sel}"]`)),t0=performance.now();
@@ -3008,7 +3011,7 @@ vec4 fb(vec3 n,float px){vec3 a=abs(n);const float g=1.618034;vec3 q=vec3(dot(a,
  float pe=p-h1,se=min(abs(pe),max(h1-h2,p>h1?1.:0.));float w=.006+px*.35;
  vec3 c=mix(vec3(.955,.94,.985),PAN,smoothstep(-w,w,pe-.004));float s=1.-smoothstep(.004,.010+px*.5,se);return vec4(mix(c,vec3(.16,.10,.34),s*.75),s);}
 vec4 bb(vec3 n,float px){float d=min(abs(n.x),abs(n.y));float c=abs(abs(n.x)-(.50+.36*n.z*n.z*n.z*n.z+.10*n.y*n.y));d=min(d,c*.82);
- vec3 k=vec3(.835,.585,.215);k*=.965+.07*sin(n.x*95.)*sin(n.y*95.)*sin(n.z*95.)*(1.-smoothstep(.01,.03,px));float s=1.-smoothstep(.020,.030+px,d);return vec4(mix(k,vec3(.13,.07,.20),s),s);}`;
+ vec3 k=vec3(.93,.475,.14);k*=.965+.07*sin(n.x*95.)*sin(n.y*95.)*sin(n.z*95.)*(1.-smoothstep(.01,.03,px));float s=1.-smoothstep(.020,.030+px,d);return vec4(mix(k,vec3(.13,.07,.20),s),s);}`;
 // The welcome header is a real 3D pitch or court, drawn with WebGL and no library. The ball is struck, the net moves, and the
 // ball comes back to the front. It plays when the page opens, when the sport is switched, when the ball is tapped, and every
 // 9 seconds while the header is on screen. Between shots nothing is drawn. Under reduced motion one still frame is shown.
@@ -3256,7 +3259,7 @@ addEventListener('resize',()=>{if(UI.screen==='welcome')wScroll()});
 // With a mouse, the camera leans a little towards the pointer.
 let WMX=0,WMY=0;
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||UI.screen!=='welcome'||scrollY>innerHeight)return;WMX=(e.clientX/innerWidth-.5)*.24;WMY=(.5-e.clientY/innerHeight)*.12;if(!WSC){WSC=true;requestAnimationFrame(wScroll)}},{passive:true});
-document.addEventListener('pointerdown',e=>{WPT=e.target.closest('.wshoot')?{x:e.clientX,y:e.clientY}:null});
+document.addEventListener('pointerdown',e=>{WPT=e.target.closest('.whero')?{x:e.clientX,y:e.clientY}:null});
 document.addEventListener('keydown',()=>{WPT=null});
 // Dragging the ball aims the shot, and letting go takes it. A drag back to the start cancels.
 let WDR=null;
@@ -3270,7 +3273,7 @@ let WA={age:null,n:0};
 const waEasy=(id,k)=>{const sc=STAGE.make(id,sportOf(k));return sc.A.length<3&&sc.dur<4.4};
 const waPlay=()=>playDia($('#wab .dia'));
 const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&waEasy(g.id,k));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
-const waBody=()=>{const {k,g}=waGoal();return `<div class="board">${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
+const waBody=()=>{const {k,g}=waGoal();return `<div class="board"${tapPlay('Play '+goalName(g))}>${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
 const wAge=()=>`<div class="wage"><h3>How old is your player?</h3>
   <div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="wage" data-a="${a}" aria-pressed="${a===(WA.age||8)}">${a===(WA.age||8)?MV('age'):''}${a}</button>`).join('')}</div>
   <div id="wab">${waBody()}</div><button type="button" class="link" data-act="wmore">Show another goal for this age</button></div>`;
@@ -3385,7 +3388,7 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
   <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
 // The ready card shows the grown-up the real first three goals, chosen for this player's age and skills. The player gets the same three.
 function firstThree(k){if(!k.firstPicks)return '';const fo=(k.focus||[]).map(c=>CAT[c]?.name).filter(Boolean);
- return `<p class="mut sm" style="margin:4px 0 2px">First up, picked for age ${k.age}${fo.length?` with extra ${esc(fo.join(' and ').toLowerCase())}`:''}:</p><div class="first3">${k.firstPicks.map(g=>`<div class="fg"><div class="fa">${dia(g,k,{deco:true,near:true})}</div><div><b>${esc(goalName(g))}</b><span>${esc(dot(g.t))}</span></div></div>`).join('')}</div>`}
+ return `<p class="mut sm" style="margin:4px 0 2px">First up, picked for age ${k.age}${fo.length?` with extra ${esc(fo.join(' and ').toLowerCase())}`:''}:</p><div class="first3">${k.firstPicks.map(g=>`<div class="fg"><div class="fa"${tapPlay('Play '+goalName(g))}>${dia(g,k,{deco:true,near:true})}</div><div><b>${esc(goalName(g))}</b><span>${esc(dot(g.t))}</span></div></div>`).join('')}</div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
 // The Season Ticket is drawn as a ticket: who it admits on top, the price on a stub that tears off on the way to checkout.
 function ticket(k,rows){const iv=UI.iv||'year';
@@ -3466,9 +3469,12 @@ function weekStrip(k,st){if(!k.sessions.length)return '';const now=Date.now();
 // goals were set. The sample player skips the wait, because nobody trying the demo can come back on Saturday.
 const opensAt=a=>a.at||(a.created?a.created+36e5:0);
 const canCheck=k=>!!k.active&&(!!k.demo||opensAt(k.active)<=Date.now());
-const TALK='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+// Reading a goal out loud is hidden for now. Set READ to true to bring the button back.
+const READ=false,TALK=READ&&'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const hush=()=>{if(TALK&&speechSynthesis.speaking)speechSynthesis.cancel()};
 const dot=t=>/[.!?"]$/.test(t)?t:t+'.';
+// A tap anywhere on a drawing plays it.
+const tapPlay=name=>RM()?'':` role="button" tabindex="0" data-act="scplay" aria-label="${esc(name)}"`;
 const goalSay=g=>{const own=!DRAW[g.gid];return `<h2${own?' class="own"':''}>${esc(goalName(g))}</h2>${own?'':`<p>${esc(dot(g.t))}</p>`}${goalTags(g)?`<div class="cat">${goalTags(g)}</div>`:''}`};
 const bIdx=a=>Math.min(UI.bi||0,a.goals.length-1);
 const boardTabs=(a,i)=>`<div class="btabs" role="group" aria-label="Your three goals">${a.goals.map((g,j)=>`<button type="button" data-act="btab" data-i="${j}" aria-pressed="${j===i}" aria-label="Goal ${j+1}, ${esc(goalName(g))}">${j===i?MV('btab'):''}${j+1}</button>`).join('')}</div>`;
@@ -3509,7 +3515,7 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  const wo=!!UI.warmOpen;
  const row=(g,j)=>`<div class="srow"><span class="wnum">${j+1}</span><div class="tx">${esc(goalName(g))}
    <button class="drill${w[j]?' on':''}" data-act="warm" data-i="${j}" aria-pressed="${!!w[j]}"><span class="tick">${I('check')}</span><span class="dtx"><small>Warm-up at home</small>${esc(warmFor(k,g))}</span></button></div></div>`;
- return `<section class="bdw${open?' open':''}"><div class="board" data-m="goal">${dia(g,k)}</div>${boardTabs(a,i)}
+ return `<section class="bdw${open?' open':''}"><div class="board" data-m="goal"${RM()?'':' data-act="bplay"'}>${dia(g,k)}</div>${boardTabs(a,i)}
   <div class="say" aria-live="polite">${goalSay(g)}</div>
   <div class="two">${TALK?`<button type="button" class="link" data-act="bsay">${I('ear')}Read it to me</button>`:''}${RM()?'':`<button type="button" class="link" id="bplay" data-act="bplay"${moves(g,k)?'':' hidden'}>${I('play')}Show the move</button>`}</div>
   <p class="bwhen">${when}</p>
@@ -3632,10 +3638,10 @@ function chain(res,sp){const bb=sp==='basketball',end=bb?[152,60]:[152,34],hit=r
 function vCheckin(){const k=kid(),a=k.active,c=UI.ci,n=a.goals.length,i=c.i??0;
  const bar=`<div class="btabs prog" aria-hidden="true">${a.goals.map((_,j)=>`<span class="${j===i?'on':''}">${j+1}${c.res[j]?ansBall(c.res[j]):''}</span>`).join('')}</div>`;
  const back=`<button class="link cbk" data-act="ciback">${I('back')}${i?'Back':'Back to home'}</button>`;
- if(i>=n)return `<div class="cib"><div class="board">${chain(c.res,sportOf(k))}</div>${bar}<div class="say"><h1 tabindex="-1">How was it?</h1><p>One last question, then your stars.</p></div>
+ if(i>=n)return `<div class="cib"><div class="board"${tapPlay('Play your three goals')}>${chain(c.res,sportOf(k))}</div>${bar}<div class="say"><h1 tabindex="-1">How was it?</h1><p>One last question, then your stars.</p></div>
   <div class="ans four" role="group" aria-label="How was it?">${FEEL.map((f,j)=>`<button data-act="feel" data-i="${j}" class="${c.feel===j?'sel':''}"><span class="dots" aria-hidden="true">${[0,1,2,3].map(x=>`<i class="${x<4-j?'f':''}"></i>`).join('')}</span>${f}</button>`).join('')}</div>${back}</div>`;
  const g=a.goals[i],own=!DRAW[g.gid];
- return `<div class="cib"><div class="board" data-m="goal">${dia(g,k)}</div>${bar}<div class="say"><span class="sr">Goal ${i+1} of ${n}</span><h1 tabindex="-1"${own?' class="own"':''}>${esc(goalName(g))}</h1>${own?'':`<p>${esc(dot(g.t))}</p>`}</div>
+ return `<div class="cib"><div class="board" data-m="goal"${tapPlay('Play '+goalName(g))}>${dia(g,k)}</div>${bar}<div class="say"><span class="sr">Goal ${i+1} of ${n}</span><h1 tabindex="-1"${own?' class="own"':''}>${esc(goalName(g))}</h1>${own?'':`<p>${esc(dot(g.t))}</p>`}</div>
   <div class="ans" role="group" aria-label="Did you do it?">${RKEYS.map(r=>`<button data-act="res" data-r="${r}" class="${r}${c.res[i]===r?' sel':''}">${ansBall(r)}${RESULTS[r].n}</button>`).join('')}</div>
   <p class="cnote">Pick what really happened. Not yet still gets a star.</p>${back}</div>`}
 // The answer's ball flies up to its goal number, and the stars it earned rise beside it.
@@ -3653,7 +3659,7 @@ function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);con
  const stick=r.res.some(x=>x!=='not');
  const foot=`<div class="cfoot">${at<steps.length-1?`<button class="btn" data-act="cnext">Next ${I('arrow')}</button><button class="link cskip" data-act="album">Skip to my album</button>`
   :`<button class="btn gold" data-act="album">${stick?'Stick them in my album':'Open my album'}</button><button class="link cskip" data-act="plan">Set my next goals</button>`}</div>`;
- if(st==='stars')return `<div class="cib done"><div class="board">${chain(r.res,sportOf(k))}</div>
+ if(st==='stars')return `<div class="cib done"><div class="board"${tapPlay('Play your three goals')}>${chain(r.res,sportOf(k))}</div>
   <div class="tot"><b class="big" data-pre="+" data-to="${r.stars}">+${r.stars}</b><div><h1>${head}</h1><p>${r.all?`You did all ${r.total}, so you get ${r.bonus} bonus stars.`:r.did?'You get stars for the others too.':'You still get your stars. Have another go next time.'}</p></div></div>
   ${(r.steps||[]).map(x=>`<p class="stepup"><b>${esc(x.to)}</b><span>A harder step. It takes over from ${esc(x.from)} next time.</span></p>`).join('')}
   <div class="lbar"><div class="bar"><i style="transform:scaleX(${l.pct/100})" data-from="${r.levelUp?0:Math.max(0,(r.prev-l.from)/((l.to||r.prev+1)-l.from))}"></i></div><span>${k.stars} stars in total. ${l.to?`${l.to-k.stars} more to Level ${l.n+1}.`:'Top level reached.'}</span></div>${foot}</div>`;
@@ -3981,8 +3987,9 @@ const ACT={
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
   k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,...(p.gk?{gk:true}:{}),warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});const art=$('.gc[aria-pressed=true] .art');if(art)art.dataset.m='goal';if(k.firstPicks)delete k.firstPicks;save();buzz(12);go('home',{bi:p.sel??1})},
  btab:d=>boardSet(+d.i),
- bplay:()=>{playDia($('.bdw .dia'));Stats.track('goal_animation_played',{where:'board'})},
+ bplay:()=>{playDia($('.bdw .dia:not(.nb)'));Stats.track('goal_animation_played',{where:'board'})},
  bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u);Stats.track('goal_read_aloud')},
+ scplay:(d,el)=>{if(UI.screen==='checkin'&&UI.ci?.busy)return;playDia(el.querySelector('.dia:not(.nb)'));Stats.track('goal_animation_played',{where:el.closest('.wage')?'landing':el.closest('.first3')?'setup':'checkin'})},
  checkin:()=>{const k=kid();if(!canCheck(k)){render();return}go('checkin',{ci:{res:k.active.goals.map(()=>null),feel:null,i:0}})},
  res:(d,el)=>{const c=UI.ci;if(c.busy)return;c.busy=true;const i=c.i;c.res[i]=d.r;document.querySelectorAll('.ans button').forEach(b=>b.classList.toggle('sel',b.dataset.r===d.r));buzz(12);ansFly(el,i,d.r);
   const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus(1)};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,RM()?280:520);else playDia($('.cib .dia'),next,1500)},
@@ -4134,7 +4141,10 @@ document.addEventListener('change',e=>{if(e.target.id==='pos')mcLive()});
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}
  if($('.btn.wait')&&canCheck(k))render()},30000);
-document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
+document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');
+ // The welcome header shoots from a tap anywhere on it, apart from its buttons and the text beside them.
+ if(!t&&e.target.closest('.whero:not(.nogl)')&&!e.target.closest('a,button,.wcta')&&!RM()){ACT.wshoot();return}
+ if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();if(MOVED)Stats.track('moved_from_old_address',{signed_in_again:/Sign in/.test(MOVED)});twitchLoop();Cloud.init();if(MOVED)setTimeout(()=>toast(MOVED),900);
  addEventListener('online',()=>Cloud.retry());document.addEventListener('visibilitychange',()=>{if(!document.hidden)Cloud.retry()});
  if(QS.get('checkout')==='done'){history.replaceState(null,'',ROOT);let n=0;const t=setInterval(async()=>{n++;
