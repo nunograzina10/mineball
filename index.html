@@ -19,11 +19,14 @@
 <meta name="theme-color" content="#1d1240">
 <title>Myneball</title>
 <meta name="description" content="Three small, age-matched goals for every training and match. Kids aged 5 to 12 check in afterwards, earn stars and unlock rewards their parents set.">
-<meta property="og:title" content="Myneball"><meta property="og:description" content="Three things to try at every training and match. For football and basketball players aged 5 to 12.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Myneball">
+<meta property="og:title" content="Myneball: three small goals. One proud kid.">
+<meta property="og:description" content="Your kid gets three things to try before each training or match, says how it went and earns stars towards a reward you pick. Football and basketball, ages 5 to 12.">
 <link rel="canonical" href="https://myneball.com/"><meta property="og:url" content="https://myneball.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:image" content="https://myneball.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Myneball badge: a kid with both arms raised inside a round badge, with three gold stars above it">
+<!-- Chat apps keep a copy of this picture by address, so a new picture needs a new file name. og-image.png stays for links shared before. -->
+<meta property="og:image" content="https://myneball.com/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A floodlit pitch with the ball in the net and three gold stars over the goal. Three things to try at every match.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1946,7 +1949,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
  async redeem(code){this.need();if(!this.user)throw new Error('Sign in to use a code.');const{data,error}=await this.sb.rpc('redeem_code',{p_code:code});
   if(error)throw new Error(error.code==='P0001'&&error.message?error.message.replace(/\.?$/,'.'):"Couldn't check the code. Try again in a minute.");
   DB.plan={tier:'premium',source:'comp',until:data?Date.parse(data):null};saveLocal()},
- redirect(){return location.origin+location.pathname},
+ redirect(){return location.origin+ROOT},
  async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,consent_at:new Date().toISOString()},emailRedirectTo:this.redirect()}});
   if(error)throw error;if(!data.session)return 'confirm';await this.adopt(data.user)},
  async signIn(email,pw){this.need();const{data,error}=await this.sb.auth.signInWithPassword({email,password:pw});
@@ -3169,6 +3172,16 @@ const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">
 
 // Which sport the screen speaks: the sport being set up in a form, the homepage choice before sign-in, otherwise the current player's.
 function sportNow(){const s=UI.screen;if((s==='ob'||s==='newkid')&&UI.sport)return UI.sport;if(['welcome','auth'].includes(s)||!kid())return DB.sport||'football';return sportOf(kid())}
+// Each sport has its own address, so a shared link shows that sport's picture. Chat apps read the tags of the page behind the
+// link without running the app, so basketball's tags live in basketball.html. The tags here change too, because a phone's
+// share sheet reads the open page.
+const ROOT=location.pathname.replace(/(index|basketball)(\.html)?$/,'');
+const setMeta=(p,v)=>document.querySelector(`meta[property="${p}"]`).setAttribute('content',v);
+function sportLink(){if(PREVIEW||!location.protocol.startsWith('http'))return;const bb=SPORT.id==='basketball',url='https://myneball.com/'+(bb?'basketball':'');
+ const q=new URLSearchParams(location.search);q.delete('sport');const to=ROOT+(bb?'basketball':'')+(q.size?'?'+q:'')+location.hash;
+ if(to!==location.pathname+location.search+location.hash)try{history.replaceState(history.state,'',to)}catch(e){}
+ $('link[rel=canonical]').href=url;setMeta('og:url',url);setMeta('og:image','https://myneball.com/share'+(bb?'-basketball':'')+'.jpg');
+ setMeta('og:image:alt',bb?'A floodlit court with the ball through the hoop and three gold stars. Three things to try at every game.':'A floodlit pitch with the ball in the net and three gold stars over the goal. Three things to try at every match.')}
 function render(){const was=GOING?null:mRects(),mt=GOING?null:mtRects(),ps=UI.screen==='parent'&&PREVSCR==='parent';
  if(!DB.account&&!['auth','welcome','feedback'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth','feedback'].includes(UI.screen))UI.screen='welcome';
@@ -3177,7 +3190,7 @@ function render(){const was=GOING?null:mRects(),mt=GOING?null:mtRects(),ps=UI.sc
  if(ticketGate())return;
  UI.trail=UI.screen==='parent'&&PREVSCR!=='parent'&&!RM();
  const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
- useSport(sportNow());document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
+ useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='parent')document.querySelectorAll('.pbody>.card').forEach((c,i)=>{if(i)c.dataset.mt='c'+(UI.ptab||'progress')+(c.querySelector('h2')?.textContent||i)});
  barsPlay();holdBack();if(was)mPlay(was);if(mt)mtPlay(mt,ps);if(GOING)document.body.classList.remove('navdown');
@@ -3427,7 +3440,7 @@ setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
 if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();twitchLoop();Cloud.init();if(MOVED)setTimeout(()=>toast(MOVED),900);
  addEventListener('online',()=>Cloud.retry());document.addEventListener('visibilitychange',()=>{if(!document.hidden)Cloud.retry()});
- if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
+ if(QS.get('checkout')==='done'){history.replaceState(null,'',ROOT);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();Stats.track('checkout_completed',{interval:DB.plan.interval,mode:'stripe'});go('paid',{coFrom:DB.ticketDue?'ob':null});return}}
   if(n>8){clearInterval(t);toast('Payment received. Your Season Ticket can take a minute to show up.')}},2500)}}
 }
