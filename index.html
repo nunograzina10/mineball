@@ -483,7 +483,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .dia .au{stroke:var(--au,#e8c26a)}
 .dia .hole,.dia .bub,.dia .cn{fill:var(--bd,#1d1240)}
 .dia .me{fill:var(--me,#6b3df0);stroke:var(--ch,#f1edfa);stroke-width:2.5}
-.dia .bl{fill:#fff;stroke:#1a1036;stroke-width:1.2}.dia .bs{fill:#1a1036}.dia .bs.ln{fill:none;stroke:#1a1036;stroke-width:1.1}
+.dia .bl{fill:#fff;stroke:#1a1036;stroke-width:1.2}.dia .bl.or{fill:#ee7a2b}.dia .bs{fill:#1a1036}.dia .bs.ln{fill:none;stroke:#1a1036;stroke-width:1.1}
 .dia text{font-family:var(--disp);text-anchor:middle}.dia .nr{font-weight:700;font-size:18px;fill:var(--nr,#fff)}
 .dia .w{font-weight:600;font-size:19px;fill:var(--ch,#f1edfa)}.dia .w.au{stroke:none;font-size:22px;font-weight:700;fill:var(--au,#e8c26a)}
 .st .fl{fill:var(--fl,#2a1a61)}.st .pl{stroke:var(--pl,#4f3da0);stroke-width:1.8}.st .ch{stroke-width:2.6}.st .au{stroke-width:4}.st .th{stroke-width:2.4}
@@ -1558,7 +1558,7 @@ const byId=(id,cat,sp)=>{if(DRAW[id])return id;const f=(sp==='basketball'?'b':''
 const drawId=g=>g.st>1&&DRAW[g.gid+'_'+g.st]?g.gid+'_'+g.st:g.gid;
 const goalName=g=>{const d=DRAW[drawId(g)];return d?d.split('|')[0]:g.t};
 const BALLF='<circle class="bl" r="8"/><path class="bs" d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1Z"/>';
-const BALLB='<circle class="bl" r="8.500"/><path class="bs ln" d="M-8.500 0H8.500M0 -8.500V8.500M-6 -6Q-1.500 0 -6 6M6 -6Q1.500 0 6 6"/>';
+const BALLB='<circle class="bl or" r="8.500"/><path class="bs ln" d="M-8.500 0H8.500M0 -8.500V8.500M-6 -6Q-1.500 0 -6 6M6 -6Q1.500 0 6 6"/>';
 // The players: one jointed body drawn from code. Every kid has the same body. Hair, eyes and skin are theirs to choose.
 // The ground is at y 214, a player is about 122 tall and faces right.
 // Angles are in degrees. 0 is straight down and a positive angle swings forward. Knees and elbows only store how far they are bent.
@@ -1781,7 +1781,7 @@ function head(j,c){const {v}=j,h=j.head,m=v.mouth,s=1.2*(c.head||1),sk=c.skin,dk
 // How big each ball is, from the middle to the edge. About a sixth of a kid's height across, like the real thing.
 const BALLR={fb:11,bb:12.4};
 function ballArt(kind,b){const s=BALLR[kind]/(kind==='bb'?8:7.6)*(b.z||1);return `<g transform="translate(${r1(b.x)} ${r1(b.y)}) rotate(${r1(b.r||0)}) scale(${s})">`+(kind==='bb'
- ?'<circle r="9.4" fill="#0c0620"/><circle r="8" fill="#fff"/><path d="M-8 0H8M0 -8V8M-5.7 -5.7Q-1.4 0 -5.7 5.7M5.7 -5.7Q1.4 0 5.7 5.7" fill="none" stroke="#1a1036" stroke-width="1.1"/>'
+ ?'<circle r="9.4" fill="#0c0620"/><circle r="8" fill="#ee7a2b"/><path d="M-8 0H8M0 -8V8M-5.7 -5.7Q-1.4 0 -5.7 5.7M5.7 -5.7Q1.4 0 5.7 5.7" fill="none" stroke="#1a1036" stroke-width="1.1"/>'
  :'<circle r="9" fill="#0c0620"/><circle r="7.6" fill="#fff"/><path d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1ZM-1.6 -7.4L0 -5.4L1.6 -7.4ZM7.4 -1.8L5.2 -1.6L6.2 1.6L7.6 1.2ZM-7.4 -1.8L-5.2 -1.6L-6.2 1.6L-7.6 1.2ZM3 7L3.4 4.8L5.6 5.2ZM-3 7L-3.4 4.8L-5.6 5.2Z" fill="#1a1036"/>')+'</g>'}
 const shadow=(x,y,w)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(Math.max(2,w))}" ry="${r1(Math.max(.8,w*.16))}" fill="#120a30"/>`;
 
@@ -3008,7 +3008,7 @@ vec4 fb(vec3 n,float px){vec3 a=abs(n);const float g=1.618034;vec3 q=vec3(dot(a,
  float pe=p-h1,se=min(abs(pe),max(h1-h2,p>h1?1.:0.));float w=.006+px*.35;
  vec3 c=mix(vec3(.955,.94,.985),PAN,smoothstep(-w,w,pe-.004));float s=1.-smoothstep(.004,.010+px*.5,se);return vec4(mix(c,vec3(.16,.10,.34),s*.75),s);}
 vec4 bb(vec3 n,float px){float d=min(abs(n.x),abs(n.y));float c=abs(abs(n.x)-(.50+.36*n.z*n.z*n.z*n.z+.10*n.y*n.y));d=min(d,c*.82);
- vec3 k=vec3(.835,.585,.215);k*=.965+.07*sin(n.x*95.)*sin(n.y*95.)*sin(n.z*95.)*(1.-smoothstep(.01,.03,px));float s=1.-smoothstep(.020,.030+px,d);return vec4(mix(k,vec3(.13,.07,.20),s),s);}`;
+ vec3 k=vec3(.93,.475,.14);k*=.965+.07*sin(n.x*95.)*sin(n.y*95.)*sin(n.z*95.)*(1.-smoothstep(.01,.03,px));float s=1.-smoothstep(.020,.030+px,d);return vec4(mix(k,vec3(.13,.07,.20),s),s);}`;
 // The welcome header is a real 3D pitch or court, drawn with WebGL and no library. The ball is struck, the net moves, and the
 // ball comes back to the front. It plays when the page opens, when the sport is switched, when the ball is tapped, and every
 // 9 seconds while the header is on screen. Between shots nothing is drawn. Under reduced motion one still frame is shown.
