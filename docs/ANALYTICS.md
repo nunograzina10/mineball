@@ -11,7 +11,7 @@ Myneball counts how the app is used with PostHog, hosted in the EU. Nothing load
 5. In Settings, Project:
    - Under General, turn on **Discard client IP data**. Then delete the bracketed note in the PostHog row of `privacy.html`.
    - Under Replay, turn on **Record user sessions**. Replay only starts on the screens listed below.
-   - Under Web analytics, add `https://nunograzina10.github.io` to the authorized URLs.
+   - Under Web analytics, add `https://myneball.com` to the authorized URLs.
 6. Sign the PostHog DPA (Settings, Organization, Legal) before going live.
 
 The key is a public key and is meant to be in the page. Never paste a PostHog personal API key (`phx_`) into `index.html`.
