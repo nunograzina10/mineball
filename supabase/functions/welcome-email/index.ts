@@ -3,7 +3,7 @@
 // Deploy: supabase functions deploy welcome-email --no-verify-jwt
 // Secrets (set with `supabase secrets set`, never committed):
 //   RESEND_API_KEY      a Resend API key with "Sending access" only
-//   MAIL_FROM           optional, defaults to Myneball <hello@mail.myneball.com>
+//   MAIL_FROM           optional, defaults to Myneball <hello@myneball.com>
 //   MAIL_REPLY_TO       optional, where replies go
 // The shared secret the trigger sends is read from the Vault (welcome_email_secret) through
 // public.welcome_hook_secret(), which only the service role can call. WELCOME_HOOK_SECRET overrides it.
@@ -22,7 +22,7 @@ const esc = (s: string) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
   );
 
-const FROM = Deno.env.get("MAIL_FROM") || "Myneball <hello@mail.myneball.com>";
+const FROM = Deno.env.get("MAIL_FROM") || "Myneball <hello@myneball.com>";
 
 let cachedSecret = Deno.env.get("WELCOME_HOOK_SECRET") || "";
 async function hookSecret() {

@@ -10,15 +10,15 @@ Without this setup Supabase uses its built-in mailer, which only sends to the pr
 ## 1. Resend account and sending domain
 
 1. Sign up at resend.com. The free plan covers 3,000 emails a month and 100 a day, which is plenty for now.
-2. Under Domains, add `mail.myneball.com`, a subdomain used only for sending. A subdomain keeps the main domain's reputation apart from app mail. Pick the EU (Ireland) region.
-3. Resend lists the DNS records to add at your domain's DNS provider: a TXT record for DKIM (`resend._domainkey`), and an MX and a TXT record for SPF on `send.mail`. Copy them exactly. Myneball's DNS is on Cloudflare: in the zone for myneball.com, enter only the part before `.myneball.com` as the name (for example `resend._domainkey.mail`), and leave the records as DNS only, not proxied. Resend may also offer to add them in Cloudflare for you.
+2. Under Domains, add `myneball.com` and pick the EU (Ireland) region. Mail goes out from `hello@myneball.com`. The older subdomain `mail.myneball.com` can stay verified as a fallback.
+3. Resend lists the DNS records to add at your domain's DNS provider: a TXT record for DKIM (`resend._domainkey`), and an MX and a TXT record for SPF on `send`. Copy them exactly. Myneball's DNS is on Cloudflare: in the zone for myneball.com, enter only the part before `.myneball.com` as the name (for example `resend._domainkey`), and leave the records as DNS only, not proxied. Resend may also offer to add them in Cloudflare for you.
 4. Also add a DMARC record, so Gmail and Outlook trust the mail. One TXT record on `_dmarc.myneball.com`, starting gently:
    ```
    v=DMARC1; p=none; rua=mailto:you@example.com
    ```
    Once a few weeks of mail have gone out cleanly, change `p=none` to `p=quarantine`.
 5. Click Verify in Resend. DNS can take from a few minutes to a few hours.
-6. Under API Keys, create two keys with **Sending access** on that domain only: one called `supabase-smtp` and one called `welcome-email`. Two keys means either can be revoked without breaking the other. Resend only shows a key once, so paste it straight into the step that needs it. Never commit a key, and never put one in `index.html`.
+6. Under API Keys, create two keys with **Sending access** on `myneball.com` only: one called `supabase-smtp` and one called `welcome-email`. Two keys means either can be revoked without breaking the other. Resend only shows a key once, so paste it straight into the step that needs it. Never commit a key, and never put one in `index.html`.
 
 ## 2. Supabase account emails over Resend
 
@@ -26,7 +26,7 @@ In the Supabase dashboard, Authentication, Emails, SMTP Settings, turn on custom
 
 | Field | Value |
 |---|---|
-| Sender email | `hello@mail.myneball.com` (any address on the verified domain) |
+| Sender email | `hello@myneball.com` |
 | Sender name | `Myneball` |
 | Host | `smtp.resend.com` |
 | Port | `465` |
@@ -56,7 +56,7 @@ Test it: sign up in the app with an address you can read, then use "Forgot passw
    ```
    supabase functions deploy welcome-email --no-verify-jwt
    ```
-2. In Edge Functions, Secrets, add `RESEND_API_KEY` with the `welcome-email` key. Optional: `MAIL_FROM` (defaults to `Myneball <hello@mail.myneball.com>`) and `MAIL_REPLY_TO`. When a reply-to is set, the email tells parents they can reply.
+2. In Edge Functions, Secrets, add `RESEND_API_KEY` with the `welcome-email` key. Optional: `MAIL_FROM` (defaults to `Myneball <hello@myneball.com>`) and `MAIL_REPLY_TO`. When a reply-to is set, the email tells parents they can reply.
 3. Put the project ref into the function address near the top of [`supabase/welcome-email.sql`](../supabase/welcome-email.sql), then run it in the SQL editor. It makes the shared secret in the Vault, so nobody has to copy it around.
 
 How it behaves:
