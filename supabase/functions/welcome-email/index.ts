@@ -1,10 +1,10 @@
-// Sends the Mine Ball welcome email through Resend, once a parent's email is confirmed.
+// Sends the Myneball welcome email through Resend, once a parent's email is confirmed.
 // It's called by the database trigger in supabase/welcome-email.sql, never by the app.
 // Deploy: supabase functions deploy welcome-email --no-verify-jwt
 // Secrets (set with `supabase secrets set`, never committed):
 //   RESEND_API_KEY      a Resend API key with "Sending access" only
 //   WELCOME_HOOK_SECRET the same random value stored in the Vault as welcome_email_secret
-//   MAIL_FROM           for example: Mine Ball <hello@mail.example.com>, on a domain verified in Resend
+//   MAIL_FROM           for example: Myneball <hello@mail.example.com>, on a domain verified in Resend
 //   MAIL_REPLY_TO       optional, where replies go
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -32,7 +32,7 @@ function same(a: string, b: string) {
 
 const STEPS = [
   "Add your player and set a grown-up PIN. The PIN keeps rewards, messages and settings for you.",
-  "Before each training or match, your player opens Mine Ball and gets three goals picked for their age.",
+  "Before each training or match, your player opens Myneball and gets three goals picked for their age.",
   "Afterwards they check in on how it went and earn stars. You can set a reward for them to save up for.",
 ];
 
@@ -50,7 +50,7 @@ function html(name: string, email: string, canReply: boolean) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>Your Mine Ball account is ready</title>
+<title>Your Myneball account is ready</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
   body { margin: 0; padding: 0; background: #0f0b1a; }
@@ -67,12 +67,12 @@ function html(name: string, email: string, canReply: boolean) {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
         <tr>
           <td class="pad" style="padding:0 32px 22px;">
-            <img src="${WORDMARK}" width="128" height="32" alt="Mine Ball" style="display:block;border:0;width:128px;height:auto;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:26px;font-weight:700;color:#f1edfa;">
+            <img src="${WORDMARK}" width="137" height="39" alt="Myneball" style="display:block;border:0;width:137px;height:auto;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:26px;font-weight:700;color:#f1edfa;">
           </td>
         </tr>
         <tr>
           <td class="pad" style="background:#1a1429;border-top:3px solid #e8c26a;border-radius:4px 4px 14px 14px;padding:30px 32px 32px;font-family:Barlow,Arial,sans-serif;color:#f1edfa;">
-            <h1 style="margin:0 0 18px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:28px;font-weight:700;line-height:1.1;color:#f1edfa;">Your Mine Ball account is ready</h1>
+            <h1 style="margin:0 0 18px;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:28px;font-weight:700;line-height:1.1;color:#f1edfa;">Your Myneball account is ready</h1>
             <p style="margin:0 0 12px;font-size:16px;line-height:1.55;color:#f1edfa;">${hi}</p>
             <p style="margin:0 0 22px;font-size:16px;line-height:1.55;color:#f1edfa;">Your email is confirmed. Here is what happens next.</p>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px;">${steps}
@@ -80,7 +80,7 @@ function html(name: string, email: string, canReply: boolean) {
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="background:#6b3df0;border-radius:10px;">
-                  <a class="btn" href="${APP_URL}" style="display:inline-block;padding:14px 26px;font-family:Barlow,Arial,sans-serif;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;">Open Mine Ball</a>
+                  <a class="btn" href="${APP_URL}" style="display:inline-block;padding:14px 26px;font-family:Barlow,Arial,sans-serif;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;">Open Myneball</a>
                 </td>
               </tr>
             </table>
@@ -89,12 +89,12 @@ function html(name: string, email: string, canReply: boolean) {
         </tr>
         <tr>
           <td class="pad" style="padding:22px 32px 0;font-family:Barlow,Arial,sans-serif;font-size:13px;line-height:1.55;color:#a49cbc;">
-            You're getting this because a Mine Ball account was made with ${esc(email)}. This is the only email we send when you sign up.
+            You're getting this because a Myneball account was made with ${esc(email)}. This is the only email we send when you sign up.
           </td>
         </tr>
         <tr>
           <td class="pad" style="padding:12px 32px 0;font-family:Barlow,Arial,sans-serif;font-size:13px;line-height:1.55;color:#a49cbc;">
-            Mine Ball sets small goals for young football and basketball players before each training and match.
+            Myneball sets small goals for young football and basketball players before each training and match.
           </td>
         </tr>
       </table>
@@ -113,12 +113,12 @@ function text(name: string, email: string, canReply: boolean) {
     "",
     ...STEPS.map((s, i) => `${i + 1}. ${s}`),
     "",
-    `Open Mine Ball: ${APP_URL}`,
+    `Open Myneball: ${APP_URL}`,
     "",
     "On a phone, open it in the browser and add it to your home screen, so your player finds it before training." +
     (canReply ? " Something not working? Reply to this email." : ""),
     "",
-    `You're getting this because a Mine Ball account was made with ${email}. This is the only email we send when you sign up.`,
+    `You're getting this because a Myneball account was made with ${email}. This is the only email we send when you sign up.`,
   ].join("\n");
 }
 
@@ -158,7 +158,7 @@ Deno.serve(async (req) => {
       from: Deno.env.get("MAIL_FROM"),
       to: [user.email],
       ...(replyTo ? { reply_to: replyTo } : {}),
-      subject: "Your Mine Ball account is ready",
+      subject: "Your Myneball account is ready",
       html: html(name, user.email, !!replyTo),
       text: text(name, user.email, !!replyTo),
       tags: [{ name: "kind", value: "welcome" }],

@@ -1,9 +1,9 @@
 # Email
 
-Mine Ball sends two kinds of email, and both go out through [Resend](https://resend.com):
+Myneball sends two kinds of email, and both go out through [Resend](https://resend.com):
 
 - **Account emails** from Supabase Auth: confirm your email, reset your password, change of email and sign-in links. Supabase hands them to Resend over SMTP. The templates are in [`supabase/emails/`](../supabase/emails/).
-- **App emails** that Mine Ball sends itself. Today that's only the welcome email, sent once a parent's email is confirmed, by the [`welcome-email`](../supabase/functions/welcome-email/index.ts) Edge Function through Resend's API.
+- **App emails** that Myneball sends itself. Today that's only the welcome email, sent once a parent's email is confirmed, by the [`welcome-email`](../supabase/functions/welcome-email/index.ts) Edge Function through Resend's API.
 
 Without this setup Supabase uses its built-in mailer, which only sends to the project team's own addresses and a handful an hour. It's fine for testing, not for real parents.
 
@@ -27,7 +27,7 @@ In the Supabase dashboard, Authentication, Emails, SMTP Settings, turn on custom
 | Field | Value |
 |---|---|
 | Sender email | `hello@mail.example.com` (any address on the verified domain) |
-| Sender name | `Mine Ball` |
+| Sender name | `Myneball` |
 | Host | `smtp.resend.com` |
 | Port | `465` |
 | Username | `resend` |
@@ -41,14 +41,14 @@ In Authentication, Emails, Templates, paste each file's whole contents into the 
 
 | Template | File | Subject |
 |---|---|---|
-| Confirm signup | [`confirm-signup.html`](../supabase/emails/confirm-signup.html) | Confirm your email for Mine Ball |
-| Reset password | [`reset-password.html`](../supabase/emails/reset-password.html) | Reset your Mine Ball password |
-| Change email address | [`change-email.html`](../supabase/emails/change-email.html) | Confirm your new email for Mine Ball |
-| Magic link | [`magic-link.html`](../supabase/emails/magic-link.html) | Your Mine Ball sign-in link |
+| Confirm signup | [`confirm-signup.html`](../supabase/emails/confirm-signup.html) | Confirm your email for Myneball |
+| Reset password | [`reset-password.html`](../supabase/emails/reset-password.html) | Reset your Myneball password |
+| Change email address | [`change-email.html`](../supabase/emails/change-email.html) | Confirm your new email for Myneball |
+| Magic link | [`magic-link.html`](../supabase/emails/magic-link.html) | Your Myneball sign-in link |
 
 They use Supabase's own placeholders (`{{ .ConfirmationURL }}`, `{{ .Email }}`, `{{ .Data.name }}`), so don't edit those parts. The wordmark at the top is served from [`email/wordmark.png`](../email/wordmark.png) on the live site, so leave that file where it is.
 
-Test it: sign up in the app with an address you can read, then use "Forgot password". Both should arrive from Mine Ball, and Resend's Emails page lists each one with its delivery status.
+Test it: sign up in the app with an address you can read, then use "Forgot password". Both should arrive from Myneball, and Resend's Emails page lists each one with its delivery status.
 
 ## 3. The welcome email
 
@@ -59,7 +59,7 @@ Test it: sign up in the app with an address you can read, then use "Forgot passw
 2. Make a long random secret (for example `openssl rand -hex 32`) and set the function's secrets:
    ```
    supabase secrets set RESEND_API_KEY=re_... WELCOME_HOOK_SECRET=<the random value> \
-     MAIL_FROM="Mine Ball <hello@mail.example.com>" MAIL_REPLY_TO=you@example.com
+     MAIL_FROM="Myneball <hello@mail.example.com>" MAIL_REPLY_TO=you@example.com
    ```
    `MAIL_REPLY_TO` is optional. When it's set, the email tells parents they can reply.
 3. In the SQL editor, store the function's address and the same secret in the Vault:
