@@ -64,8 +64,8 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `landing_age_picked`, `landing_more_goals` | An age picked, or more sample goals asked for, on the landing page | `age`, `times` |
 | `player_editor_opened`, `player_saved` | My player: the jersey and looks editor opened or saved | `tab`, `from`, `sport` |
 | `album_opened`, `album_page_turned` | The sticker album opened from a celebration, or a page turned | `from` |
-| `goal_animation_played` | A goal's animation played | `where` (board or album) |
-| `goal_read_aloud` | Read it to me on the goal board | |
+| `goal_animation_played` | A goal's animation played | `where` (board, album, landing, setup or checkin) |
+| `goal_read_aloud` | Read it to me on the goal board. The button is hidden for now, so nothing is sent | |
 | `feedback_started`, `feedback_copied` | The feedback form opened the mail app, or the message was copied | `kind`, `from` |
 | `pin_forgotten` | Forgot the parent PIN | |
 | `moved_from_old_address` | A family's players came over from the old github.io address | `signed_in_again` |
