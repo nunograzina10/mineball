@@ -143,7 +143,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .note{display:flex;gap:14px;align-items:flex-start;background:var(--gold2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .note svg.i{color:var(--accd);margin-top:2px}
 .note q{display:block;font-family:var(--disp);font-size:21px;font-weight:600;line-height:1.15;quotes:none;margin-top:4px}
-label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+label.f,.fl2{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:16px}
 .in:focus{outline:none;border-color:var(--g);background:var(--sf)}
 .kits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
@@ -483,6 +483,10 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .dia .bl{fill:#fff;stroke:#1a1036;stroke-width:1.2}.dia .bs{fill:#1a1036}.dia .bs.ln{fill:none;stroke:#1a1036;stroke-width:1.1}
 .dia text{font-family:var(--disp);text-anchor:middle}.dia .nr{font-weight:700;font-size:18px;fill:var(--nr,#fff)}
 .dia .w{font-weight:600;font-size:19px;fill:var(--ch,#f1edfa)}.dia .w.au{stroke:none;font-size:22px;font-weight:700;fill:var(--au,#e8c26a)}
+.st .fl{fill:var(--fl,#2a1a61)}.st .pl{stroke:var(--pl,#4f3da0);stroke-width:1.8}.st .ch{stroke-width:2.6}.st .au{stroke-width:4}.st .th{stroke-width:2.4}
+.st .run{stroke-dasharray:2 9}.st .lk{stroke-width:2.4;stroke-dasharray:7 8}.st .dot{stroke-dasharray:1 9;stroke-width:5}
+.st .k,.st .post,.st .net{fill:none;stroke-linecap:round;stroke-linejoin:round}.st .k{stroke:#0c0620}.st .post{stroke:#f1edfa}.st .net{stroke:#8d7bd0;stroke-width:1.1}.st .net.on{stroke:#d9d2ec;stroke-width:1.6}
+.st .bub{fill:#1d1240;stroke:#f1edfa}.st .w,.st .w.au{paint-order:stroke;stroke:#1d1240;stroke-width:5px;stroke-linejoin:round}
 .dia .nd{fill:var(--bd,#1d1240);stroke:var(--ink);stroke-width:2.5}.dia .nd.did{fill:var(--gold)}.dia .nd.almost{fill:var(--g)}.dia .nd.not{stroke-dasharray:4 5}
 .dia .ndt{font-weight:700;font-size:21px;fill:var(--ink)}.dia .ndt.did{fill:var(--acci)}
 /* Home with goals set: a one-line header that runs into the board */
@@ -575,13 +579,13 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .slots{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:372px}
 .slot{position:relative;display:flex;flex-direction:column;min-height:0;border:2px dashed #8b7dba;border-radius:6px}
 .slot:first-child{grid-row:span 2}
-.slot .art{flex:1;min-height:0;overflow:hidden;opacity:.55;--bd:#ebe5fb;--pl:#a99cd4;--ch:#4a3a86;--me:#8b7dba;--au:#4a3a86}
+.slot .art{flex:1;min-height:0;overflow:hidden;opacity:.55;--bd:#ebe5fb;--pl:#a99cd4;--ch:#4a3a86;--me:#8b7dba;--au:#4a3a86;--fl:#d9d0f2}
 .slot .cap{padding:6px 8px 8px;font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.02;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .slot:first-child .cap{font-size:27px}
 .slot.did,.slot.almost{border:5px solid #fff;background:#fff;box-shadow:0 2px 5px rgba(26,16,54,.35);transform:rotate(-1.4deg)}.slot.almost{transform:rotate(1.5deg)}
-.slot.did .art{opacity:1;background:#6b3df0;--bd:#6b3df0;--pl:#8f6bf6;--ch:#fff;--me:#1a1036;--au:#f6dc9a}
-.slot.did:first-child .art{background:#1d1240;--bd:#1d1240;--pl:#4a3a86;--me:#6b3df0;--au:#e8c26a}
-.slot.almost .art{opacity:1;background:#c9bcf0;--bd:#c9bcf0;--pl:#ab9be0;--ch:#1a1036;--me:#6b3df0;--au:#1a1036}
+.slot.did .art{opacity:1;background:#6b3df0;--bd:#6b3df0;--pl:#8f6bf6;--ch:#fff;--me:#1a1036;--au:#f6dc9a;--fl:#4a28b0}
+.slot.did:first-child .art{background:#1d1240;--bd:#1d1240;--pl:#4a3a86;--me:#6b3df0;--au:#e8c26a;--fl:#2a1a61}
+.slot.almost .art{opacity:1;background:#c9bcf0;--bd:#c9bcf0;--pl:#ab9be0;--ch:#1a1036;--me:#6b3df0;--au:#1a1036;--fl:#b3a2e6}
 .slot .tg{position:absolute;right:5px;top:5px;padding:1px 8px;border-radius:3px;background:#1a1036;color:#fff;font-weight:600;font-size:13px}
 .slot .sn{margin:auto;font-family:var(--disp);font-weight:700;font-size:52px;color:#8b7dba}
 .slot.stick{animation:stick .32s cubic-bezier(.2,.8,.3,1) calc(var(--i)*.16s + .1s) backwards}@keyframes stick{from{transform:translateY(90px) rotate(9deg) scale(1.15);opacity:0}}
@@ -741,7 +745,12 @@ body.jlock{overflow:hidden}
 .jnum button{flex:none;width:54px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .jnum button:active{transform:scale(.94)}
 [data-skin=midnight] .jnum button{border-color:#3a2f5c}
-.jbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:20px}
+.jwho{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jwho button{padding:0 0 9px;border-radius:14px 14px 14px 4px;background:#1d1240;border:1px solid #3a2f5c;overflow:hidden;font-family:var(--disp);font-weight:700;font-size:19px;line-height:1;color:var(--mut)}
+.jwho svg{display:block;width:100%;height:84px;margin-bottom:8px;background:#2a1a61}.jwho text{font-family:var(--disp)}
+.jwho button[aria-pressed=true]{border-color:var(--neon);color:#fff;box-shadow:0 0 14px rgba(176,107,255,.45)}
+.jbtns{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:1;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:8px -20px calc(-18px - env(safe-area-inset-bottom));padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:var(--sf)}
+[data-skin=midnight] .jbtns{background:#17112a}
 .jbtns .btn{min-height:52px}
 /* Colour wheel */
 .cpk{margin-top:14px}
@@ -1310,42 +1319,41 @@ const SPORTS={
   t:{kickoff:'tip-off',end:'final buzzer',field:'court',match:'game',kit:'jersey',kitC:'Jersey colour',num:'Jersey number',ball:'A new basketball',pro:'Watch a pro game',when:"Saturday's game",ask:'Did you keep your eyes up while dribbling?',pos:'Guard',fan:'young basketball players',short:'Make 3 bounce passes',young:'Take 2 shots at the basket',older:'Throw a skip pass across to the open side'}}
 };
 const sportOf=k=>SPORTS[k?.sport]?k.sport:'football';
-// ---------- The chalkboard: a short name and a drawing for every goal ----------
-// Each entry is 'Short name|drawing'. A drawing is a list of pieces on a 300 by 290 board, written as kind:x,y;x,y.
-//  Boards: g goal at the top, G own goal at the bottom, c halfway line, s touchline on the right, h hoop at the top, k centre court, _ ground.
-//  Pieces: m the player, o teammate, q the teammate to find, x opponent, ^ cone, ball, bb big ball, rim a hoop from the side, foot and boot close-ups,
-//          fig:x,y;pose>pose;who;flip a chalk figure (who: me, o, x or g for a grown-up), t and T a label (T is gold), say a speech bubble.
-//  Moves:  p pass or shot, r run, d dribble, l a look, a an arrow, w a line that stands still, i the ball going back without a line.
+// ---------- The chalkboard: a short name and a move for every goal ----------
+// Each entry is 'Short name|plan'. A plan is a list of pieces seen from above on a 300 by 290 board, written as kind:x,y;x,y. STAGE turns it into players.
+//  Boards: g goal at the top, G own goal at the bottom, c halfway line, s touchline on the right, h hoop at the top, k centre court.
+//  Pieces: m the player, o teammate, q the teammate to find, x opponent, ^ cone, ball, t and T a caption (T is gold), say a speech bubble.
+//  Moves:  p pass or shot, r run, d dribble, l a look, a an arrow, w a line that stands still, i the ball coming back without a line.
 //          A capital letter draws it in gold: that is the part the goal asks for. Moves play in order, and + plays one together with the move before it.
-//  =id reuses another goal's drawing on this sport's own court.
+//  =id reuses another goal's move on this sport's own court. An empty plan means the goal is about the body, and its script is in ACTS.
 const DRAW={
 p1:'Three passes|c m:150,225 o:50,130 o:150,60 o:250,130 P:150,225;50,130 i:50,130;150,225 P:150,225;150,60 i:150,60;150,225 P:150,225;250,130',
 p2:'Name first, then pass|c m:75,220 o:225,85 say:92,165;Rui! P:75,220;225,85',
 p3:'Look up first|c m:95,230 o:215,80 o:60,80 x:150,140 l:95,230;215,80 l:95,230;60,80 p:95,230;215,80',
-p4:'Inside of the foot|foot:95,170;in P:150,150;270,95 T:70,262;this_side',
-p5:'Pass with your other foot|foot:75,175 foot:160,175;all;flip P:165,95;262,40 T:182,262;other_foot',
+p4:'Inside of the foot|',
+p5:'Pass with your other foot|',
 p6:'Pass, then move|c m:80,225 o:225,190 x:165,120 p:80,225;225,190 R:80,225;60,130;130,65',
 p7:'Play a one-two|c m:80,240 x:115,150 o:230,165 P:80,240;230,165 +R:80,240;45,140;105,70 P:230,165;125,62',
 p8:"Who's behind you?|c m:150,160 x:220,245 o:150,45 L:150,160;220,245 L:150,160;75,245 p:150,45;150,160",
 p9:'Split the defenders|c m:150,245 x:98,150 x:202,150 o:150,55 P:150,245;150,55',
-d1:'Tiny touches|m:45,245 ^:95,185 ^:160,150 ^:225,110 D:45,245;118,225;118,165;185,175;192,110;250,55',
-d2:'Use both feet|foot:85,185;in foot:215,185;in;flip t:80,275;left t:220,275;right P:122,150;178,120 P:178,120;122,85 P:122,85;178,50',
-d3:'Freeze the ball|_ bb:160,206 boot:148,178;sole;-8 T:150,268;3_times',
-d4:'Try a step-over|foot:85,215;all bb:165,130 A:98,130;110,60;200,45;232,110;200,165',
+d1:'Tiny touches|',
+d2:'Use both feet|',
+d3:'Freeze the ball|',
+d4:'Try a step-over|',
 d5:'Slow, slow, go|s m:65,250 x:140,140 d:65,250;70,215;95,185 D:95,185;200,175;205,55 t:48,170;slow T:232,130;go',
 d6:'Dribble with your head up|c m:60,245 o:235,75 o:70,70 x:180,170 d:60,245;95,215;120,170 L:120,170;235,75 L:120,170;70,70',
 d7:'Go past on your other foot|s m:90,250 x:135,150 D:90,250;60,190;75,120;150,55 T:215,245;other_foot',
 d8:'Shield the ball|c m:150,155 x:108,108 ball:186,190 W:104,172;112,112;172,104',
 d9:'Hook it away|c m:140,175 x:140,90 D:140,175;215,165;245,240',
 s1:'Two shots|g m:150,235 P:150,235;112,42 i:112,42;150,235 P:150,235;188,42',
-s2:'Laces, toes down|_ boot:95,175;laces;38 bb:178,205 P:205,180;275,90 T:80,85;laces',
+s2:'Laces, toes down|',
 s3:'Pick a corner|g x:150,72 m:120,240 P:120,240;194,34',
 s4:'Shoot with your other foot|g m:90,225 P:90,225;182,36 T:205,225;other_foot',
 s5:'Follow your shot|g x:148,80 m:100,245 p:100,245;142,92 p:158,92;200,130 +R:100,245;160,230;192,150 P:200,130;188,38',
 s6:'One touch, shoot|g o:45,215 m:215,185 p:45,215;215,185 P:215,185;115,36',
 s7:'Look, then shoot|g m:105,235 x:140,72 L:105,235;190,36 p:105,235;190,36',
 f1:'Run back and help|G m:60,45 x:215,60 d:215,60;200,150 +R:60,45;50,150;135,195',
-f2:'Stay on your feet|_ fig:90,235;st>stance;me fig:222,235;run;x;flip bb:172,218',
+f2:'Stay on your feet|',
 f3:'Get between them and the goal|G x:205,70 m:70,95 ball:190,88 l:190,88;150,245 R:70,95;100,160;165,165',
 f4:'Win it back|c x:215,60 m:70,215 d:215,60;180,125 +R:70,215;150,155 D:150,155;90,130;75,65 T:215,235;2_times',
 f5:'Push them wide|s x:110,60 m:75,130 d:110,60;200,85;235,185 +R:75,130;120,190;185,200',
@@ -1353,69 +1361,69 @@ f6:"Shout: I've got this one|c m:105,215 x:215,120 o:55,95 say:120,160;I've_got_
 f7:'Chase it straight away|c x:160,150 m:95,225 d:160,150;210,110;205,50 +R:95,225;150,195;185,95',
 f8:'Get in the way|G x:150,45 m:55,165 p:150,45;150,150 +R:55,165;150,170',
 f9:'Be their shadow|c x:180,65 m:120,95 d:180,65;255,130;170,215 +R:120,95;185,140;115,225',
-f10:'Knees bent, on your toes|_ fig:150,235;st>stance;me A:95,262;95,240 A:205,262;205,240',
-f11:'Watch the ball|_ fig:75,235;stance;me fig:228,235;run;x;flip bb:175,218 L:84,152;160,205',
-f12:'Block it with your foot side-on|foot:80,175;in bb:150,160 foot:225,175;;flip A:20,125;62,125',
+f10:'Knees bent, on your toes|',
+f11:'Watch the ball|',
+f12:'Block it with your foot side-on|',
 f13:'Step in and take it|c x:50,80 x:250,120 m:140,240 p:50,80;160,102 +R:140,240;165,125',
 f14:'Clear it wide|G m:140,205 x:100,130 P:140,205;215,180;275,85',
 f15:'Stick with your player|g x:215,215 m:160,190 p:22,60;150,100 +r:215,215;215,135 +R:160,190;170,125',
 f16:'Fast, then small steps|c x:215,60 ball:200,82 m:60,250 r:60,250;130,165 R:130,165;178,108 t:62,185;fast T:205,165;small_steps',
-t1:'High-five someone|_ fig:104,235;st>hf;me fig:196,235;st>hf;o;flip',
+t1:'High-five someone|',
 t2:'Find the quiet one|c o:48,96 o:100,55 o:124,125 x:78,125 x:148,82 q:240,84 m:84,236 P:84,236;205,225;240,84',
 t3:'Find a big space|c x:65,95 o:105,80 x:75,150 o:115,130 ball:92,115 m:125,185 R:125,185;215,215;235,95',
-t4:'Pick them up again|_ fig:205,235;sad;o fig:115,235;st>arm;me say:95,85;Next_one!',
+t4:'Pick them up again|',
 t5:'Call for it|c m:225,120 o:70,225 x:120,110 say:215,70;Here!_Pass! P:70,225;225,120',
 t6:'Set up a goal|g m:50,205 o:215,165 P:50,205;215,165 p:215,165;180,36',
 t7:'Tell them where to go|c m:75,215 o:185,190 say:95,155;Go_wide! R:185,190;250,150;245,65',
 t8:'Give them the better shot|g m:80,165 x:105,105 o:220,140 P:80,165;220,140 p:220,140;184,36',
-t9:'Celebrate their goal|_ fig:100,235;st>up;me fig:200,235;st>up;o',
-m1:'Right to the end|_ fig:160,235;st>run;me w:40,150;95,150 w:25,175;85,175 w:45,200;100,200 T:150,268;last_minute',
-m2:'Thank your coach|_ fig:90,235;st>arm;me fig:215,235;st;g;flip say:88,95;Thanks,_coach!',
-m3:'Back on your feet|_ fig:75,235;down;me fig:215,235;down>up;me A:105,150;140,95;178,130',
-m4:'Big breath, go again|_ fig:150,235;st>calm;me W:98,120;82,150;98,180 W:202,120;218,150;202,180 W:78,105;55,150;78,195 W:222,105;245,150;222,195',
-m5:'Ask one question|_ fig:90,235;st>hf;me fig:215,235;st;g;flip say:78,87;Can_I_ask?',
+t9:'Celebrate their goal|',
+m1:'Right to the end|',
+m2:'Thank your coach|',
+m3:'Back on your feet|',
+m4:'Big breath, go again|',
+m5:'Ask one question|',
 m6:'First to be ready|^:235,85 o:65,120 o:50,190 o:95,235 m:115,175 R:115,175;215,105',
-m7:'Tell them what went well|_ fig:90,235;st>arm;me fig:215,235;st;g;flip say:92,90;I_did_it!',
-m8:'Shake hands|_ fig:108,235;st>shake;me fig:192,235;st>shake;x;flip',
-m9:'Stay calm with the referee|_ fig:90,235;st>calm;me fig:215,235;st>hf;g;flip',
+m7:'Tell them what went well|',
+m8:'Shake hands|',
+m9:'Stay calm with the referee|',
 bp1:'Three passes|=p1',bp2:'Name first, then pass|=p2',
-bp3:'Hands ready|_ fig:90,235;st>catch;me P:262,120;118,165',
-bp4:'Bounce it to them|_ fig:55,235;catch;me fig:245,235;catch;o;flip P:78,165;172,226 P:172,226;222,168 T:150,268;3_times',
+bp3:'Hands ready|',
+bp4:'Bounce it to them|',
 bp5:'Find the cutter|h m:65,215 x:150,150 q:240,215 r:240,215;185,95 +P:65,215;178,100',
 bp6:'Pass, then cut|h m:65,225 o:235,200 x:170,140 p:65,225;235,200 R:65,225;60,140;125,75',
 bp7:'Pass off the dribble|h m:45,245 x:130,140 o:240,140 d:45,245;100,205 P:100,205;240,140',
 bp8:'Fake one way, pass the other|h m:150,235 x:150,180 o:50,140 o:250,140 l:150,235;50,140 P:150,235;250,140 t:70,205;fake',
 bp9:'Throw it over the top|h m:40,190 x:95,130 x:150,165 x:125,95 o:262,170 P:40,190;150,270;262,170',
-bd1:'Use your fingertips|_ fig:125,235;drib;me P:158,190;158,224 T:222,150;fingertips',
-bd2:'Both hands|_ fig:150,235;stance;me P:104,172;104,224 P:196,172;196,224 t:60,268;left t:240,268;right',
-bd3:'Keep it low|_ fig:135,235;drib;me P:168,190;168,224 W:60,190;240,190 T:60,178;waist',
+bd1:'Use your fingertips|',
+bd2:'Both hands|',
+bd3:'Keep it low|',
 bd4:'Dribble with your eyes up|=d6',
-bd5:'Try a crossover|_ fig:150,235;stance;me P:106,172;150,226 P:150,226;194,172',
+bd5:'Try a crossover|',
 bd6:'Slow, slow, go|h m:60,250 x:125,170 d:60,250;65,220;90,200 D:90,200;190,195;165,80 t:42,195;slow T:215,150;go',
 bd7:'Drive with your other hand|h m:90,250 x:145,165 D:90,250;55,190;70,120;130,75 T:215,245;other_hand',
 bd8:'Shield the ball|=d8',
-bd9:'Land on both feet|foot:100,165;all foot:200,165;all;flip W:55,232;245,232 T:150,268;both_together',
+bd9:'Land on both feet|',
 bs1:'Two shots|h m:75,215 P:75,215;146,62 i:146,62;75,215 P:75,215;146,62 T:215,235;2_shots',
-bs2:'Bend, then shoot|_ rim:250,95 fig:85,235;bend>shot;me P:112,100;175,20;238,92',
-bs3:'Hold your follow-through|_ rim:250,95 fig:90,235;bend>shot;me p:117,100;180,20;238,92 A:150,150;125,118 T:192,165;hold_it',
+bs2:'Bend, then shoot|',
+bs3:'Hold your follow-through|',
 bs4:'Off the backboard|h m:245,235 d:245,235;235,150;185,85 P:185,85;164,42 P:164,42;150,56',
 bs5:'Layup with your other hand|h m:55,235 D:55,235;65,150;115,85 p:115,85;136,42 p:136,42;150,56 T:215,235;other_hand',
 bs6:'Follow your shot|h m:95,235 p:95,235;146,64 p:146,64;205,120 +R:95,235;180,215;198,138',
 bs7:'Open? Shoot|h o:45,205 m:240,165 x:115,135 p:45,205;240,165 P:240,165;156,62',
-bs8:'Same routine every time|_ rim:250,95 fig:85,235;drib>shot;me P:112,100;175,20;238,92 t:62,268;bounce t:140,268;breathe T:212,268;shoot',
-bs9:'Elbow under the ball|_ fig:135,235;bend>aim;me bb:168,104 W:158,156;158,215 T:220,190;elbow_in',
+bs8:'Same routine every time|',
+bs9:'Elbow under the ball|',
 bf1:'Sprint back|h x:225,250 m:55,265 d:225,250;205,165 +R:55,265;45,150;125,95',
-bf2:'Knees bent, hands up|_ fig:150,235;st>stance;me A:85,185;85,140 A:215,185;215,140',
+bf2:'Knees bent, hands up|',
 bf3:'Ball, you, basket|h x:215,225 m:70,215 ball:200,206 l:200,206;156,66 R:70,215;110,160;175,150',
-bf4:'Grab the rebound|_ rim:215,75 fig:130,235;st>up;me P:185,70;138,92 T:150,268;2_rebounds',
+bf4:'Grab the rebound|',
 bf5:'Box them out|h m:115,150 x:185,190 R:115,150;165,150 W:140,176;165,186;195,166',
 bf6:'Shout: Ball!|h x:190,225 ball:180,204 m:100,150 say:80,110;Ball! R:100,150;165,170',
-bf7:'Slide your feet|_ fig:150,235;st>stance;me A:110,258;45,258 A:190,258;255,258',
-bf8:'Hand straight up|_ fig:225,235;aim;x;flip bb:192,104 fig:100,235;st>high;me',
+bf7:'Slide your feet|',
+bf8:'Hand straight up|',
 bf9:'Tip a pass away|=f13',
-bf10:'Point at your player|_ fig:85,235;st>arm;me fig:230,235;drib;x;flip L:130,172;205,172',
+bf10:'Point at your player|',
 bf11:'Be their shadow|=f9',
-bf12:'Move your feet, no fouls|_ fig:85,235;st>stance;me fig:220,235;drib;x;flip W:150,120;150,232',
+bf12:'Move your feet, no fouls|',
 bf13:'Step to the ball|h x:60,225 x:245,200 m:85,165 p:60,225;245,200 +R:85,165;160,150',
 bf14:'Fast, then small steps|h x:235,215 ball:216,200 m:95,85 r:95,85;150,135 R:150,135;195,180 t:75,150;fast T:105,215;small_steps',
 bf15:'Help, then get back|h x:80,235 o:120,215 x:260,165 m:215,140 d:80,235;60,160;105,115 +R:215,140;135,105 r:135,105;195,195;235,165',
@@ -1424,7 +1432,7 @@ bt1:'High-five someone|=t1',bt2:'Find the quiet one|=t2',bt3:'Spread out|=t3',bt
 bt6:'Set up a basket|h m:50,215 o:230,175 P:50,215;230,175 p:230,175;156,62',
 bt7:'Set a screen|h q:60,240 x:105,190 m:225,115 R:225,115;145,185 r:60,240;185,265;185,90',
 bt8:'Give them the better shot|h m:85,195 x:110,135 o:240,150 P:85,195;240,150 p:240,150;156,62',
-bt9:'Cheer from the bench|_ fig:110,235;sit>situp;me fig:195,235;sit>situp;o w:70,213;235,213 w:85,213;85,234 w:220,213;220,234',
+bt9:'Cheer from the bench|',
 bm1:'Right to the buzzer|=m1',bm2:'Thank your coach|=m2',bm3:'Back on your feet|=m3',bm4:'Big breath, get back|=m4',bm5:'Ask one question|=m5',
 bm6:'First to be ready|=m6',bm7:'Tell them what went well|=m7',bm8:'Shake hands|=m8',bm9:'Stay calm with the referee|=m9',
 p10:'Keep it on the grass|c m:75,215 o:230,95 P:75,215;230,95 T:205,215;roll_it',
@@ -1434,26 +1442,26 @@ d10:'Go where it is empty|c m:75,215 x:50,120 x:95,85 o:115,140 D:75,215;160,225
 d11:'Someone close? Turn|c m:70,240 x:140,125 D:70,240;110,180;180,195;245,135',
 d12:'Pull it back|c m:135,245 x:135,85 d:135,245;135,140 D:135,140;185,150;235,240 T:62,225;roll_it_back',
 s8:'Get close, then shoot|g x:95,150 m:70,265 d:70,265;130,225;165,150 P:165,150;184,36',
-s9:'Plant your foot|foot:100,165;all bb:158,148 foot:222,200;;flip A:158,112;158,40 T:100,268;next_to_the_ball',
+s9:'Plant your foot|',
 s10:'Penalty: pick your corner|g x:150,62 m:150,220 L:150,220;112,34 P:150,220;95,130;112,34',
 t10:'Back to your spot|c m:230,75 o:140,65 o:215,220 R:230,75;190,165;85,215 T:85,255;your_spot',
-t11:'Give them a hand up|_ fig:105,235;st>shake;me fig:195,235;down;x;flip A:235,180;235,125',
-m10:'Eyes on your coach|_ fig:85,235;st;me fig:220,235;st>hf;g;flip L:108,125;176,112',
-k1:'Hug it in|_ fig:125,235;st>catch;me bb:168,158 A:262,110;200,146 T:150,268;both_hands_behind_it',
+t11:'Give them a hand up|',
+m10:'Eyes on your coach|',
+k1:'Hug it in|',
 k2:'Roll it to someone|G m:150,212 o:50,95 o:235,80 x:150,95 P:150,212;50,95 i:50,95;150,212 P:150,212;235,80 T:150,50;3_times',
-k3:'Ready before the shot|_ fig:90,235;st>stance;me bb:235,214 L:116,150;214,206 A:42,262;42,232 A:138,262;138,232',
+k3:'Ready before the shot|',
 k4:'Shout: Keeper!|G m:150,215 x:70,95 o:50,215 say:140,178;Keeper! p:255,45;222,140 R:150,215;185,195;215,155',
-k5:'Wait for the shot|_ fig:80,235;stance;me fig:232,235;run;x;flip bb:178,216 T:90,268;stay_up',
+k5:'Wait for the shot|',
 k6:'Make the goal small|G m:150,232 x:150,75 ball:150,97 w:150,97;102,244 w:150,97;198,244 R:150,232;150,160 T:245,140;step_out',
-bp10:'All the way, no bounce|_ fig:55,235;catch;me fig:245,235;catch;o;flip P:88,160;214,160 T:150,268;no_bounce',
+bp10:'All the way, no bounce|',
 bp11:'Catch and face the basket|h m:215,205 x:165,140 o:55,215 p:55,215;215,205 L:215,205;160,66',
 bp12:'Rebound, then out wide|h m:180,100 x:58,110 o:255,190 p:70,215;144,62 p:156,62;180,100 P:180,100;255,190',
 bd10:'Line to line|k m:150,250 w:50,272;250,272 w:50,24;250,24 D:150,250;150,34',
-bd11:'Pivot and look|foot:105,165;all foot:205,165;;flip A:205,88;250,62;278,112 T:105,268;this_foot_stays',
+bd11:'Pivot and look|',
 bd12:'Back up, then go|h x:150,140 m:125,195 d:125,195;100,250 D:100,250;50,170;115,85',
-bs10:'Eyes on the rim|_ rim:250,95 fig:85,235;bend>aim;me L:108,122;226,96',
-bs11:'Hit the square|w:80,60;220,60 w:220,60;220,165 w:220,165;80,165 w:80,165;80,60 W:125,95;175,95 W:175,95;175,142 W:175,142;125,142 W:125,142;125,95 w:120,165;180,165 w:120,165;133,205 w:180,165;167,205 w:133,205;167,205 P:50,250;146,122',
-bs12:'Left foot, right hand|_ rim:250,95 fig:130,235;st>shot;me P:158,95;205,45;240,92 T:95,268;left_foot T:95,95;right_hand',
+bs10:'Eyes on the rim|',
+bs11:'Hit the square|',
+bs12:'Left foot, right hand|',
 bt10:'Run wide|h m:60,245 o:150,240 x:175,120 d:150,240;150,165 +R:60,245;38,150;95,75',
 bt11:'Give them a hand up|=t11',bm10:'Eyes on your coach|=m10',
 // Harder steps, named after the goal they belong to.
@@ -1461,11 +1469,11 @@ p1_2:'Six passes|c m:150,215 o:50,120 o:150,50 o:250,120 P:150,215;50,120 i:50,1
 p1_3:'Stop it, then pass|c m:150,205 o:60,70 o:240,70 p:60,70;150,205 P:150,205;240,70 T:150,260;stop_it_first',
 p2_2:'Look, name, pass|c m:75,220 o:225,85 say:92,150;Rui! L:75,220;225,85 P:75,220;195,195;225,85',
 p2_3:'Five names, five passes|c m:150,215 o:45,110 o:255,110 say:150,172;Rui!_Ana! P:150,215;45,110 i:45,110;150,215 P:150,215;255,110 T:150,268;5_times',
-p5_2:'Other foot, five times|foot:75,165 foot:160,165;all;flip P:165,85;262,30 T:160,262;5_times',
+p5_2:'Other foot, five times|',
 p5_3:'Other foot, defender close|c m:90,215 x:145,180 o:220,75 P:90,215;65,110;220,75 T:200,250;other_foot',
-d1_2:'Tiny touches round a corner|m:60,245 ^:125,145 D:60,245;62,150;90,95;150,80;250,85',
-d1_3:'Tiny touches, being chased|c m:95,205 x:45,250 D:95,205;150,180;175,115;240,60 +r:45,250;110,248;160,205',
-d2_2:'Swap feet every touch|foot:85,175;in foot:215,175;in;flip P:122,140;178,110 P:178,110;122,75 P:122,75;178,40 T:150,268;10_touches',
+d1_2:'Tiny touches round a corner|',
+d1_3:'Tiny touches, being chased|',
+d2_2:'Swap feet every touch|',
 d2_3:'Swap feet to get away|s m:85,245 x:160,150 D:85,245;105,190;60,150;85,95;160,50 T:215,250;both_feet',
 d6_2:'Six looks up|c m:60,245 o:235,75 o:70,70 x:180,170 d:60,245;95,215;120,170 L:120,170;235,75 L:120,170;70,70 T:205,260;6_looks',
 d6_3:'Say who is free|c m:80,255 o:245,95 o:55,75 x:92,98 d:80,255;130,245;175,220 L:175,220;245,95 say:135,190;Rui_is_free!',
@@ -1478,23 +1486,23 @@ f1_3:'Get back and pick someone|G m:45,45 x:215,55 x:120,70 d:215,55;225,110;210
 f13_2:'Two interceptions|c x:50,80 x:250,120 m:140,240 p:50,80;160,102 +R:140,240;165,125 T:225,235;2_times',
 f13_3:'Take it, then pass|c x:50,80 x:250,120 m:110,240 o:235,225 p:50,80;160,102 +R:110,240;150,125 P:150,125;235,225',
 bp1_2:'Six passes|=p1_2',
-bp1_3:'Step into your pass|_ fig:65,235;catch;me fig:240,235;catch;o;flip P:98,160;208,160 A:85,256;140,256 T:172,262;step',
-bp4_2:'Six bounce passes|_ fig:55,235;catch;me fig:245,235;catch;o;flip P:78,165;172,226 P:172,226;222,168 T:150,268;6_times',
+bp1_3:'Step into your pass|',
+bp4_2:'Six bounce passes|',
 bp4_3:'Bounce it past them|k m:150,245 x:150,165 o:150,55 P:150,245;195,160 P:195,160;150,55 T:242,165;bounce',
 bp6_2:'Pass and cut, three times|h m:65,225 o:235,200 x:170,140 p:65,225;235,200 R:65,225;60,140;125,75 T:215,265;3_times',
 bp6_3:'Cut with your hands ready|h m:65,225 o:235,200 x:165,150 p:65,225;235,200 R:65,225;60,140;115,75 P:235,200;215,110;115,75',
-bd1_2:'Twenty bounces|_ fig:125,235;drib;me P:158,190;158,224 T:225,170;20_times',
-bd1_3:'Twenty with each hand|_ fig:150,235;stance;me P:104,172;104,224 P:196,172;196,224 T:72,268;20_left T:228,268;20_right',
-bd2_2:'Three bounces, then swap|_ fig:150,235;stance;me P:104,172;104,224 P:104,224;196,172 T:150,268;every_3_bounces',
+bd1_2:'Twenty bounces|',
+bd1_3:'Twenty with each hand|',
+bd2_2:'Three bounces, then swap|',
 bd2_3:'Swap hands on the run|h m:60,250 D:60,250;110,205;70,150;145,95 T:210,215;swap_hands',
 bd4_2:'Six looks up|=d6_2',bd4_3:'Say who is free|=d6_3',
 bs1_2:'Four shots|h m:75,215 P:75,215;146,62 i:146,62;75,215 P:75,215;146,62 T:215,235;4_shots',
 bs1_3:'Four shots, two spots|h m:75,205 P:75,205;144,64 r:75,205;150,250;225,205 i:144,64;225,205 P:225,205;156,64 T:150,275;2_spots',
 bs4_2:'Both sides of the board|h m:245,235 a:55,235;65,150;115,85 d:245,235;235,150;185,85 P:185,85;164,42 P:164,42;150,56 T:80,268;this_side_too',
 bs4_3:'Full-speed layup|h m:240,260 D:240,260;185,85 P:185,85;164,42 P:164,42;150,56 T:90,235;full_speed',
-bf2_2:'Hold your stance|_ fig:150,235;st>stance;me A:85,185;85,140 A:215,185;215,140 T:150,268;until_they_lose_it',
-bf2_3:'Stay low and slide|_ fig:90,235;st>stance;me fig:205,235;drib;x;flip A:125,260;195,260',
-bf7_2:'Slide, three times over|_ fig:150,235;st>stance;me A:110,255;45,255 A:190,255;255,255 T:150,280;3_times',
+bf2_2:'Hold your stance|',
+bf2_3:'Stay low and slide|',
+bf7_2:'Slide, three times over|',
 bf7_3:'Make them turn|h x:225,240 m:170,165 d:225,240;145,250;75,218 +R:170,165;80,165 d:75,218;110,192;200,195',
 p10_2:'Five along the grass|c m:75,215 o:230,95 P:75,215;230,95 T:205,215;5_times',
 p10_3:'Pass to someone running|c m:75,225 o:75,85 P:75,225;225,110 +r:75,85;150,65;225,110',
@@ -1504,127 +1512,693 @@ d12_2:'Pull it back, three times|c m:135,245 x:135,85 d:135,245;135,140 D:135,14
 d12_3:'Pull it back, then pass|c m:120,245 x:120,85 o:262,95 d:120,245;120,145 D:120,145;170,190 P:170,190;262,95',
 s8_2:'Get close, three times|g x:95,150 m:70,265 d:70,265;130,225;165,150 P:165,150;184,36 T:225,250;3_times',
 s8_3:'Past them, then shoot|g x:135,185 m:75,265 D:75,265;75,190;140,125 P:140,125;184,36',
-k1_2:'Hold it, three times|_ fig:125,235;st>catch;me bb:168,158 A:262,110;200,146 T:150,268;3_times',
-k1_3:'Catch it, look up|_ fig:75,235;st>catch;me bb:118,158 fig:245,235;st>up;o L:100,122;212,104',
+k1_2:'Hold it, three times|',
+k1_3:'Catch it, look up|',
 k2_2:'Six rolls out|G m:150,212 o:50,95 o:235,80 x:150,95 P:150,212;50,95 i:50,95;150,212 P:150,212;235,80 T:150,50;6_times',
 k2_3:'One to each side|G m:150,212 o:35,135 o:265,135 x:150,100 P:150,212;35,135 i:35,135;150,212 P:150,212;265,135 T:45,95;left T:255,95;right',
-bp10_2:'Five without a bounce|_ fig:55,235;catch;me fig:245,235;catch;o;flip P:88,160;214,160 T:150,268;5_times',
+bp10_2:'Five without a bounce|',
 bp10_3:'Chest pass on the move|h m:65,225 o:240,235 P:65,225;205,120 +r:240,235;250,175;205,120',
 bd10_2:'There and back|k m:115,250 w:50,272;250,272 w:50,24;250,24 D:115,250;115,60;150,42;185,60;185,250',
 bd10_3:'Line to line, other hand|k m:120,250 w:50,272;250,272 w:50,24;250,24 D:120,250;120,34 T:215,200;other_hand',
-bd11_2:'Pivot three times|foot:105,165;all foot:205,165;;flip A:205,88;250,62;278,112 T:150,268;3_times',
+bd11_2:'Pivot three times|',
 bd11_3:'Turn away, then pass|k m:120,185 x:70,160 o:245,85 A:90,212;122,232;155,205 P:120,185;245,85',
-bs11_2:'The square, both sides|w:80,60;220,60 w:220,60;220,165 w:220,165;80,165 w:80,165;80,60 W:125,95;175,95 W:175,95;175,142 W:175,142;125,142 W:125,142;125,95 w:120,165;180,165 w:120,165;133,205 w:180,165;167,205 w:133,205;167,205 P:50,250;142,120 i:142,120;250,250 P:250,250;158,120',
-bs11_3:'Off the square and in|w:80,60;220,60 w:220,60;220,165 w:220,165;80,165 w:80,165;80,60 w:125,95;175,95 w:175,95;175,142 w:175,142;125,142 w:125,142;125,95 w:120,165;180,165 w:120,165;133,205 w:180,165;167,205 w:133,205;167,205 P:50,250;146,118 P:146,118;150,188',
+bs11_2:'The square, both sides|',
+bs11_3:'Off the square and in|',
 // Goals a grown-up wrote have no drawing of their own, so they get one for their skill.
 _pass:'|c m:80,220 o:215,90 P:80,220;215,90',_drib:'|=d1',_shoot:'|g m:110,235 P:110,235;185,38',b_shoot:'|h m:80,215 P:80,215;146,62',
-_def:'|c x:150,90 ball:150,114 m:80,210 R:80,210;140,145',_team:'|=t1',_mind:'|_ fig:150,235;st>up;me'
+_def:'|c x:150,90 ball:150,114 m:80,210 R:80,210;140,145',_team:'|=t1',_mind:'|'
 };
-// Chalk figures: head, shoulders, hips, then knee and foot, knee and foot, elbow and hand, elbow and hand, from the ground up.
-const POSE={
-st:[0,-102,0,-84,0,-44,-8,-22,-11,0,8,-22,11,0,-19,-66,-21,-46,19,-66,21,-46],
-stance:[0,-82,0,-65,0,-32,-24,-22,-24,0,24,-22,24,0,-28,-58,-42,-74,28,-58,42,-74],
-up:[0,-104,0,-86,0,-46,-10,-22,-14,0,10,-22,14,0,-22,-102,-26,-126,22,-102,26,-126],
-hf:[2,-102,0,-84,0,-44,-8,-22,-11,0,8,-22,11,0,-19,-66,-21,-46,22,-92,42,-112],
-high:[2,-104,0,-86,0,-44,-10,-22,-16,0,10,-22,14,0,-19,-68,-24,-50,18,-108,20,-138],
-arm:[2,-102,0,-84,0,-44,-8,-22,-11,0,8,-22,11,0,-19,-66,-21,-46,22,-74,44,-78],
-shake:[2,-102,0,-84,0,-44,-8,-22,-11,0,10,-22,14,0,-19,-66,-21,-46,20,-62,42,-64],
-sad:[-6,-94,0,-78,0,-42,-7,-22,-9,0,7,-22,9,0,-14,-60,-14,-40,14,-60,14,-40],
-calm:[0,-104,0,-86,0,-45,-8,-22,-11,0,8,-22,11,0,-22,-66,-5,-62,22,-66,5,-62],
-run:[12,-98,7,-81,0,-44,18,-34,16,-10,-8,-24,-30,-14,-12,-68,-6,-50,24,-66,34,-82],
-down:[-20,-50,-14,-34,0,-9,16,-24,30,0,12,-14,36,-2,-26,-20,-30,0,2,-22,14,-14],
-bend:[6,-84,0,-67,-10,-32,10,-22,-2,0,14,-20,6,0,12,-60,20,-80,14,-58,24,-76],
-shot:[2,-106,0,-88,0,-47,2,-24,-3,0,6,-24,7,0,16,-102,26,-126,12,-98,20,-116],
-aim:[0,-102,0,-84,-2,-44,2,-22,-6,0,8,-22,8,0,20,-80,20,-100,18,-74,24,-98],
-drib:[8,-92,4,-75,-4,-40,-12,-22,-20,0,12,-24,10,0,-14,-60,-10,-42,20,-62,30,-50],
-catch:[2,-98,0,-80,-2,-42,-8,-22,-14,0,10,-22,10,0,14,-64,28,-72,16,-60,28,-66],
-sit:[0,-80,0,-63,-2,-24,20,-24,20,0,26,-24,26,0,-10,-46,6,-32,14,-44,22,-32],
-situp:[0,-84,0,-66,-2,-24,20,-24,20,0,26,-24,26,0,-18,-86,-20,-108,18,-86,22,-108]};
+// The two flat boards behind the joined-up move after a check-in.
 const BOARDS={
  g:'<path class="pl" d="M-300 52H600M70 52V132H230V52M10 52V196H290V52"/><path class="ch th" d="M100 52V18H200V52M117 18V52M134 18V52M150 18V52M167 18V52M184 18V52M100 35H200"/>',
- G:'<path class="pl" d="M-300 246H600M70 246V166H230V246"/><path class="ch th" d="M100 246V280H200V246M117 280V246M134 280V246M150 280V246M167 280V246M184 280V246M100 263H200"/>',
- c:'<path class="pl" d="M-300 150H600M92 150a58 58 0 10116 0a58 58 0 10-116 0"/>',
- s:'<path class="pl" d="M278 -40V340M-300 150H278"/>',
- h:'<path class="pl" d="M-300 30H600M108 30V142H192V30M108 142a42 42 0 0084 0M24 30V92C24 262 276 262 276 92V30"/><path class="ch" d="M126 42H174"/><circle class="ch th" cx="150" cy="56" r="11"/>',
- k:'<path class="pl" d="M-300 150H600M112 150a38 38 0 1076 0a38 38 0 10-76 0"/>',
- _:'<path class="pl" d="M-300 236H600"/>'};
+ h:'<path class="pl" d="M-300 30H600M108 30V142H192V30M108 142a42 42 0 0084 0M24 30V92C24 262 276 262 276 92V30"/><path class="ch" d="M126 42H174"/><circle class="ch th" cx="150" cy="56" r="11"/>'};
 const SCENES={};
 const byId=(id,cat,sp)=>{if(DRAW[id])return id;const f=(sp==='basketball'?'b':'')+'_'+cat;return DRAW[f]?f:DRAW['_'+cat]?'_'+cat:'_mind'};
 // A harder step has its own drawing, under the goal's id and the step number.
 const drawId=g=>g.st>1&&DRAW[g.gid+'_'+g.st]?g.gid+'_'+g.st:g.gid;
 const goalName=g=>{const d=DRAW[drawId(g)];return d?d.split('|')[0]:g.t};
-// Turns a drawing into SVG once, and keeps the moves so they can be played.
-function scene(id,sp){const key=sp+':'+id;if(SCENES[key])return SCENES[key];const bb=sp==='basketball';
- let src=DRAW[id].split('|')[1];if(src[0]==='=')src=DRAW[src.slice(1)].split('|')[1];
- const R=v=>Math.round(v*10)/10,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
- const pieces=[],lines=[],labels=[],figs=[],moves=[];let bg='',ball=null,slot=0,extra='';
- const curve=p=>{const o=[];if(p.length<3){for(let i=0;i<=24;i++)o.push([p[0][0]+(p[1][0]-p[0][0])*i/24,p[0][1]+(p[1][1]-p[0][1])*i/24]);return o}
-  if(p.length===3){for(let i=0;i<=30;i++){const t=i/30,u=1-t;o.push([0,1].map(k=>u*u*p[0][k]+2*u*t*p[1][k]+t*t*p[2][k]))}return o}
-  for(let s=0;s<p.length-1;s++){const a=p[s-1]||p[s],b=p[s],c=p[s+1],d=p[s+2]||c;for(let i=s?1:0;i<=14;i++){const t=i/14;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t)))}}return o};
- const near=(pt,max)=>pieces.filter(q=>dist(q.at,pt)<max).sort((a,b)=>dist(a.at,pt)-dist(b.at,pt))[0];
- const path=o=>'M'+o.map(q=>R(q[0])+' '+R(q[1])).join('L');
- const head=o=>{const b=o[o.length-1];let a=o[0];for(let i=o.length-2;i>=0;i--)if(dist(o[i],b)>9){a=o[i];break}
-  const t=Math.atan2(b[1]-a[1],b[0]-a[0]);return `M${[2.55,-2.55].map(k=>R(b[0]+13*Math.cos(t+k))+' '+R(b[1]+13*Math.sin(t+k))).join(`L${R(b[0])} ${R(b[1])}L`)}`};
- const wave=o=>{let s=0;const L=o.reduce((n,q,i)=>i?n+dist(q,o[i-1]):0,0),w=[];const fine=[];o.forEach((q,i)=>{if(i){const p=o[i-1],n=Math.max(1,Math.ceil(dist(p,q)/3));for(let j=1;j<=n;j++)fine.push([p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])}else fine.push(q)});
-  fine.forEach((q,i)=>{const a=fine[Math.max(0,i-1)],b=fine[Math.min(fine.length-1,i+1)],d=dist(a,b)||1;if(i)s+=dist(q,fine[i-1]);const k=Math.min(1,s/12,Math.max(0,(L-s-12)/12))*5*Math.sin(s/22*2*Math.PI);w.push([q[0]-(b[1]-a[1])/d*k,q[1]+(b[0]-a[0])/d*k])});return w};
- const XY=s=>s.split(',').map(Number);
- for(const tok of src.split(' ')){if(BOARDS[tok]){const b=bb?({g:'h',c:'k'}[tok]||tok):tok;bg=BOARDS[b];continue}
-  const plus=tok[0]==='+',[k,rest]=[tok.slice(plus?1:0,tok.indexOf(':')),tok.slice(tok.indexOf(':')+1)];const a=rest.split(';'),p=a[0]&&XY(a[0]);
-  if('moqx'.includes(k)){pieces.push({k,o:p,at:p});continue}
-  if(k==='^'){extra+=`<path class="ch cn" d="M${p[0]-10} ${p[1]+9}L${p[0]} ${p[1]-11}L${p[0]+10} ${p[1]+9}Z"/>`;continue}
-  if(k==='ball'){ball={o:p,at:p};continue}
-  if(k==='bb'){extra+=`<g transform="translate(${p}) scale(2.5)">${bb?BALLB:BALLF}</g>`;continue}
-  if(k==='rim'){extra+=`<path class="ch" d="M${p[0]+18} ${p[1]-42}V${p[1]+8}"/><path class="ch" d="M${p[0]+18} ${p[1]}H${p[0]-18}"/><path class="ch th" d="M${p[0]-18} ${p[1]}l6 24h14l6-24M${p[0]-8} ${p[1]}l8 24M${p[0]+4} ${p[1]}l-8 24M${p[0]+18} ${p[1]+8}V236"/>`;continue}
-  if(k==='foot'){const f=a[2]==='flip'?-1:1,on=a[1];extra+=`<g transform="translate(${p}) scale(${f} 1)"><path class="ch${on==='all'?' au':''}" d="M-6 58C-26 58 -30 38 -26 16C-22 -8 -36 -22 -30 -50C-26 -74 0 -80 16 -66C30 -54 28 -30 22 -8C16 14 18 58 -6 58Z"/><path class="ch th" d="M-14 -30H8M-13 -18H7M-12 -6H7"/>${on==='in'?'<path class="ch au hv" d="M24 -50C31 -34 26 -14 21 4"/>':''}</g>`;continue}
-  if(k==='boot'){extra+=`<g transform="translate(${p}) rotate(${a[2]||0})"><path class="ch" d="M-38 -84V-16Q-38 0 -24 0H46Q60 0 56 -14Q50 -30 26 -36Q4 -42 2 -56V-84"/><path class="ch th" d="M-38 -62H2"/>${a[1]==='sole'?'<path class="ch au hv" d="M-26 4H48"/>':'<path class="ch au hv" d="M6 -48Q12 -42 28 -38Q44 -32 52 -22"/>'}</g>`;continue}
-  if(k==='fig'){const [A,B]=a[1].split('>');figs.push({p,a:POSE[A],b:POSE[B||A],w:a[2],f:a[3]==='flip'?-1:1});continue}
-  if(k==='t'||k==='T'){labels.push(`<text class="w${k==='T'?' au':''}" x="${p[0]}" y="${p[1]}">${esc(a[1].replace(/_/g,' '))}</text>`);continue}
-  if(k==='say'){const s=a[1].replace(/_/g,' '),w=s.length*8.2+24,x=Math.max(28,Math.min(292-w,p[0]-w/2));labels.push(`<path class="ch bub" d="M${R(x+10)} ${p[1]-32}H${R(x+w-10)}q10 0 10 10v8q0 10 -10 10H${p[0]+10}L${p[0]-2} ${p[1]+8}L${p[0]-4} ${p[1]-4}H${R(x+10)}q-10 0 -10 -10v-8q0 -10 10 -10Z"/><text class="w" x="${R(x+w/2)}" y="${p[1]-12}">${esc(s)}</text>`);continue}
-  const lo=k.toLowerCase(),au=k!==lo?' au':'';let o=curve(a.map(XY));const s0=o[0],e0=o[o.length-1];
-  const who=lo==='r'||lo==='d'?near(s0,30):null;
-  const trim=(o,pt,r)=>{const out=o.filter(q=>dist(q,pt)>r);return out.length>1?out:o};
-  const from=near(s0,8),to='pl'.includes(lo)||lo==='r'?near(e0,8):null;const rad=q=>q.k==='m'?22:18;
-  let v=o;if(from&&'pld'.includes(lo)||from&&lo==='r')v=trim(v,from.at,rad(from));if(to&&to!==from)v=trim(v,to.at,rad(to)+3);
-  if(lo==='i'){moves.push({b:1,o:[ball.at,e0],q:.35,s:slot++});ball.at=e0;continue}
-  if(lo==='p'){if(!ball)ball={o:v[0],at:v[0]};lines.push(`<path class="ch${au}" d="${path(v)}${dist(v[0],v[v.length-1])>55?head(v):''}"/>`)}
-  else if(lo==='r')lines.push(`<path class="ch run${au}" d="${path(v)}"/><path class="ch${au}" d="${head(v)}"/>`);
-  else if(lo==='d'){const w=wave(v);lines.push(`<path class="ch${au}" d="${path(w)}${head(w)}"/>`)}
-  else if(lo==='l'){lines.push(`<path class="ch lk${au}" d="${path(v)}"/>`);continue}
-  else if(lo==='a'){lines.push(`<path class="ch${au}" d="${path(o)}${head(o)}"/>`);continue}
-  else if(lo==='w'){lines.push(`<path class="ch${au}" d="${path(o)}"/>`);continue}
-  if(plus)slot--;
-  if(lo==='p'){moves.push({b:1,o:v,s:slot});ball.at=v[v.length-1]}
-  else{moves.push({w:who,o,s:slot});if(lo==='d'){const q=o[Math.min(o.length-1,3)],dx=q[0]-s0[0],dy=q[1]-s0[1],n=Math.hypot(dx,dy)||1,off=[dx/n*21,dy/n*21];
-    if(!ball)ball={o:[s0[0]+off[0],s0[1]+off[1]],at:null};const st=ball.at||ball.o;moves.push({b:1,o:o.map((z,i)=>{const n2=o[Math.min(o.length-1,i+1)],n1=o[Math.max(0,i-1)],g=Math.hypot(n2[0]-n1[0],n2[1]-n1[1])||1;return i?[z[0]+(n2[0]-n1[0])/g*21,z[1]+(n2[1]-n1[1])/g*21]:st}),s:slot});ball.at=moves[moves.length-1].o[o.length-1]}
-   if(who)who.at=e0}
-  slot++}
- const draw=q=>{const [x,y]=q.o;return q.k==='m'?`<circle class="me" cx="${x}" cy="${y}" r="17"/><text class="nr" x="${x}" y="${y+6}">{n}</text>`
-  :q.k==='x'?`<path class="ch" d="M${x-9} ${y-9}l18 18M${x+9} ${y-9}l-18 18"/>`:`${q.k==='q'?`<circle class="ch au" cx="${x}" cy="${y}" r="21"/>`:''}<circle class="ch hole" cx="${x}" cy="${y}" r="12"/>`};
- // Slot times: every step gets the same share, and the ball going back is quicker.
- const len=Array.from({length:slot},(_,i)=>moves.find(m=>m.s===i)?.q||1),tot=len.reduce((n,x)=>n+x,0)||1;let t=0;const at=len.map(l=>{const r=[t/tot,(t+l)/tot];t+=l;return r});
- const tr=who=>moves.filter(who).map(m=>({o:m.o,t:at[m.s]}));
- const tracks=[...pieces.map((q,i)=>({sel:'p'+i,o:q.o,m:tr(m=>m.w===q)})),...(ball?[{sel:'b',o:ball.o,m:tr(m=>m.b)}]:[])].filter(x=>x.m.length);
- return SCENES[key]={vb:bg===BOARDS._?'22 46 256 242':'0 0 300 290',bg,extra,figs,tracks,ms:Math.min(3400,900+slot*650),
-  html:bg+extra+lines.join('')+figs.map((f,i)=>`<g data-t="f${i}">${figure(f,1)}</g>`).join('')+pieces.map((q,i)=>`<g data-t="p${i}">${draw(q)}</g>`).join('')+(ball?`<g data-t="b"><g transform="translate(${R(ball.o[0])} ${R(ball.o[1])})">${bb?BALLB:BALLF}</g></g>`:'')+labels.join('')}}
 const BALLF='<circle class="bl" r="8"/><path class="bs" d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1Z"/>';
 const BALLB='<circle class="bl" r="8.500"/><path class="bs ln" d="M-8.500 0H8.500M0 -8.500V8.500M-6 -6Q-1.500 0 -6 6M6 -6Q1.500 0 6 6"/>';
-function figure(f,t){const v=f.a.map((n,i)=>n+(f.b[i]-n)*t),z=f.w==='g'?1.3:1.08,X=i=>Math.round((f.p[0]+v[i]*z*f.f)*10)/10,Y=i=>Math.round((f.p[1]+v[i+1]*z)*10)/10,P=i=>X(i)+' '+Y(i);
- const w=12*z,sh=[X(2),Y(2)],hp=[X(4),Y(4)];
- return `<path class="ch" d="M${P(4)}L${P(6)}L${P(8)}M${P(4)}L${P(10)}L${P(12)}M${sh[0]+(X(14)<sh[0]?-1:1)*w*.8} ${sh[1]+2}L${P(14)}L${P(16)}"/><path class="${f.w==='me'?'me':'ch hole'}" stroke-linejoin="round" d="M${sh[0]-w} ${sh[1]}H${sh[0]+w}L${hp[0]+w*.8} ${hp[1]+4}H${hp[0]-w*.8}Z"/>${f.w==='me'?`<text class="nr" x="${(sh[0]+hp[0])/2}" y="${(sh[1]+hp[1])/2+7}">{n}</text>`:f.w==='x'?`<path class="ch th" d="M${(sh[0]+hp[0])/2-5} ${(sh[1]+hp[1])/2-5}l10 10m0 -10l-10 10"/>`:''}<path class="ch" d="M${sh[0]+(X(18)<sh[0]?-1:1)*w*.8} ${sh[1]+2}L${P(18)}L${P(20)}"/><circle class="ch hole" cx="${X(0)}" cy="${Y(0)}" r="${12*z}"/>`}
-// The drawing of a goal in the player's own shirt colour and number.
-function dia(g,k,o={}){const sp=sportOf(k),id=byId(drawId(g),g.cat,sp),n=String(+k.num||'');
- return `<svg class="dia" viewBox="${o.vb||scene(id,sp).vb}" preserveAspectRatio="xMidYMid ${o.fit||'meet'}" data-sc="${sp}:${id}" data-n="${n}" style="${o.plain?'':`--me:${esc(k.kit)};--nr:${esc(k.numC||autoNum(k.kit))}`}" ${o.deco?'aria-hidden="true"':`role="img" aria-label="Drawing: ${esc(goalName(g))}"`}>${scene(id,sp).html.replaceAll('{n}',n)}</svg>`}
-// Plays a drawing: players and ball follow their lines, figures move from one pose to the next. Under reduced motion it stays still.
-const moves=(g,k)=>{const sc=scene(byId(drawId(g),g.cat,sportOf(k)),sportOf(k));return !RM()&&(sc.tracks.length>0||sc.figs.some(f=>f.a!==f.b))};
+// The players: one jointed body drawn from code, in three builds with their own faces and manners.
+// The ground is at y 214, a player is about 122 tall and faces right.
+// Angles are in degrees. 0 is straight down and a positive angle swings forward. Knees and elbows only store how far they are bent.
+const FIG=(()=>{
+let TH=29,SH=28.5,UA=19,FA=18.5,LEG=6.5,SP=1,body={};const G=214,D=Math.PI/180;
+const sin=a=>Math.sin(a*D),cos=a=>Math.cos(a*D),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+const r1=v=>Math.round(v*100)/100,pt=p=>r1(p[0])+' '+r1(p[1]);
+const down=(p,a,l)=>[p[0]+sin(a)*l,p[1]+cos(a)*l];
+const turn=([x,y],a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)];
+const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+
+// Keys to a smooth curve that never swings past a key (monotone cubic).
+function curve(keys){const n=keys.length,h=[],s=[],m=[];
+ for(let i=0;i<n-1;i++){h[i]=keys[i+1][0]-keys[i][0];s[i]=(keys[i+1][1]-keys[i][1])/h[i]}
+ for(let i=0;i<n;i++)m[i]=i===0||i===n-1?0:s[i-1]*s[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/s[i-1]+(h[i]+2*h[i-1])/s[i]);
+ return t=>{if(t<=keys[0][0])return keys[0][1];if(t>=keys[n-1][0])return keys[n-1][1];let i=0;while(t>keys[i+1][0])i++;
+  const u=(t-keys[i][0])/h[i],u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*keys[i][1]+(u3-2*u2+u)*h[i]*m[i]+(3*u2-2*u3)*keys[i+1][1]+(u3-u2)*h[i]*m[i+1]}}
+function tracks(poses){const c={};for(const [t,p] of poses)for(const k in p)(c[k]=c[k]||[]).push([t,p[k]]);const f={};for(const k in c)f[k]=curve(c[k]);return f}
+
+// Two bones to a target. bend 1 puts the middle joint in front (knee), -1 behind (elbow). Returns the angle of each bone.
+function reach(a,b,l1,l2,bend){const dx=b[0]-a[0],dy=b[1]-a[1],d=clamp(Math.hypot(dx,dy),Math.abs(l1-l2)+.5,l1+l2-.05);
+ const base=Math.atan2(dx,dy)/D,k=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1))/D,u=base+bend*k,m=down(a,u,l1),e=[a[0]+sin(base)*d,a[1]+cos(base)*d];
+ return [u,Math.atan2(e[0]-m[0],e[1]-m[1])/D]}
+
+// Foot: the ankle is 0,0. It rolls over the heel when the toes are up and over the ball of the foot when the heel is up.
+const HEEL=[-4,6],BALL=[8,6];
+const ankleFrom=(x,y,p)=>p<0?[x-12-turn(HEEL,p)[0],y-turn(HEEL,p)[1]]:[x-turn(BALL,p)[0],y-turn(BALL,p)[1]];
+function planted(c,t){const inn=clamp((t-c.t0)/.09),out=clamp((t-(c.t1-(c.roll||.16)))/(c.roll||.16));return mix(c.a||0,0,smooth(inn))+(c.b||0)*out*out}
+
+const base={x:60,h:55,gy:0,lt:4,ut:4,hd:0,tw:7,hw:4,nt:0,nk:0,np:0,na:1,ft:0,fk:0,fp:0,fa:1,ns:-8,ne:25,nw:8,nb:1,fs:8,fe:25,fw:8,fb:1,mouth:0,lift:0,nzk:1,nza:1,fzk:.94,fza:.92,nze:1,nzw:1,fze:.94,fzw:.92};
+
+// Each player has their own build. Everything drawn after use() has that build.
+function use(b){body=b;const k=b.leg||1;TH=29*k;SH=28.5*k;UA=19*(b.arm||1);FA=18.5*(b.arm||1);LEG=57.5*k-51;SP=b.spine||1}
+function pose(mv,t){const v={...base,...mv.at(t)};
+ // Bodies stretch on the way up and squash on the way down.
+ const e=.02,sv=(mv.at(t+e).h-mv.at(t-e).h)/(2*e),sq=1+clamp(sv*.00045,-.07,.09),j={v,sq};
+ const gy=v.gy,hip=[v.x,G+gy-v.h-LEG];
+ j.hip=hip;j.waist=plus(hip,[sin(v.lt)*15*SP*sq,-cos(v.lt)*15*SP*sq]);j.chest=plus(j.waist,[sin(v.ut)*17*SP*sq,-cos(v.ut)*17*SP*sq]);j.neck=plus(j.chest,[sin(v.ut)*6,-cos(v.ut)*6]);
+ j.head=plus(j.neck,[sin(v.ut*.6+v.hd*.4)*13+1.6,-cos(v.ut*.6+v.hd*.4)*13]);
+ for(const s of ['n','f']){const side=s==='n'?-1:1,H=plus(hip,[side*v.hw*.6,s==='n'?1:-1]);
+  const zk=v[s+'zk'],za=v[s+'za'];let l1=TH*v[s+'a']*(1+zk)/2,l2=SH*v[s+'a']*(zk+za)/2,a1=v[s+'t'],a2=a1-v[s+'k'],p=-a2+v[s+'p'],K=down(H,a1,l1),A=down(K,a2,l2);
+  let w=0;const cs=(mv.contacts||[]).filter(c=>c.leg===s);
+  const put=(target,q,w)=>{A=[mix(A[0],target[0],w),mix(A[1],target[1],w)];p=mix(p,q,w);[a1,a2]=reach(H,A,l1,l2,1);K=down(H,a1,l1);A=down(K,a2,l2)};
+  if(mv.foot){const f=mv.foot(s,t,v);if(f)put(f.a,f.p,1)}
+  for(const c of cs){const e=c.ease||.08;w=smooth((t-c.t0+e)/e)*smooth((c.t1+e-t)/e);if(w>0){const q=planted(c,t);put(ankleFrom(c.x,G+(c.gy??gy),q),q,w)}}
+  if(!v.lift||w>0){const low=A[1]+Math.max(turn(HEEL,p)[1],turn(BALL,p)[1],turn([13,5],p)[1])*za;if(low>G+gy+.3&&!mv.foot)put([A[0],A[1]-(low-G-gy)],p,1)}
+  j[s+'L']={H,K,A,p,a1,a2,zk,za};
+  const S=plus(j.chest,turn([side*v.tw,s==='n'?1.5:.5],v.ut));let u=v[s+'s'],f=u+v[s+'e'],b=v[s+'b'],ze=v[s+'ze'],zw=v[s+'zw'],m1=UA*b*(1+ze)/2,m2=FA*b*(ze+zw)/2,E=down(S,u,m1),W=down(E,f,m2);
+  const hold=mv.hands&&mv.hands(s,t,j);
+  if(hold&&hold.w>0){const T=[mix(W[0],hold.p[0],hold.w),mix(W[1],hold.p[1],hold.w)];[u,f]=reach(S,T,m1,m2,-1);E=down(S,u,m1);W=down(E,f,m2)}
+  j[s+'A']={S,E,W,u,f,ze,zw,h:hold?mix(f+v[s+'w'],hold.a,hold.w):f+v[s+'w']}}
+ return j}
+
+// ---- Drawing ----
+const EDGE='#0c0620';
+const fillP=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const wire=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const blend=(a,b,k)=>{const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(mix(v,B[i],k)).toString(16).padStart(2,'0')).join('')};
+const shade=(c,k)=>blend(c,'#1a0b48',k),light=(c,k)=>blend(c,'#ffffff',k);
+// Skin darkens towards a warm red brown, never grey.
+const warm=(c,k)=>blend(c,'#5c1a34',k);
+const along=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
+const flow=(P,join)=>P.map((p,i)=>{if(!i)return (join?'L':'M')+pt(p);const a=P[i-2]||P[i-1],b=P[i-1],d=P[i+1]||p;return `C${pt([b[0]+(p[0]-a[0])/6,b[1]+(p[1]-a[1])/6])} ${pt([p[0]-(d[0]-b[0])/6,p[1]-(d[1]-b[1])/6])} ${pt(p)}`}).join('');
+const poly=(P,join)=>(join?'L':'M')+P.map(pt).join('L');
+const SUN=[.72,-.69];
+
+// A whole limb is one bendy tube. The middle joint is a curve, never a corner, and the width runs unbroken from root to tip.
+// w(t) gives the width in front and behind, t runs from 0 at the root to 1 at the tip.
+function tube(a,b,c,w,za,zb,zc,round=.62){const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),d=round*Math.min(l1,l2),p=along(b,a,d/l1),q=along(b,c,d/l2),C=[];
+ for(let i=0;i<6;i++)C.push([along(a,p,i/6),(1-d/l1)*.5*i/6]);
+ for(let i=0;i<=9;i++){const u=i/9;C.push([along(along(p,b,u),along(b,q,u),u),mix((1-d/l1)*.5,.5+.5*d/l2,u)])}
+ for(let i=1;i<=4;i++)C.push([along(q,c,i/4),mix(.5+.5*d/l2,1,i/4)]);
+ const F=[],B=[],N=[],T=[];C.forEach(([m,t],i)=>{const x=(C[i-1]||C[i])[0],y=(C[i+1]||C[i])[0],L=Math.hypot(y[0]-x[0],y[1]-x[1])||1,n=[(y[1]-x[1])/L,-(y[0]-x[0])/L],z=t<.5?mix(za,zb,t*2):mix(zb,zc,t*2-1),[f,k]=w(t);
+  T.push(t);N.push(n);F.push([m[0]+n[0]*f*z,m[1]+n[1]*f*z]);B.push([m[0]-n[0]*k*z,m[1]-n[1]*k*z])});
+ return {C:C.map(x=>x[0]),T,N,F,B}}
+const at=(U,A,t)=>{const T=U.T;let i=1;while(i<T.length-1&&T[i]<t)i++;return along(A[i-1],A[i],clamp((t-T[i-1])/(T[i]-T[i-1]||1)))};
+const run=(U,A,t0,t1)=>[at(U,A,t0),...A.filter((_,i)=>U.T[i]>t0+.004&&U.T[i]<t1-.004),at(U,A,t1)];
+// A stretch of the tube. Its ends curve round the limb like a real hem.
+function band(U,t0,t1,e0=0,e1=0){const F=run(U,U.F,t0,t1),B=run(U,U.B,t0,t1),end=(t,e,P)=>{const f=at(U,U.F,t),b=at(U,U.B,t),n=[b[0]-f[0],b[1]-f[1]];const m=along(f,b,.5);return `Q${pt([m[0]-n[1]*e,m[1]+n[0]*e])} ${pt(P)}`};
+ return poly(F)+end(t1,-e1,B[B.length-1])+poly(B.reverse(),1).replace(/^L[^L]*/,'')+end(t0,e0,F[0])+'Z'}
+// The shadow follows the whole limb in one sweep.
+function dusk(U,t0,t1){const F=run(U,U.F,t0,t1),B=run(U,U.B,t0,t1),N=run(U,U.N,t0,t1),n=F.length-1,a=[],b=[];
+ F.forEach((f,i)=>{const s=(N[i][0]*SUN[0]+N[i][1]*SUN[1])*1.7,q=.44*smooth(i/n*3);a.push(along(B[i],f,q*clamp(s)));b.push(along(f,B[i],q*clamp(-s)))});
+ return poly(B)+poly(a.reverse(),1)+'Z'+poly(F)+poly(b.reverse(),1)+'Z'}
+const widths=(keys)=>{const f=curve(keys.map(k=>[k[0],k[1]])),b=curve(keys.map(k=>[k[0],k[2]]));return k=>t=>[f(t)*k,b(t)*k]};
+const LEGW=widths([[0,8.6,9.2],[.2,8.2,8],[.46,5.6,5],[.6,4.8,5.8],[.72,4.3,5.6],[.9,3.5,3.8],[1,3.6,3.8]]);
+const ARMW=widths([[0,5.2,5.4],[.2,4.7,4.7],[.5,3.7,3.7],[.68,3.7,3.6],[.92,2.6,2.6],[1,2.7,2.7]]);
+
+function shoe(L,c,far){const {A,p,za}=L,F=(x,y)=>pt(plus(A,turn([x*za*1.08,y*za*1.08],p)));
+ const up=`M${F(-4,-5)}C${F(-6.6,-3)} ${F(-7.6,1)} ${F(-6.4,3.6)}C${F(-5.8,5.6)} ${F(-3,5.8)} ${F(0,5.8)}L${F(11,5.8)}C${F(17.6,5.8)} ${F(19.2,2.6)} ${F(16.4,-.4)}C${F(13.4,-3)} ${F(8.6,-2.2)} ${F(4.2,-6)}C${F(2,-7)} ${F(-2,-7)} ${F(-4,-5)}Z`;
+ const sole=`M${F(-7,2.6)}C${F(-6.6,6.6)} ${F(-4,6.8)} ${F(0,6.6)}L${F(11,6.6)}C${F(16.6,6.8)} ${F(18.4,4.6)} ${F(18,2)}C${F(12,4.6)} ${F(0,4.4)} ${F(-7,2.6)}Z`;
+ const k=x=>far?shade(x,.28):x;
+ return {d:up+sole,art:fillP(up,k(c.boot))+fillP(sole,k(c.flash))+wire(c.laces&&!far?`M${F(5,-4.4)}Q${F(9,-1.6)} ${F(14.6,-.8)}`:`M${F(5.4,-3.4)}L${F(7.2,-5)}M${F(8.2,-2)}L${F(9.6,-3.6)}`,c.laces&&!far?'var(--au)':shade(k(c.boot),.42),c.laces&&!far?3:1.3)}}
+
+function hand(R,c,fist,col,point){const {W,h,zw}=R,z=zw*(c.hand||1.12),q=(x,y)=>pt(plus(W,turn([y*z,x*z],-h)));
+ const d=point?`M${q(-2,-2.5)}C${q(1,-4.6)} ${q(5,-4.6)} ${q(6.6,-3.8)}L${q(14.4,-3.2)}C${q(16.4,-3)} ${q(16.4,-.4)} ${q(14.4,-.5)}L${q(8.4,-.2)}C${q(8.8,2.4)} ${q(6.8,4.6)} ${q(3.4,4.4)}C${q(1,4.3)} ${q(-1,3)} ${q(-2,2.5)}Z`:fist?`M${q(-2,-2.5)}C${q(1,-4.8)} ${q(7.4,-5)} ${q(8.2,-1.4)}C${q(8.8,2)} ${q(6.8,4.6)} ${q(3.4,4.4)}C${q(1,4.3)} ${q(-1,3)} ${q(-2,2.5)}Z`
+  :`M${q(-2,-2.5)}C${q(1,-4)} ${q(4,-4.3)} ${q(6.4,-3.8)}C${q(9,-3.8)} ${q(13.4,-3)} ${q(13,-1.4)}C${q(14.4,-.6)} ${q(13.6,1.2)} ${q(12,1.2)}C${q(12,2.6)} ${q(9,2.8)} ${q(7.6,2.4)}C${q(7,3.4)} ${q(8.8,5.4)} ${q(7.4,6.6)}C${q(5.4,7.4)} ${q(3.4,4)} ${q(-2,2.5)}Z`;
+ const lines=fist||point?`M${q(7.6,-1.6)}Q${q(5.6,-1.8)} ${q(4.6,-1)}M${q(7.8,1)}Q${q(6,.8)} ${q(5,1.4)}`:`M${q(12.4,-1.3)}L${q(8.4,-1.1)}M${q(11.6,1.1)}L${q(8.2,.9)}`;
+ return {d,art:fillP(d,col)+wire(lines,warm(col,.5),1)}}
+
+// Body, shirt and sleeves share one colour field. The only lines inside are soft creases that fade in where a limb leaves the body.
+function build(j,c,mv){const {v}=j,g=c.girth||1,lg=LEGW(c.limb||1),ar=ARMW(c.limb||1),o={edge:'',far:'',mid:'',near:''},add=d=>o.edge+=d;
+ const legs={},arms={};
+ for(const s of ['f','n']){const L=j[s+'L'],R=j[s+'A'];legs[s]=tube(L.H,L.K,L.A,lg,1,L.zk,L.za);arms[s]=tube(R.S,R.E,R.W,ar,1,R.ze,R.zw,.7)}
+ const puff=(U,t1,by)=>({...U,F:U.F.map((p,i)=>{const k=clamp(U.T[i]/t1)*by;return[p[0]+U.N[i][0]*k,p[1]+U.N[i][1]*k]}),B:U.B.map((p,i)=>{const k=clamp(U.T[i]/t1)*by;return[p[0]-U.N[i][0]*k,p[1]-U.N[i][1]*k]})});
+ const leg=(s)=>{const far=s==='f',k=x=>far?shade(x,.28):x,U=legs[s],sk=c.long?k(c.shorts):far?warm(c.skin,.3):c.skin,so=k(c.sock),sh=k(c.shorts),Q=puff(U,.33,2.3),S=shoe(j[s+'L'],c,far);
+  add(band(U,0,1,.3,.3)+band(Q,0,.34,.5,.12)+S.d);
+  return fillP(band(U,.1,.74,0,.1),sk)+fillP(dusk(U,.1,.74),warm(sk,.24))+fillP(band(U,.7,1,.1,.3),so)+fillP(dusk(U,.7,1),shade(so,.3))+S.art
+   +fillP(band(Q,0,.34,.5,.12),sh)+fillP(dusk(Q,.02,.335),shade(sh,.2))+(far?'':wire(poly(run(Q,Q.B,.1,.335)),shade(sh,.42),1.3)+wire(poly(run(U,U.B,.36,.98)),c.long?shade(sh,.42):warm(c.skin,.52),1))};
+ const arm=(s,fist)=>{const far=s==='f',k=x=>far?shade(x,.28):x,U=arms[s],kt=k(c.kit),sk=c.long?kt:far?warm(c.skin,.3):c.skin,Q=puff(U,.34,1.9),H=hand(j[s+'A'],c,fist,far?warm(c.skin,.3):c.skin,j.v[s+'pt']>.5);
+  add(band(U,0,1,.5,.2)+band(Q,0,.36,.5,.12)+H.d);
+  return fillP(band(U,.12,1,0,.3),sk)+fillP(dusk(U,.12,1),warm(sk,.24))+H.art+fillP(band(Q,0,.36,.55,.12),kt)+fillP(dusk(Q,.1,.355),shade(kt,.3))
+   +(far?'':wire(poly(run(Q,Q.B,.15,.355)),shade(c.kit,.52),1.4)+wire(poly(run(Q,Q.F,.2,.355)),shade(c.kit,.52),1.4)+wire(poly(run(U,U.B,.38,.98)),c.long?shade(kt,.52):warm(c.skin,.52),1)+wire(poly(run(U,U.F,.38,.98)),c.long?shade(kt,.52):warm(c.skin,.52),1))};
+ // Torso: a curved spine with one soft outline that runs neck, shoulder, ribs, waist, hem.
+ const w=Math.abs(v.tw)*.3,A=[v.lt,(v.lt+v.ut)/2,v.ut],lagx=clamp(-j.vx*.016,-4,4),lagy=clamp(-j.vy*.02,-3,3),P=(i,x,y)=>plus([j.hip,j.waist,j.chest][i],turn([x*g*(i?1:1),y],A[i])),hang=p=>plus(p,[lagx,lagy]);
+ const back=[P(2,-4.2/g,-8),P(2,-9-w,-5),P(2,-11.6-w*.7,1),P(1,-10,1),P(0,-10.2,-3),hang(P(0,-11,6))],front=[P(0,10.4,5),P(0,10,-4),P(1,10,0),P(2,12+w*.7,4),P(2,9.6+w,-4),P(2,4.8/g,-7.4)];
+ front[0]=plus(front[0],[lagx*.35,lagy]);const hemQ=pt(hang(P(0,-.5,10)));
+ const shirt=flow(back)+`Q${hemQ} ${pt(front[0])}`+flow(front,1)+`Q${pt(P(2,2.6,-2))} ${pt(back[0])}Z`;
+ const inner=[plus(P(0,-2.4,7.4),[lagx*.8,lagy]),P(0,-3.8,-3),P(1,-5.6,0),P(2,-11.4-w*.7,3)];
+ const dark=flow([P(2,-11.4-w*.7,3),...back.slice(3)])+`Q${pt(plus(P(0,-7,8.4),[lagx,lagy]))} ${pt(inner[0])}`+flow(inner,1)+'Z';
+ const pelvis=flow([P(0,-9.4,-3),P(0,-10,4),P(0,-6,10),P(0,1,11),P(0,8,9.4),P(0,9.6,3),P(0,9,-3)])+'Z';
+ const nk=plus(j.chest,turn([.4,-1],v.ut)),nt=plus(j.head,turn([-2.4,8],v.hd)),NT=tube(nk,along(nk,nt,.5),nt,()=>[4.6*(c.limb||1),4.8*(c.limb||1)],1,1,1);
+ const H=head(j,c);
+ const fa=arm('f',v.fist>.5),fl=leg('f'),nl=leg('n'),na=arm('n',v.fist>.5||(c.pump&&j.joy>.4));
+ add(shirt+pelvis+band(NT,0,1)+H.edge);
+ const m=along(j.waist,j.chest,.6),sc=String(c.num).length>1?.78:1.02;
+ // The crease between the legs, so the shorts stay one garment.
+ o.mid=fa+fl+fillP(pelvis,shade(c.shorts,.16))+nl+fillP(band(NT,0,1),warm(c.skin,.26))+fillP(shirt,c.kit)+fillP(dark,shade(c.kit,.3))
+  +wire(`M${pt(P(1,8,4))}Q${pt(P(1,3,4))} ${pt(P(1,.6,8))}`,shade(c.kit,.36),1.5)
+  +`<text transform="translate(${pt(plus(m,[v.tw*.12+1.8,0]))}) rotate(${r1(A[1])}) skewX(-5) scale(${c.flip?-sc:sc} 1)" y="7.4" text-anchor="middle" style="font:700 21px var(--disp)" fill="${c.nr}">${c.num}</text>`
+  +wire(`M${pt(back[0])}Q${pt(P(2,2.6,-1.6))} ${pt(front[5])}`,c.trim,2.4)+H.art;
+ o.near=na;return o}
+
+// Hair that hangs is worked out from where the head was a moment ago, so it trails behind and swings past.
+const HAIR={
+ crop:()=>({back:'',front:'M-10.4 1C-13.6 -7 -12.4 -16.6 -2 -18.2C6 -19.2 12.4 -15.8 13 -9.4C10.6 -9.6 9 -12.6 6 -12.2C1 -11.6 -2.6 -12.4 -5 -8.8C-6 -6 -5.4 -3 -6.8 -1.4C-7.6 -.6 -9.4 1.8 -10.4 1Z',shine:'M-8 -12.4C-5 -15.6 1 -16.6 6 -15.2'}),
+ flop:(j,c)=>{const k=clamp(j.sway*.5,-7,7),u=clamp(j.bob*.35,-5,5),b=`M-11.4 3C-15.6 -6 -14.6 -17 -5 -19.6C-1 -${r1(24+u*.5)} 8 -${r1(24+u*.5)} ${r1(13-k*.5)} -${r1(19+u*.5)}C${r1(18-k)} -${r1(17+u)} ${r1(20-k)} -${r1(11.6+u)} ${r1(17-k)} -${r1(9+u)}C15 -11.4 12.6 -11.4 10.4 -10.8C7 -9.6 3 -9 -1.4 -10.6C-1 -7.4 -3.4 -5.6 -5.2 -5C-6.2 -2.4 -6.4 0 -7 2.6C-8 4.6 -10.4 5 -11.4 3Z`;
+  return {back:'',front:b,shine:`M-7 -13.6C-3 -17.6 4 -18.6 9 -16.4M-3 -11C0 -13 3.4 -13.6 6.4 -13`}},
+ afro:(j,c)=>{const k=clamp(j.sway*.4,-4,4),u=clamp(j.bob*.35,-4,4),B=[[-11,-2,5.4],[-13.4,-9,6.4],[-9.6,-16.4,7],[-2.4,-20.4,7.2],[5.6,-20.2,6.8],[12,-15.6,6],[13.4,-9.6,4.4],[1,-13,8.4],[-6,-9,7.4],[7.6,-13,7]];
+  const d=B.map(([x,y,q])=>{const f=clamp((-y-2)/18);const X=r1(x-k*f),Y=r1(y-u*f);return `M${r1(X-q)} ${Y}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`}).join('');
+  return {back:'',front:d,shine:`M-12 -13C-11 -17 -7.6 -18.4 -6 -17.6M-1 -21.6C1 -24 5 -24.2 7 -22.4M11 -17.6C13 -18 14.6 -16 14.4 -14.4M-3 -12C-1 -14.4 2.4 -14.4 4 -12.6`}},
+ pony:(j,c)=>({back:'',front:'M-10.6 4.6C-15 -4 -14 -15.6 -4 -18.4C4 -20.4 12.8 -16.4 13 -6.6C13 -5 12.4 -4.4 11.8 -5.6C10.4 -10.4 5 -11.4 1.6 -13C.6 -9 -3 -6 -6 -4C-6.4 -1 -6.4 2 -7.4 6.4C-7.8 8.6 -9.8 7.4 -10.6 4.6Z',shine:'M-9.4 -8.6C-7.6 -13 -3 -15.6 2.4 -15.4',strap:'M-12.6 -5.4C-8 -10 -2 -13.4 5 -16.6'})};
+function head(j,c){const {v}=j,h=j.head,m=v.mouth,s=1.2*(c.head||1),sk=c.skin,dk=warm(sk,.24),line=warm(sk,.75),X=HAIR[c.hairStyle](j,c);
+ const T=`translate(${pt(h)}) rotate(${r1(v.hd*.9)}) scale(${r1(s)} ${r1(s*(1+(j.sq-1)*.6))})`;
+ const face=c.chin==='round'?'M-10.6 -3C-11 -14.6 11 -15 12 -5C12.4 -2.4 13 0 13 3C12.8 10.4 7.4 13.6 2 13.4C-5.4 13 -10.4 6 -10.6 -3Z':c.chin==='long'?'M-10 -3C-10.4 -14.6 10.6 -15 11.4 -5C11.8 -2 12.4 0 12.2 3C11.8 9.6 9 14.8 5 15C-1 15 -9.6 7 -10 -3Z':'M-10 -3C-10.4 -14.6 10.6 -15 11.4 -5C11.8 -2 12.6 .6 12.2 3.4C11.4 9 8 13.4 4 13.4C-2.4 13.2 -9.6 6.4 -10 -3Z';
+ const ear='M-6.4 .6C-10.4 -1.6 -11.8 6.4 -6.8 6.8Z';
+ let tail='';if(X.strap){const p=j.trail,W=t=>[4.6*(1-.75*t*t)+.5,4.6*(1-.75*t*t)+.5];const U=tube(p[0],p[1],p[2],W,1,1,1,.8);tail=band(U,0,1,.5,.8)}
+ // Eyes follow the ball. Lids and brows carry the mood.
+ const g=j.gaze||[1,0],bl=v.blink||0,foc=clamp(m*.9+(c.focus||0)),lid=clamp((c.lid||0)+bl),E=(x,y,rx,ry,k)=>{const top=y-ry+ry*2*lid*.5;return `<g><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r1(ry*(1-bl*.9))}" fill="#fff"/><ellipse cx="${r1(x+g[0]*rx*.42)}" cy="${r1(y+g[1]*ry*.4)}" rx="${r1(rx*.62)}" ry="${r1(ry*.6*(1-bl*.9))}" fill="${c.eye||'#24123f'}"/><circle cx="${r1(x+g[0]*rx*.42+rx*.2)}" cy="${r1(y+g[1]*ry*.4-ry*.24)}" r="${r1(rx*.2*(1-bl))}" fill="#fff"/>${lid>.04&&bl<.5?`<path d="M${x-rx-.4} ${r1(y-ry-.6)}H${x+rx+.4}V${r1(top)}Q${x} ${r1(top-.7)} ${x-rx-.4} ${r1(top+.4)}Z" fill="${sk}"/>`:''}${wire(`M${r1(x-rx+.1)} ${r1(top+ry*.4)}Q${x} ${r1(top-ry*.18)} ${r1(x+rx-.1)} ${r1(top+ry*.4)}`,EDGE,1.05)}</g>`};
+ const by=r1(-6.9-m*.9-(c.brow||0)),B=(x0,x1,dir)=>wire(`M${x0} ${r1(by+(dir>0?-foc*.6:foc*1))}Q${(x0+x1)/2} ${r1(by-1.5)} ${x1} ${r1(by+(dir>0?foc*1:-foc*.6))}`,shade(c.hair,.15),c.browW||1.9);
+ const joy=j.joy||0,big=Math.max(m,joy*(c.laugh||.6));let mouth;
+ if(c.tongue&&big>.04&&big<.55&&!joy)mouth=wire('M2.6 7.4Q6 9.6 10 7',line,1.4)+fillP('M6.4 8.6C6.6 11.6 10 11.4 9.6 7.7Z','#e0567a')+wire('M6.4 8.6C6.6 11.6 10 11.4 9.6 7.7',line,.9);
+ else if(big>.12){const o=2+big*5.2;mouth=`<path d="M1.6 6.2Q6 7.6 10.8 5.6Q${r1(11+big*.4)} ${r1(6+o)} 6.4 ${r1(6.6+o)}Q2 ${r1(6.4+o)} 1.6 6.2Z" fill="#4c0f2a" stroke="${line}" stroke-width="1" stroke-linejoin="round"/>`+fillP(`M2 6.5Q6 7.7 10.6 5.9Q10.6 ${r1(7+big*.8)} 6.4 ${r1(8.2+big*.8)}Q2.6 ${r1(8+big*.6)} 2 6.5Z`,'#fff')+(c.gap?fillP(`M6.2 7L7.6 6.9L7.4 ${r1(8.6+big*.8)}L6.3 ${r1(8.6+big*.8)}Z`,'#4c0f2a'):'')+(big>.5?fillP(`M3.4 ${r1(5+o)}Q6.4 ${r1(3+o)} 9 ${r1(5+o)}Q7 ${r1(6.4+o)} 6.4 ${r1(6.2+o)}Q4.4 ${r1(6.4+o)} 3.4 ${r1(5+o)}Z`,'#e0567a'):'')}
+ else mouth=c.smirk?wire('M3.4 8Q7.6 9.4 10.8 5.8',line,1.5)+wire('M10.2 5.2Q11.4 5.4 11.4 6.6',line,1.1):wire('M2.8 7Q6.4 10.4 10.4 6.6',line,1.5);
+ const W=x=>`<g transform="${T}">${x}</g>`;
+ const art=(tail?fillP(tail,c.hair)+wire(poly(tail?[along(j.trail[0],j.trail[1],.35),along(j.trail[1],j.trail[2],.1),along(j.trail[1],j.trail[2],.6)]:[]),light(c.hair,.24),1.6):'')+W(fillP(ear,sk)+fillP(face,sk)
+  +fillP('M-9.6 0C-8 8 -3 12.6 2.6 13.2C-1 10.6 -4 6 -5 .6L-7 -5Z',dk)+wire('M-8.4 1.6C-9.6 2 -9.4 5 -7.6 5',warm(sk,.45),1.1)
+  +`<ellipse cx="1" cy="5" rx="2.6" ry="1.5" fill="${blend(sk,'#ff4d5e',.22)}"/><ellipse cx="11" cy="4.4" rx="1.4" ry="1.3" fill="${blend(sk,'#ff4d5e',.22)}"/>`
+  +E(3,-1,3,4*(c.eyes||1),0)+E(10.1,-1.2,2.1,3.7*(c.eyes||1),1)+B(.4,5.4,1)+B(8.7,12,-1)
+  +wire(c.nose==='wide'?'M6.6 3.4Q8 5.2 9.6 3.4':c.nose==='long'?'M7.6 -.6Q10.4 3.4 7.4 3.8':'M7 3Q9 4.2 9 2',warm(sk,.55),1.5)
+  +(c.freckles?[[-.2,3.2],[1.6,3.6],[.6,5],[10.8,3],[12,3.6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".55" fill="${warm(sk,.4)}"/>`).join(''):'')+(c.plaster?`<path d="M-1.6 4.4L2.6 3.2L3.2 5.2L-1 6.4Z" fill="#f6f2ff"/>`:'')
+  +mouth+fillP(X.front,c.hair)+wire(X.shine,light(c.hair,.24),1.7)+(X.strap?wire(X.strap,c.kit,3.2):''));
+ const S=(d)=>`<g transform="${T}">${`<path d="${d}"/>`}</g>`;
+ return {edge:'',edgeArt:(tail?`<path d="${tail}"/>`:'')+S(face)+S(ear)+S(X.front),art}}
+
+function ballArt(kind,b){const s=(kind==='bb'?1.2:1)*(b.z||1);return `<g transform="translate(${r1(b.x)} ${r1(b.y)}) rotate(${r1(b.r||0)}) scale(${s})">`+(kind==='bb'
+ ?'<circle r="9.4" fill="#0c0620"/><circle r="8" fill="#fff"/><path d="M-8 0H8M0 -8V8M-5.7 -5.7Q-1.4 0 -5.7 5.7M5.7 -5.7Q1.4 0 5.7 5.7" fill="none" stroke="#1a1036" stroke-width="1.1"/>'
+ :'<circle r="9" fill="#0c0620"/><circle r="7.6" fill="#fff"/><path d="M0 -3.4L3.2 -1L2 2.8H-2L-3.2 -1ZM-1.6 -7.4L0 -5.4L1.6 -7.4ZM7.4 -1.8L5.2 -1.6L6.2 1.6L7.6 1.2ZM-7.4 -1.8L-5.2 -1.6L-6.2 1.6L-7.6 1.2ZM3 7L3.4 4.8L5.6 5.2ZM-3 7L-3.4 4.8L-5.6 5.2Z" fill="#1a1036"/>')+'</g>'}
+const shadow=(x,y,w)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(Math.max(2,w))}" ry="${r1(Math.max(.8,w*.16))}" fill="#120a30"/>`;
+
+function figure(mv,t,c,ball){const j=pose(mv,t),e=.02,a0=mv.at(t-e),a1=mv.at(t+e);j.t=t;j.vx=(a1.x-a0.x)/(2*e);j.vy=(a1.h-a0.h)/(2*e);
+ const p1=pose(mv,Math.max(0,t-.07)),p2=pose(mv,Math.max(0,t-.14)),z=1.2*(c.head||1),tie=p=>plus(p.head,turn([-12*z,-7*z],p.v.hd*.9)),a=tie(j),b=tie(p1),d=tie(p2);
+ j.sway=j.head[0]-p1.head[0];j.bob=j.head[1]-p1.head[1];
+ j.trail=[a,plus([mix(a[0],b[0],.8),mix(a[1],b[1],.8)],[-9*z,2*z]),plus([mix(a[0],d[0],.72),mix(a[1],d[1],.72)],[-9*z,17*z])];
+ j.joy=j.v.joy||0;
+ if(ball){const q=ball(t,j),dx=q.x-j.head[0],dy=q.y-j.head[1],L=Math.hypot(dx,dy)||1,A=-j.v.hd*.9,g=turn([dx/L,dy/L],A),w=1-j.joy;j.gaze=[mix(.55,clamp(g[0],-.3,1),w),mix(-.05,clamp(g[1],-1,1),w)]}
+ const k=(t*1000%2300)/1000;j.v.blink=k>1.55&&k<1.67&&j.v.mouth<.5?1:j.v.shut||0;
+ const o=build(j,c,mv),off=clamp(j.v.lift/50,0,.5);
+ return {j,shadow:shadow(j.v.x+2,G+j.v.gy+1.5,27*(1-off)),
+  back:`<g fill="${EDGE}" stroke="${EDGE}" stroke-width="4" stroke-linejoin="round">${o.edge.split(/(?=M)/).filter(Boolean).map(d=>`<path d="${d}"/>`).join('')}${head(j,c).edgeArt}</g>`+o.mid,front:o.near}}
+return {G,LEG:()=>LEG,use,flow,curve,tracks,pose,figure,ballArt,shadow,mix,clamp,smooth,ankleFrom,plus,down,turn,sin,cos,r1,pt,shade}})();
+
+// The players. Build, face and manner all differ, so each one is recognisable from the outline alone.
+const PLAYERS=[
+ // Leo: tall and loose, floppy hair, sticks his tongue out when he concentrates. Points to the sky.
+ {name:'Leo',skin:'#e9b08a',hair:'#5a3220',eye:'#3a2414',hairStyle:'flop',chin:'long',nose:'long',leg:1.07,arm:1.08,spine:1.04,girth:.9,limb:.88,head:.98,lid:.2,brow:-.3,smirk:1,tongue:1,point:1,laugh:.35,plaster:1,
+  act:(d,mv)=>({fs:148+5*Math.sin(d*7),fe:6,fw:0,fb:1.05,ns:-42,ne:112,nw:20,lt:-6,ut:-8,hd:-14,tw:10,mouth:.1})},
+ // Tomás: short, strong, big hair and a gap in his teeth. Laughs with his whole body.
+ {name:'Tomás',skin:'#8f5835',hair:'#2f1b2c',eye:'#1f0f14',hairStyle:'afro',chin:'round',nose:'wide',leg:.9,arm:.96,spine:.95,girth:1.2,limb:1.2,head:1.1,eyes:1.06,browW:2.4,gap:1,laugh:1,
+  act:(d,mv)=>({ns:-152-10*Math.sin(d*14),ne:-0+14,fs:150+10*Math.sin(d*14),fe:10,lt:-5,ut:-8,hd:-14,tw:11,mouth:1,dip:4+4*Math.sin(d*14)})},
+ // Inês: quick and determined, headband and ponytail. One hard fist pump, eyes still on the game.
+ {name:'Inês',skin:'#f3c3a0',hair:'#a8501f',eye:'#2c4a35',hairStyle:'pony',chin:'point',nose:'small',leg:1,arm:1,spine:.98,girth:.94,limb:.95,head:1.02,eyes:1.05,focus:.5,browW:2,freckles:1,pump:1,laugh:.75,
+  act:(d,mv)=>{const p=Math.exp(-Math.max(0,d-.3)*3)*Math.sin(d*16);return{ns:16+24*p,ne:104+10*p,fs:-30,fe:92,lt:6+5*p,ut:8+4*p,hd:2,tw:7,mouth:.8,dip:3+3*p}}}];
+
+
+// ---------- The stage: every goal played by the players ----------
+// The board is seen from the side line, like a match on television. X runs along the pitch, attacking to the right, Z is how near the camera
+// something is (150 is the middle) and H is height. A scene is a cast, what each one does and when, where the ball is, and the chalk lines.
+const STAGE=(()=>{
+const {G,tracks,mix,clamp,smooth,ankleFrom,sin,cos,r1,pt,pose,figure,ballArt,use}=FIG,K=2,ZK=.58,VX=280,TAU=Math.PI*2;
+const proj=(X,Z,H=0)=>{const s=1+(Z-150)*.0014;return [VX+(X-VX)*s,G+(Z-150)*ZK-H*s,s]};
+const vals=tr=>t=>{const v={};for(const k in tr)v[k]=tr[k](t);return v};
+
+// ---- What a body can do ----
+// A pose is a set of angles (see FIG) plus where each ankle is: nX and fX along the ground from the hips, nY and fY from the ground, nP and fP the tilt of the foot.
+const IDLE={h:54.5,lt:2,ut:3,hd:0,tw:8,hw:4,ns:-10,ne:24,fs:12,fe:26,nX:-10,nY:-6,nP:0,fX:5,fY:-6,fP:0,mouth:0};
+const LOW={h:44,lt:20,ut:14,hd:-12,tw:4,hw:8,ns:30,ne:58,fs:58,fe:44,nX:-21,nY:-6,nP:0,fX:15,fY:-6,fP:0};
+const POSES={
+ idle:IDLE,low:LOW,
+ toes:t=>({...LOW,h:45+2.4*Math.sin(t*13),nP:16+9*Math.sin(t*13),fP:16+9*Math.sin(t*13+3),nY:-9-2*Math.sin(t*13),fY:-9-2*Math.sin(t*13+3)}),
+ guard:{...LOW,ns:62,ne:64,fs:96,fe:50},
+ up:t=>({h:55+2*Math.sin(t*9),lt:-4,ut:-8,hd:-12,ns:-156+6*Math.sin(t*9),ne:14,fs:152+6*Math.sin(t*9),fe:10,mouth:.9}),
+ high:{h:56,lt:4,ut:2,hd:-10,ns:-14,ne:30,fs:154,fe:2,fw:0,fb:1.12,mouth:.3},
+ arm:{ns:-16,ne:34,fs:84,fe:8,fw:0,ut:6,mouth:.55},
+ point:{ns:-16,ne:34,fs:88,fe:6,fw:0,fpt:1,ut:6,mouth:.55},
+ shake:{ns:-10,ne:22,fs:46,fe:36,fw:0,lt:6,ut:8,hd:4},
+ sad:{h:52,lt:6,ut:26,hd:34,ns:4,ne:8,fs:12,fe:8},
+ calm:t=>{const b=Math.sin(Math.min(t,2.6)/2.6*TAU*1.5-1.57)*.5+.5;return{lt:-2*b,ut:-7*b+4,hd:-10*b+4,h:53+2*b,ns:14,ne:84,fs:26,fe:78,shut:t>.3&&t<2.5?1:0,mouth:.1+.2*(1-b)}},
+ shout:{fs:116,fe:92,fw:0,ns:-20,ne:50,ut:8,lt:4,hd:-8,mouth:1},
+ hands:{h:50,lt:10,ut:8,ns:58,ne:44,fs:72,fe:30,mouth:.2},
+ down:{h:3,lt:-24,ut:-14,hd:4,ns:-34,ne:4,fs:-22,fe:4,nX:34,nY:-6,nP:-10,fX:42,fY:-6,fP:0},
+ kneel:{h:22,lt:34,ut:28,hd:-14,ns:24,ne:20,fs:52,fe:30,nX:-26,nY:-12,nP:46,fX:12,fY:-6,fP:0},
+ sit:{h:26,lt:8,ut:12,hd:-4,ns:16,ne:62,fs:30,fe:58,nX:24,fX:30,nY:-6,fY:-6,nP:0,fP:0},
+ wall:{h:47,lt:4,ut:2,ns:20,ne:96,fs:34,fe:92,nX:-18,fX:14},
+ hang:{ns:4,ne:12,fs:16,fe:16,hd:4},
+ cheer:{fs:122,fe:34,fist:1,ns:-20,ne:60,mouth:.9,ut:-4,hd:-8},
+ reachDown:{h:44,lt:26,ut:26,hd:14,fs:52,fe:6,ns:-20,ne:40,fw:0,fX:14,nX:-16},
+ arms:{h:48,lt:6,ut:2,ns:-46,ne:40,fs:86,fe:10,nX:-20,fX:14}};
+const poseAt=(n,t)=>{const p=POSES[n];return typeof p==='function'?p(t):p};
+// The shot and the jump shot are drawn as full key poses. Everything else that kicks or shoots is a quieter version of them.
+const HIT=.92,REL=1.06;
+const SHOT={at:vals(tracks([
+ [0,{x:-6,h:50,lt:12,ut:16,hd:6,tw:7,hw:4,nt:-20,nk:36,np:14,ft:22,fk:36,fp:0,ns:40,ne:88,fs:-34,fe:74,mouth:0}],
+ [.16,{x:16,h:55}],
+ [.3,{x:40,h:50,lt:16,ut:20,hd:8,tw:9,hw:-2,nt:38,nk:34,np:-8,ft:-26,fk:40,fp:24,ns:-50,ne:74,fs:50,fe:88}],
+ [.44,{x:62,h:53,nt:4,nk:22,ft:2,fk:100,fp:18}],
+ [.56,{x:80,h:57,lt:0,ut:2,tw:4,hw:5,nt:-24,nk:36,np:28,nza:.94,ft:46,fk:44,fp:0,ns:-20,ne:40,fs:86,fe:26}],
+ [.66,{x:92,h:54}],
+ [.75,{x:101,h:50,lt:-16,ut:-14,hd:20,tw:-3,hw:8,nt:-46,nk:98,np:34,nza:.86,nzk:.95,ft:32,fk:30,ns:-64,ne:22,nzw:.95,fs:112,fe:14,fze:1.02,fzw:1.05,mouth:.35}],
+ [.84,{x:108,h:49,lt:-12,ut:-2,nt:2,nk:104,np:38,nzk:1.06,nza:.98,hd:24,mouth:.8}],
+ [HIT,{x:113,h:51.5,lt:-8,ut:12,hd:26,tw:8,hw:1,nt:34,nk:40,np:42,nzk:1.12,nza:1.14,ns:-58,ne:30,fs:66,fe:26,mouth:1}],
+ [1,{nt:62,nk:10,np:44,nzk:1.18,nza:1.3}],
+ [1.1,{x:124,h:63,lt:-12,ut:18,hd:6,tw:12,hw:-4,nt:104,nk:10,np:40,nzk:1.2,nza:1.42,ft:-14,fk:30,fp:34,ns:-82,ne:24,nzw:.9,fs:-6,fe:66,mouth:1}],
+ [1.24,{x:135,h:61,nt:78,nk:46,np:20,nzk:1.12,nza:1.2,ft:-24,fk:62,fp:30}],
+ [1.42,{x:147,h:49,lt:10,ut:18,nt:30,nk:34,np:0,nzk:1,nza:1,ft:-10,fk:62,ns:-30,ne:46,fs:34,fe:60,hd:-2}],
+ [1.56,{x:154,h:46,lt:14,ut:16,nt:28,nk:50,fk:50,ft:-4}],
+ [2.2,{x:160,h:54,lt:0,ut:0,hd:-8,tw:9,hw:4,ns:-24,ne:64,fs:24,fe:60,nt:8,nk:10,ft:-6,fk:8,fp:0,nzw:1,fze:.94,fzw:.92,mouth:.55}]])),contacts:[{leg:'n',x:-28,t0:-1,t1:.08,b:50},{leg:'n',x:54,t0:.27,t1:.54,a:-14,b:52,roll:.16},{leg:'f',x:119,t0:.68,t1:1.03,a:-14,b:44,roll:.12,ease:.09},{leg:'n',x:164,t0:1.38,t1:9,a:-10},{leg:'f',x:142,t0:1.72,t1:9}]};
+const JUMP={at:vals(tracks([
+ [0,{x:70,h:48,lt:12,ut:12,hd:-6,tw:5,hw:4,mouth:0,ns:20,ne:80,fs:30,fe:70,nw:0,fw:0,bx:21,by:12}],
+ [.22,{x:70,h:47,bx:20,by:14}],
+ [.54,{x:66,h:34,lt:26,ut:20,hd:-20,tw:2,bx:21,by:8,mouth:.15}],
+ [.66,{x:68,h:39,lt:18,ut:12,bx:23,by:-10}],
+ [.82,{x:73,h:58,lt:2,ut:-4,hd:-16,tw:-5,bx:21,by:-27,mouth:.5}],
+ [.9,{h:74}],
+ [.99,{bx:19,by:-36}],
+ [REL,{x:78,h:91,lt:-2,ut:-8,hd:-16,tw:-8,ns:154,ne:2,nw:-6,nzw:1.12,nze:1.05,fs:136,fe:22,fw:0,bx:25,by:-41,mouth:.7}],
+ [1.18,{x:81,h:88,ns:158,ne:2,nw:-74,fs:122,fe:34,lt:4,ut:-6}],
+ [1.34,{x:84,h:55,lt:8,ut:2}],
+ [1.46,{x:86,h:43,lt:18,ut:8,hd:-20}],
+ [1.8,{x:86,h:53,lt:4,ut:0,hd:-16,tw:-6,ns:154,ne:4,nzw:1.08,fs:112,fe:44,nw:-70,mouth:.2}],
+ [2.1,{tw:-4,ns:148,ne:10,nw:-66,fs:92,fe:60,hd:-14,mouth:.2}],
+ [2.42,{tw:9,ns:-30,ne:112,nw:0,nzw:1,nze:1,fs:34,fe:104,fw:8,hd:-4,mouth:1}],
+ [3.1,{h:54.5,ns:-24,ne:104,fs:28,fe:98,mouth:.8}]]))};
+{const {curve,plus}=FIG,fly=curve([[0,0],[.82,0],[.9,14],[1.08,34],[1.34,0],[3.1,0]]),nX=curve([[0,68],[.82,68],[1.08,72],[1.34,88],[3.1,88]]),fX=curve([[0,86],[.82,86],[1.08,88],[1.34,102],[3.1,102]]),
+ pit=curve([[0,0],[.56,0],[.7,18],[.82,54],[.92,72],[1.1,62],[1.34,14],[1.44,0],[3.1,0]]),tuck=curve([[0,0],[.86,0],[1.06,1],[1.3,0],[3.1,0]]);
+ JUMP.foot=(s,t)=>{const k=tuck(t),p=pit(t)+k*(s==='n'?26:6);return{a:plus(ankleFrom((s==='n'?nX:fX)(t),G+(s==='n'?3:-2),p),[-k*(s==='n'?14:2),-fly(t)-k*(s==='n'?9:0)]),p}}}
+// Samples a full move once, with the ankles measured from the hips.
+const bake=(mv,a,b,zero)=>{use({});const n=Math.round((b-a)*40),x0=mv.at(zero).x,o=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,j=pose(mv,t),v={...mv.at(t)};v.ox=v.x-x0;for(const s of ['n','f']){const L=j[s+'L'];v[s+'X']=L.A[0]-v.x;v[s+'Y']=L.A[1]-G;v[s+'P']=L.p}
+  for(const k of ['x','nt','nk','np','ft','fk','fp'])delete v[k];o.push(v)}
+ return t=>{const u=clamp((t-a+zero)/(b-a))*n,i=Math.min(n-1,Math.floor(u)),A=o[i],B=o[i+1],v={};for(const k in A)v[k]=mix(A[k],B[k],u-i);return v}};
+let KICK,LEAP;const ready=()=>{if(!KICK){KICK=bake(SHOT,.5,1.7,HIT);LEAP=bake(JUMP,.3,1.95,REL)}};
+const SWAP=v=>{const o={};for(const k in v){const s=k[0];o[(s==='n'||s==='f')&&k!=='fist'?(s==='n'?'f':'n')+k.slice(1):k]=v[k]}return o};
+const keyed=(keys)=>{const f=vals(tracks(keys));return f};
+// Moves that belong to one moment, which is time 0. in and out are how long the body takes to get into it and out of it again.
+const kick=(k,inside)=>({a:k>.8?-.42:-.3,b:k>.8?.72:.5,in:.13,out:.24,f:t=>{const h=KICK(0),s=KICK(k>.8?t:clamp(t,-.24,.5)),b=.3+.7*k,o={};for(const c in s){if(c==='ox')o[c]=s[c]*k;else if(/^n[XYP]$/.test(c))o[c]=h[c]+(s[c]-h[c])*k;else if(/^f[XYP]$/.test(c))o[c]=c==='fX'?s[c]+(s.ox-s.ox*k):c==='fY'?Math.min(-6,s[c]):s[c];else o[c]=mix(IDLE[c]??s[c],s[c],b)}
+  if(inside){o.nza=mix(1,.62,smooth(1-Math.abs(t)/.2));o.nP=o.nP*.5}return o}});
+const DO={
+ shot:kick(1),pass:kick(.42,1),drive:kick(.62),
+ trap:{a:-.24,b:.42,in:.14,out:.2,f:keyed([[-.24,{h:53,fX:12,fY:-8,fP:-6,lt:-2}],[-.03,{h:50,fX:25,fY:-13,fP:-26,lt:-6,ut:4,hd:18,ns:-38,ne:34,fs:50,fe:34}],[.14,{h:49,fX:16,fY:-10,fP:-12,lt:4,ut:8,hd:20,ns:-34,ne:34,fs:40,fe:40}],[.42,{h:53,fX:8,fY:-6,fP:0}]])},
+ leap:{a:-.62,b:.88,in:.16,out:.3,f:t=>LEAP(t),bb:1},
+ chest:{a:-.36,b:.42,in:.14,out:.22,f:keyed([[-.36,{h:50,lt:6,ut:8,bx:18,by:10,fX:8,nX:-12}],[-.14,{h:46,lt:4,ut:2,bx:13,by:2,fX:16,fY:-9,nX:-13}],[0,{h:49,lt:18,ut:14,hd:-6,bx:37,by:0,fX:24,fY:-6,nX:-19,nP:22,nY:-9,ns:88,ne:3,fs:90,fe:3,nw:0,fw:0,mouth:.4}],[.2,{h:49,lt:18,ut:14,ns:88,ne:4,fs:90,fe:4}],[.42,{h:53,lt:6,ns:40,ne:40,fs:50,fe:40}]])},
+ low:{a:-.36,b:.42,in:.14,out:.22,f:keyed([[-.36,{h:48,lt:10,ut:10,bx:18,by:12}],[-.14,{h:43,lt:12,ut:8,bx:14,by:10,fX:16,nX:-14}],[0,{h:43,lt:30,ut:24,hd:-16,bx:31,by:20,fX:24,nX:-20,nP:22,nY:-9,ns:62,ne:3,fs:64,fe:3,nw:0,fw:0}],[.2,{ns:62,ne:4,fs:64,fe:4,lt:28,ut:22}],[.42,{h:52,lt:6}]])},
+ over:{a:-.5,b:.45,in:.2,out:.24,f:keyed([[-.5,{bx:20,by:8,h:50}],[-.16,{h:50,lt:-10,ut:-12,hd:-4,bx:2,by:-44,fX:14,nX:-14}],[0,{h:55,lt:10,ut:10,bx:24,by:-40,fX:20,nX:-18,nP:26,nY:-10,ns:138,ne:4,fs:136,fe:6,nw:0,fw:0,mouth:.5}],[.18,{ns:112,ne:4,fs:112,fe:6}],[.45,{h:53,ns:50,fs:60}]])},
+ grab:{a:-.42,b:.3,in:.18,out:.2,f:keyed([[-.42,{h:50,ns:60,ne:44,fs:72,fe:32,lt:8,ut:8,bx:32,by:-2}],[0,{h:49,ns:72,ne:22,fs:80,fe:18,lt:10,ut:10,bx:33,by:-1}],[.16,{h:46,bx:19,by:11,lt:10}],[.3,{bx:20,by:13,h:50}]])},
+ // A layup: the last long step, up off one leg with the other knee high, the ball laid up with one hand.
+ layup:{a:-.5,b:.62,in:.14,out:.22,f:keyed([[-.5,{h:47,air:0,lt:14,ut:14,bx:20,by:10,nX:24,nY:-6,nP:-8,fX:-16,fY:-10,fP:40,ox:0}],[-.26,{h:45,air:0,bx:18,by:4,nX:4,nY:-6,nP:0,fX:-6,fY:-22,fP:46,lt:8}],[-.1,{h:57,air:8,nX:-10,nY:-9,nP:44,fX:16,fY:-32,fP:10,bx:17,by:-22,lt:-2,ox:4}],[0,{h:60,air:34,nX:-14,nY:-14,nP:60,fX:19,fY:-38,fP:0,lt:-6,ut:-8,hd:-20,bx:23,by:-44,ns:158,ne:4,fs:70,fe:70,ox:16,mouth:.7}],[.12,{air:32,ns:164,ne:2,nw:-30}],[.32,{h:46,air:0,nX:-6,nY:-6,nP:0,fX:14,fY:-8,fP:-6,lt:12,ut:8,ox:40}],[.62,{h:53,ox:42,nX:-10,fX:5,fY:-6,fP:0}]]),bb:1},
+ roll:{a:-.55,b:.4,in:.2,out:.24,f:keyed([[-.55,{h:48,bx:16,by:14,lt:10}],[-.24,{h:40,lt:34,ut:20,hd:-20,bx:-8,by:34,fX:18,nX:-18,nP:20,nY:-9}],[0,{h:30,lt:48,ut:34,hd:-34,bx:14,by:40,fX:28,nX:-22,nP:42,nY:-12,ns:40,ne:2,fs:20,fe:20}],[.18,{h:34,ns:78,ne:4,lt:42}],[.4,{h:52,lt:6}]])},
+ hug:{a:-.4,b:9,in:.2,out:.2,f:keyed([[-.4,{h:47,ns:58,ne:36,fs:70,fe:28,lt:16,bx:32,by:10}],[0,{h:45,bx:30,by:12,lt:18,ut:12}],[.24,{h:45,bx:14,by:15,lt:16,ut:22,hd:14}],[.7,{h:50,bx:13,by:14,lt:6,ut:12,hd:0,mouth:.35}]])},
+ stretch:{a:-.34,b:.5,in:.16,out:.22,f:keyed([[-.34,{h:42,air:0,ns:50,fs:80}],[-.08,{h:56,air:6,nP:40}],[.06,{h:58,air:22,ns:150,ne:4,fs:160,fe:2,lt:12,ut:6,hd:-14,nX:-24,nY:-18,nP:60,fX:4,fY:-18,fP:40,mouth:.5}],[.34,{h:44,air:0,ns:90,fs:110,nX:-14,nY:-6,nP:0,fX:10,fY:-6,fP:0}],[.5,{h:48}]])},
+ tip:{a:-.3,b:.4,in:.14,out:.2,f:keyed([[-.3,{fs:70,fe:50}],[0,{lt:24,ut:20,h:46,fs:96,fe:0,fw:0,fzk:1.05,ns:-30,ne:50,fX:24,nX:-20,nP:20,nY:-9,mouth:.5}],[.4,{lt:10,fs:60,fe:40}]])},
+ poke:{a:-.3,b:.42,in:.14,out:.2,f:keyed([[-.3,{h:46,fX:10,lt:10}],[0,{h:42,lt:-4,ut:10,hd:18,fX:32,fY:-8,fP:-20,nX:-14,ns:-50,ne:30,fs:50,fe:20,mouth:.4}],[.42,{h:50,fX:10,fY:-6,fP:0,lt:6}]])},
+ // Hands meet at head height. The far hand does the slapping, so the faces stay clear.
+ five:{a:-.42,b:.5,in:.2,out:.22,f:keyed([[-.42,{h:52,fs:150,fe:40,lt:-6,ut:-6}],[0,{h:56,fs:122,fe:14,fw:14,lt:6,ut:4,hd:-4,ns:-24,ne:40,mouth:1,nP:18,nY:-9}],[.16,{h:54,fs:112,fe:26,fw:20,mouth:1}],[.5,{h:54.5,fs:40,fe:40,mouth:.6}]])},
+ clasp:{a:-.4,b:1.2,in:.26,out:.26,f:t=>({fs:52+(t>.05&&t<1?5*Math.sin(t*15):0),fe:32,fw:0,lt:6,ut:8,hd:3,ns:-10,ne:22,mouth:.25})},
+ stepover:{a:-.34,b:.36,in:.1,out:.12,f:keyed([[-.34,{h:50,fX:4,fY:-8,fP:0,lt:10,tw:12}],[-.12,{h:47,fX:24,fY:-30,fP:10,lt:16,ut:4,hd:22,ns:46,ne:50,fs:-40,fe:60,tw:-6}],[.06,{h:46,fX:42,fY:-20,fP:-6,lt:16,ut:14,tw:16,ns:-30,fs:50}],[.2,{h:45,fX:30,fY:-6,fP:0,lt:20}],[.36,{h:49,fX:12,lt:14}]])},
+ sole:{a:-.3,b:.55,in:.12,out:.16,f:keyed([[-.3,{h:52,fX:10,fY:-8}],[-.04,{h:54,fX:17,fY:-20,fP:-10,lt:-4,ut:4,hd:18,ns:-40,ne:40,fs:42,fe:46}],[.55,{h:54,fX:17,fY:-20,fP:-10,lt:-2,hd:4}]])},
+ pull:{a:-.3,b:.4,in:.12,out:.14,f:keyed([[-.3,{h:52,fX:12,fY:-10}],[-.05,{h:54,fX:23,fY:-23,fP:-8,lt:-4,ut:6,hd:18,ns:-40,ne:40,fs:42,fe:46}],[.2,{h:52,fX:2,fY:-20,fP:14,lt:2}],[.4,{h:52,fX:4,fY:-6,fP:0}]])},
+ look:{a:-.2,b:.6,in:.16,out:.18,f:t=>({hd:-24+12*Math.sin(t*9),ut:-4,mouth:.15,gaze:1})},
+ dip:{a:0,b:.5,in:.14,out:.2,f:()=>({h:42,lt:18})}};
+// Running, side steps and standing all come from the distance covered, so a planted foot stays where it landed.
+const STEP=34;
+const swing=u=>u<.3?mix(52,84,smooth(u/.3)):u<.72?mix(84,6,smooth((u-.3)/.42)):mix(6,-14,smooth((u-.72)/.28));
+function gait(D,w,q){const o={},S=STEP;for(const [s,off] of [['n',0],['f',.5]]){const u=((D/(2*S)+off)%1+1)%1,c=.43;let x,y=0,p;const on=20*q,offx=(20-c*2*S)*q;
+  if(u<c){const k=clamp((c-u)/.13);x=mix(on,offx,u/c);p=u<.07?mix(-14,0,u/.07):52*(1-k)**2}else{const z=(u-c)/(1-c),k=z*z*(3-2*z)*.55+z*.45;p=swing(z);x=mix(offx,on,k);y=-27*Math.sin(Math.PI*z**.72)}
+  const a=ankleFrom(x,y*(.6+.4*q),p*(.6+.4*q));o[s+'X']=a[0];o[s+'Y']=a[1];o[s+'P']=p*(.6+.4*q)}
+ const c=cos(D/(2*S)*360);return{...o,h:49.3-3.2*cos((D/S-.3)*360),lt:15,ut:19,hd:4,ns:-54*c,fs:54*c,ne:80-10*c,fe:80+10*c,tw:7+5*c,hw:3-4*c,nzw:1-.08*c,fzw:.92+.06*c,fist:1}}
+function slide(D){const o={...LOW,ns:58,ne:60,fs:94,fe:46},u=((D/26)%1+1)%1,a=u<.5?smooth(u*2):1-smooth(u*2-1);o.fX=10+13*a;o.nX=-22+7*a;o.fY=-6-(u<.5?6*Math.sin(u*TAU):0);o.nY=-6-(u>=.5?6*Math.sin((u-.5)*TAU):0);o.h=43+1.5*a;return o}
+
+// ---- Cast ----
+const EXTRA=[{...PLAYERS[1],skin:'#e2a984',hair:'#c98a3c',hairStyle:'crop',chin:'round',gap:0,girth:1.04,limb:1.02,leg:.98},{...PLAYERS[2],skin:'#7a4a2e',hair:'#1f1420',freckles:0,eye:'#1f0f14'},{...PLAYERS[0],skin:'#c98f63',hair:'#241821',plaster:0,hairStyle:'crop'},{...PLAYERS[1],skin:'#d39a6d',hair:'#3a2030',gap:0,girth:1.05,limb:1.05,leg:.97}];
+const COACH={name:'Coach',skin:'#dba37c',hair:'#3b2a3a',eye:'#24123f',hairStyle:'crop',chin:'long',nose:'long',leg:1.3,arm:1.22,spine:1.24,girth:1.14,limb:1.08,head:1.02,lid:.1,laugh:.5,long:1};
+const lum=c=>{const h=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return .3*h[0]+.59*h[1]+.11*h[2]};
+// The whole kit from one shirt colour. A very dark shirt is lifted a little so it stands out from the board.
+function kitOut(kit,nr){const pale=lum(kit)>200,k=lum(kit)<40?'#3a3650':kit;return{kit:k,nr,sock:k,trim:pale?'#6b3df0':lum(kit)>150?'#1d1836':'#f6f2ff',shorts:pale?'#4a3d80':'#f6f2ff',boot:'#f6f2ff',flash:'#b9acd8'}}
+// The other team always wears the opposite of the player's shirt: chalk grey against a colour, dark against a pale one.
+const rival=kit=>lum(kit)>165?{kit:'#4b3a8c',nr:'#e6defa',sock:'#4b3a8c',trim:'#cfc4ee',shorts:'#2a1d58',boot:'#e6defa',flash:'#8d7bd0'}:{kit:'#cdc5e4',nr:'#3a2d6b',sock:'#cdc5e4',trim:'#3a2d6b',shorts:'#3a2d6b',boot:'#f6f2ff',flash:'#8d7bd0'};
+const STAFF={kit:'#6d5fa6',nr:'none',sock:'#2d2452',trim:'#d9d2ec',shorts:'#2d2452',boot:'#e6defa',flash:'#8d7bd0'};
+const cast=(a,L)=>{if(a.who==='g')return{...COACH,...STAFF,num:'',...(a.look||{})};const mine=a.who!=='x',me=L.look%3;
+ const b=a.who==='me'?PLAYERS[me]:mine&&L.named?(a.n?(me===2?EXTRA[1]:PLAYERS[2]):PLAYERS[me===1?0:1]):mine?[PLAYERS[(me+1+(L.mixup||0)%2)%3],PLAYERS[(me+2-(L.mixup||0)%2)%3],...EXTRA.slice((L.mixup||0)%4),...EXTRA][a.n%6]:EXTRA[(a.n+(L.mixup||0))%4];
+ const num=a.who==='me'?L.num:mine?[4,9,6,2,7][a.n%5]+(String([4,9,6,2,7][a.n%5])===String(L.num)?1:0):[5,3,11,2][a.n%4];return{...b,...(mine?kitOut(L.kit,L.nr):rival(L.kit)),num}};
+
+// ---- A scene ----
+const easeRun=(u,a=.16)=>{u=clamp(u);return u<a?u*u/(2*a)/(1-a):u>1-a?1-(1-u)**2/(2*a)/(1-a):(u-a/2)/(1-a)};
+class Scene{
+ constructor(sp){this.bb=sp==='basketball';this.A=[];this.B=[];this.L=[];this.T=[];this.props=[];this.dur=0;this.count={};this.focus=[]}
+ add(who,X,o={}){const w=who==='q'?'o':who,n=this.count[w]=(this.count[w]??-1)+1,a={who:w,n,ring:who==='q',X,Z:150,face:who==='x'||who==='g'?-1:1,stand:who==='x'?'low':'idle',S:[],D:[],F:[],...o};this.A.push(a);return a}
+ upTo(t){this.dur=Math.max(this.dur,t);return t}
+ // Along a line of [X,Z] points.
+ go(a,t0,t1,pts,mode='run'){let s=0;const c=pts.map((p,i)=>s+=i?Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]):0);a.S.push({t0,t1,pts,c,L:s,mode,q:clamp(Math.abs(pts[pts.length-1][0]-pts[0][0])/(s||1)*1.3,.5,1)});a.S.sort((x,y)=>x.t0-y.t0);this.upTo(t1);return t1}
+ run(a,t,X,o={}){const p=this.root(a,t),Z=o.Z??p[1],d=Math.hypot(X-p[0],Z-p[1]),t1=t+(o.dur||d/(o.v||175)+.12);return this.go(a,t,t1,Array.from({length:13},(_,i)=>[mix(p[0],X,i/12),mix(p[1],Z,i/12)+(o.bend||0)*Math.sin(Math.PI*i/12)]),o.mode)}
+ // One action, at one moment.
+ act(a,t,name,o={}){const d=DO[name];a.D.push({t,a:d.a,b:o.b??d.b,in:d.in,out:d.out,f:o.other?(u=>SWAP(d.f(u))):d.f,bb:d.bb});this.upTo(t+Math.min(.5,d.b));return t}
+ pose(a,t,name,len=99,o={}){a.D.push({t,a:0,b:len,in:o.in??.22,out:.24,f:u=>poseAt(name,u),amp:o.amp});this.upTo(t+Math.min(len,.9));return t}
+ joy(a,t){a.D.push({t,a:0,b:99,in:.26,out:.2,joy:1,f:u=>{const b=PLAYERS[a.look3??0].act(u,{}),o={...IDLE,...b,joy:1};o.h=IDLE.h-(b.dip||0);delete o.dip;if(PLAYERS[a.look3??0].point)o.fpt=1;return o}});this.upTo(t+1.15)}
+ turn(a,t,dir,t1=99){a.F.push([t,t1,dir])}
+ // Where someone is. Kicks and jumps carry the body forward, and it stays there.
+ path(a,t){let p=[a.X,a.Z],D=0,v=0,q=1,m='run',dx=0;for(const s of a.S){if(t<s.t0){break}const u=(t-s.t0)/(s.t1-s.t0),e=easeRun(u)*s.L,P=s.pts,c=s.c;let i=1;while(i<P.length-1&&c[i]<e)i++;const f=c[i]-c[i-1]?clamp((e-c[i-1])/(c[i]-c[i-1])):1;p=[mix(P[i-1][0],P[i][0],f),mix(P[i-1][1],P[i][1],f)];D+=e;
+   if(u<1){v=s.L/(s.t1-s.t0)*clamp(Math.min(u,1-u)/.16*1.1+.12);q=s.q;m=s.mode;dx=P[i][0]-P[i-1][0]}else{v=0;dx=0}}
+  return{p,D,v,q,m,dx}}
+ lean(d,u){const o=d.f(Math.min(u,d.b)).ox||0;return o<0?Math.max(-12,o)*smooth((u-d.a)/.15):o}
+ root(a,t,ball){const r=this.path(a,t).p;let X=r[0],Z=r[1];for(const d of a.D){if(t<d.t+d.a)continue;const o=this.lean(d,t-d.t);if(o&&!(ball&&o<0))X+=o*this.side(a,d.t)}
+  if(a.shift){const s=a.shift(t);X+=s[0];Z+=s[1]}return[X,Z]}
+ side(a,t){if(!a.dir)return a.face;const i=clamp(Math.round(t*30),0,a.dir.length-1);return a.dir[i]<0?-1:1}
+ // ---- Ball ----
+ give(a,t,how){this.B.push({t,a,how:how||(this.bb?'hold':'feet')});return t}
+ fly(t,t1,to,o={}){this.B.push({t,t1,to,arc:o.arc||0,...o});return this.upTo(t1)}
+ held(a,t){let r=null;for(const b of this.B){if(b.t>t+1e-6)break;r=b}return r&&r.a===a?r:null}
+ // Which way everyone faces, and how much a waiting player shifts towards the ball. Worked out once, when the scene is ready.
+ settle(){this.B.sort((a,b)=>a.t-b.t);this.dur=Math.max(this.dur,1)+.25;const n=Math.ceil(this.dur*30)+2;this.A.forEach(a=>a.D.sort((x,y)=>x.t-y.t));
+  const bx=t=>{let b=this.B[0];for(const c of this.B)if(c.t<=t)b=c;if(!b)return null;if(b.a)return this.path(b.a,t).p;const i=this.B.indexOf(b),pr=this.B[i-1],from=pr?.a?this.path(pr.a,b.t).p:pr?.to?pr.to(b.t):[0,150],to=b.to(b.t1);return[mix(from[0],to[0],clamp((t-b.t)/(b.t1-b.t))),mix(from[1],to[1],clamp((t-b.t)/(b.t1-b.t)))]};
+  for(const a of this.A){a.dir=[];let d=a.face;for(let i=0;i<n;i++){const t=i/30,q=this.path(a,t),f=a.F.find(f=>t>=f[0]&&t<=f[1]),b=a.fixed?null:bx(t);
+    if(f)d=f[2];else if(q.v>20&&q.m==='run'){if(Math.abs(q.dx)>.6)d=Math.sign(q.dx)}else if(b&&!(this.held(a,t)))if(Math.abs(b[0]-q.p[0])>14)d=Math.sign(b[0]-q.p[0]);a.dir.push(d)}
+   if(a.who==='x'&&!a.S.length&&!a.fixed&&!a.still)a.shift=(()=>{const c=[];let x=0,z=0;for(let i=0;i<n;i++){const b=bx(i/30)||[a.X,a.Z],k=a.keeper?.3:.16,m=a.keeper?34:13;x+=(clamp((b[0]-a.X)*.1,-10,10)-x)*.08;z+=(clamp((b[1]-a.Z)*k,-m,m)-z)*.1;c.push([x,z])}return t=>{const u=clamp(t*30,0,n-1.001),i=Math.floor(u);return[mix(c[i][0],c[i+1][0],u-i),mix(c[i][1],c[i+1][1],u-i)]}})()}
+  this.view();return this}
+ facing(a,t){let s=0;for(let i=-1;i<=1;i++)s+=a.dir[clamp(Math.round(t*30)+i,0,a.dir.length-1)];return s/3}
+ // Everything the body is doing at one moment.
+ body(a,t,dir){const q=this.path(a,t),w=smooth(q.v/70),T=t+a.n*.7;let v={...IDLE,...(a.stand==='idle'?{h:54.2+.5*Math.sin(T*2.4),ut:3+.8*Math.sin(T*2.4)}:poseAt(a.stand,T))};
+  const add=(o,w)=>{for(const k in o)v[k]=mix(v[k]??(IDLE[k]??0),o[k],w)};if(w>0)add(q.m==='run'?gait(q.D*(q.dx*dir<0&&Math.abs(q.dx)>.6?-1:1),w,q.q):slide(q.D),w);
+  const b=this.B.length?this.held(a,t):null;v.hb=0;
+  if(b){const nx=this.B[this.B.indexOf(b)+1];if(b.how==='hold'||b.how==='hug'){const hw=b.t<=0?1:smooth((t-b.t+.05)/.07);add({hb:1,bx:20,by:12},1);v.hb=hw;if(w<.3&&a.stand==='idle')add({h:50,lt:8,ut:9},(1-w)*(b.t<=0?1:smooth((t-b.t)/.2)))}
+   else if(b.how==='drib'||b.how==='drib2'){const e=Math.min(b.t<=0?1:smooth((t-b.t)/.14),nx?smooth((nx.t-t)/.08+.2):1);add({lt:w>.4?17:12,ut:w>.4?18:11,h:v.h-(b.lowly?7:3),hd:b.eyes?-12:6},e);v.db=e;v.dh=this.bounce(a,t,b)}
+   else if(b.how==='feet'&&w>.3)add({hd:14},w)}
+  for(const d of a.D){const u=t-d.t;if(u<d.a||u>d.b)continue;const W=Math.min(d.a===0&&d.t<=0?1:smooth((u-d.a)/d.in),smooth((d.b-u)/d.out)),o={...d.f(u)};if(o.ox<0){const k=o.ox-this.lean(d,u);o.nX+=k;o.fX+=k}delete o.ox;add(o,W*(d.amp||1))}
+  delete v.ox;return v}
+ bounce(a,t,b){const T=b.T||.46,u=((t-(b.t||0))/T+.5)%1,H=b.top||(b.lowly?34:46);return{y:H*(1-(2*u-1)**2),x:this.side2(b,clamp((t-(b.t||0))/T)),hand:b.hand,H,i:Math.floor((t-(b.t||0))/T+.5)}}
+ // Swapping hands carries the ball across, from in front of one hand to in front of the other.
+ side2(b,u){const X=h=>h?(h==='f'?31:12):22,n=this.B[this.B.indexOf(b)+1];return mix(X(b.hand),X(n&&n.how===b.how&&n.a===b.a?n.hand:b.hand),u)}
+ move(a,t0,dir,s,L){const cache=new Map(),at=t=>{let v=cache.get(t);if(!v){v=this.body(a,t,dir);v.x=dir*this.root(a,t)[0]/s;v.y0=v.air||0;v.h+=v.air||0;cache.set(t,v)}return v};
+  return{at,foot:(k,t,v)=>({a:[v.x+v[k+'X'],G+v[k+'Y']-v.y0],p:v[k+'P']}),
+   hands:(k,t,j)=>{const v=j.v;if(v.hb>.01){const b=[j.chest[0]+v.bx,j.chest[1]+v.by],g=v.nze>1.03?1:smooth((-v.by-5)/25);return k==='n'?{w:v.hb,p:[b[0]+mix(-11,-8.4,g),b[1]+mix(5,12,g)],a:mix(84,160,g)}:{w:v.hb,p:[b[0]+mix(-3,-3,g),b[1]+mix(10,9,g)],a:mix(104,150,g)}}
+    const d=v.dh;if(d&&v.db>.01&&(d.hand||'n')===k)return{w:v.db*(1-v.hb),p:[v.x+d.x-5,G-v.y0-Math.max(d.y,d.H*.62)-23],a:66};return null}}}
+ handBall(j){return[j.chest[0]+j.v.bx,j.chest[1]+j.v.by]}
+ // The ball at one moment: where it is on the ground, how high, and who has it.
+ owned(b,t,J){const a=b.a,dir=this.facing(a,t),[X,Z]=this.root(a,t,1),q=this.path(a,t);
+  if(b.how==='feet'||b.how==='still'){const w=smooth(q.v/70),u=((q.D/STEP)%1+1)%1,k=25+w*(5+13*Math.sin(Math.PI*u));const e=b.t<=0?1:smooth((t-b.t)/.2),off=b.off?b.off(t-b.t):0;return{X:X+dir*(mix(23,k,w)+off)*1,Z:Z+3,H:7.6,r:(X+k)*7.5,z:1}}
+  if(b.how==='drib'||b.how==='drib2'){const d=this.bounce(a,t,b);return{X:X+dir*d.x,Z:Z+3,H:d.y+10,r:t*200*dir,z:1}}
+  const j=J||this.joints(a,t),p=this.handBall(j),s=proj(0,Z)[2],sd=this.side(a,t);return{X:X+sd*p[0]-X/s,Z,H:G-p[1],r:0,z:1,held:1}}
+ joints(a,t){const s=proj(0,this.root(a,t)[1])[2],dir=this.side(a,t);use(a.c||{});return pose(this.move(a,t,dir,s),t)}
+ ball(t,J){let i=-1;for(let k=0;k<this.B.length;k++)if(this.B[k].t<=t+1e-6)i=k;if(i<0)return null;const b=this.B[i];
+  if(b.a)return this.owned(b,t,J);
+  if(b.t1<=b.t)b.t1=b.t+.01;const pr=this.B[i-1],nx=this.B[i+1],from=b.from||=(pr?pr.a?this.owned(pr,b.t):this.ballEnd(pr,b.t):{X:b.to(b.t)[0],Z:b.to(b.t)[1],H:8}),to=nx?.a&&!b.end&&Math.abs(nx.t-b.t1)<.02?(b.dest||=this.owned(nx,nx.t+.001)):(()=>{const q=b.to(b.t1);return{X:q[0],Z:q[1],H:q[2]??8}})();
+  if(t>=b.t1)return this.ballEnd(b,t,to);const u=(t-b.t)/(b.t1-b.t);
+  if(b.bounce){const m=.6,fl=10;const H=u<m?mix(from.H,fl,u/m)+14*Math.sin(Math.PI*u/m)*.6:mix(fl,to.H,(u-m)/(1-m))+16*Math.sin(Math.PI*(u-m)/(1-m));return{X:mix(from.X,to.X,u),Z:mix(from.Z,to.Z,u),H,r:u*400,z:1}}
+  const k=b.arc||this.bb||b.fast?u:1-(1-u)**1.35;return{X:mix(from.X,to.X,k),Z:mix(from.Z,to.Z,k),H:mix(from.H,to.H,k)+4*(b.arc||0)*u*(1-u),r:(to.X-from.X)*k*(this.bb?1.5:5),z:1}}
+ // After a shot the ball drops out of the net or off the rim and settles.
+ ballEnd(b,t,to){const q=to||(()=>{const p=b.to(b.t1);return{X:p[0],Z:p[1],H:p[2]??8}})(),d=t-b.t1,R=this.bb?10:7.6;if(q.H<=R+2)return{...q,H:R,r:0,z:1,X:q.X+(b.roll||0)*(1-Math.exp(-d*2.5))};
+  const g=620,v0=this.bb?120:20,tf=(-v0+Math.sqrt(v0*v0+2*g*(q.H-R)))/g,H=d<tf?q.H-v0*d-.5*g*d*d:R+Math.max(0,150*(d-tf)-.5*g*(d-tf)**2);return{X:q.X+(b.net||0)*(1-Math.exp(-d*8)),Z:q.Z,H,r:d*60,z:1}}
+ // ---- Lines, captions and camera ----
+ line(pts,k,t0=0,t1=0,o={}){this.L.push({pts,k,t0,t1,...o})}
+ cap(s,au=1,side=0){this.T.push({s,au,side})}
+ say(a,s,t=.15){this.talk={a,s,t}}
+ view(){const n=Math.ceil(this.dur*6)+1,C=[],F=[];for(let i=0;i<n;i++){const t=Math.min(this.dur,i/6),P=[],Q=[],put=(X,Z,H,near)=>{const p=proj(X,Z,H);P.push(p);if(near)Q.push(p)};
+   for(const a of this.A){const [X,Z]=this.root(a,t),tall=a.who==='g'?172:146,near=a.who==='me';put(X-22,Z,0,near);put(X+22,Z,tall+(a.D.some(d=>d.bb&&Math.abs(t-d.t)<.6)?34:0),near)}
+   if(this.B.length){let b=this.B[0];for(const c of this.B)if(c.t<=t)b=c;if(!b.a){const to=b.to(b.t1);put(to[0],to[1],0,1);put(to[0],to[1],Math.min(190,(to[2]||0)+(b.arc||0)*.7),1)}}
+   for(const l of this.L)if(l.t1>0||/au/.test(l.k)&&!/lk/.test(l.k))for(const p of [l.pts[0],l.pts[l.pts.length>>1],l.pts[l.pts.length-1]])put(p[0],p[1],p[2]||0);if(this.net){const g=this.net==='own'?OWNX-44:GOALX+44;put(g,62,0);put(g,238,0);put(g,150,GH)}if(this.hoop){const[X,Z,H]=this.hoop;put(X+34,Z,H+62)}const box=P=>[Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1])),Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))],f=box(P),q=Q.length?box(Q):f;F.push(f);C.push(f.map((v,i)=>mix(v,q[i],this.zoom??.2)))}
+  const all=[0,1].map(k=>Math.min(...F.map(c=>c[k]))).concat([2,3].map(k=>Math.max(...F.map(c=>c[k]))));
+  this.all=all;this.cam=C.map((_,i)=>{let s=[0,0,0,0],w=0;C.forEach((c,j)=>{const g=Math.exp(-(((i-j)/3.4)**2));w+=g;for(let k=0;k<4;k++)s[k]+=c[k]*g});return s.map((v,k)=>mix(v/w,all[k],.6))})}
+ // full shows everybody, for a still picture. While a move plays the camera leans in towards the player and the ball.
+ box(t,asp=.72,full){const u=clamp(t*6,0,this.cam.length-1.001),i=Math.floor(u),a=this.cam[i],b=this.cam[i+1]||a,c=full?this.all:a.map((v,k)=>mix(v,b[k],u-i));let w=Math.max(206,(c[2]-c[0])+30);
+  for(let n=0;n<3;n++)w=Math.max(w,(c[3]-c[1]+(this.talk?40:8)*w/300+(this.T.length?28:12)*w/300)/asp);const h=w*asp,sp=h-(c[3]-c[1]),lo=(this.T.length?28:12)*w/300,hi=(this.talk?40:8)*w/300,foot=c[3]+lo+Math.max(0,sp-lo-hi)*.45;return[(c[0]+c[2])/2-w/2,foot-h,w,h]}
+}
+
+// ---- Drawing a scene ----
+const P2=(p)=>pt(proj(p[0],p[1],p[2]||0)),polyl=(P)=>'M'+P.map(P2).join('L');
+const sub=(P,u)=>{if(u>=1)return P;const n=u*(P.length-1),i=Math.floor(n);const o=P.slice(0,i+1);if(i<P.length-1)o.push(P[i].map((v,k)=>mix(v,P[i+1][k]??0,n-i)));return o};
+const arrow=(P,s=11)=>{const q=P.map(p=>proj(p[0],p[1],p[2]||0)),b=q[q.length-1];let a=q[0];for(let i=q.length-2;i>=0;i--)if(Math.hypot(q[i][0]-b[0],q[i][1]-b[1])>8){a=q[i];break}const g=Math.atan2(b[1]-a[1],b[0]-a[0]);return `M${[2.6,-2.6].map(k=>pt([b[0]+s*Math.cos(g+k),b[1]+s*Math.sin(g+k)])).join(`L${pt(b)}L`)}`};
+const pl=(d,c='pl',x='')=>`<path class="${c}" d="${d}" ${x}/>`,fl=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const W=(x,y)=>[(290-y)*K,x];
+const arcP=(x,y,rx,a,b,n=20)=>Array.from({length:n+1},(_,i)=>{const g=a+(b-a)*i/n;return W(x+rx*Math.cos(g),y+rx*Math.sin(g))});
+const RIM=[468,150,152],rimAt=y=>[RIM[0],150,RIM[2]];
+const GOALX=476,OWNX=88,gz=x=>150+(x-150)*1.7,GH=112;
+const spot=(x,y,own)=>[own?OWNX-14:GOALX+14,gz(x),own?clamp((y-246)/34)*GH*.8:clamp((52-y)/34)*GH*.8+8];
+function ground(bd){const far=proj(0,-60)[1],o=[`<path class="fl" d="M-1400 ${r1(far)}H1900V1100H-1400Z"/>`,pl(`M-1400 ${r1(far)}H1900`)],ln=(P)=>o.push(pl(polyl(P)));
+ if(bd==='c'||bd==='k'){ln([[280,-60],[280,520]]);ln(arcP(150,150,bd==='c'?58:38,0,TAU,40))}
+ if(bd==='s'){ln([[280,-60],[280,278]]);ln([[-900,278],[1500,278]])}
+ if(bd==='g'){ln([[GOALX,-60],[GOALX,520]]);ln([[GOALX,0],[300,0],[300,300],[GOALX,300]]);ln([[GOALX,60],[390,60],[390,240],[GOALX,240]])}
+ if(bd==='G'){ln([[OWNX,-60],[OWNX,520]]);ln([[OWNX,0],[264,0],[264,300],[OWNX,300]]);ln([[OWNX,60],[174,60],[174,240],[OWNX,240]])}
+ if(bd==='h'){ln([[520,-60],[520,520]]);ln([W(108,30),W(108,142),W(192,142),W(192,30)]);ln(arcP(150,142,42,0,Math.PI));ln([W(24,30),W(24,92),...Array.from({length:21},(_,i)=>{const u=i/20;return W(mix(24,276,u)*1,92+127*4*u*(1-u)*.98)}),W(276,92),W(276,30)])}
+ if(bd==='_')ln([[-900,196],[1500,196]]);
+ return o.join('')}
+const bar=(a,b,w)=>pl(`M${P2(a)}L${P2(b)}`,'k',`stroke-width="${w+3}"`)+pl(`M${P2(a)}L${P2(b)}`,'post',`stroke-width="${w}"`);
+// The goal, seen from the edge of the box. d is how long ago the ball went in.
+function goalNet(own,hit,d){const X=own?OWNX:GOALX,s=own?-1:1,z0=62,z1=238,b=d>0?16*Math.exp(-d*4.5)*Math.cos(d*15):0,at=(u,v)=>{const Z=mix(z0,z1,u),q=hit?Math.exp(-(((Z-hit[1])/50)**2+((GH*(1-v)-hit[2])/38)**2)):0;return[X+s*(14+26*v+b*q),Z,GH*(1-v)]};let n='';
+ for(let i=0;i<=9;i++)n+=polyl(Array.from({length:7},(_,k)=>at(i/9,k/6)));for(let i=0;i<=6;i++)n+=polyl(Array.from({length:10},(_,k)=>at(k/9,i/6)));for(let i=0;i<=5;i++)n+=polyl([[X,mix(z0,z1,i/5),GH],at(i/5,0)]);
+ return{back:pl(n,'net')+bar([X,z0,0],[X,z0,GH],4)+bar([X,z0,GH],[X,z1,GH],4.6),front:bar([X,z1,0],[X,z1,GH],5.6)}}
+function hoop(X,Z,H,d,s=1){const w=d>0?Math.exp(-d*4.5)*Math.sin(d*20)*7:0,[x,y,k]=proj(X,Z,H),R=17*k,q=(a,b)=>pt([x+a*k*s,y+b*k]),B=33+Math.abs(w),nt=(a,b)=>`M${q(a,2)}Q${q(a*.62,18)} ${q(b+w,B)}`,g=proj(X+58,Z)[1];
+ const board=`M${q(20,-58)}L${q(33,-67)}V${r1(y+16*k)}L${q(20,9)}Z`;
+ return{back:pl(`M${q(33,-20)}H${r1(x+56*k*s)}V${r1(g)}`,'k','stroke-width="8"')+pl(`M${q(33,-20)}H${r1(x+56*k*s)}V${r1(g)}`,'post','stroke-width="5"')+fl(board,'#4b3a8c')+pl(board,'ch')+pl(`M${q(-17,0)}Q${q(0,-6)} ${q(17,0)}`,'ch'),
+  front:pl(nt(-16,-9)+nt(-8,9)+nt(0,-3)+nt(9,-9)+nt(16,9)+`M${q(-12,12)}Q${q(0,17)} ${q(12,12)}M${q(-9+w*.6,23)}Q${q(w*.6,27)} ${q(9+w*.6,23)}`,'net on')+pl(`M${q(-17,0)}Q${q(0,6)} ${q(17,0)}H${r1(x+20*k*s)}`,'k','stroke-width="6"')+pl(`M${q(-17,0)}Q${q(0,6)} ${q(17,0)}H${r1(x+20*k*s)}`,'post','stroke-width="3.2"')}}
+const CONE='<path d="M-13 2Q0 8 13 2L10.4 -1L3 -28Q0 -30.6 -3 -28L-10.4 -1Z" fill="#1d1240" stroke="#0c0620" stroke-width="6" stroke-linejoin="round"/><path d="M-13 2Q0 8 13 2L10.4 -1L3 -28Q0 -30.6 -3 -28L-10.4 -1Z" fill="#d9d2ec"/><path d="M-13 2Q0 8 0 5L-1.4 -29.4L-3 -28L-10.4 -1Z" fill="#8e84b4"/><path d="M-8 -9.6Q0 -6 8 -9.6L5.8 -17.6Q0 -14.6 -5.800 -17.6Z" fill="#4b3a8c"/>';
+const PROPS={cone:p=>{const [x,y,s]=proj(p.X,p.Z);return FIG.shadow(x+2,y+3,17*s)+`<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(s*.92)})">${CONE}</g>`},
+ bench:p=>{const [x,y]=proj(p.X,p.Z),w=p.w;return fl(`M${x-w} ${y-32}H${x+w}V${y-24}H${x-w}Z`,'#0c0620')+fl(`M${x-w+2} ${y-31}H${x+w-2}V${y-26}H${x-w+2}Z`,'#8e84b4')+fl(`M${x-w+12} ${y-26}h6V${y-2}h-6ZM${x+w-18} ${y-26}h6V${y-2}h-6Z`,'#5d5290')}};
+
+function render(sc,t,L,o={}){ready();const done=o.done;sc.A.forEach(a=>{a.c=cast(a,{...L,mixup:sc.mixup,named:/^(Rui|Ana)/.test(sc.talk?.s||'')});a.c.flip=0});
+ const J=[],B0=sc.B.length?(()=>{let b=sc.B[0];for(const c of sc.B)if(c.t<=t+1e-6)b=c;return b})():null;
+ const items=[],shadows=[];let ballAt=null;const bk=sc.bb?'bb':'fb';
+ // Where the ball is on screen. A held ball comes from the hands of whoever has it.
+ const screen=(b)=>{if(!b)return null;const [x,y,s]=proj(b.X,b.Z,b.H);return{x,y,s,Z:b.Z,H:b.H,r:b.r||0,gx:proj(b.X,b.Z)}};
+ const order=[...sc.A].sort((a,b)=>(B0&&B0.a===b)-(B0&&B0.a===a));
+ for(const a of order){const [X,Z]=sc.root(a,t),[x,y,s]=proj(X,Z),side=sc.side(a,t),turnv=sc.facing(a,t),mv=sc.move(a,t,side,s);a.c.flip=side<0;use(a.c);
+  const owner=B0&&B0.a===a,lx=side*X/s;let jj=null;
+  const look=(tt,j)=>{if(owner){if(B0.how==='hold'||B0.how==='hug'){const p=sc.handBall(j);return{x:p[0],y:p[1]}}return{x:j.v.x+24,y:G-20}}if(a.gaze){const q=a.gaze(t);return{x:lx+side*(q[0]-X)/s,y:G-(q[2]??90)}}if(!ballAt)return{x:j.head[0]+40,y:j.head[1]};return{x:lx+side*(ballAt.x-x)/s,y:G+(ballAt.y-y)/s}};
+  // Someone who is only waiting is redrawn a few times a second. Everyone else, every frame.
+  const busy=done||owner||a.who==='me'||a.S.some(q=>t>q.t0-.15&&t<q.t1+.25)||a.D.some(d=>t>d.t+d.a&&t<d.t+Math.min(d.b,.7))||Math.abs(turnv)<.99,ck=busy?'':`${L.look},${L.num},${L.kit},${L.nr},${side},${Math.floor(t*7+a.n*.37)}`;
+  let c=busy?null:a.memo;if(!c||c.ck!==ck){const f=figure(mv,t,a.c,look),j=f.j;c={ck,f,j,lx,head:[j.head[0]-lx,j.head[1]-G],air:j.v.air||0};if(!busy)a.memo=c}
+  const f=c.f;if(owner){if(B0.how==='hold'||B0.how==='hug'){const p=sc.handBall(c.j);ballAt={x:x+side*(p[0]-lx)*s,y:y+(p[1]-G)*s,s,Z,H:G-p[1],r:0,held:1}}else ballAt=screen(sc.owned(B0,t))}
+  else if(!ballAt&&B0)ballAt=screen(sc.ball(t));
+  const flip=side*Math.max(.55,Math.abs(turnv)),tf=`translate(${r1(x)} ${r1(y)}) scale(${r1(s*flip)} ${r1(s)}) translate(${r1(-c.lx)} ${-G})`;
+  shadows.push(`<g transform="${tf}">${FIG.shadow(c.lx+2,G+1.5,27*(1-clamp(c.air/50,0,.5)))}</g>`+(a.ring?`<ellipse class="au" fill="none" cx="${r1(x)}" cy="${r1(y+2)}" rx="${r1(32*s)}" ry="${r1(9*s)}"/>`:''));
+  const ba=owner&&ballAt.held?`<g transform="translate(${r1(lx+side*(ballAt.x-x)/s)} ${r1(G+(ballAt.y-y)/s)})">${ballArt(bk,{x:0,y:0,z:1})}</g>`:'';
+  a.scr=[x+side*c.head[0]*s,y+c.head[1]*s,s];items.push({z:Z,k:a.who+a.n,tf,b:f.back+ba+f.front})}
+ if(B0&&!ballAt)ballAt=screen(sc.ball(t));
+ if(ballAt&&!ballAt.held){const g=ballAt.gx,k=clamp(ballAt.H/200);shadows.push(FIG.shadow(g[0]+2,g[1]+2,11*(1-k*.6)*g[2]));items.push({z:ballAt.Z+2,k:'ball',tf:`translate(${r1(ballAt.x)} ${r1(ballAt.y)}) scale(${r1(ballAt.s)})`,b:ballArt(bk,{x:0,y:0,r:ballAt.r,z:1})})}
+ sc.props.forEach((p,i)=>items.push({z:p.Z,k:'prop'+i,tf:'',b:p.art||=PROPS[p.k](p)}));
+ let back='',front='';const hit=sc.hit,d=hit?t-hit.t:0;
+ if(sc.net){const g=goalNet(sc.net==='own',hit?.p,done?0:d);back+=g.back;front+=g.front}
+ if(sc.hoop){const g=hoop(...sc.hoop,done?0:d);back+=g.back;front+=g.front}
+ items.sort((a,b)=>a.z-b.z);
+ let under='',over='';for(const l of sc.L){const u=done||l.t1<=0?1:clamp((t-l.t0)/(l.t1-l.t0||1));if(u<=0)continue;const P=sub(l.pts,u),d=pl(polyl(P),l.k)+(l.head&&(u>=1)?pl(arrow(P),l.k.replace(/ (run|lk)/g,'')):'');if(l.over)over+=d;else under+=d}
+ return{floor:sc.floor||=ground(sc.bd||'_'),low:shadows.join('')+under,back,items,front,over}}
+const join=a=>`<g>${a.floor}</g><g>${a.low}</g><g>${a.back}</g><g>${a.items.map(i=>`<g data-k="${i.k}"${i.tf?` transform="${i.tf}"`:''}>${i.b}</g>`).join('')}</g><g>${a.front}</g><g>${a.over}</g>`;
+// Puts a frame into a drawing that is already on the page, touching only the parts that changed.
+function patch(sv,a){const G=sv.children,set=(e,k,v)=>{if(e['_'+k]!==v){e['_'+k]=v;if(k==='tf')e.setAttribute('transform',v);else e.innerHTML=v}};set(G[1],'h',a.low);set(G[2],'h',a.back);set(G[4],'h',a.front);set(G[5],'h',a.over);
+ const box=G[3],m=box._m||(box._m=new Map([...box.children].map(e=>[e.dataset.k,e])));let i=0;for(const q of a.items){let e=m.get(q.k);if(!e){e=document.createElementNS('http://www.w3.org/2000/svg','g');m.set(q.k,e)}if(box.children[i]!==e)box.insertBefore(e,box.children[i]||null);if(q.tf)set(e,'tf',q.tf);set(e,'h',q.b);i++}while(box.children.length>i){const e=box.lastElementChild;m.delete(e.dataset.k);e.remove()}}
+// Words sit on top of the picture and keep one size on screen.
+function words(sc,t,b,done){const z=b[2]/300,o=[],n=sc.T.length;sc.T.forEach((c,i)=>{const x=c.side?b[0]+b[2]*(c.side<0?.25:.75):b[0]+b[2]*(n>1?(i+.5)/n:.5);o.push(`<text class="w${c.au?' au':''}" x="${r1(x)}" y="${r1(b[1]+b[3]-9*z)}" style="font-size:${r1((c.au?20:18)*z)}px">${esc(c.s)}</text>`)});
+ const k=sc.talk;if(k&&(done||t>=k.t)&&k.a.scr){const [hx,hy,s]=k.a.scr,w=(k.s.length*8+22)*z,h=26*z,x=clamp(hx-w*.3,b[0]+6*z,b[0]+b[2]-w-6*z),y=hy-30*s-h-6*z,m=clamp(hx+4*z,x+16*z,x+w-10*z),q=8*z;
+  o.push(`<path class="bub" stroke-width="${r1(2.4*z)}" d="M${r1(x+q)} ${r1(y)}H${r1(x+w-q)}q${q} 0 ${q} ${q}V${r1(y+h-q)}q0 ${q} ${-q} ${q}H${r1(m+5*z)}L${r1(m-3*z)} ${r1(y+h+9*z)}L${r1(m-5*z)} ${r1(y+h)}H${r1(x+q)}q${-q} 0 ${-q} ${-q}V${r1(y+q)}q0 ${-q} ${q} ${-q}Z"/><text class="w" x="${r1(x+w/2)}" y="${r1(y+h*.72)}" style="font-size:${r1(17*z)}px">${esc(k.s)}</text>`)}
+ return o.join('')}
+// ---- From a chalk drawing to a scene ----
+// Turns the pieces and moves in DRAW into a cast, a ball and a timetable. Each move waits for the one before it, + moves go together.
+const curveOf=p=>{const o=[];if(p.length<3){for(let i=0;i<=24;i++)o.push([0,1].map(k=>mix(p[0][k],p[1][k],i/24)));return o}
+ if(p.length===3){for(let i=0;i<=30;i++){const t=i/30,u=1-t;o.push([0,1].map(k=>u*u*p[0][k]+2*u*t*p[1][k]+t*t*p[2][k]))}return o}
+ for(let s=0;s<p.length-1;s++){const a=p[s-1]||p[s],b=p[s],c=p[s+1],d=p[s+2]||c;for(let i=s?1:0;i<=14;i++){const t=i/14;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t)))}}return o};
+// The player should not be hidden, so a drawing is mirrored when they would be standing behind the others.
+const mirror=src=>{const Zs={me:[],o:[]};for(const t of src.split(' ')){const m=/^([moqx]):(\d+),/.exec(t);if(m&&m[1]==='m')Zs.m0=+m[2];if(m&&!(m[1]!=='x'&&m[1]!=='m'&&/(^| )x:/.test(src)))Zs[m[1]==='m'?'me':'o'].push(+m[2]);if(/^\+?[RDrd]:/.test(t)&&Math.abs(+t.slice(t.indexOf(':')+1).split(',')[0]-Zs.m0)<30)t.slice(t.indexOf(':')+1).split(';').slice(1).forEach(p=>Zs.me.push(+p.split(',')[0]))}const avg=a=>a.reduce((n,x)=>n+x,0)/a.length;
+ if(!Zs.me.length||!Zs.o.length||src.startsWith('s x:')||avg(Zs.me)>=avg(Zs.o))return src;return src.split(' ').map(t=>{const i=t.indexOf(':');if(i<0||/^\+?say/.test(t))return t;return t.slice(0,i+1)+t.slice(i+1).split(';').map(p=>/^\d+,\d+$/.test(p)?300-+p.split(',')[0]+','+p.split(',')[1]:p).join(';')}).join(' ')};
+function compile(src0,sp,id){const src=mirror(src0),sc=new Scene(sp),bb=sc.bb,P=[],G0=[],keep=/^k2/.test(id),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),XY=s=>s.split(',').map(Number),say=s=>s.replace(/_/g,' ');let slot=-1,bd='',ballP=null,me=null,first=null;
+ for(const tok of src.split(' ')){if(tok.length===1&&'gGcshk_'.includes(tok)){bd=bb?({g:'h',c:'k'}[tok]||tok):tok;sc.bd=bd;sc.net=bd==='g'?'opp':bd==='G'?'own':null;if(bd==='h'){sc.hoop=RIM.slice();sc.hoop=[RIM[0],150,RIM[2]]}continue}
+  const plus=tok[0]==='+',k=tok.slice(plus?1:0,tok.indexOf(':')),a=tok.slice(tok.indexOf(':')+1).split(';'),p=XY(a[0]);
+  if('moqx'.includes(k)){const [X,Z]=W(...p),q=sc.add(k==='m'?'me':k,X,{Z});q.at=p;P.push(q);if(k==='m')me=q;if(k==='x'&&bd==='g'&&p[1]<90&&p[0]>120&&p[0]<180){q.keeper=1;q.stand='guard'}continue}
+  if(k==='^'){const [X,Z]=W(...p);sc.props.push({k:'cone',X,Z});continue}
+  if(k==='ball'){ballP=p;continue}
+  if(k==='t'||k==='T'){sc.cap(say(a[1]),k==='T'?1:0);continue}
+  if(k==='say'){sc.talk={s:say(a[1]),t:.15};continue}
+  const lo=k.toLowerCase(),au=k!==lo,m={lo,au,o:curveOf(a.map(XY)),ctl:a.map(XY)};
+  if('lwa'.includes(lo)){m.still=1;G0.push([m]);m.slotless=1;continue}
+  if(plus&&slot>=0)G0[slot].push(m);else{while(G0[slot+1])slot++;G0.push([m]);slot=G0.length-1}}
+ if(sc.talk)sc.talk.a=me;
+ const near=(pt,max,not)=>P.filter(q=>q!==not&&dist(q.at,pt)<max).sort((a,b)=>dist(a.at,pt)-dist(b.at,pt))[0];
+ // A bounce pass is drawn as two lines that meet on the floor.
+ if(bb)for(let i=0;i<G0.length-1;i++){const a=G0[i][0],b=G0[i+1][0],e=a.o[a.o.length-1];if(a.lo==='p'&&b.lo==='p'&&dist(e,b.o[0])<2&&e[1]>75&&!near(e,30)){a.o=a.o.concat(b.o);a.ctl=[a.ctl[0],b.ctl[1]];a.bounce=1;G0.splice(i+1,1)}}
+ let own=ballP?near(ballP,54):null,T=.4,last=null;const ln=(o,k,t0,t1,x)=>sc.line(o,k,t0,t1,x),w3=o=>o.map(p=>W(...p));
+ const loose=ballP&&!own?ballP:null;
+ const starts=G0.flat().find(m=>'pd'.includes(m.lo));if(!own&&!loose&&starts){own=near(starts.o[0],30);if(!own){const [X,Z]=W(...starts.o[0]);sc.B.push({t:0,t1:.001,to:()=>[X,Z,bb?120:8]});}}
+ if(own&&ballP)own.face=Math.sign(W(...ballP)[0]-own.X)||own.face;
+ if(own)sc.give(own,0,keep?'hold':bb&&G0.flat().find(m=>m.lo==='d'&&dist(m.o[0],own.at)<30)===starts&&starts?.lo==='d'?'drib':0);
+ if(loose){const [X,Z]=W(...loose);sc.B.push({t:0,t1:.001,to:()=>[X,Z,8]})}
+ let key=null;
+ for(const g of G0){const mv=g.filter(m=>!m.still);
+  for(const m of g.filter(m=>m.still)){const gl=bd==='g'||bd==='G',pts=m.o.map(([x,y])=>gl&&(bd==='g'?y<52:y>250)?[...spot(x,y,bd==='G').slice(0,2).map((v,i)=>i?v:bd==='G'?OWNX:GOALX),spot(x,y,bd==='G')[2]]:W(x,y));
+   if(m.lo==='l'){const who=near(m.o[0],14);const e=m.o[m.o.length-1],to=W(...e);if(who===me&&!own?.S.length){sc.act(me,T,'look');me.F.push([T-.1,T+.5,Math.sign(to[0]-me.X)||1]);ln(pts,'ch lk'+(m.au?' au':''),T-.05,T+.3,{head:1});T+=.55;if(m.au&&!key)key=T-.2}else ln(pts,'ch lk'+(m.au?' au':''),0,0)}
+   else ln(pts,'ch'+(m.au?' au':''),0,0,{head:m.lo==='a'})}
+  if(!mv.length)continue;
+  // How long this step takes.
+  const p=mv.find(m=>m.lo==='p'||m.lo==='i'),d=mv.find(m=>m.lo==='d'),runs=mv.filter(m=>m.lo==='r');let t0=T,t1=T;
+  if(d){const who=near(d.o[0],30);let L=0;const pts=w3(d.o);pts.forEach((q,i)=>L+=i?dist(q,pts[i-1]):0);const dur=Math.max(.55,L/(who===me?150:140));
+   if(who){if(own!==who){sc.give(who,t0,bb?'drib':0);own=who}else if(bb){const b=sc.B[sc.B.length-1];if(b.how!=='drib')sc.give(who,t0,'drib')}
+    if(who!==me&&d.ctl)0;sc.go(who,t0,t0+dur,pts);who.at=d.o[d.o.length-1];if(d.au&&who===me)key=key||t0+dur*.55}
+   ln(pts,'ch'+(d.au?' au dot':''),t0,t0+dur,{head:1});t1=Math.max(t1,t0+dur)}
+  let pt0,pt1,shot=0,to,passer;if(p){const e=p.o[p.o.length-1],s=p.o[0];passer=own&&dist(own.at,s)<45?own:p.lo==='i'?own:near(s,30);
+   shot=p.lo==='p'&&(bd==='g'?e[1]<56:bd==='h'&&e[1]<70&&Math.abs(e[0]-150)<20);
+   const lay=shot&&bb&&dist(s,[150,56])<62;
+   pt0=t0+(passer?(keep&&passer===me?.5:p.lo==='i'?.3:shot?(bb?(lay?.5:.6):.34):.3):0);if(d&&!runs.length)pt0=t0+Math.max(.1,.3);
+   const A=W(...s),brd=shot&&bb&&e[1]<50,E=shot?(brd?[RIM[0]+22,152,188]:bb?rimAt():spot(...e)):W(...e),L=dist(A,E);
+   pt1=pt0+(shot?(bb?(lay?(passer?.3:.2):.78):.34):Math.min(.85,Math.max(.36,L/(bb?330:400))));p.E=E;p.A=A;p.lay=lay;p.brd=brd;if(p.bounce)pt1+=.15}
+  for(const m of runs){const who=near(m.o[0],30);const pts=w3(m.o);let L=0;pts.forEach((q,i)=>L+=i?dist(q,pts[i-1]):0);let a0=t0,dur=Math.max(.45,L/185);
+   if(p&&who===passer)a0=pt0+(shot?.45:.22);else if(p&&mv.length>1&&dist(m.o[m.o.length-1],p.o[p.o.length-1])<45){a0=Math.max(t0,pt1-dur*.92);if(a0+dur*.9>pt1){pt1=a0+dur*.92}}
+   if(who){const x=who.who==='x'||who===me&&(bd==='G');sc.go(who,a0,a0+dur,pts);who.at=m.o[m.o.length-1];if(m.au&&who===me)key=key||a0+dur*.5}
+   ln(pts,'ch run'+(m.au?' au':''),a0,a0+dur,{head:1});t1=Math.max(t1,a0+dur)}
+  if(p){const e=p.o[p.o.length-1],c=near(e,bd==='g'&&shot?1:30,passer);const rec=shot?null:c;to=rec;
+   if(passer){const dir=Math.sign(p.E[0]-W(...passer.at)[0])||1;if(Math.abs(p.E[0]-W(...passer.at)[0])>16)passer.F.push([pt0-.42,pt0+.45,dir]);const hi=e&&p.ctl.length===3&&bb;
+    if(bb){sc.B.filter(b=>b.a===passer).slice(-1).forEach(b=>{if(b.how==='drib')sc.give(passer,Math.max(b.t+.01,pt0-(shot&&!p.lay?.6:.36)),'hold')});if(!shot)sc.act(passer,pt0,hi?'over':p.bounce?'low':'chest');else sc.act(passer,pt0,p.lay?'layup':'leap')}else sc.act(passer,pt0,shot?'shot':keep&&passer===me?'roll':'pass')}
+   const hi=bb&&p.ctl.length===3;
+   sc.fly(pt0,pt1,()=>rec?sc.root(rec,pt1).concat(8):p.E,{arc:shot?(bb?(p.lay?14:46):6):hi?60:bb?8:0,fast:shot,bounce:p.bounce,net:shot&&!bb?10:0,end:!rec});
+   ln(shot?Array.from({length:25},(_,i)=>{const u=i/24,h=bb?(passer?(p.lay?146:150):188):8;return[mix(p.A[0]+(bb?8:22),p.E[0],u),mix(p.A[1],p.E[1],u),mix(h,p.E[2],u)+4*(bb?(p.lay?(passer?12:4):40):6)*u*(1-u)]}):w3(p.o),'ch'+(p.au?' au':'')+(p.lo==='i'?' lk':''),pt0,pt1,{head:1,over:shot&&bb,skip:p.lo==='i'});
+   if(p.lo==='i')sc.L.pop();if(p.au&&passer===me)key=key||pt0+.03;
+   if(rec){sc.give(rec,pt1,keep&&rec===me?'hold':0);if(bb||keep&&rec===me)sc.act(rec,pt1,'grab');else if(!runs.some(m=>dist(m.o[m.o.length-1],e)<45))sc.act(rec,pt1,'trap');own=rec}else own=null;
+   if(shot&&!p.brd){sc.hit={t:pt1,p:p.E};if(p.au&&passer===me)last={t:pt1+.12}}else last=null;
+   if(!rec&&!shot){const k=near(e,48);if(k){sc.give(k,pt1+.02,0);own=k}}
+   t1=Math.max(t1,pt1)}
+  T=t1+(p?.brd?0:shot?.25:.08)}
+ P.forEach(q=>{if(q!==me&&me&&!q.S.length&&!q.keeper&&q.who==='x'){const dx=q.X-me.X;if(Math.abs(dx)<46)q.X=me.X+(dx<0?-46:46)}});
+ const kp=P.find(q=>q.keeper);if(kp&&sc.hit)sc.act(kp,sc.hit.t-.04,'stretch');
+ if(last&&me)sc.joy(me,last.t+.1);
+ sc.key=key??T*.5;sc.me=me;if(!me)sc.me=P[0];sc.upTo(T+.25);return sc}
+
+// ---- Goals about the body: how to stand, strike, catch, bounce, talk and calm down ----
+// Each one is a short script. c is an optional caption, so a harder step can reuse the script with its own words.
+const N=n=>Array.from({length:n},(_,i)=>i);
+const stay=(s,a,how,o={})=>{const b={t:0,a,how,...o};s.B.push(b);return b};
+const flat=(a,b,h=2)=>[[a,150,h],[b,150,h]];
+const strike=(s,who,to,{t=.7,foot,name='pass',k=.42,cap,X=230}={})=>{if(cap)s.cap(cap);s.act(who,t,name,{other:foot});s.fly(t,t+k,to?()=>[...s.root(to,t+k),8]:()=>[X,150,8]);s.line(flat(who.X+30,to?to.X-(to.face*24):X),'ch au',t,t+k,{head:1});if(to){s.give(to,t+k);s.act(to,t+k,'trap')}s.key=s.key||t+.02;return t+k};
+const toss=(s,a,b,t,{name='chest',bounce,k=.5,arc=6,au=1,line=1}={})=>{s.act(a,t,name);s.fly(t,t+k,()=>[...s.root(b,t+k),90],{bounce,arc});s.give(b,t+k,'hold');s.act(b,t+k,'grab');
+ if(line){const f=b.X>a.X?1:-1,x0=a.X+f*40,x1=b.X-f*36,h=88,P=bounce?N(25).map(i=>{const u=i/24;return[mix(x0,x1,u),150,u<.6?mix(h,8,u/.6)+10*Math.sin(Math.PI*u/.6)*.6:mix(8,80,(u-.6)/.4)+14*Math.sin(Math.PI*(u-.6)/.4)]}):N(17).map(i=>[mix(x0,x1,i/16),150,h+4*arc*(i/16)*(1-i/16)]);s.line(P,'ch'+(au?' au':''),t,t+k,{head:1,over:1})}s.key=s.key||t+.06;return t+k};
+const jumper=(s,a,t,rim,{joy=1}={})=>{s.hoop=[rim,150,150];s.act(a,t,'leap');const k=.8;s.fly(t,t+k,()=>[rim,150,150],{arc:44,end:1});s.hit={t:t+k,p:[rim,150,150]};s.line(N(25).map(i=>{const u=i/24;return[mix(a.X+20,rim,u),150,mix(150,150,u)+176*u*(1-u)]}),'ch au',t,t+k,{head:1,over:1});s.upTo(t+k+.3);if(joy)s.joy(a,t+k+.15);s.key=t+.02;return t+k};
+const pair=(s,g=46)=>[s.add('me',-g+240),s.add('o',g+240,{face:-1})];
+const grown=(s,o={})=>[s.add('me',200),s.add('g',292,{face:-1,...o})];
+const X0=240;
+const ACTS={
+ // Football
+ d1:(s,c)=>{s.bd='c';const m=s.add('me',60),z=[0,1,2,3];z.slice(1).forEach(i=>s.props.push({k:'cone',X:50+i*90,Z:150}));const P=N(61).map(i=>{const x=60+i/60*330;return[x,150+(x>95&&x<372?34*Math.sin((x-95)/90*Math.PI+Math.PI):0)]});s.give(m,0);s.go(m,.25,2.75,P);s.line(P.map(p=>[p[0]+20,p[1]+4]),'ch au dot',.25,2.75);c&&s.cap(c);s.key=1.15;s.joy(m,2.95)},
+ d1_2:s=>{s.bd='c';const m=s.add('me',70,{Z:80});s.props.push({k:'cone',X:300,Z:120});const P=curveOf([[70,80],[230,74],[318,92],[338,140],[290,196],[150,214]]);s.give(m,0);s.go(m,.25,2.7,P);s.line(P,'ch au dot',.25,2.7,{head:1});s.cap('round the corner');s.key=1.3},
+ d1_3:s=>{s.bd='c';const m=s.add('me',120),x=s.add('x',45,{Z:160,face:1});const P=curveOf([[120,150],[210,185],[300,130],[420,150]]),Q=curveOf([[45,160],[140,180],[230,150],[345,156]]);s.give(m,0);s.go(m,.2,2.3,P);s.go(x,.3,2.45,Q);s.line(P,'ch au dot',.2,2.3,{head:1});s.key=1.2},
+ d2:(s,c,n=6)=>{const m=s.add('me',200);const b=stay(s,m,'still');N(n).forEach(i=>s.act(m,.45+i*.4,i%2?'pass':'pass',{other:i%2}));m.D.forEach(d=>{d.in=.1;d.out=.12;d.a=-.16;d.b=.2;d.f=(f=>u=>{const v={...f(u)};delete v.ox;v.h=50;return v})(d.f)});b.off=t=>7*Math.sin((t-.45)/.4*Math.PI)*(t>.45&&t<.45+n*.4?1:0);s.cap(c||'left, right');s.upTo(.6+n*.4);s.key=.45;s.zoom=1},
+ d3:(s,c)=>{const m=s.add('me',150);s.give(m,0);s.run(m,.2,250,{v:130});const t=1.25;s.act(m,t,'sole',{b:1.3});s.B.push({t:t-.1,a:m,how:'still',off:()=>-6});s.cap(c||'sole on the ball');s.key=t+.2;s.upTo(t+1)},
+ d4:s=>{const m=s.add('me',110),x=s.add('x',330);s.give(m,0);s.run(m,.2,215,{v:130});s.act(m,1.25,'stepover');s.act(m,1.62,'stepover',{other:1});s.B.push({t:1.05,a:m,how:'still',off:()=>2});s.give(m,1.9);s.go(m,1.9,2.9,curveOf([[215,150],[290,205],[345,205],[430,160]]));s.act(x,1.75,'dip');s.line(curveOf([[235,150],[300,207],[345,207],[425,162]]),'ch au',1.9,2.9,{head:1});s.key=1.29},
+ p4:(s,c)=>{const [m,o]=pair(s,82);s.give(m,0);strike(s,m,o,{cap:c||'inside of your foot'});s.key=.72},
+ p5:(s,c)=>{const [m,o]=pair(s,82);s.give(m,0);strike(s,m,o,{foot:1,cap:c||'your other foot'})},
+ s2:(s,c)=>{s.bd='g';s.net='opp';const m=s.add('me',215);s.give(m,0);const t=.85;s.act(m,t,'shot');s.cap(c||'laces');s.fly(t,t+.32,()=>[GOALX+16,130,70],{arc:4,fast:1,net:10,end:1});s.hit={t:t+.32,p:[GOALX+16,130,70]};s.line(N(20).map(i=>[mix(240,GOALX+14,i/19),mix(150,130,i/19),mix(8,70,i/19)]),'ch au',t,t+.32,{head:1});s.key=t+.03;s.joy(m,t+.85)},
+ s9:s=>{ACTS.s2(s,'plant foot next to the ball');s.L.unshift({pts:N(25).map(i=>[238+17*Math.cos(i/24*TAU),150+30*Math.sin(i/24*TAU)]),k:'ch au',t0:0,t1:0});s.key=.8},
+ f2:s=>{const m=s.add('me',190,{stand:'low'}),x=s.add('x',400,{face:-1});s.give(x,0);s.run(x,.2,262,{v:140});m.stand='low';s.act(x,1.45,'stepover');s.act(m,2,'poke');s.fly(2,2.5,()=>[150,205,8],{end:1});s.key=1.3;s.cap('stay up')},
+ f10:s=>{const m=s.add('me',X0,{stand:'toes'});s.line([[X0-46,150,2],[X0-46,150,26]],'ch au',0,0,{head:1});s.line([[X0+44,150,2],[X0+44,150,26]],'ch au',0,0,{head:1});s.upTo(2.2);s.cap('on your toes');s.key=.6},
+ f11:s=>{const m=s.add('me',180,{stand:'low'}),x=s.add('x',410,{face:-1});s.give(x,0);s.go(x,.2,1.6,curveOf([[410,150],[360,190],[320,110],[278,150]]));s.line([[204,150,96],[248,150,14]],'ch lk au',1.2,1.6,{head:1,over:1});s.go(m,.5,1.6,[[180,150],[160,150]],'slide');m.F.push([0,99,1]);s.key=1.5;s.cap('eyes on the ball')},
+ f12:s=>{const m=s.add('me',185,{stand:'low'}),x=s.add('x',300,{face:-1});s.give(x,0);s.act(x,.8,'drive');s.act(m,1,'poke');s.fly(.8,1,()=>[218,150,8],{fast:1});s.B.push({t:1,t1:1.5,to:()=>[300,235,8],end:1});s.line([[214,150,2],[214,150,34]],'ch au',.6,.9);s.upTo(1.9);s.key=.98;s.cap('foot side-on')},
+ t1:s=>{const [m,o]=pair(s,37);s.act(m,.75,'five');s.act(o,.75,'five');s.key=.8;s.upTo(1.7);const c=[X0,150,122];s.line([[X0-10,150,150],[X0-15,150,162]],'ch au',.75,.85,{over:1});s.line([[X0,150,153],[X0,150,167]],'ch au',.75,.85,{over:1});s.line([[X0+10,150,150],[X0+15,150,162]],'ch au',.75,.85,{over:1})},
+ t4:(s,c='Next one!')=>{const o=s.add('o',285,{face:-1,still:1}),m=s.add('me',150);s.pose(o,0,'sad',1.7);s.run(m,.2,184,{v:120});s.pose(m,.8,'arm');s.say(m,c,1);s.pose(o,1.8,'cheer');s.key=1.4;s.upTo(2.6)},
+ t9:s=>{const [m,o]=pair(s,52);s.pose(m,.45,'up');s.pose(o,.3,'cheer');s.key=.9;s.upTo(2)},
+ t11:s=>{const x=s.add('x',300,{face:-1,fixed:1}),m=s.add('me',165);s.pose(x,0,'down',1.5,{in:.01});s.run(m,.15,236,{v:120});s.pose(m,.95,'reachDown',1);s.pose(x,1.4,'kneel',.55,{in:.3});s.D;s.act(m,2.2,'clasp');s.line([[322,150,40],[322,150,104]],'ch au',1.4,1.95,{head:1});s.key=1.25;s.upTo(2.7)},
+ m1:(s,c)=>{s.bd=s.bb?'k':'c';const m=s.add('me',60);s.run(m,.1,430,{v:175});N(3).forEach(i=>s.line([[20+i*5,130+i*22,0],[70+i*5,130+i*22,0]],'ch',0,0));s.cap(c||'last minute');s.key=1.1;s.line(flat(80,420,0),'ch au run',.1,2.3,{head:1})},
+ m2:s=>{const [m,g]=grown(s);s.pose(m,.4,'arm');s.say(m,'Thanks, coach!',.4);s.pose(g,1,'cheer',99,{amp:.55});s.key=.9;s.upTo(2)},
+ m3:s=>{const m=s.add('me',X0);s.pose(m,0,'down',1.05,{in:.01});s.pose(m,.8,'kneel',.5,{in:.3});s.pose(m,1.45,'cheer');s.line(N(16).map(i=>{const u=i/15;return[X0+66-10*Math.sin(u*Math.PI),150,14+96*u]}),'ch au',.8,1.5,{head:1});s.key=.95;s.upTo(2.4)},
+ m4:s=>{const m=s.add('me',X0);s.pose(m,.2,'calm',2.7);[-1,1].forEach(k=>[42,58].forEach((r,j)=>s.line(N(13).map(i=>{const g=(i/12-.5)*1.5;return[X0+k*(r*Math.cos(g)-4),150,72+r*Math.sin(g)*.9]}),'ch au'+(j?' th':''),.3+j*.3,1+j*.3)));s.cap('big breath');s.key=1.4;s.upTo(2.9)},
+ m5:s=>{const [m,g]=grown(s);s.act(m,.5,'five');m.D.pop();s.pose(m,.35,'high');s.say(m,'Can I ask?',.35);s.pose(g,1.1,'arm',99,{amp:.5});s.key=.9;s.upTo(2)},
+ m7:s=>{const [m,g]=grown(s);s.pose(m,.35,'up',99);s.say(m,'I did it!',.35);s.pose(g,1,'cheer',99,{amp:.6});s.key=.8;s.upTo(2)},
+ m8:s=>{const m=s.add('me',165),x=s.add('x',315,{face:-1,stand:'idle',fixed:1});s.run(m,.1,204,{v:90});s.run(x,.1,276,{v:90});s.act(m,.95,'clasp');s.act(x,.95,'clasp');s.key=1.1;s.upTo(2.2)},
+ m9:s=>{const [m,g]=grown(s,{look:{kit:'#2a2440',sock:'#2a2440',trim:'#f6f2ff',shorts:'#2a2440'}});s.pose(g,.2,'arm');s.pose(m,.6,'calm',2.7);s.cap('breathe, say nothing');s.key=1.5;s.upTo(2.6)},
+ m10:s=>{const [m,g]=grown(s);m.stand='idle';s.pose(g,.3,'arm');m.gaze=()=>[292,150,138];g.gaze=()=>[200,150,100];s.line([[222,150,106],[262,150,130]],'ch lk au',.3,.8,{head:1,over:1});s.pose(m,.2,'idle',99,{});s.key=.9;s.upTo(1.9)},
+ _mind:s=>{const m=s.add('me',X0);s.pose(m,.3,'up');s.key=.8;s.upTo(1.8)},
+ // In goal
+ k1:(s,c)=>{const m=s.add('me',200,{stand:'low'});s.B.push({t:0,t1:.35,to:()=>[420,150,60],end:1});s.B[0].from={X:420,Z:150,H:60};s.fly(.35,.85,()=>[232,150,70],{fast:1,arc:3});s.give(m,.85,'hug');s.act(m,.85,'hug');s.line(flat(410,250,66),'ch',.35,.85,{head:1,over:1});s.cap(c||'both hands behind it');s.key=1.3;s.upTo(2.1)},
+ k1_3:s=>{const m=s.add('me',150,{stand:'low'}),o=s.add('o',370,{face:-1});s.B.push({t:0,t1:.2,to:()=>[290,150,110],end:1});s.B[0].from={X:290,Z:150,H:110};s.fly(.2,.6,()=>[182,150,70],{fast:1});s.give(m,.6,'hug');s.act(m,.6,'hug');s.pose(o,1,'high');m.gaze=t=>t>1.1?[370,150,110]:[182,150,70];s.line([[176,150,108],[330,150,122]],'ch lk au',1.2,1.7,{head:1,over:1});s.key=1.7;s.upTo(2.4)},
+ k3:s=>{const m=s.add('me',165,{stand:'low'}),x=s.add('x',395,{face:-1});s.give(x,0);s.pose(m,0,'idle',.5);s.pose(m,.45,'toes');s.act(x,2.1,'drive');s.line([[128,150,2],[128,150,26]],'ch au',.4,.6,{head:1});s.line([[204,150,2],[204,150,26]],'ch au',.4,.6,{head:1});s.key=1;s.cap('set before the shot')},
+ k5:s=>{s.bd='G';s.net='own';const m=s.add('me',130,{stand:'low'}),x=s.add('x',420,{face:-1});s.give(x,0);s.run(x,.2,275,{v:130});s.act(x,1.7,'drive');s.act(m,1.95,'stretch');s.fly(1.7,2,()=>[158,150,70],{fast:1});s.B.push({t:2,t1:2.4,to:()=>[225,245,8],end:1});s.key=1.35;s.cap('stay up')},
+ // Basketball
+ bp3:s=>{const m=s.add('me',165),o=s.add('o',330,{face:-1});s.give(o,0);s.pose(m,.1,'hands',1.15);toss(s,o,m,.85);s.key=.78;s.upTo(1.9)},
+ bp4:(s,c)=>{const [m,o]=pair(s,82);s.give(m,0);toss(s,m,o,.7,{name:'low',bounce:1,k:.62});s.cap(c||'3 times');s.key=1;s.upTo(1.9)},
+ bp1_3:s=>{const [m,o]=pair(s,84);s.give(m,0);toss(s,m,o,.8);s.line([[X0-104,190,0],[X0-54,190,0]],'ch au',.4,.8,{head:1});s.cap('step');s.key=.82;s.upTo(1.8)},
+ bp10:(s,c)=>{const [m,o]=pair(s,82);s.give(m,0);toss(s,m,o,.7);s.cap(c||'no bounce');s.key=.84;s.upTo(1.7)},
+ bd1:(s,c)=>{const m=s.add('me',X0);stay(s,m,'drib');s.cap(c||'fingertips');s.upTo(2.6);s.key=.12;s.zoom=1},
+ bd2:(s,c)=>{const m=s.add('me',X0);N(6).forEach(i=>{const b=stay(s,m,'drib');b.t=i*.46;b.hand=i%2?'f':'n'});s.cap(c||'left, right');s.upTo(2.6);s.key=.12;s.zoom=1},
+ bd3:s=>{const m=s.add('me',X0);stay(s,m,'drib',{lowly:1,T:.36});s.line(flat(X0-46,X0+58,60),'ch au lk',0,0,{over:1});s.cap('below your waist');s.upTo(2.4);s.key=.1;s.zoom=1},
+ bd1_3:s=>{const m=s.add('me',X0);N(6).forEach(i=>{const b=stay(s,m,'drib');b.t=i*.46;b.hand=i<3?'n':'f'});s.cap('20 left',0);s.cap('20 right');s.upTo(2.7);s.key=.12;s.zoom=1},
+ bd2_2:s=>{ACTS.bd1_3(s);s.T=[];s.cap('swap every 3')},
+ bd5:s=>{const m=s.add('me',150),x=s.add('x',300);N(5).forEach(i=>{const b=stay(s,m,'drib',{lowly:1,T:.36});b.t=i*.36;b.hand=i%2?'f':'n'});const b=stay(s,m,'drib');b.t=1.8;s.go(m,1.8,2.8,curveOf([[150,150],[240,205],[300,205],[400,165]]));s.line(curveOf([[165,152],[240,207],[300,207],[395,167]]),'ch au',1.8,2.8,{head:1});s.key=1.05;s.cap('quick hands')},
+ bd9:s=>{const m=s.add('me',90);stay(s,m,'drib');s.run(m,.1,240,{v:150});const b=stay(s,m,'hold');b.t=1.2;s.pose(m,1.2,'low',.8);s.line([[214,120,0],[214,190,0]],'ch au',1.2,1.35);s.line([[268,120,0],[268,190,0]],'ch au',1.2,1.35);s.cap('both feet together');s.key=1.45;s.upTo(2.1)},
+ bd11:(s,c)=>{const m=s.add('me',215),x=s.add('x',290),o=s.add('o',60,{face:1,Z:120});s.give(m,0);m.F.push([0,.8,1],[.8,99,-1]);s.pose(m,.5,'arms',.7);s.act(x,.6,'tip');s.pose(o,.4,'hands',.9);s.line(N(20).map(i=>{const g=-.3+i/19*3.5;return[215+34*Math.cos(g),150+58*Math.sin(g)]}),'ch au',.5,1.1,{head:1});if(!c)toss(s,m,o,1.7,{au:0});s.cap(c||'this foot stays');s.key=.95;s.upTo(2.4)},
+ bs2:s=>{const m=s.add('me',150);s.give(m,0);s.pose(m,.25,'dip',.01);m.D.pop();jumper(s,m,1,355);s.line([[104,150,64],[104,150,26]],'ch au',.4,.75,{head:1});s.cap('bend first');s.key=.62},
+ bs3:s=>{const m=s.add('me',150);s.give(m,0);const e=jumper(s,m,.95,355,{joy:0});s.cap('hold it');s.key=1.5;s.upTo(2.3)},
+ bs8:s=>{const m=s.add('me',150);stay(s,m,'drib');const b=stay(s,m,'hold');b.t=.96;s.pose(m,1,'calm',.8,{amp:.4});jumper(s,m,2.3,355,{joy:0});s.cap('bounce',0);s.cap('breathe',0);s.cap('shoot');s.key=2.3},
+ bs9:s=>{const m=s.add('me',205);s.give(m,0);jumper(s,m,1,400);s.line([[226,150,40],[226,150,120]],'ch au lk',.4,.8,{over:1});s.cap('elbow under the ball');s.key=.86},
+ bs10:s=>{const m=s.add('me',150);s.give(m,0);m.gaze=()=>[355,150,150];jumper(s,m,1.2,355);s.L.pop();s.line([[176,150,112],[326,150,148]],'ch au lk',.25,.7,{head:1,over:1});s.cap('eyes on the rim');s.key=.8},
+ bs11:(s,c)=>{s.bd='h';const m=s.add('me',200);s.give(m,0);s.hoop=[355,150,150];s.act(m,.9,'leap');s.fly(.9,1.55,()=>[372,150,186],{arc:22});s.B.push({t:1.55,t1:1.75,to:()=>[355,150,152],end:1});s.hit={t:1.75,p:[355,150,150]};s.line(N(20).map(i=>[mix(222,372,i/19),150,mix(150,186,i/19)+88*(i/19)*(1-i/19)]),'ch au',.9,1.55,{head:1,over:1});s.square=1;s.line([[377,150,172],[384,150,180],[384,150,212],[377,150,204],[377,150,172]],'ch au',0,0,{over:1});s.cap(c||'hit the square');s.key=1.35;s.joy(m,1.95)},
+ bs12:s=>{const m=s.add('me',110);stay(s,m,'drib');s.run(m,.1,300,{v:170});const t=1.72;const b=stay(s,m,'hold');b.t=1.22;s.act(m,t,'layup');s.hoop=[368,150,150];s.fly(t,t+.36,()=>[368,150,150],{arc:14,end:1});s.hit={t:t+.36,p:[368,150,150]};s.line([[320,150,140],[345,150,164],[364,150,156]],'ch au',t,t+.36,{head:1,over:1});s.cap('left foot',0);s.cap('right hand');s.key=t;s.joy(m,t+.75)},
+ bf2:(s,c)=>{const m=s.add('me',X0,{stand:'low'});s.pose(m,0,'idle',.45);s.pose(m,.4,'guard');[[-1],[1]].forEach(([k])=>s.line([[X0+k*52,150,40],[X0+k*52,150,86]],'ch au',.45,.7,{head:1}));c&&s.cap(c);s.key=1;s.upTo(1.7)},
+ bf2_3:s=>{const m=s.add('me',170,{stand:'guard'}),x=s.add('x',300,{face:-1});stay(s,x,'drib');m.F.push([0,99,1]);s.go(x,.3,1.4,curveOf([[300,150],[300,215]]));s.go(m,.4,1.5,curveOf([[170,150],[170,215]]),'slide');s.go(x,1.6,2.6,curveOf([[300,215],[285,110]]));s.go(m,1.7,2.75,curveOf([[170,215],[165,110]]),'slide');s.line([[198,215],[198,105]],'ch au',1.7,2.7,{head:1});s.key=1.9;s.cap('stay low')},
+ bf4:s=>{const m=s.add('me',255,{stand:'guard'});s.hoop=[345,150,150];s.B.push({t:0,t1:.3,to:()=>[330,150,186],end:1});s.B[0].from={X:220,Z:150,H:190};s.fly(.3,.85,()=>[285,150,140],{arc:14});s.act(m,.85,'stretch');s.give(m,.85,'hold');m.D.push({t:.85,a:0,b:.3,in:.01,out:.2,f:()=>({bx:16,by:-46})});s.line([[334,150,184],[310,150,176],[288,150,146]],'ch au',.3,.85,{head:1,over:1});s.cap('2 rebounds');s.key=.9;s.upTo(1.9)},
+ bf7:(s,c)=>{const m=s.add('me',150,{stand:'guard'});m.F.push([0,99,1]);s.go(m,.2,1.3,flat(150,310).map(p=>p.slice(0,2)),'slide');s.go(m,1.4,2.5,flat(310,170).map(p=>p.slice(0,2)),'slide');s.line([[140,196],[330,196]],'ch au',.2,1.3,{head:1});s.line([[320,212],[150,212]],'ch au',1.4,2.5,{head:1});c&&s.cap(c);s.key=.75},
+ bf8:s=>{const x=s.add('x',325,{face:-1,stand:'idle'}),m=s.add('me',238,{stand:'low'});s.give(x,0);m.F.push([0,99,1]);s.act(x,1.05,'leap');s.pose(m,.75,'high');s.fly(1.05,1.8,()=>[90,150,150],{arc:46,end:1});s.line([[210,150,120],[210,150,168]],'ch au',.75,1,{head:1});s.cap('hand straight up');s.key=1;s.upTo(1.9)},
+ bf10:s=>{const m=s.add('me',165,{stand:'low'}),x=s.add('x',340,{face:-1});stay(s,x,'drib');s.pose(m,.35,'point');s.line([[216,150,94],[306,150,94]],'ch lk au',.4,.8,{head:1,over:1});s.key=.8;s.upTo(2)},
+ bf12:s=>{const m=s.add('me',175,{stand:'guard'}),x=s.add('x',330,{face:-1});stay(s,x,'drib');m.F.push([0,99,1]);s.go(x,.3,1.3,curveOf([[330,150],[320,205]]));s.go(m,.4,1.4,curveOf([[175,150],[175,205]]),'slide');s.line([[245,60,0],[245,260,0]],'ch au lk',0,0);s.key=1;s.cap('feet first, no reaching');s.upTo(2.1)},
+ bt9:s=>{s.props.push({k:'bench',X:X0-6,Z:149,w:84});const m=s.add('me',195,{stand:'sit',fixed:1}),o=s.add('o',270,{stand:'sit',fixed:1});s.pose(m,.4,'up');m.D[0].f=(f=>u=>{const v={...f(u)};return{ns:v.ns,ne:v.ne,fs:v.fs,fe:v.fe,hd:v.hd,mouth:1,h:26+2*Math.abs(Math.sin(u*8)),nX:24,fX:30,lt:0,ut:0}})(m.D[0].f);s.pose(o,.7,'cheer');o.D[0].f=(f=>u=>({fs:118,fe:30,ns:-10,ne:60,mouth:.9}))();s.key=1;s.upTo(2.2)}};
+// Harder steps and shared goals: another goal's script with its own caption.
+Object.assign(ACTS,{p5_2:s=>ACTS.p5(s,'5 times'),d2_2:s=>ACTS.d2(s,'10 touches',8),k1_2:s=>ACTS.k1(s,'3 times'),bp4_2:s=>ACTS.bp4(s,'6 times'),bp10_2:s=>ACTS.bp10(s,'5 times'),bd1_2:s=>ACTS.bd1(s,'20 times'),bd11_2:s=>ACTS.bd11(s,'3 times'),bs11_2:s=>ACTS.bs11(s,'both sides'),bs11_3:s=>ACTS.bs11(s,'off the square and in'),
+ bf2_2:s=>ACTS.bf2(s,'until they lose it'),bf7_2:s=>ACTS.bf7(s,'3 times')});
+// One scene for each goal and sport, made the first time it is needed.
+const MADE={};
+function make(id,sp){const key=sp+':'+id;if(MADE[key])return MADE[key];ready();let src=(DRAW[id]||DRAW._mind).split('|')[1]||'',at=id;if(src[0]==='='){at=src.slice(1);src=DRAW[at].split('|')[1]||''}
+ let sc;if(ACTS[at]){sc=new Scene(sp);sc.id=at;ACTS[at](sc)}else{sc=compile(src,sp,at)}
+ sc.mixup=[...at].reduce((n,c)=>n*31+c.charCodeAt(0)>>>0,7)%12;sc.me=sc.me||sc.A.find(a=>a.who==='me');sc.settle();sc.key=Math.min(sc.key??sc.dur/2,sc.dur);return MADE[key]=sc}
+const frame=(sc,t,L,o={})=>{const me=sc.A.find(a=>a.who==='me');if(me&&me.look3!==L.look)me.look3=L.look;const b=sc.box(t,o.asp||.72,o.done),a=render(sc,t,L,o);
+ // A card or a sticker is too small for the whole pitch, so it shows the player from close up.
+ if(o.near&&me){const [X,Z]=sc.root(me,t),[x,y,s]=proj(X,Z),w=206*s,h=w*(o.asp||.72);return{vb:[x+sc.side(me,t)*18*s-w/2,Math.min(y+14*s-h,me.scr[1]-38*s),w,h],a}}a.over+=words(sc,t,b,o.done);return{vb:b,a}};
+// One player on their own, for choosing who you are.
+const portrait=(L)=>{ready();const a={who:'me',n:0},c=cast(a,L);use(c);const v={...IDLE,ns:-14,ne:30,fs:14,fe:30,mouth:.3,x:60,tongue:0};const f=figure({at:()=>v,foot:(k,t,v)=>({a:[60+v[k+'X'],G+v[k+'Y']],p:0})},.5,{...c,tongue:0,flip:0});const h=f.j.head;return{vb:[h[0]-31,h[1]-34,64,64],art:f.back+f.front}};
+return{make,frame,join,patch,portrait}})();
+
+// Which of the three players a kid is on the board. They pick one with their shirt. Until then a namesake gets their own, and everyone else always gets the same one.
+const lookOf=k=>{if(k?.look>=0&&k.look<PLAYERS.length)return +k.look;const n=PLAYERS.findIndex(p=>p.name===String(k?.name||'').trim());return n>=0?n:[...String(k?.id||'')].reduce((s,c)=>s+c.charCodeAt(0),0)%PLAYERS.length};
+const hexOr=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d;
+const wearing=k=>{const kit=hexOr(k.kit,'#6b3df0');return{look:lookOf(k),num:String(+k.num||''),kit,nr:hexOr(k.numC,autoNum(kit))}};
+const vbOf=v=>v.map(n=>n.toFixed(1)).join(' ');
+// The picture of a goal, in the player's own shirt colour and number. near frames the player for cards and stickers.
+const STILLS=new Map();
+function dia(g,k,o={}){const sp=sportOf(k),id=byId(drawId(g),g.cat,sp),L=wearing(k),near=o.near?1:0,key=[sp,id,L.look,L.num,L.kit,L.nr,near].join();
+ let f=STILLS.get(key);if(!f){const sc=STAGE.make(id,sp);f=STAGE.frame(sc,sc.key,L,{done:1,near});if(STILLS.size>80)STILLS.delete(STILLS.keys().next().value);STILLS.set(key,f)}
+ return `<svg class="dia st" viewBox="${vbOf(f.vb)}" preserveAspectRatio="xMidYMid meet" data-sc="${sp}:${id}" data-w="${esc(JSON.stringify(L))}"${near?' data-near="1"':''} ${o.deco?'aria-hidden="true"':`role="img" aria-label="Drawing: ${esc(goalName(g))}"`}>${STAGE.join(f.a)}</svg>`}
+// Plays a move once: the players run, pass and shoot, and the chalk lines draw themselves behind the ball. Under reduced motion it stays a still picture.
+const moves=()=>!RM();
 let PLAY=0;
-function playDia(sv,cb,ms){const id=++PLAY;const sc=sv&&SCENES[sv.dataset.sc];if(!sc||RM()){if(cb)setTimeout(cb,250);return}
- const T=ms||sc.ms,n=sv.dataset.n,els=sc.tracks.map(x=>sv.querySelector(`[data-t="${x.sel}"]`)),fe=sc.figs.map((_,i)=>sv.querySelector(`[data-t="f${i}"]`)),t0=performance.now();
+const LONGEST=4.6;
+function playDia(sv,cb,ms){const id=++PLAY;if(!sv||RM()){if(cb)setTimeout(cb,250);return}if(!sv.classList.contains('st')){playChain(sv,cb,id);return}
+ const [sp,gid]=sv.dataset.sc.split(':'),sc=STAGE.make(gid,sp),L=JSON.parse(sv.dataset.w),near=sv.dataset.near?1:0,was=sv.viewBox.baseVal,v0=[was.x,was.y,was.width,was.height],rest=sv.innerHTML;
+ // With ms, only the part that matters plays: from just before the key moment to just after it.
+ const a=ms?Math.max(0,sc.key-ms*.00055):0,z=ms?Math.min(sc.dur,a+ms*.001):sc.dur,rate=ms?1:Math.max(1,sc.dur/LONGEST),t0=performance.now();let last=0,cost=0;
+ const back=()=>{sv.innerHTML=rest;sv.setAttribute('viewBox',vbOf(v0))};
+ const step=now=>{if(!sv.isConnected)return;if(id!==PLAY){back();return}const e=Math.max(0,now-t0)/1000,t=Math.min(z,a+e*rate);
+  // A slow phone draws every other frame instead of falling behind.
+  if(t<z&&cost>13&&now-last<30){requestAnimationFrame(step);return}last=now;const c0=performance.now(),f=STAGE.frame(sc,t,L,{near}),u=Math.min(1,e/.24),k=u*u*(3-2*u);
+  sv.setAttribute('viewBox',vbOf(f.vb.map((v,i)=>v0[i]+(v-v0[i])*k)));STAGE.patch(sv,f.a);cost=cost*.8+(performance.now()-c0)*.2;
+  if(t<z)requestAnimationFrame(step);else{if(near)setTimeout(()=>{if(sv.isConnected&&id===PLAY)back()},500);if(cb)cb()}};requestAnimationFrame(step)}
+// The joined-up move after a check-in is flat: only its ball travels.
+function playChain(sv,cb,id){const sc=SCENES[sv.dataset.sc];if(!sc){if(cb)cb();return}
+ const T=sc.ms,els=sc.tracks.map(x=>sv.querySelector(`[data-t="${x.sel}"]`)),t0=performance.now();
  const lens=sc.tracks.map(x=>x.m.map(m=>{let s=0;return m.o.map((q,i)=>s+=i?Math.hypot(q[0]-m.o[i-1][0],q[1]-m.o[i-1][1]):0)}));
  const ease=x=>x<.5?2*x*x:1-(2-2*x)**2/2;
  const step=now=>{if(!sv.isConnected)return;const t=id===PLAY?Math.min(1,(now-t0)/T):1;
   sc.tracks.forEach((x,i)=>{let pos=x.o;x.m.forEach((m,j)=>{if(t<m.t[0])return;const u=ease(Math.min(1,(t-m.t[0])/(m.t[1]-m.t[0]))),L=lens[i][j],d=u*L[L.length-1];let a=1;while(a<L.length-1&&L[a]<d)a++;const f=L[a]-L[a-1]?(d-L[a-1])/(L[a]-L[a-1]):1,p=m.o[a-1],q=m.o[a];pos=[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]});
    els[i].setAttribute('transform',`translate(${(pos[0]-x.o[0]).toFixed(1)} ${(pos[1]-x.o[1]).toFixed(1)})`)});
-  sc.figs.forEach((f,i)=>{if(f.a!==f.b)fe[i].innerHTML=figure(f,ease(Math.min(1,t*1.6))).replaceAll('{n}',n)});
   if(id!==PLAY)return;if(t<1)requestAnimationFrame(step);else if(cb)cb()};requestAnimationFrame(step)}
 // Fallback pre-game routine for goals a grown-up writes: one short drill per skill. The first line is for ages 5 to 8, the second for 9 to 12.
 // Ticking one off is a warm-up only. It never counts as doing the goal and earns no stars.
@@ -2269,11 +2843,13 @@ document.addEventListener('input',e=>{if(!PK||!e.target.closest('.cbr'))return;P
 // Tapping the player's shirt on their own screens opens this sheet, so the kid can change the number and both colours
 // without a grown-up's PIN. It slides up from the bottom, and under reduced motion it just appears.
 let JED=null;
-function jOpen(){const k=kid();if(!k||$('.jsheet'))return;JED={kit:k.kit,num:k.num,numC:k.numC||null,sport:sportOf(k),cmode:'kit',from:document.activeElement};
+const jWho=()=>PLAYERS.map((p,i)=>{const f=STAGE.portrait({...wearing(JED),look:i});return `<button type="button" data-act="jlook" data-i="${i}" aria-pressed="${i===JED.look}"><svg viewBox="${vbOf(f.vb)}" aria-hidden="true">${f.art}</svg>${p.name}</button>`}).join('');
+function jOpen(){const k=kid();if(!k||$('.jsheet'))return;JED={kit:k.kit,num:k.num,numC:k.numC||null,look:lookOf(k),sport:sportOf(k),cmode:'kit',from:document.activeElement};
  const T=SPORT.t;const s=document.createElement('div');s.className='jsheet';
  s.innerHTML=`<div class="jscrim" data-act="jclose"></div><div class="jpanel" role="dialog" aria-modal="true" aria-labelledby="jsh"><span class="jgrab" aria-hidden="true"></span>
   <div class="jhead"><span class="jprev" data-jprev="96"></span><div><h2 id="jsh" tabindex="-1">My ${T.kit}</h2><p class="mut sm">Pick your number, then drag the dot to choose a colour.</p></div></div>
   <label class="f" for="jnum">${T.num}</label><div class="jnum"><button type="button" data-act="jstep" data-d="-1" aria-label="One less">${I('minus')}</button><input class="in" id="jnum" type="number" min="1" max="99" inputmode="numeric" value="${JED.num}"><button type="button" data-act="jstep" data-d="1" aria-label="One more">${I('plus')}</button></div>
+  <span class="fl2" id="jwl">Your player on the board</span><div class="jwho" role="group" aria-labelledby="jwl">${jWho()}</div>
   ${pkHTML(JED)}
   <div class="jbtns"><button type="button" class="btn out" data-act="jclose">Cancel</button><button type="button" class="btn" data-act="jsave">Save my ${T.kit}</button></div></div>`;
  document.body.appendChild(s);document.body.classList.add('jlock');pkMount(JED);if(!RM())s.classList.add('in');$('#jsh').focus()}
@@ -2570,13 +3146,16 @@ const wDrop=e=>{if(!WDR||e.pointerId!==WDR.id)return;const d=WDR;WDR=null;if(!d.
 document.addEventListener('pointerup',wDrop);document.addEventListener('pointercancel',wDrop);
 // A real goal for the age a parent taps, drawn on the board, with the tip that comes with it. The age carries into setup.
 let WA={age:null,n:0};
-const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
+// This section stays simple: only moves with one or two people in them, and none that go on for long.
+const waEasy=(id,k)=>{const sc=STAGE.make(id,sportOf(k));return sc.A.length<3&&sc.dur<4.4};
+const waPlay=()=>playDia($('#wab .dia'));
+const waGoal=()=>{const k={...wLeo(),age:WA.age||8};const p=ageGoals(k).filter(g=>g.only!=='keep'&&DRAW[g.id]&&g.tip&&!['mind','team'].includes(g.cat)&&waEasy(g.id,k));return{k,g:toSG(p[(WA.n*7+(WA.age||8)*3)%p.length],k)}};
 const waBody=()=>{const {k,g}=waGoal();return `<div class="board">${dia(g,k)}</div><div class="say" aria-live="polite">${goalSay(g)}</div><p class="wlook"><b>What you look for:</b> ${esc(g.tip)}</p>`};
 const wAge=()=>`<div class="wage"><h3>How old is your player?</h3>
   <div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="wage" data-a="${a}" aria-pressed="${a===(WA.age||8)}">${a===(WA.age||8)?MV('age'):''}${a}</button>`).join('')}</div>
   <div id="wab">${waBody()}</div><button type="button" class="link" data-act="wmore">Show another goal for this age</button></div>`;
 function waSet(){const was=mRects();document.querySelectorAll('.ages button').forEach(b=>{const on=+b.dataset.a===(WA.age||8);b.setAttribute('aria-pressed',on);b.querySelector('.mv')?.remove();if(on)b.insertAdjacentHTML('afterbegin',MV('age'))});
- $('#wab').innerHTML=waBody();mPlay(was)}
+ $('#wab').innerHTML=waBody();mPlay(was);waPlay()}
 function vWelcome(){WP={r:[null,null,null],open:0};const fresh=PREVSCR!=='welcome',T=SPORT.t;
  return `<div class="wroot${fresh?' win':''}">
  <div class="whero">${PITCH}<div class="wscene" aria-hidden="true"></div>
@@ -2628,10 +3207,12 @@ function siteFoot(){const mail=LEGAL.email.startsWith('[')?`<span class="ph">${e
  <p class="wsc">&copy; ${new Date().getFullYear()} ${LEGAL.company.startsWith('[')?`<span class="ph">${esc(LEGAL.company)}</span>`:esc(LEGAL.company)}. Run from Portugal.</p>
  </footer>`}
 let WIO=null;
-// The header scene is the only thing on the page that runs by itself, and it stops when it is off screen.
+// The header scene runs by itself and stops when it is off screen.
 function wArm(){if(WIO){WIO.disconnect();WIO=null}if(UI.screen!=='welcome'){SCENE.mount(null);return}
  SCENE.mount($('.wscene'),SPORT.id);wScroll();
- if('IntersectionObserver'in window&&!RM()){WIO=new IntersectionObserver(es=>es.forEach(e=>SCENE.show(e.isIntersecting)));WIO.observe($('.whero'))}}
+ if('IntersectionObserver'in window&&!RM()){WIO=new IntersectionObserver(es=>es.forEach(e=>SCENE.show(e.isIntersecting)));WIO.observe($('.whero'));
+  // The move for the chosen age plays once, the first time it is in view. After that it answers a tap.
+  const b=$('.wage .board');if(b){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(UI.screen==='welcome')waPlay()}},{threshold:.7});io.observe(b)}}}
 
 function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
  const head=(t,sub,tabs)=>`<div class="top">${PITCH}<div class="row" style="gap:12px"><button data-act="${UI.pinReset?'pinback':'welcome'}" aria-label="Back" style="color:var(--cream)">${I('back')}</button><div class="lab blab">${BADGE()}${WORDMARK()}</div></div>
@@ -2684,7 +3265,7 @@ function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="la
   <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
 // The ready card shows the grown-up the real first three goals, chosen for this player's age and skills. The player gets the same three.
 function firstThree(k){if(!k.firstPicks)return '';const fo=(k.focus||[]).map(c=>CAT[c]?.name).filter(Boolean);
- return `<p class="mut sm" style="margin:4px 0 2px">First up, picked for age ${k.age}${fo.length?` with extra ${esc(fo.join(' and ').toLowerCase())}`:''}:</p><div class="first3">${k.firstPicks.map(g=>`<div class="fg"><div class="fa">${dia(g,k,{deco:true})}</div><div><b>${esc(goalName(g))}</b><span>${esc(dot(g.t))}</span></div></div>`).join('')}</div>`}
+ return `<p class="mut sm" style="margin:4px 0 2px">First up, picked for age ${k.age}${fo.length?` with extra ${esc(fo.join(' and ').toLowerCase())}`:''}:</p><div class="first3">${k.firstPicks.map(g=>`<div class="fg"><div class="fa">${dia(g,k,{deco:true,near:true})}</div><div><b>${esc(goalName(g))}</b><span>${esc(dot(g.t))}</span></div></div>`).join('')}</div>`}
 const obOffer=()=>!UI.ob.add&&!isPremium();
 // The Season Ticket is drawn as a ticket: who it admits on top, the price on a stub that tears off on the way to checkout.
 function ticket(k,rows){const iv=UI.iv||'year';
@@ -2896,7 +3477,7 @@ function vPlan(){const k=kid();const p=UI.plan;
  <button class="btn" data-mt="pg" data-act="pgoals" ${p.type?'':'disabled'}>Show my goals</button><div class="gap"></div><button class="btn out" data-mt="pb" data-act="nav" data-s="home">Back</button>`}
  const sel=p.sel??1;
  return `<div class="top">${PITCH}<div class="lab">${typeOf(p.type).n} · ${esc(p.day==null?'No date yet':fmtWhen(atFrom(p.day,p.time)))}</div><h1 style="margin-top:6px">Your three goals</h1><p>Swipe through them. Not feeling one? Swap it.</p></div>
- <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="art">${dia(g,k,{deco:true})}</span><span class="gb"><span class="gn${DRAW[g.gid]?'':' own'}">${esc(goalName(g))}</span>${DRAW[g.gid]?`<span class="gt">${esc(g.t)}</span>`:''}${goalTags(g)?`<span class="cat">${goalTags(g)}</span>`:''}</span></button>`).join('')}</div>
+ <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="art">${dia(g,k,{deco:true,near:true})}</span><span class="gb"><span class="gn${DRAW[g.gid]?'':' own'}">${esc(goalName(g))}</span>${DRAW[g.gid]?`<span class="gt">${esc(g.t)}</span>`:''}${goalTags(g)?`<span class="cat">${goalTags(g)}</span>`:''}</span></button>`).join('')}</div>
  <div class="handbar"><span class="sm mut">Swap as many as you like</span><button class="link" data-act="swap" data-i="${sel}" id="swapb">Swap goal ${sel+1}</button></div>
  <p class="gtip" id="gtip" aria-live="polite">${tipLine(p.goals[sel])}</p>
  <button class="btn" data-act="lock">These are my goals</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
@@ -2976,7 +3557,7 @@ function celPlay(){const big=$('.tot .big[data-to]');if(big){countUp(big,0,+big.
 const albTitle=(p,on)=>on?(p.at?fmtWhen(p.at):'Next '+typeOf(p.type).n.toLowerCase()):`${typeOf(p.type).n}, ${fmtDate(p.date)}`;
 function albPage(k,p,no,on){return `<section class="alb" aria-label="Page ${no}"><div class="ahd"><h2>${p?esc(albTitle(p,on)):'Your first page'}</h2><span>Page ${no}</span></div>
  <div class="slots">${(p?p.goals:[null,null,null]).map((g,i)=>{if(!g)return `<div class="slot"><span class="sn">${i+1}</span></div>`;const r=g.result,s=r==='did'||r==='almost'?r:'';
-  return `<div class="slot ${s}${UI.stick&&s?' stick':''}" style="--i:${i}"${s&&moves(g,k)?` role="button" tabindex="0" data-act="splay" aria-label="Play ${esc(goalName(g))}"`:''}><div class="art">${dia(g,k,{plain:true,deco:true})}</div><div class="cap">${esc(goalName(g))}</div>${r&&r!=='did'?`<span class="tg">${RESULTS[r].n}</span>`:r?'<span class="sr">Did it</span>':''}</div>`}).join('')}</div>
+  return `<div class="slot ${s}${UI.stick&&s?' stick':''}" style="--i:${i}"${s&&moves(g,k)?` role="button" tabindex="0" data-act="splay" aria-label="Play ${esc(goalName(g))}"`:''}><div class="art">${dia(g,k,{deco:true,near:true})}</div><div class="cap">${esc(goalName(g))}</div>${r&&r!=='did'?`<span class="tg">${RESULTS[r].n}</span>`:r?'<span class="sr">Did it</span>':''}</div>`}).join('')}</div>
  <p class="aft">${!p?'Three stickers go here after your first check-in.':on?'Three stickers to earn. Check in after you play.':`${p.stars} stars from this ${p.type==='game'?SPORT.t.match:'training'}.`}</p></section>`}
 const ALB_MAX=12;
 function vTrophies(){const k=kid();const got=k.badges||{};const n=Object.keys(got).length;const l=level(k.stars);
@@ -3232,8 +3813,9 @@ const ACT={
  jersey:()=>jOpen(),
  jclose:()=>jClose(),
  jstep:d=>{if(!JED)return;JED.num=Math.max(1,Math.min(99,(+JED.num||10)+ +d.d));$('#jnum').value=JED.num;pkSync()},
+ jlook:(d,el)=>{if(!JED)return;JED.look=+d.i;el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));buzz(8)},
  jsave:()=>{const k=kid();if(!k||!JED)return;const n=parseInt($('#jnum').value,10);if(!(n>=1&&n<=99)){toast('Pick a number from 1 to 99');return}
-  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null});const r=$('.jprev .kit, .jprev svg')?.getBoundingClientRect();save();jClose();render();buzz(12);shirtHome(r)},
+  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null,look:JED.look});const r=$('.jprev .kit, .jprev svg')?.getBoundingClientRect();save();jClose();render();buzz(12);shirtHome(r)},
  pkmode:d=>{if(!PK)return;PK.d.cmode=d.m;PK.hsv=hex2hsv(pkCol(PK.d));pkSync()},
  pksw:d=>{if(!PK)return;PK.hsv=hex2hsv(d.c);pkPut(d.c)},
  ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
@@ -3269,14 +3851,14 @@ const ACT={
  bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u)},
  checkin:()=>{const k=kid();if(!canCheck(k)){render();return}go('checkin',{ci:{res:k.active.goals.map(()=>null),feel:null,i:0}})},
  res:(d,el)=>{const c=UI.ci;if(c.busy)return;c.busy=true;const i=c.i;c.res[i]=d.r;document.querySelectorAll('.ans button').forEach(b=>b.classList.toggle('sel',b.dataset.r===d.r));buzz(12);ansFly(el,i,d.r);
-  const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus(1)};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,RM()?280:520);else playDia($('.cib .dia'),next,900)},
+  const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus(1)};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,RM()?280:520);else playDia($('.cib .dia'),next,1500)},
  ciback:()=>{const c=UI.ci;if(c.busy)return;if(!c.i){go('home');return}c.i--;ciFocus(-1)},
  feel:(d,el)=>{const c=UI.ci;if(c.busy||!c.res.every(Boolean))return;c.busy=true;c.feel=+d.i;el.classList.add('sel');setTimeout(()=>{if(UI.ci===c&&UI.screen==='checkin')ACT.finish()},RM()?0:240)},
  finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const k=kid();const r=finishSession(k);Stats.track('session_checked_in',{type:k.sessions[k.sessions.length-1].type,sport:sportOf(k),goals_done:r.did,goals:r.total,stars:r.stars,level_up:r.levelUp,new_medals:r.badges.length,reward_unlocked:r.rewards.length>0,sessions:k.sessions.length});go('celebrate',{result:r,cstep:0})},
  cnext:()=>{UI.cstep=(UI.cstep||0)+1;render();window.scrollTo(0,0)},
  album:()=>{go('trophies',{alb:null,stick:true});UI.stick=false},
  apage:d=>{const pv=UI.alb??Infinity;UI.alb=+d.i;const y=scrollY;render();const b=document.querySelector(`.pg[data-i="${d.i}"]`);if(b)b.focus({preventScroll:true});window.scrollTo(0,y);if(+d.i!==pv)slideIn([$('.alb')],+d.i>pv?30:-30,0);$('.alb').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})},
- splay:(d,el)=>playDia(el.querySelector('.dia'),null,1100),
+ splay:(d,el)=>playDia(el.querySelector('.dia')),
  mturn:(d,el)=>{const on=el.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.mturn[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));el.setAttribute('aria-pressed',on);if(on)buzz(8)},
  apall:()=>{UI.albAll=true;render()},
  ctile:(d,el)=>{if(!el.classList.contains('open'))buzz([12,60,24]);el.classList.add('open');el.setAttribute('aria-label',el.querySelector('.tb b').textContent)},
