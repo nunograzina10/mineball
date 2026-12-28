@@ -1,4 +1,4 @@
-# Mine Ball: rules for anyone changing this repo
+# Myneball: rules for anyone changing this repo
 
 - The app is a single static `index.html`. There's no build step, and it's hosted on GitHub Pages at https://nunograzina10.github.io/mineball/.
 - The default style is Midnight: dark violet, with gold for stars and rewards, neon glow on state. Screens load without a glitch; the glitch is kept for the header twitch, the sport switch and celebrations.

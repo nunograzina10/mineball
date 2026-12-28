@@ -1,11 +1,11 @@
 # Usage stats (PostHog)
 
-Mine Ball counts how the app is used with PostHog, hosted in the EU. Nothing loads until `MB_CONFIG.posthogKey` is filled in, and after that nothing is sent until a grown-up says yes.
+Myneball counts how the app is used with PostHog, hosted in the EU. Nothing loads until `MB_CONFIG.posthogKey` is filled in, and after that nothing is sent until a grown-up says yes.
 
 ## Setting it up
 
 1. Create an account at [eu.posthog.com](https://eu.posthog.com). Pick the **EU** cloud, so data stays in Frankfurt.
-2. Create a project called Mine Ball.
+2. Create a project called Myneball.
 3. In Settings, Project, General, copy the **Project API key**. It starts with `phc_`.
 4. Paste it into `MB_CONFIG.posthogKey` near the top of the script in `index.html`. Leave `posthogHost` as `https://eu.i.posthog.com`.
 5. In Settings, Project:
