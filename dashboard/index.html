@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://yupvlozyvvdectcwzzxb.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0b1a">
+<title>Control centre, Myneball</title>
+<!-- This file is public and holds no data. The numbers come from admin_dashboard() in Supabase, which only answers an admin. See docs/DASHBOARD.md. -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="mb">
+<header class="mb-head"><div class="mb-brand"><svg class="mb-wm" viewBox="0.4 -158.5 698.6 164.1" role="img" aria-label="Myneball"><path fill="currentColor" d="M134.8 -69.6V-3Q134.8 -1.6 134 -0.8Q133.2 0 131.8 0H100.2Q98.8 0 98 -0.8Q97.2 -1.6 97.2 -3V-67Q97.2 -73.4 93 -73.4Q88.4 -73.4 88.4 -67V-3Q88.4 -1.6 87.6 -0.8Q86.8 0 85.4 0H53.8Q52.4 0 51.6 -0.8Q50.8 -1.6 50.8 -3V-67Q50.8 -73.4 46.6 -73.4Q42 -73.4 42 -67V-3Q42 -1.6 41.2 -0.8Q40.4 0 39 0H7.4Q6 0 5.2 -0.8Q4.4 -1.6 4.4 -3V-101Q4.4 -102.4 5.2 -103.2Q6 -104 7.4 -104H39Q42 -104 42 -101.2V-100.4Q42 -99.6 42.4 -99.4Q42.8 -99.2 43.4 -99.8Q50 -105.6 60 -105.6Q76 -105.6 82.8 -94.2Q83.2 -93.8 83.4 -93.8Q84.2 -93.8 85.4 -95.6Q92.8 -105.6 106.4 -105.6Q134.8 -105.6 134.8 -69.6Z M144.1 36.8V12Q144.1 9 145.9 9Q156.3 9 161 7.7Q165.7 6.4 165.7 2Q165.7 0.8 165.5 0L140.5 -100.6V-101.4Q140.5 -104 143.1 -104H157C160.2 -93 169.9 -84.8 181.6 -83.6L183.9 -57.6Q184.1 -57.8 184.5 -57.8Q184.9 -57.8 185.1 -57.6L187.1 -83.6C198.8 -84.7 208.4 -92.9 211.7 -103.8L225.7 -103.6Q227.1 -103.6 227.9 -102.7Q228.7 -101.8 228.3 -100.2L203.1 0.4Q198.7 15.8 193.5 23.8Q188.3 31.8 177.5 35.8Q166.7 39.8 146.5 39.8H145.3Q144.1 39.8 144.1 36.8Z M317.4 -69.6V-3Q317.4 -1.6 316.6 -0.8Q315.8 0 314.4 0H282.8Q281.4 0 280.6 -0.8Q279.8 -1.6 279.8 -3V-67Q279.8 -73.4 275.6 -73.4Q271 -73.4 271 -67V-3Q271 -1.6 270.2 -0.8Q269.4 0 268 0H236.4Q235 0 234.2 -0.8Q233.4 -1.6 233.4 -3V-101Q233.4 -102.4 234.2 -103.2Q235 -104 236.4 -104H268Q269.4 -104 270.2 -103.2Q271 -102.4 271 -101V-98Q271 -97.6 271.4 -97.6Q272.4 -97.6 273.8 -99.4Q279.6 -105.6 289 -105.6Q317.4 -105.6 317.4 -69.6Z M408.2 -42.6H365.8Q364.6 -42.6 364.6 -41.4V-37Q364.6 -34.2 365.9 -32.4Q367.2 -30.6 369.2 -30.6Q371.2 -30.6 372.3 -32Q373.4 -33.4 373.8 -35.6Q374.8 -38.4 377.2 -38.2L407.8 -36.2Q410.8 -35.8 410.6 -33Q409.6 -15.4 399.5 -6.9Q389.4 1.6 369.2 1.6Q349.2 1.6 338.1 -7.7Q327 -17 327 -34V-70Q327 -86.2 338.2 -95.9Q349.4 -105.6 369.2 -105.6Q389 -105.6 400.1 -95.9Q411.2 -86.2 411.2 -70V-45.6Q411.2 -44.2 410.4 -43.4Q409.6 -42.6 408.2 -42.6ZM364.6 -67V-62.2Q364.6 -61 365.8 -61H372.4Q373.6 -61 373.6 -62.2V-67Q373.6 -69.8 372.4 -71.6Q371.2 -73.4 369.2 -73.4Q367.2 -73.4 365.9 -71.6Q364.6 -69.8 364.6 -67Z M504.8 -70V-34Q504.8 -16.8 498.3 -7.6Q491.8 1.6 477.4 1.6Q465.8 1.6 459.8 -7.2Q459.4 -8 458.9 -7.9Q458.4 -7.8 458.4 -7V-3Q458.4 -1.6 457.6 -0.8Q456.8 0 455.4 0H423.8Q422.4 0 421.6 -0.8Q420.8 -1.6 420.8 -3V-137Q420.8 -138.4 421.6 -139.2Q422.4 -140 423.8 -140H455.4Q456.8 -140 457.6 -139.2Q458.4 -138.4 458.4 -137V-97Q458.4 -96.6 458.8 -96.6Q459.6 -96.6 461.2 -98.6Q467 -105.6 477.4 -105.6Q491.6 -105.6 498.2 -96.7Q504.8 -87.8 504.8 -70ZM463 -73.4Q461 -73.4 459.7 -71.6Q458.4 -69.8 458.4 -67V-37Q458.4 -34.2 459.7 -32.4Q461 -30.6 463 -30.6Q465 -30.6 466.1 -32.4Q467.2 -34.2 467.2 -37V-67Q467.2 -69.8 466.1 -71.6Q465 -73.4 463 -73.4Z M600.2 -72V-3Q600.2 -1.6 599.4 -0.8Q598.6 0 597.2 0H565.6Q564.2 0 563.4 -0.8Q562.6 -1.6 562.6 -3V-7.2Q562.6 -8 562.2 -8.1Q561.8 -8.2 561.2 -7.6Q554.4 1.6 540 1.6Q512.8 1.6 512.8 -30.2Q512.8 -44.2 517.8 -51Q522.8 -57.8 531.4 -59.8Q540 -61.8 554.6 -61.8H561.4Q562.6 -61.8 562.6 -63V-67.4Q562.6 -70 561 -71.7Q559.4 -73.4 556.8 -73.4Q553.4 -73.4 552 -69.8Q551 -67 548.8 -67L516.8 -67.4Q513.8 -67.4 513.8 -70.2Q514.8 -86.8 526.5 -96.2Q538.2 -105.6 556.8 -105.6Q569.6 -105.6 579.5 -101.4Q589.4 -97.2 594.8 -89.6Q600.2 -82 600.2 -72ZM562.6 -30.8V-36.2Q562.6 -37.4 561.4 -37.4H557.4Q554.6 -37.4 552.9 -35.5Q551.2 -33.6 551.2 -31Q551.2 -28.4 552.7 -26.9Q554.2 -25.4 556.2 -25.4Q558.6 -25.4 560.6 -26.9Q562.6 -28.4 562.6 -30.8Z M609.8 -3V-137Q609.8 -138.4 610.6 -139.2Q611.4 -140 612.8 -140H644.4Q645.8 -140 646.6 -139.2Q647.4 -138.4 647.4 -137V-3Q647.4 -1.6 646.6 -0.8Q645.8 0 644.4 0H612.8Q611.4 0 610.6 -0.8Q609.8 -1.6 609.8 -3Z M657.4 -3V-137Q657.4 -138.4 658.2 -139.2Q659 -140 660.4 -140H692Q693.4 -140 694.2 -139.2Q695 -138.4 695 -137V-3Q695 -1.6 694.2 -0.8Q693.4 0 692 0H660.4Q659 0 658.2 -0.8Q657.4 -1.6 657.4 -3Z"/><circle cx="184.4" cy="-112" r="21.5" style="fill:var(--gold)"/></svg><h1 id="title">Control centre</h1></div></header>
+<section class="mb-gate" id="gate">
+  <p id="gate-wait">Checking who you are.</p>
+  <form id="gate-form" hidden novalidate>
+    <h2>Sign in</h2>
+    <p class="mb-sub">This page is for the people who run Myneball.</p>
+    <label for="gate-email">Email</label><input id="gate-email" type="email" autocomplete="username" aria-describedby="gate-error">
+    <label for="gate-pw">Password</label><input id="gate-pw" type="password" autocomplete="current-password" aria-describedby="gate-error">
+    <p class="mb-err" id="gate-error" role="alert"></p>
+    <button type="submit" class="mb-btn">Sign in</button>
+  </form>
+  <div id="gate-no" hidden><h2>Nothing here for this account</h2><p class="mb-sub">You're signed in, but not with an account that can open this page. To change account, sign out in <a href="/">the app</a>, then come back.</p></div>
+  <div id="gate-fail" hidden><h2>The numbers didn't load</h2><p class="mb-sub">Check your connection and try again.</p><button type="button" class="mb-btn" id="gate-retry">Try again</button></div>
+</section>
+<div class="mb-body" id="body" hidden>
+<nav class="mb-nav" aria-label="Views">
+  <button type="button" data-go="overview" aria-current="page">Overview</button>
+  <button type="button" data-go="play">Play</button>
+  <button type="button" data-go="signups">Sign-ups</button>
+  <button type="button" data-go="tickets">Tickets</button>
+  <button type="button" data-go="messages">Messages</button>
+  <button type="button" data-go="health">Health</button>
+  <button type="button" data-go="setup">Setup</button>
+</nav>
+<main>
+
+<section id="overview" class="mb-view">
+  <h2 class="mb-sr">Overview</h2>
+  <div class="mb-hero">
+    <div id="active">
+      <p class="mb-huge"><b data-draw="o-active">—</b> <span>of <i data-draw="o-families">—</i> families checked in during the last 7 days</span></p>
+      <div class="mb-dots" data-draw="dots"></div>
+      <p class="mb-sub"><b data-draw="o-checkins">—</b> check-ins between them. The 7 days before had <b data-draw="o-prev">—</b>.</p>
+    </div>
+    <div id="trend">
+      <h3>Check-ins a week</h3>
+      <div class="mb-chart short" data-draw="trend"></div>
+    </div>
+  </div>
+  <div id="attention" class="mb-attn">
+    <h3>Look at these first</h3>
+    <div data-draw="attention"></div>
+  </div>
+  <div class="mb-board" id="board">
+    <button type="button" data-go="play"><span class="n">Play</span><span class="f"><b data-draw="o-goals">—</b> of <i data-draw="o-goals_all">—</i> goals done</span><span class="c" data-draw="m-play"></span></button>
+    <button type="button" data-go="signups"><span class="n">Sign-ups</span><span class="f"><b data-draw="o-new">—</b> new in the last 28 days</span><span class="c" data-draw="m-signups"></span></button>
+    <button type="button" data-go="tickets"><span class="n">Tickets</span><span class="f"><b data-draw="o-paid">—</b> on a Season Ticket, test mode</span><span class="c" data-draw="m-tickets"></span></button>
+    <button type="button" data-go="messages"><span class="n">Messages</span><span class="f"><b data-draw="o-confirmed">—</b> of <i data-draw="o-sent">—</i> confirmed their email</span><span class="c" data-draw="m-messages"></span></button>
+    <button type="button" data-go="health"><span class="n">Health</span><span class="f"><b data-draw="h-answer">—</b> for the database to answer just now</span><span class="c"></span></button>
+  </div>
+  <p class="mb-sub">Your own accounts and test accounts are counted too. The demo with Leo isn't.</p>
+</section>
+
+<section id="play" class="mb-view" hidden>
+  <h2>Play</h2>
+  <div class="mb-filters" id="filters">
+    <div class="mb-seg" role="group" aria-label="Period">
+      <button type="button" data-range="7">7 days</button><button type="button" data-range="28">4 weeks</button><button type="button" data-range="84">12 weeks</button><button type="button" data-range="182">6 months</button>
+    </div>
+    <select data-param="sport" aria-label="Sport"><option value="">Both sports</option><option>Football</option><option>Basketball</option></select>
+    <select data-param="type" aria-label="Session"><option value="">All sessions</option><option value="Training">Training</option><option value="Match">Matches and games</option></select>
+    <select data-param="family" data-draw="family" aria-label="Family"></select>
+    <button type="button" class="mb-clear" id="clear" hidden>Clear filters</button>
+  </div>
+  <p class="mb-lead"><b data-draw="p-checkins">—</b> check-ins from <b data-draw="p-families">—</b> families. <b data-draw="p-did">—</b> of <b data-draw="p-goals">—</b> goals done.</p>
+  <div id="over-time">
+    <h3>Check-ins over time</h3>
+    <p class="mb-key"><span class="k-vio">Training</span><span class="k-gold">Matches and games</span></p>
+    <div class="mb-chart" data-draw="buckets"></div>
+    <p class="mb-sub">Tap a column to jump to its check-ins.</p>
+  </div>
+  <div class="mb-two">
+    <div id="skills">
+      <h3>How goals went, by skill</h3>
+      <p class="mb-key"><span class="k-gold">Did it</span><span class="k-vio">Almost</span><span class="k-mut">Not yet</span></p>
+      <div class="mb-skills" data-draw="skills"></div>
+      <p class="mb-sub">Tap a skill to jump to its goals.</p>
+    </div>
+    <div id="when">
+      <h3>When families check in</h3>
+      <div class="mb-chart heat" data-draw="heat"></div>
+      <h3 class="gap">How sessions felt</h3>
+      <div data-draw="feel"></div>
+    </div>
+  </div>
+  <div id="goals">
+    <div class="mb-hrow"><h3>Goals, hardest first</h3><select data-param="skill" aria-label="Skill"><option value="">All skills</option><option>Passing</option><option>Dribbling</option><option>Shooting</option><option>Defending</option><option>Teamwork</option><option>Mindset</option></select></div>
+    <div class="mb-scroll"><table class="mb-t"><thead><tr><th>Goal</th><th class="wide">Skill</th><th class="r">Tries</th><th class="r">Did it</th></tr></thead><tbody data-draw="goals"></tbody></table></div>
+    <button type="button" class="mb-more" data-more="goals" hidden>Show all goals</button>
+  </div>
+  <div id="log">
+    <div class="mb-hrow"><h3>Every check-in</h3><button type="button" class="mb-clear" id="clear-on" hidden>Show the whole period</button></div>
+    <div class="mb-scroll"><table class="mb-t"><thead><tr><th>Day</th><th>Family</th><th>Session</th><th class="wide">Felt</th><th class="r">Goals done</th><th class="r">Stars</th></tr></thead><tbody data-draw="log"></tbody></table></div>
+    <button type="button" class="mb-more" data-more="log" hidden>Show all check-ins</button>
+  </div>
+</section>
+
+<section id="signups" class="mb-view" hidden>
+  <h2>Sign-ups</h2>
+  <div class="mb-two top">
+    <div id="growth">
+      <h3>Accounts so far</h3>
+      <div class="mb-chart" data-draw="growth"></div>
+    </div>
+    <div id="funnel">
+      <h3>How far families get</h3>
+      <div class="mb-funnel" data-draw="funnel"></div>
+      <p class="mb-sub">Site visits and opened sign-ups go above these once PostHog is on.</p>
+    </div>
+  </div>
+  <div id="presence">
+    <h3>Who comes back</h3>
+    <p class="mb-sub">One row per family, one column per week. A bigger dot means more check-ins. The ring is the week they joined. Tap a family to see its play.</p>
+    <div class="mb-chart" data-draw="presence"></div>
+  </div>
+  <div id="waiting-visits" class="mb-wait">
+    <h3>Not counted yet</h3>
+    <p class="mb-sub">These need PostHog. <button type="button" class="mb-link" data-go="setup">See setup</button></p>
+    <ul class="mb-later"><li><span>Visits to the welcome page</span><b>—</b></li><li><span>Demos started with Leo</span><b>—</b></li><li><span>The onboarding card where parents stop</span><b>—</b></li></ul>
+  </div>
+</section>
+
+<section id="tickets" class="mb-view" hidden>
+  <h2>Season Tickets</h2>
+  <p class="mb-lead">Stripe is in test mode, so these are test subscriptions. If they were real they would bring in <b data-draw="t-value">—</b> a month.</p>
+  <div id="plans">
+    <h3>What families are on</h3>
+    <div data-draw="plans"></div>
+  </div>
+  <div id="renewals">
+    <h3>When tickets renew or end</h3>
+    <div class="mb-chart line" data-draw="renewals"></div>
+  </div>
+  <div class="mb-two">
+    <div><h3>Needs care</h3><ul class="mb-later live">
+      <li><span>Payment overdue</span><b data-draw="t-overdue">—</b></li>
+      <li><span>Cancelled</span><b data-draw="t-cancelled">—</b></li>
+      <li><span>Access codes in use</span><b data-draw="t-codes">—</b></li></ul></div>
+    <div class="mb-wait"><h3>Not counted yet</h3><p class="mb-sub">These need PostHog. <button type="button" class="mb-link" data-go="setup">See setup</button></p><ul class="mb-later">
+      <li><span>Times the Season Ticket was offered, and where</span><b>—</b></li><li><span>Checkouts started and not finished</span><b>—</b></li></ul></div>
+  </div>
+</section>
+
+<section id="messages" class="mb-view" hidden>
+  <h2>Messages</h2>
+  <div class="mb-two top">
+    <div id="emails">
+      <h3>Account emails</h3>
+      <p class="mb-sub">How many accounts were sent each one, and when it last went out.</p>
+      <div class="mb-mails" data-draw="mails"></div>
+      <p class="mb-sub"><b data-draw="e-done">—</b> of the accounts sent a confirmation have confirmed.</p>
+    </div>
+    <div id="family-messages">
+      <h3>From grown-ups to players</h3>
+      <p class="mb-sub">Families using each one.</p>
+      <div class="mb-mails" data-draw="care"></div>
+    </div>
+  </div>
+  <div class="mb-two">
+    <div class="mb-wait"><h3>Email results</h3><p class="mb-sub">Kept in Resend, not counted here yet. <button type="button" class="mb-link" data-go="setup">See setup</button></p><ul class="mb-later"><li><span>Delivered</span><b>—</b></li><li><span>Opened</span><b>—</b></li><li><span>Bounced or marked as spam</span><b>—</b></li></ul></div>
+    <div class="mb-wait"><h3>Feedback from grown-ups</h3><p class="mb-sub">The form opens the parent's mail app, so nothing is saved. <button type="button" class="mb-link" data-go="setup">See setup</button></p><ul class="mb-later"><li><span>Something broke</span><b>—</b></li><li><span>An idea</span><b>—</b></li><li><span>Something else</span><b>—</b></li></ul></div>
+  </div>
+</section>
+
+<section id="health" class="mb-view" hidden>
+  <h2>Health</h2>
+  <div class="mb-two">
+    <div id="now"><h3>Database</h3><ul class="mb-later live"><li><span>Time to answer this page</span><b data-draw="h-answer">—</b></li><li><span>Size</span><b><span data-draw="h-db">—</span> MB</b></li></ul>
+      <p class="mb-sub">Failed requests and waiting times are in the <a href="https://supabase.com/dashboard/project/yupvlozyvvdectcwzzxb/logs/edge-logs" target="_blank" rel="noopener">Supabase logs</a>. A public page can't read those safely.</p></div>
+    <div id="speed">
+      <h3>How fast the welcome page opens</h3>
+      <p class="mb-sub">Time until the main content shows. Google calls anything up to 2.5 seconds good.</p>
+      <div class="mb-chart line" data-draw="speed"></div>
+      <p class="mb-sub">Measured once, on 26 December 2026, from a fast connection. Phones on mobile data will be slower.</p>
+    </div>
+  </div>
+    <div class="mb-wait"><h3>Not counted yet</h3><p class="mb-sub">These need PostHog. <button type="button" class="mb-link" data-go="setup">See setup</button></p><ul class="mb-later"><li><span>Speed on parents' own phones</span><b>—</b></li><li><span>Script errors on their phones</span><b>—</b></li></ul></div>
+</section>
+
+<section id="setup" class="mb-view" hidden>
+  <h2>Setup</h2>
+  <p class="mb-sub">Where each number comes from, and what's still missing. Checked on 28 December 2026.</p>
+  <ul class="mb-con">
+    <li class="on"><b>Accounts and play</b><i>Live</i><p>Read from Supabase when you open this page, for admin accounts only. Names and email addresses are left out.</p></li>
+    <li class="half"><b>Requests and errors</b><i>In Supabase</i><p>Kept in the Supabase logs, for one day at a time. Not shown on this page.</p></li>
+    <li class="half"><b>Payments</b><i>Test mode</i><p>Stripe still uses test links, so no money has moved.</p></li>
+    <li class="half"><b>Usage stats</b><i>In PostHog</i><p>Collected in PostHog's EU cloud from grown-ups who said yes. Visits, funnels and replays are in <a href="https://eu.posthog.com" target="_blank" rel="noopener">PostHog</a> and not on this page yet. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/ANALYTICS.md" target="_blank" rel="noopener">What is counted</a></p></li>
+    <li class="half"><b>Emails</b><i>Results not counted</i><p>Sent through Resend from hello@myneball.com. Deliveries, opens and bounces are in Resend and not on this page yet.</p></li>
+    <li class="off"><b>Feedback</b><i>Not counted</i><p>Goes to support@myneball.com by email. To count it here, the form has to save to Supabase too.</p></li>
+  </ul>
+</section>
+</main></div></div>
+<script src="vendor/d3-7.9.2.min.js"></script>
+<script src="vendor/supabase-2.121.0.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
