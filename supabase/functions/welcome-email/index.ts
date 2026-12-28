@@ -14,8 +14,8 @@ const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
-const APP_URL = "https://nunograzina10.github.io/mineball/";
-const WORDMARK = "https://nunograzina10.github.io/mineball/email/wordmark.png";
+const APP_URL = "https://myneball.com/";
+const WORDMARK = "https://myneball.com/email/wordmark.png";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) =>
