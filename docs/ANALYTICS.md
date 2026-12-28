@@ -2,6 +2,8 @@
 
 Myneball counts how the app is used with PostHog, hosted in the EU. Nothing loads until `MB_CONFIG.posthogKey` is filled in, and after that nothing is sent until a grown-up says yes.
 
+The project key is set and the project is live. Headless browsers are filtered out by PostHog as bots, so automated tests need `opt_out_useragent_filter:true` added to the init config locally.
+
 ## Setting it up
 
 1. Create an account at [eu.posthog.com](https://eu.posthog.com). Pick the **EU** cloud, so data stays in Frankfurt.
@@ -9,7 +11,7 @@ Myneball counts how the app is used with PostHog, hosted in the EU. Nothing load
 3. In Settings, Project, General, copy the **Project API key**. It starts with `phc_`.
 4. Paste it into `MB_CONFIG.posthogKey` near the top of the script in `index.html`. Leave `posthogHost` as `https://eu.i.posthog.com`.
 5. In Settings, Project:
-   - Under General, turn on **Discard client IP data**. Then delete the bracketed note in the PostHog row of `privacy.html`.
+   - Under General, turn on **Discard client IP data**. `privacy.html` says the IP address is discarded, so keep this on.
    - Under Replay, turn on **Record user sessions**. Replay only starts on the screens listed below.
    - Under Web analytics, add `https://myneball.com` to the authorized URLs.
 6. Sign the PostHog DPA (Settings, Organization, Legal) before going live.
@@ -32,7 +34,7 @@ Session replay runs only on `welcome`, `auth`, `ob`, `premium`, `checkout` and `
 
 ## Events
 
-Every screen change is a `$pageview` with a `screen` property, and the screen is added to `$current_url`, such as `.../mineball/#home`. Events from the Try it with Leo demo carry `demo: true`; filter them out of real numbers.
+Every screen change is a `$pageview` with a `screen` property, and the screen is added to `$current_url`, such as `https://myneball.com/#home` or `https://myneball.com/basketball#home`. `$pathname` stays `/` or `/basketball`, so web analytics splits the two sports. Events from the Try it with Leo demo carry `demo: true`; filter them out of real numbers.
 
 | Event | When | Properties |
 |---|---|---|
