@@ -33,7 +33,8 @@ Rules the code follows:
 2. In the SQL editor, run [`supabase/schema.sql`](../supabase/schema.sql).
 3. In Authentication, URL configuration, set the site URL to `https://nunograzina10.github.io/mineball/`.
 4. Optional: enable Google and Apple under Authentication, Providers, then add `'google'` or `'apple'` to `MB_CONFIG.sso`. Apple needs an Apple developer account.
-5. From Project settings, API, copy the project URL and the **anon public** key into `MB_CONFIG.supabaseUrl` and `MB_CONFIG.supabaseAnonKey`.
+5. Set up email through Resend, so confirm and reset emails reach real parents. Steps are in [EMAIL.md](EMAIL.md).
+6. From Project settings, API, copy the project URL and the **anon public** key into `MB_CONFIG.supabaseUrl` and `MB_CONFIG.supabaseAnonKey`.
 
 Never paste the `service_role` key into `index.html`. It bypasses row-level security, and this file is public.
 
