@@ -855,6 +855,9 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .whero .wcta .btn.out{margin-top:0}
 }
 /* ===== Welcome: the sections under the header ===== */
+/* The violet at the top of the screen stays put while the page scrolls over it, and fades to black at the bottom */
+body[data-screen=welcome]{background:none}.wroot{--line:rgba(var(--cr),.17)}
+body[data-screen=welcome]::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;height:100vh;height:100lvh;pointer-events:none;background:linear-gradient(to bottom,#2f1a70,var(--bg) 88%)}
 .wsec{margin:68px 0 0;min-width:0}
 .wroot>.wplay{margin-top:28px}
 .wsec h2{font-family:var(--disp);font-weight:700;font-size:40px;line-height:.98;margin:0;text-wrap:balance}
