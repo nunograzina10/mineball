@@ -8,8 +8,8 @@ Every gap is shown in `[dashed brackets]` on the pages. Search the files for `cl
 
 | Where | What |
 |---|---|
-| `index.html`, `LEGAL` (next to `MB_CONFIG`) | Company name and contact email, shown in the site footer |
-| Both pages | Company name, registered address, NIF, contact email, "Last updated" date |
+| `index.html`, `LEGAL` (next to `MB_CONFIG`) | Company name, shown in the site footer |
+| Both pages | Company name, registered address, NIF, "Last updated" date |
 | `terms.html` section 1 | Commercial registry number, if the company has one |
 | `terms.html` section 4 | Whether the prices include VAT |
 | `terms.html` sections 5 and 14 | Notice period for price changes and term changes (30 days is a placeholder) |

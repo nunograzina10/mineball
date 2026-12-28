@@ -14,7 +14,7 @@ Without this setup Supabase uses its built-in mailer, which only sends to the pr
 3. Resend lists the DNS records to add at your domain's DNS provider: a TXT record for DKIM (`resend._domainkey`), and an MX and a TXT record for SPF on `send`. Copy them exactly. Myneball's DNS is on Cloudflare: in the zone for myneball.com, enter only the part before `.myneball.com` as the name (for example `resend._domainkey`), and leave the records as DNS only, not proxied. Resend may also offer to add them in Cloudflare for you.
 4. Also add a DMARC record, so Gmail and Outlook trust the mail. One TXT record on `_dmarc.myneball.com`, starting gently:
    ```
-   v=DMARC1; p=none; rua=mailto:you@example.com
+   v=DMARC1; p=none; rua=mailto:support@myneball.com
    ```
    Once a few weeks of mail have gone out cleanly, change `p=none` to `p=quarantine`.
 5. Click Verify in Resend. DNS can take from a few minutes to a few hours.
