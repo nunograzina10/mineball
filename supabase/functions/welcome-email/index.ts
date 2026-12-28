@@ -3,9 +3,10 @@
 // Deploy: supabase functions deploy welcome-email --no-verify-jwt
 // Secrets (set with `supabase secrets set`, never committed):
 //   RESEND_API_KEY      a Resend API key with "Sending access" only
-//   WELCOME_HOOK_SECRET the same random value stored in the Vault as welcome_email_secret
-//   MAIL_FROM           for example: Myneball <hello@mail.example.com>, on a domain verified in Resend
+//   MAIL_FROM           optional, defaults to Myneball <hello@mail.myneball.com>
 //   MAIL_REPLY_TO       optional, where replies go
+// The shared secret the trigger sends is read from the Vault (welcome_email_secret) through
+// public.welcome_hook_secret(), which only the service role can call. WELCOME_HOOK_SECRET overrides it.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -20,6 +21,17 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
   );
+
+const FROM = Deno.env.get("MAIL_FROM") || "Myneball <hello@mail.myneball.com>";
+
+let cachedSecret = Deno.env.get("WELCOME_HOOK_SECRET") || "";
+async function hookSecret() {
+  if (!cachedSecret) {
+    const { data } = await admin.rpc("welcome_hook_secret");
+    cachedSecret = typeof data === "string" ? data : "";
+  }
+  return cachedSecret;
+}
 
 // Constant-time compare, so the secret can't be guessed one character at a time.
 function same(a: string, b: string) {
@@ -124,7 +136,7 @@ function text(name: string, email: string, canReply: boolean) {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
-  const secret = Deno.env.get("WELCOME_HOOK_SECRET") ?? "";
+  const secret = await hookSecret();
   if (!secret || !same(req.headers.get("x-welcome-secret") ?? "", secret)) {
     return new Response("Unauthorized", { status: 401 });
   }
@@ -155,7 +167,7 @@ Deno.serve(async (req) => {
       "Idempotency-Key": `welcome/${user.id}`,
     },
     body: JSON.stringify({
-      from: Deno.env.get("MAIL_FROM"),
+      from: FROM,
       to: [user.email],
       ...(replyTo ? { reply_to: replyTo } : {}),
       subject: "Your Myneball account is ready",

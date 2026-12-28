@@ -56,18 +56,8 @@ Test it: sign up in the app with an address you can read, then use "Forgot passw
    ```
    supabase functions deploy welcome-email --no-verify-jwt
    ```
-2. Make a long random secret (for example `openssl rand -hex 32`) and set the function's secrets:
-   ```
-   supabase secrets set RESEND_API_KEY=re_... WELCOME_HOOK_SECRET=<the random value> \
-     MAIL_FROM="Myneball <hello@mail.myneball.com>" MAIL_REPLY_TO=you@example.com
-   ```
-   `MAIL_REPLY_TO` is optional. When it's set, the email tells parents they can reply.
-3. In the SQL editor, store the function's address and the same secret in the Vault:
-   ```sql
-   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/welcome-email', 'welcome_email_url');
-   select vault.create_secret('<the random value>', 'welcome_email_secret');
-   ```
-4. Run [`supabase/welcome-email.sql`](../supabase/welcome-email.sql).
+2. In Edge Functions, Secrets, add `RESEND_API_KEY` with the `welcome-email` key. Optional: `MAIL_FROM` (defaults to `Myneball <hello@mail.myneball.com>`) and `MAIL_REPLY_TO`. When a reply-to is set, the email tells parents they can reply.
+3. Put the project ref into the function address near the top of [`supabase/welcome-email.sql`](../supabase/welcome-email.sql), then run it in the SQL editor. It makes the shared secret in the Vault, so nobody has to copy it around.
 
 How it behaves:
 

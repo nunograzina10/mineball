@@ -6,10 +6,24 @@
 
 create extension if not exists pg_net with schema extensions;
 
--- Both values live in the Vault, not in this file. Replace the two placeholders before running,
--- or run these two lines on their own later. The secret must match WELCOME_HOOK_SECRET on the function.
---   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/welcome-email', 'welcome_email_url');
---   select vault.create_secret('<long random value>', 'welcome_email_secret');
+-- The function's address and a shared secret live in the Vault. The secret is made here and never
+-- leaves the database: the function reads it through welcome_hook_secret(), which only the service role can call.
+-- Put your project ref in the address before running.
+select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/welcome-email', 'welcome_email_url')
+where not exists (select 1 from vault.secrets where name = 'welcome_email_url');
+select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'welcome_email_secret')
+where not exists (select 1 from vault.secrets where name = 'welcome_email_secret');
+
+create or replace function public.welcome_hook_secret()
+returns text
+language sql
+security definer
+set search_path = ''
+as $$
+  select decrypted_secret from vault.decrypted_secrets where name = 'welcome_email_secret';
+$$;
+revoke all on function public.welcome_hook_secret() from public, anon, authenticated;
+grant execute on function public.welcome_hook_secret() to service_role;
 
 create or replace function public.send_welcome_email()
 returns trigger
