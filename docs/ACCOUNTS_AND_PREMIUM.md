@@ -31,7 +31,7 @@ Rules the code follows:
 
 1. Create a project at supabase.com. The free tier is enough. Pick an EU region for GDPR.
 2. In the SQL editor, run [`supabase/schema.sql`](../supabase/schema.sql).
-3. In Authentication, URL configuration, set the site URL to `https://nunograzina10.github.io/mineball/`.
+3. In Authentication, URL configuration, set the site URL to `https://myneball.com/` and add `https://myneball.com/**` to the redirect URLs.
 4. Optional: enable Google and Apple under Authentication, Providers, then add `'google'` or `'apple'` to `MB_CONFIG.sso`. Apple needs an Apple developer account.
 5. Set up email through Resend, so confirm and reset emails reach real parents. Steps are in [EMAIL.md](EMAIL.md).
 6. From Project settings, API, copy the project URL and the **anon public** key into `MB_CONFIG.supabaseUrl` and `MB_CONFIG.supabaseAnonKey`.
@@ -50,7 +50,7 @@ Never paste the `service_role` key into `index.html`. It bypasses row-level secu
 ## Setting up Stripe (payments)
 
 1. In Stripe, stay in test mode. Create a product "Myneball Season Ticket" with two recurring prices: €4.99 monthly and €39.99 yearly.
-2. Create a Payment Link for each price. Under After payment, choose to redirect to `https://nunograzina10.github.io/mineball/?checkout=done`.
+2. Create a Payment Link for each price. Under After payment, choose to redirect to `https://myneball.com/?checkout=done`.
 3. Paste the two links into `MB_CONFIG.stripeMonthlyLink` and `MB_CONFIG.stripeYearlyLink`. The app adds the parent's user id and email to the link.
 4. Turn on the customer portal and paste its login link into `MB_CONFIG.stripePortalLink`, so parents can cancel.
 5. Deploy the webhook with the Supabase CLI:

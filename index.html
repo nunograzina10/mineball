@@ -2,14 +2,28 @@
 <html lang="en" data-skin="midnight">
 <head>
 <meta charset="utf-8">
+<script>
+// Myneball moved from nunograzina10.github.io/mineball to myneball.com. Browsers keep saved data per address, so the old
+// address sends a phone's players along, in the part of the link after #, which never reaches a server. moveIn() picks
+// them up. The old address must stay up for this to work. www sends people to the main address.
+(function(){var h=location.hostname,to='https://myneball.com/',rest=location.hash.slice(1);
+ if(h==='www.myneball.com'){location.replace(to+location.search+location.hash);return}
+ if(h!=='nunograzina10.github.io')return;
+ try{var db=localStorage.getItem('mineball.v1'),d=db&&JSON.parse(db);
+  if(d&&((d.kids||[]).length||d.demoStash)){var b=new TextEncoder().encode(JSON.stringify({db:d,stats:localStorage.getItem('mineball.stats')})),s='';
+   for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+   rest='move='+encodeURIComponent(btoa(s))+(rest?'&'+rest:'')}}catch(e){}
+ location.replace(to+location.search+(rest?'#'+rest:''))})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d1240">
 <title>Myneball</title>
 <meta name="description" content="Three small, age-matched goals for every training and match. Kids aged 5 to 12 check in afterwards, earn stars and unlock rewards their parents set.">
 <meta property="og:title" content="Myneball"><meta property="og:description" content="Three things to try at every training and match. For football and basketball players aged 5 to 12.">
+<link rel="canonical" href="https://myneball.com/"><meta property="og:url" content="https://myneball.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:image" content="https://nunograzina10.github.io/mineball/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Myneball badge: a kid with both arms raised inside a round badge, with three gold stars above it">
+<meta property="og:image" content="https://myneball.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Myneball badge: a kid with both arms raised inside a round badge, with three gold stars above it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2137,6 +2151,22 @@ const Stats={ready:false,full:false,view:null,id:null,
 // ---------- Storage ----------
 const KEY='mineball.v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+// Players sent over from the old address (see the script at the top of the page). They are taken once per phone, and only
+// when the visit really came from the old address, so nobody can plant data with a link.
+let MOVED=null;
+function moveIn(){const m=location.hash.match(/^#move=([^&]*)&?/);if(!m)return;
+ const rest=location.hash.slice(m[0].length);history.replaceState(null,'',location.pathname+location.search+(rest?'#'+rest:''));
+ try{if(!document.referrer||new URL(document.referrer).origin!=='https://nunograzina10.github.io'||localStorage.getItem('mineball.movedin'))return;
+  const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(decodeURIComponent(m[1])),c=>c.charCodeAt(0))));
+  // The demo sets the real players aside. Put them back before anything is joined.
+  const real=d=>{if(!d)return d;const{demoStash:s,demoFrom,...r}=d;if(s){r.kids=s.kids;r.cur=s.cur;if(s.synced)r.synced=s.synced}
+   r.kids=(r.kids||[]).filter(k=>!k.demo);if(r.account?.demo)r.account=null;return r};
+  const old=real(x.db),here=real(load());if(!old.kids.length)return;
+  let db=old;if(here?.kids.length||here?.account){const{account,synced,...mine}=here,{account:a,synced:s,...theirs}=old;db={...joinFamily(undefined,mine,theirs),account:account||a};if(synced)db.synced=synced}
+  localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem('mineball.movedin',String(Date.now()));
+  if(x.stats&&!localStorage.getItem('mineball.stats'))localStorage.setItem('mineball.stats',x.stats);
+  MOVED=old.account?.cloud&&!here?.account?'Myneball has moved to myneball.com. Sign in again to carry on.':'Myneball has moved to myneball.com. Your players came along.'}catch(e){}}
+moveIn();
 let DB=load()||{pin:null,kids:[],cur:null};
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 let save=function(){saveLocal();Cloud.push()}
@@ -3803,7 +3833,7 @@ setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}
  if($('.btn.wait')&&canCheck(k))render()},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();twitchLoop();Cloud.init();
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();twitchLoop();Cloud.init();if(MOVED)setTimeout(()=>toast(MOVED),900);
  addEventListener('online',()=>Cloud.retry());document.addEventListener('visibilitychange',()=>{if(!document.hidden)Cloud.retry()});
  if(QS.get('checkout')==='done'){history.replaceState(null,'',location.pathname);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();Stats.track('checkout_completed',{interval:DB.plan.interval,mode:'stripe'});go('paid',{coFrom:DB.ticketDue?'ob':null});return}}

@@ -2,7 +2,7 @@
 
 Gamified goals for young football and basketball players (ages 5 to 12) and their parents. MVP. The sport is picked on the homepage and set per player.
 
-**Live:** https://nunograzina10.github.io/mineball/
+**Live:** https://myneball.com/
 
 - Kids get 3 bite-sized, age-matched goals before each training, game or tournament.
 - After the session they check in and earn stars, levels, medals and parent-set rewards.
