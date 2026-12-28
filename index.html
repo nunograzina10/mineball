@@ -3897,18 +3897,18 @@ const ACT={
   if(f.email.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim())){bad('That email address looks incomplete. Fix it or leave it empty.');$('#fbe').focus();return}
   if(typeof Stats!=='undefined')Stats.track('feedback_started',{kind:f.kind,from:f.from});
   fbOpen(fbMail());f.sent=true;render()},
- fbcopy:async()=>{const f=UI.fb;try{await navigator.clipboard.writeText(f.msg.trim());toast('Message copied')}catch{toast('Copy did not work. Select the text and copy it.')}},
+ fbcopy:async()=>{const f=UI.fb;try{await navigator.clipboard.writeText(f.msg.trim());toast('Message copied');Stats.track('feedback_copied',{kind:f.kind})}catch{toast('Copy did not work. Select the text and copy it.')}},
  fbback:()=>{const from=UI.fb?.from;if(from==='site'){go('welcome');requestAnimationFrame(()=>$('.wsite')?.scrollIntoView())}else go('parent',{ptab:'settings'})},
  wtog:()=>{UI.warmOpen=!UI.warmOpen;UI.warmJust=UI.warmOpen;render();UI.warmJust=false},
- jersey:()=>jOpen(),
- looks:()=>jOpen('hair'),
+ jersey:()=>{jOpen();Stats.track('player_editor_opened',{tab:'kit',from:UI.screen})},
+ looks:()=>{jOpen('hair');Stats.track('player_editor_opened',{tab:'looks',from:UI.screen})},
  jtab:d=>{if(JED)jTab(d.t)},
  jturn:()=>{if(!JED)return;JED.rear=!JED.rear;jDraw()},
  jset:d=>{if(!JED)return;JED.look=jLook(d.p,+d.i);JED.rear=false;const p=$('.jpanel'),y=p.scrollTop;$('.jbody').innerHTML=jBody();p.scrollTop=y;jDraw();$(`.jbody [data-p=${d.p}][data-i="${+d.i}"]`)?.focus({preventScroll:true});buzz(8)},
  jclose:()=>jClose(),
  jstep:d=>{if(!JED)return;JED.num=Math.max(1,Math.min(99,(+JED.num||10)+ +d.d));$('#jnum').value=JED.num;JED.rear=true;pkSync()},
  jsave:()=>{const k=kid();if(!k||!JED)return;const n=parseInt($('#jnum')?$('#jnum').value:JED.num,10);if(!(n>=1&&n<=99)){toast('Pick a number from 1 to 99');return}
-  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null,look:JED.look});const f=$('.jfig')?.getBoundingClientRect(),r=f&&{left:f.left+f.width/2-32,top:f.top+f.height/2-32,width:64,height:64};save();jClose();render();buzz(12);shirtHome(r)},
+  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null,look:JED.look});const f=$('.jfig')?.getBoundingClientRect(),r=f&&{left:f.left+f.width/2-32,top:f.top+f.height/2-32,width:64,height:64};save();jClose();render();buzz(12);shirtHome(r);Stats.track('player_saved',{sport:sportOf(k)})},
  pkmode:d=>{if(!PK)return;PK.d.cmode=d.m;PK.hsv=hex2hsv(pkCol(PK.d));pkSync()},
  pksw:d=>{if(!PK)return;PK.hsv=hex2hsv(d.c);pkPut(d.c)},
  ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
@@ -3940,8 +3940,8 @@ const ACT={
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
   k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,...(p.gk?{gk:true}:{}),warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});const art=$('.gc[aria-pressed=true] .art');if(art)art.dataset.m='goal';if(k.firstPicks)delete k.firstPicks;save();buzz(12);go('home',{bi:p.sel??1})},
  btab:d=>boardSet(+d.i),
- bplay:()=>playDia($('.bdw .dia')),
- bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u)},
+ bplay:()=>{playDia($('.bdw .dia'));Stats.track('goal_animation_played',{where:'board'})},
+ bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u);Stats.track('goal_read_aloud')},
  checkin:()=>{const k=kid();if(!canCheck(k)){render();return}go('checkin',{ci:{res:k.active.goals.map(()=>null),feel:null,i:0}})},
  res:(d,el)=>{const c=UI.ci;if(c.busy)return;c.busy=true;const i=c.i;c.res[i]=d.r;document.querySelectorAll('.ans button').forEach(b=>b.classList.toggle('sel',b.dataset.r===d.r));buzz(12);ansFly(el,i,d.r);
   const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus(1)};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,RM()?280:520);else playDia($('.cib .dia'),next,1500)},
@@ -3949,9 +3949,9 @@ const ACT={
  feel:(d,el)=>{const c=UI.ci;if(c.busy||!c.res.every(Boolean))return;c.busy=true;c.feel=+d.i;el.classList.add('sel');setTimeout(()=>{if(UI.ci===c&&UI.screen==='checkin')ACT.finish()},RM()?0:240)},
  finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const k=kid();const r=finishSession(k);Stats.track('session_checked_in',{type:k.sessions[k.sessions.length-1].type,sport:sportOf(k),goals_done:r.did,goals:r.total,stars:r.stars,level_up:r.levelUp,new_medals:r.badges.length,reward_unlocked:r.rewards.length>0,sessions:k.sessions.length});go('celebrate',{result:r,cstep:0})},
  cnext:()=>{UI.cstep=(UI.cstep||0)+1;render();window.scrollTo(0,0)},
- album:()=>{go('trophies',{alb:null,stick:true});UI.stick=false},
- apage:d=>{const pv=UI.alb??Infinity;UI.alb=+d.i;const y=scrollY;render();const b=document.querySelector(`.pg[data-i="${d.i}"]`);if(b)b.focus({preventScroll:true});window.scrollTo(0,y);if(+d.i!==pv)slideIn([$('.alb')],+d.i>pv?30:-30,0);$('.alb').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})},
- splay:(d,el)=>playDia(el.querySelector('.dia')),
+ album:()=>{go('trophies',{alb:null,stick:true});UI.stick=false;Stats.track('album_opened',{from:'celebration'})},
+ apage:d=>{const pv=UI.alb??Infinity;UI.alb=+d.i;if(+d.i!==pv)Stats.track('album_page_turned');const y=scrollY;render();const b=document.querySelector(`.pg[data-i="${d.i}"]`);if(b)b.focus({preventScroll:true});window.scrollTo(0,y);if(+d.i!==pv)slideIn([$('.alb')],+d.i>pv?30:-30,0);$('.alb').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})},
+ splay:(d,el)=>{playDia(el.querySelector('.dia'));Stats.track('goal_animation_played',{where:'album'})},
  mturn:(d,el)=>{const on=el.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.mturn[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));el.setAttribute('aria-pressed',on);if(on)buzz(8)},
  apall:()=>{UI.albAll=true;render()},
  ctile:(d,el)=>{if(!el.classList.contains('open'))buzz([12,60,24]);el.classList.add('open');el.setAttribute('aria-label',el.querySelector('.tb b').textContent)},
@@ -3979,18 +3979,18 @@ const ACT={
  savenote:(d,el)=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();Stats.track('message_saved');savedOn(el,'Saved')},
  addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){fieldErr('gt','Write the goal first.');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:OWNTIP});save();Stats.track('custom_goal_added');toast('Goal added');render()},
  delg:d=>{const k=kid(),old=k.customGoals;rowGone('+cg'+d.id);k.customGoals=old.filter(g=>g.id!==d.id);save();render();toast('Goal deleted',()=>{k.customGoals=[...k.customGoals,...old.filter(g=>g.id===d.id)];save();render()})},
- forgotpin:()=>go('auth',{auth:'in',pinReset:UI.pin.next||'parent',af:{email:DB.account.email}}),
+ forgotpin:()=>{Stats.track('pin_forgotten');go('auth',{auth:'in',pinReset:UI.pin.next||'parent',af:{email:DB.account.email}})},
  pinback:()=>go('home',{pinReset:null}),
  chpin:()=>go('pin',{pin:{mode:'set',v:'',first:null,next:'parent'}}),
  delkid:()=>{const k=kid();if(UI.confirm!=='delkid'){UI.confirm='delkid';render();return}DB.kids=DB.kids.filter(x=>x.id!==k.id);DB.cur=null;save();go(DB.kids.length?'pick':'welcome')},
  reset:()=>{if(UI.confirm!=='reset'){UI.confirm='reset';render();return}try{localStorage.removeItem(KEY);localStorage.removeItem(CREDS)}catch(e){}const acc=DB.account;DB={pin:null,kids:[],cur:null,account:acc&&acc.cloud?acc:null,...(acc?.cloud&&DB.synced?{synced:DB.synced}:{})};save();go('welcome')},
  welcome:()=>go('welcome'),
  wopen:d=>wpOpen(+d.i),
- wans:(d,el)=>wpAnswer(d.r,el),
- wagain:()=>wpAgain(),
- wshoot:()=>{const p=WPT;WPT=null;WSHOT=true;$('.wshoot').classList.add('used');SCENE.shoot(p?.x,p?.y)},
- wage:d=>{WA={age:+d.a,n:0};waSet()},
- wmore:()=>{WA.n++;waSet()},
+ wans:(d,el)=>{const i=WP.open;wpAnswer(d.r,el);Stats.track('landing_try_answered',{goal:i+1,answer:d.r,all_answered:WP.r.every(Boolean)})},
+ wagain:()=>{wpAgain();Stats.track('landing_try_again')},
+ wshoot:()=>{const p=WPT;WPT=null;WSHOT=true;$('.wshoot').classList.add('used');SCENE.shoot(p?.x,p?.y);Stats.track('landing_shot',{sport:SPORT.id})},
+ wage:d=>{WA={age:+d.a,n:0};waSet();Stats.track('landing_age_picked',{age:+d.a})},
+ wmore:()=>{WA.n++;waSet();Stats.track('landing_more_goals',{age:WA.age||8,times:WA.n})},
  auth:d=>{UI.pinReset=null;if(d.m==='up'||d.m==='in')Stats.track(d.m==='up'?'signup_started':'signin_started',{from:UI.screen});if(d.m==='up'&&signedIn()&&DB.account&&!DB.kids.length){startOb();return}const f={name:$('#an')?.value,email:$('#ae')?.value};go('auth',{auth:d.m,af:{...(UI.af||{}),...Object.fromEntries(Object.entries(f).filter(([,v])=>v!=null))}})},
  forgot:async()=>{const email=($('#ae')?.value||'').trim();
   if(!Cloud.on){aerr("This account lives on this phone, so there's no reset email yet. If you've forgotten the password, Reset the app clears it, along with the players.");return}
@@ -4094,7 +4094,7 @@ setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}
  if($('.btn.wait')&&canCheck(k))render()},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
-if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();twitchLoop();Cloud.init();if(MOVED)setTimeout(()=>toast(MOVED),900);
+if(PREVIEW){ACT.demo();const sc=QS.get('screen');if(sc==='parent')go('parent',{ptab:'progress'});else if(sc&&sc!=='home')go(sc)}else{render();Stats.start();if(MOVED)Stats.track('moved_from_old_address',{signed_in_again:/Sign in/.test(MOVED)});twitchLoop();Cloud.init();if(MOVED)setTimeout(()=>toast(MOVED),900);
  addEventListener('online',()=>Cloud.retry());document.addEventListener('visibilitychange',()=>{if(!document.hidden)Cloud.retry()});
  if(QS.get('checkout')==='done'){history.replaceState(null,'',ROOT);let n=0;const t=setInterval(async()=>{n++;
   if(Cloud.user){await Cloud.refreshPlan().catch(()=>{});if(isPremium()){clearInterval(t);saveLocal();Stats.track('checkout_completed',{interval:DB.plan.interval,mode:'stripe'});go('paid',{coFrom:DB.ticketDue?'ob':null});return}}

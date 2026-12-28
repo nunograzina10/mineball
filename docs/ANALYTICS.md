@@ -59,6 +59,16 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `reward_added`, `reward_given`, `message_saved`, `next_session_set`, `custom_goal_added` | Grown-up actions | `type` on `next_session_set` |
 | `billing_portal_opened`, `plan_cancelled` | Managing the plan | `mode` on `plan_cancelled` |
 | `signed_out`, `account_deleted` | The PostHog id is reset straight after | |
+| `landing_try_answered` | A goal answered in the try-it card on the landing page | `goal` (1 to 3), `answer`, `all_answered` |
+| `landing_try_again`, `landing_shot` | Try it again, or the ball shot on the landing pitch or court | `sport` on `landing_shot` |
+| `landing_age_picked`, `landing_more_goals` | An age picked, or more sample goals asked for, on the landing page | `age`, `times` |
+| `player_editor_opened`, `player_saved` | My player: the jersey and looks editor opened or saved | `tab`, `from`, `sport` |
+| `album_opened`, `album_page_turned` | The sticker album opened from a celebration, or a page turned | `from` |
+| `goal_animation_played` | A goal's animation played | `where` (board or album) |
+| `goal_read_aloud` | Read it to me on the goal board | |
+| `feedback_started`, `feedback_copied` | The feedback form opened the mail app, or the message was copied | `kind`, `from` |
+| `pin_forgotten` | Forgot the parent PIN | |
+| `moved_from_old_address` | A family's players came over from the old github.io address | `signed_in_again` |
 
 ## Suggested insights
 
