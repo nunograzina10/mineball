@@ -326,6 +326,8 @@ details[open] summary .chev{transform:rotate(90deg)}
 .legl a{color:var(--mut);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .whero .btn{margin-top:26px}
 .whero .btn.out{margin-top:10px;color:var(--cream);border-color:rgba(var(--cr),.25)}.whero .btn.out:hover{background:rgba(var(--cr),.06)}
+.whero p.winv{margin:0 0 14px;font-size:16px;line-height:1.4;color:var(--ink)}.whero p.winv b{display:block;color:var(--gold)}
+.whero.inv .wshoot span{display:none}
 .whero p.wkid{margin:18px 0 0;font-size:14px;color:var(--mut);text-align:center}
 .hello{padding-bottom:4px}
 .hello h1{font-size:44px;max-width:8em;margin-left:auto;margin-right:auto}
@@ -694,6 +696,7 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .wcta{grid-column:1;grid-row:5;display:flex;flex-wrap:wrap;gap:12px}
 .whero .wcta .btn{width:auto;margin:0;padding-inline:30px}
 .whero .wcta p.wkid{flex-basis:100%;text-align:left;margin-top:8px}
+.whero .wcta p.winv{flex:0 0 100%;max-width:none;margin:0 0 6px}
 .wroot>.whero{grid-row:1}
 .wgo{margin:0}
 .wroot>.wsite{grid-column:main;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);column-gap:60px;margin-top:128px;padding-top:36px}
@@ -2574,7 +2577,7 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
   // Signing in from the demo: put this phone's own players back first.
   if(DB.demoStash){DB.kids=DB.demoStash.kids;DB.cur=DB.demoStash.cur;if(DB.demoStash.synced)DB.synced=DB.demoStash.synced;delete DB.demoStash;delete DB.demoFrom}
   DB.account={name:m.name||m.full_name||DB.account?.name||'',email:user.email,role:DB.account?.role||m.role||'',cloud:true};
-  await this.pull();await this.refreshPlan();saveLocal();Stats.who()},
+  await this.pull();await this.refreshPlan();await this.useInvite(m.invite);saveLocal();Stats.who()},
  payload(){const{account,synced,...rest}=DB;if(rest.plan&&['stripe','comp'].includes(rest.plan.source))delete rest.plan;return clone(rest)},
  // Reads the account's copy and joins it with this phone's. Fails if the account can't be reached.
  pull(){return this.queue(true).catch(e=>{this.later();throw e})},
@@ -2615,10 +2618,18 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
   if(row)DB.plan={tier:'premium',source:'comp',until:row.until?Date.parse(row.until):null};
   else if(DB.plan&&(DB.plan.source==='stripe'||(DB.plan.source==='comp'&&!c.error)))DB.plan=null},
  async redeem(code){this.need();if(!this.user)throw new Error('Sign in to use a code.');const{data,error}=await this.sb.rpc('redeem_code',{p_code:code});
-  if(error)throw new Error(error.code==='P0001'&&error.message?error.message.replace(/\.?$/,'.'):"Couldn't check the code. Try again in a minute.");
+  if(error)throw Object.assign(new Error(error.code==='P0001'&&error.message?error.message.replace(/\.?$/,'.'):"Couldn't check the code. Try again in a minute."),{refused:error.code==='P0001'});
   DB.plan={tier:'premium',source:'comp',until:data?Date.parse(data):null};saveLocal()},
+ // Uses the code from an invite link once. Sign-up also keeps it on the account, in case the confirmation email is opened in
+ // another browser. Without a connection the code stays and is tried the next time the app opens.
+ useInvite(saved){const code=INVITE||saved;if(!code)return;return this.inviting=this.inviting||(async()=>{
+  if(DB.plan?.source!=='stripe'){let m;
+   try{await this.redeem(code);Stats.track('access_code_redeemed',{from:'invite'});m=DB.plan.until?`Your free Season Ticket is on until ${fmtDay(DB.plan.until)}.`:'Your free Season Ticket is on.'}
+   catch(e){if(!e.refused||/confirm your email/i.test(e.message))return;if(!/already used/i.test(e.message))m=`Your invite didn't work. ${e.message}`}
+   if(m)setTimeout(()=>toast(m,null,6000),400)}
+  setInvite(null);if(saved)await this.sb.auth.updateUser({data:{invite:null}}).catch(()=>{})})().finally(()=>{this.inviting=null})},
  redirect(){return location.origin+ROOT},
- async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,consent_at:new Date().toISOString()},emailRedirectTo:this.redirect()}});
+ async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,consent_at:new Date().toISOString(),...(INVITE?{invite:INVITE}:{})},emailRedirectTo:this.redirect()}});
   if(error)throw error;if(!data.session)return 'confirm';await this.adopt(data.user)},
  async signIn(email,pw){this.need();const{data,error}=await this.sb.auth.signInWithPassword({email,password:pw});
   if(error)throw new Error(/invalid/i.test(error.message)?"That email and password don't match.":error.message);await this.adopt(data.user)},
@@ -2739,6 +2750,13 @@ if('skin' in DB){delete DB.skin;saveLocal()}
 const QS=new URLSearchParams(location.search);const PREVIEW=QS.has('preview');
 if(PREVIEW){DB={pin:'0000',kids:[],cur:null,account:{name:'',email:'',role:'Dad'},plan:{tier:'premium',interval:'year',source:'test'}};save=()=>{}}
 if(SPORTS[QS.get('sport')])DB.sport=QS.get('sport');
+// An invite link, https://myneball.com/?invite=MB7F3A91C2, made on /dashboard. The code waits on this phone until the grown-up
+// signs in, then Cloud.useInvite turns it into a Season Ticket. It leaves the address, so it isn't shared on by accident.
+const INVITE_KEY='mineball.invite';
+let INVITE=null;try{INVITE=localStorage.getItem(INVITE_KEY)}catch(e){}
+function setInvite(c){INVITE=c;try{if(c)localStorage.setItem(INVITE_KEY,c);else localStorage.removeItem(INVITE_KEY)}catch(e){}}
+if(QS.has('invite')&&!PREVIEW){const c=QS.get('invite').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,24);if(c)setInvite(c);
+ const q=new URLSearchParams(location.search);q.delete('invite');try{history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(e){}}
 let UI={screen:null};
 
 // ---------- Helpers ----------
@@ -2813,9 +2831,9 @@ function swapGoal(k,goals,i,type,gk){
 function luhn(n){let s=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}s+=d}return s%10===0}
 // One toast at a time, at the top so it never covers a button. Pass undo to offer a way back after a delete.
 let TOT=null;
-function toast(m,undo){clearTimeout(TOT);document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
+function toast(m,undo,ms){clearTimeout(TOT);document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
  if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}
- document.body.appendChild(t);TOT=setTimeout(()=>{if(RM()){t.remove();return}t.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-160%)'}],{duration:180,easing:'ease-in'}).onfinish=()=>t.remove()},undo?6000:2200)}
+ document.body.appendChild(t);TOT=setTimeout(()=>{if(RM()){t.remove();return}t.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-160%)'}],{duration:180,easing:'ease-in'}).onfinish=()=>t.remove()},ms||(undo?6000:2200))}
 // ---------- Movement between screens ----------
 // Every render rebuilds the screen, so an object that should read as the same thing before and after carries data-m with one
 // name in both. Its old place is measured, and the new one starts from there. New screens come in from the side they sit on in
@@ -3275,14 +3293,14 @@ function waSet(){const was=mRects();document.querySelectorAll('.ages button').fo
  $('#wab').innerHTML=waBody();mPlay(was);waPlay()}
 function vWelcome(){WP={r:[null,null,null],open:0};const fresh=PREVSCR!=='welcome',T=SPORT.t;
  return `<div class="wroot${fresh?' win':''}">
- <div class="whero">${PITCH}<div class="wscene" aria-hidden="true"></div>
+ <div class="whero${INVITE?' inv':''}">${PITCH}<div class="wscene" aria-hidden="true"></div>
   <div class="wbrand"><span class="wball">${BADGE()}</span>${WORDMARK()}<small>For players aged 5 to 12</small></div>
   <div class="wsport" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button data-act="wsport" data-v="${x.id}" class="${x===SPORT?'on':''}" aria-pressed="${x===SPORT}">${x===SPORT?MV('wsport'):''}${I(x.ball)}${x.n}</button>`).join('')}</div>
   <h1>Three things to try at every training and ${T.match}.</h1>
   <p class="wlead">Before each training or ${T.match}, your kid gets three things to try. Afterwards they say how it went and earn stars towards a reward you picked.</p>
   <div class="wair"></div>
   <button type="button" class="wshoot${WSHOT?' used':''}" data-act="wshoot" aria-label="Take a shot"><i></i><span>${SPORT.id==='football'?'Tap to shoot,<br>drag to aim':'Tap to shoot'}</span></button>
-  <div class="wcta"><button class="btn" data-act="auth" data-m="up">Add your kid</button>
+  <div class="wcta">${INVITE?`<p class="winv"><b>You've been invited.</b> Add your kid and you get a Season Ticket for free. No card needed.</p>`:''}<button class="btn" data-act="auth" data-m="up">Add your kid</button>
   <button class="btn out" data-act="auth" data-m="in">I already have an account</button>
   <p class="wkid">Are you the player? Ask a grown-up to set this up.</p></div>
  </div>
@@ -3342,7 +3360,7 @@ function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
   <p class="err" id="aerr" role="alert" hidden></p><div class="gap"></div><div class="gap"></div><button class="btn" data-act="setpw" id="ago">Save password ${I('arrow')}</button></div>`;
  const pr=!up&&UI.pinReset;
  const sso=Cloud.on&&!pr?MB_CONFIG.sso.filter(x=>['apple','google'].includes(x)):[];
- return head(up?'Create your account':pr?'Sign in again':'Welcome back',up?'For parents and guardians. Kids never need an email.':pr?'Then you can choose a new PIN.':'Sign in to see their goals and stars.',!pr)+
+ return head(up?'Create your account':pr?'Sign in again':'Welcome back',up?(INVITE?'Your free Season Ticket starts as soon as you sign in. Kids never need an email.':'For parents and guardians. Kids never need an email.'):pr?'Then you can choose a new PIN.':'Sign in to see their goals and stars.',!pr)+
  `<div class="card">
   ${up?`<label class="f" style="margin-top:0" for="an">Your name</label><input class="in" id="an" autocomplete="name" placeholder="e.g. Nuno" value="${esc(f.name||'')}">`:''}
   <label class="f" for="ae" ${up?'':'style="margin-top:0"'}>Email</label><input class="in" id="ae" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="${esc(f.email||'')}">
@@ -4107,7 +4125,7 @@ const ACT={
   if(UI.confirm!=='cancelplan'){UI.confirm='cancelplan';render();return}
   DB.plan=null;save();UI.confirm=null;Stats.track('plan_cancelled',{mode:'test'});toast('Back on Free. Everything you added stays.');render()},
  redeem:async()=>{const v=$('#acode').value.trim();if(!v){aerr('Type the code first.');$('#acode').focus();return}
-  abusy(true,'Checking');try{await Cloud.redeem(v);Stats.track('access_code_redeemed');go('paid')}catch(e){abusy(false);aerr(e.message)}},
+  abusy(true,'Checking');try{await Cloud.redeem(v);Stats.track('access_code_redeemed',{from:'typed'});go('paid')}catch(e){abusy(false);aerr(e.message)}},
  leavedemo:()=>{const f=DB.demoFrom||{y:0};const st=DB.demoStash||{kids:DB.kids,cur:null,old:true};delete DB.demoFrom;delete DB.demoStash;if(st.synced)DB.synced=st.synced;
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;

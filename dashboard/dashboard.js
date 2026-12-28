@@ -290,6 +290,7 @@ async function enter() {
   board.load({...data, speed: SPEED, answer});
   const start = location.hash.slice(1);
   open(views.includes(start) ? start : 'overview', true);
+  listInvites();
 }
 const tryEnter = () => enter().catch(() => gate('fail'));
 at('gate-retry').addEventListener('click', tryEnter);
@@ -304,6 +305,50 @@ at('gate-form').addEventListener('submit', async (e) => {
   go.disabled = false; go.textContent = 'Sign in';
   if (error) return say(/invalid/i.test(error.message) ? "That email and password don't match." : "Couldn't sign in. Check your connection and try again.", pw);
   pw.value = ''; tryEnter();
+});
+// Invites. A link holds an ordinary access code, made by admin-only functions in Supabase (supabase/admin-invites.sql).
+const inviteUrl = (code) => 'https://myneball.com/?invite=' + code;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const length = (d) => d === 365 ? '1 year' : plural(d, 'day', 'days');
+const button = (text, on, label) => { const b = make('button', 'mb-act', text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', () => on(b)); return b; };
+function flash(b, text) { const was = b.dataset.was || b.textContent; b.dataset.was = was; b.textContent = text; at('inv-said').textContent = text; clearTimeout(b.wait); b.wait = setTimeout(() => { b.textContent = was; }, 2000); }
+async function shareInvite(v, b) {
+  const text = `Try Myneball with your kid. This link gives you the full app free for ${length(v.days)}, no card needed.`;
+  try { await navigator.share({text, url: inviteUrl(v.code)}); } catch (e) { if (e.name !== 'AbortError') copyInvite(v, b); }
+}
+async function copyInvite(v, b) { try { await navigator.clipboard.writeText(inviteUrl(v.code)); flash(b, 'Copied'); } catch (e) { flash(b, "Couldn't copy"); } }
+async function stopInvite(v, b) {
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to stop'; setTimeout(() => { delete b.dataset.sure; if (!b.disabled) b.textContent = 'Stop'; }, 4000); return; }
+  b.disabled = true;
+  const {error} = await sb.rpc('admin_stop_invite', {p_code: v.code});
+  if (error) { b.disabled = false; flash(b, "Didn't stop. Try again"); return; }
+  at('inv-said').textContent = 'Link stopped'; listInvites();
+}
+async function listInvites(fresh) {
+  const ul = at('inv-list'), {data, error} = await sb.rpc('admin_invites');
+  if (error) { ul.replaceChildren(make('li', 'mb-sub', "Your links didn't load. Reload the page to try again.")); return; }
+  at('inv-foot').hidden = !data.some((v) => v.state === 'open');
+  if (!data.length) { ul.replaceChildren(make('li', 'mb-sub', 'None yet. The first one you make shows here.')); return; }
+  ul.replaceChildren(...data.map((v) => {
+    const li = make('li', v.state === 'open' ? '' : 'off'), about = make('div'), acts = make('div', 'acts'), name = v.note || v.code;
+    about.append(make('b', '', name), make('p', '', `${v.families == null ? plural(v.used, 'family', 'families') + ' in, no limit' : `${v.used} of ${plural(v.families, 'family', 'families')} in`}. Free for ${length(v.days)}.${{full: ' All places taken.', stopped: ' Stopped.'}[v.state] || ''}`));
+    if (v.state === 'open') {
+      about.append(make('code', '', inviteUrl(v.code).replace('https://', '')));
+      if (navigator.share) acts.append(button('Share', (b) => shareInvite(v, b), `Share the link for ${name}`));
+      acts.append(button('Copy link', (b) => copyInvite(v, b), `Copy the link for ${name}`), button('Stop', (b) => stopInvite(v, b)));
+    }
+    li.append(about, acts); if (v.code === fresh) li.classList.add('new'); return li;
+  }));
+  if (fresh) ul.querySelector('.new .acts button').focus();
+}
+at('invite-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const go = e.target.querySelector('[type=submit]'), pick = (n) => Number(e.target.querySelector(`[name=${n}]:checked`).value);
+  at('inv-error').textContent = ''; go.disabled = true; go.textContent = 'Making it';
+  const {data, error} = await sb.rpc('admin_create_invite', {p_families: pick('inv-families'), p_days: pick('inv-days'), p_note: at('inv-note').value.trim() || null});
+  go.disabled = false; go.textContent = 'Make the link';
+  if (error) { at('inv-error').textContent = "The link wasn't made. Check your connection and try again."; return; }
+  at('inv-note').value = ''; at('inv-said').textContent = 'Link made'; listInvites(data);
 });
 // Signing out in the app, in another tab, closes this page too.
 sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT' && !at('body').hidden) location.reload(); });

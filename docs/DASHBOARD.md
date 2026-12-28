@@ -12,6 +12,15 @@ https://myneball.com/dashboard shows app usage, tickets, messages and health in 
 
 An admin account can read everyone's numbers, so give it a password you don't use anywhere else.
 
+## Inviting early users
+
+Tickets has a form that makes a link such as `https://myneball.com/?invite=MB7F3A91C2`. Families who open it and sign in get a Season Ticket for free, for the time you picked.
+
+- The link holds an ordinary access code. The functions that make, list and stop them are in [supabase/admin-invites.sql](../supabase/admin-invites.sql), and only answer an admin.
+- The app keeps the code on the phone until the grown-up signs in (`INVITE` and `Cloud.useInvite` in `index.html`). Sign-up also saves it on the account, in case the confirmation email is opened in another browser.
+- If the link has no places left or was stopped, the app says so and the family carries on with the free plan.
+- You see how many families used each link, not who.
+
 ## What isn't on it
 
 - **Failed requests and waiting times.** They're in the Supabase logs, which need a secret key to read. The Health view links there.
