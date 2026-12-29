@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://yupvlozyvvdectcwzzxb.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://yupvlozyvvdectcwzzxb.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f0b1a">
@@ -37,6 +37,7 @@
   <button type="button" data-go="signups">Sign-ups</button>
   <button type="button" data-go="tickets">Tickets</button>
   <button type="button" data-go="messages">Messages</button>
+  <button type="button" data-go="words">Words</button>
   <button type="button" data-go="health">Health</button>
   <button type="button" data-go="setup">Setup</button>
 </nav>
@@ -192,6 +193,20 @@
     <div class="mb-wait"><h3>Email results</h3><p class="mb-sub">Kept in Resend, not counted here yet. <button type="button" class="mb-link" data-go="setup">See setup</button></p><ul class="mb-later"><li><span>Delivered</span><b>—</b></li><li><span>Opened</span><b>—</b></li><li><span>Bounced or marked as spam</span><b>—</b></li></ul></div>
     <div class="mb-wait"><h3>Feedback from grown-ups</h3><p class="mb-sub">The form opens the parent's mail app, so nothing is saved. <button type="button" class="mb-link" data-go="setup">See setup</button></p><ul class="mb-later"><li><span>Something broke</span><b>—</b></li><li><span>An idea</span><b>—</b></li><li><span>Something else</span><b>—</b></li></ul></div>
   </div>
+</section>
+
+<section id="words" class="mb-view" hidden>
+  <h2>Words</h2>
+  <p class="mb-sub">Change any text in the app, in any language. People see it the next time they open Myneball. Nothing to deploy.</p>
+  <div class="mb-filters" id="w-filters">
+    <div class="mb-seg" role="group" aria-label="Language"><button type="button" data-lang="pt" aria-pressed="true">Portuguese</button><button type="button" data-lang="es" aria-pressed="false">Spanish</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+    <input type="search" id="w-find" aria-label="Find a text" placeholder="Find a text" autocomplete="off">
+    <select id="w-show" aria-label="Which texts"><option value="">All texts</option><option value="changed">Changed here</option></select>
+  </div>
+  <p class="mb-sub" id="w-count" role="status"></p>
+  <ul class="mb-words" id="w-list"></ul>
+  <button type="button" class="mb-more" id="w-more" hidden>Show more</button>
+  <p class="mb-sub">Goals, tips and medals are here too. The legal pages and the emails aren't. <a id="w-see" href="/?lang=pt" target="_blank" rel="noopener">Open the app in Portuguese</a></p>
 </section>
 
 <section id="health" class="mb-view" hidden>

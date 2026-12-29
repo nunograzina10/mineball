@@ -2050,5 +2050,16 @@
 "Saturday": "el sábado",
 "{date}": "el {date}",
 "Shooting|basketball": "Tiro",
-"Forward|basketball": "Alero"
+"Forward|basketball": "Alero",
+"Page not found | Myneball": "Página no encontrada | Myneball",
+"This page went over the bar": "Esta página se fue por encima del larguero",
+"This page went over the backboard": "Esta página se fue por encima del tablero",
+"There's nothing at this address. The link may be old, or a letter got mixed up on the way.": "No hay nada en esta dirección. Puede que el enlace sea antiguo o que se haya cambiado una letra por el camino.",
+"Go to Myneball": "Ir a Myneball",
+"Back to my goals": "Volver a mis objetivos",
+"Did one of our links bring you here? Tell us at {mail}": "¿Te ha traído aquí un enlace nuestro? Dínoslo en {mail}",
+"Take another shot": "Volver a tirar",
+"Tap to<br>shoot again": "Toca para<br>volver a tirar",
+"That one<br>went in": "Esta<br>ha entrado",
+"That one went in.": "Esta ha entrado."
 }

@@ -101,7 +101,7 @@
 <div class="wrap"><table class="tbl">
  <thead><tr><th>Provider</th><th>What they do and what they see</th></tr></thead>
  <tbody>
- <tr><td>Supabase, Inc.</td><td>Hosts our database and sign-in, and sends account emails. Stores your account and your family's data in its EU region (Ireland).</td></tr>
+ <tr><td>Supabase, Inc.</td><td>Hosts our database and sign-in, and sends account emails. Stores your account and your family's data in its EU region (Ireland). It also holds the latest version of the app's texts, so your browser contacts it each time you open Myneball.</td></tr>
  <tr><td>Resend</td><td>Delivers the emails the app sends you, and holds the inbox for support@myneball.com. Sees your email address and what those messages say.</td></tr>
  <tr><td>Stripe</td><td>Takes Season Ticket payments and runs the page where you manage or cancel your plan. Sees your email, your payment details and the billing details you enter on its page. Stripe is also a controller for some of this data, such as fraud prevention, under <a href="https://stripe.com/privacy" rel="noopener">its own privacy policy</a>.</td></tr>
  <tr><td>Cloudflare, Inc.</td><td>Hosts the website itself (myneball.com). Like any web server, it receives your IP address when you load a page.</td></tr>
@@ -143,11 +143,13 @@
  <tr><td>mineball.auth</td><td>Only before you have an online account: your name, email and a salted hash of the password, kept on that phone.</td></tr>
  <tr><td>sb-&hellip;-auth-token</td><td>Set by Supabase once you sign in, to keep you signed in on that phone.</td></tr>
  <tr><td>mineball.invite</td><td>Only if you opened an invite link: its code, until you sign in and it is used. If you sign up first, the code is also kept with your account until then.</td></tr>
+ <tr><td>mineball.lang</td><td>The language you picked. If you sign up, it is also saved with your account.</td></tr>
+ <tr><td>mineball.text.&hellip;</td><td>A copy of the app's texts in your language, so it opens faster and works offline.</td></tr>
  <tr><td>mineball.stats</td><td>Your answer to the usage stats question, yes or no, so we don't ask again.</td></tr>
  <tr><td>ph_phc_&hellip;_posthog</td><td>Only if you allow usage stats: a random number for this phone and the current visit, set by PostHog, so a visit can be followed from screen to screen.</td></tr>
  </tbody>
 </table></div>
-<p>The first four are needed to provide the service you asked for, so they don't need your consent. The PostHog entry is only written after you say yes, and is removed when you turn usage stats off. When you pay or manage your plan you go to Stripe's own pages, which use their own cookies, described in <a href="https://stripe.com/cookies-policy/legal" rel="noopener">Stripe's cookie policy</a>.</p>
+<p>The first six are needed to provide the service you asked for, so they don't need your consent. The PostHog entry is only written after you say yes, and is removed when you turn usage stats off. When you pay or manage your plan you go to Stripe's own pages, which use their own cookies, described in <a href="https://stripe.com/cookies-policy/legal" rel="noopener">Stripe's cookie policy</a>.</p>
 
 <h2 id="security"><span>10</span>Security</h2>
 <p>All traffic uses HTTPS. In our database, each family's data can only be read by the account it belongs to. Passwords are hashed. Payment details stay with Stripe. Secret keys stay on the server and are never put in the website's code.</p>

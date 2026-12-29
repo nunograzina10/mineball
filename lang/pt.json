@@ -148,7 +148,7 @@
 "Then you can choose a new PIN.": "Depois podes escolher um novo PIN.",
 "Sign in to see their goals and stars.": "Entra para veres os objetivos e as estrelas.",
 "Your name": "O teu nome",
-"e.g. Nuno": "ex.: Nuno",
+"e.g. Nuno": "ex.: Marta",
 "Email": "Email",
 "Password": "Palavra-passe",
 "Your password": "A tua palavra-passe",
@@ -2050,5 +2050,16 @@
 "Saturday": "sábado",
 "{date}": "{date}",
 "Shooting|basketball": "Lançamento",
-"Forward|basketball": "Extremo"
+"Forward|basketball": "Extremo",
+"Page not found | Myneball": "Página não encontrada | Myneball",
+"This page went over the bar": "Esta página foi por cima da barra",
+"This page went over the backboard": "Esta página foi por cima da tabela",
+"There's nothing at this address. The link may be old, or a letter got mixed up on the way.": "Não há nada neste endereço. O link pode ser antigo, ou trocou-se uma letra pelo caminho.",
+"Go to Myneball": "Ir para o Myneball",
+"Back to my goals": "Voltar aos meus objetivos",
+"Did one of our links bring you here? Tell us at {mail}": "Vieste parar aqui por um link nosso? Diz-nos em {mail}",
+"Take another shot": "Tentar outra vez",
+"Tap to<br>shoot again": "Toca para<br>tentar outra vez",
+"That one<br>went in": "Esta<br>entrou",
+"That one went in.": "Esta entrou."
 }
