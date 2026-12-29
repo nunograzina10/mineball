@@ -15,7 +15,7 @@ Kids aged 5 to 12 at local clubs often get little individual coaching or feedbac
 5. **Parent area (PIN):** the player's week (what went well, a message about it, one thing to ask on the way home), a skill grid, session history, manage rewards. The player sees the message full screen, says thanks, and keeps it in My season.
 
 ## MVP features
-- Player profiles (several kids per device), emoji avatar, age, position
+- Player profiles (several kids per device). A grown-up types a name onto a shirt, picks an age and a sport, and hands over the phone. The kid makes the face and goes straight on to the first three goals. Position and focus skills are in Settings, and the first reward is offered on the week page
 - Goal library of ~70 goals per sport across 6 skills: Passing, Dribbling, Shooting, Defending, Teamwork, Mindset
 - 6 football goals for goalkeepers, only used when the player says they are in goal that day. They count as Defending
 - Harder steps on 30 of the goals, each with its own warm-up (`STEPS` in `index.html`). Two "Did it" answers bring the next step, two "Not yet" in a row bring back the one before. The step is worked out from past check-ins, so a goal id must never be reused or removed
