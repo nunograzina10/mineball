@@ -452,6 +452,10 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .said textarea{display:block;width:100%;border:0;border-bottom:3px solid #a98bff;border-radius:0;background:none;color:#fff;resize:none;overflow:hidden;padding:0 0 8px;text-wrap:wrap}
 .said textarea::placeholder{color:#c9b8fb;opacity:1}.said.wr{min-height:max(240px,calc(100svh - 520px));padding-top:calc(22px + env(safe-area-inset-top))}
 .said textarea:focus{outline:0;border-color:#fff}.said .ferr{color:#fff}
+.vow b{display:block;font-weight:inherit}.vow b+b{margin-top:.16em}.said.full.vow{min-height:max(280px,calc(100svh - 290px))}
+.vnote{margin:0 0 16px;font-size:16px}
+.hold{position:relative;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold i{position:absolute;inset:0;background:#5a2fd6;transform:scaleX(0);transform-origin:left;transition:transform .15s}.hold.go i{transform:none;transition:transform .7s linear}.hold span{position:relative}
 .said.on{margin:14px 0 26px;padding:14px 16px 15px;gap:8px;border-radius:14px 14px 14px 0}
 .said.on::after{left:0;bottom:-15px;border-width:8px}
 .said.on p{font-size:26px;line-height:1.05}.said.on span{font-size:14px}
@@ -3627,7 +3631,7 @@ function vPlan(){const k=kid();const p=UI.plan;
  <div class="hand" role="group" aria-label="Your three goals">${p.goals.map((g,i)=>`<button type="button" class="gc" data-act="psel" data-i="${i}" aria-pressed="${i===sel}" style="${handStyle(i,sel)}"><span class="art">${dia(g,k,{deco:true,near:true})}</span><span class="gb"><span class="gn${DRAW[g.gid]?'':' own'}">${esc(goalName(g))}</span>${DRAW[g.gid]?`<span class="gt">${esc(g.t)}</span>`:''}${goalTags(g)?`<span class="cat">${goalTags(g)}</span>`:''}</span></button>`).join('')}</div>
  <div class="handbar"><span class="sm mut">Swap as many as you like</span><button class="link" data-act="swap" data-i="${sel}" id="swapb">Swap goal ${sel+1}</button></div>
  <p class="gtip" id="gtip" aria-live="polite">${tipLine(p.goals[sel])}</p>
- <button class="btn" data-act="lock">These are my goals</button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
+ <button class="btn hold" data-act="lock"><i></i><span>Hold to promise</span></button><div class="gap"></div><button class="btn out" data-act="pback">Back</button>`}
 const tipLine=g=>g?.tip?`<b>For grown-ups:</b> ${esc(g.tip)}`:'';
 // The goals are dealt as a fanned hand. The chosen card is lifted to the middle, the other two sit either side, and the tip for grown-ups sits under them.
 function handSlot(i,sel){if(i===sel)return 1;return [0,1,2].filter(j=>j!==sel).indexOf(i)===0?0:2}
@@ -3639,6 +3643,11 @@ function handSet(sel){UI.plan.sel=sel;document.querySelectorAll('.gc').forEach(e
 function handDeal(){if(RM())return;buzz(8);document.querySelectorAll('.gc').forEach((el,i)=>el.animate([{transform:'translate(0,190px) rotate(0deg) scale(.86)',opacity:0},{opacity:1,offset:.4},{transform:el.style.transform,opacity:1}],{duration:420,delay:i*70,easing:EASE,fill:'backwards'}))}
 // Swipe the hand and the middle card follows the finger. Let go and the next card comes up.
 let HD=null;
+// A promise is made by holding the button. A keyboard or a screen reader sends a click with no pointer, and that is enough.
+let HT=0;const holdEnd=()=>{clearTimeout(HT);HT=0;const h=$('.hold.go');if(h){h.classList.remove('go');h.querySelector('span').textContent='Hold to promise'}};
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hold');if(!h||!e.isPrimary||e.button)return;holdEnd();h.classList.add('go');h.querySelector('span').textContent='Keep holding';HT=setTimeout(()=>{HT=0;if(UI.screen==='plan'&&h.isConnected)ACT.lock()},RM()?300:700)});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,holdEnd));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.hold'))e.preventDefault()});
 document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hand');if(!h||HD||!e.isPrimary)return;HD={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dx:0,h}});
 document.addEventListener('pointermove',e=>{if(!HD||e.pointerId!==HD.id)return;const dx=e.clientX-HD.x,dy=e.clientY-HD.y;if(!HD.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){HD=null;return}if(Math.abs(dx)<8)return;HD.on=true;try{HD.h.setPointerCapture(e.pointerId)}catch(_){}}
  HD.dx=dx;e.preventDefault();if(RM())return;const c=HD.h.querySelector('[aria-pressed=true]');c.style.transition='none';c.style.transform=`translate(${dx*.8}px,${-10+Math.abs(dx)*.08}px) rotate(${dx/18}deg)`},{passive:false});
@@ -3891,6 +3900,59 @@ bm8|shook hands at the end|shake hands at the end
 bm9|stayed calm with the referee|stay calm with the referee
 bm10|watched the coach while they talked|look at your coach while they talked`.split('\n').map(l=>{const[id,did,saw]=l.split('|');return[id,{did,saw}]}));
 const endDot=t=>/[.!?]"?$/.test(t)?t:t+'.';
+// The promise, in the player's words. Most goals reuse what the grown-up would say, with my for your. These need their own.
+const VOWS=Object.fromEntries(`p2|say the name before I pass
+p3|look up before I kick
+d11|turn when someone comes close
+f3|stay between the attacker and the goal
+f5|push the attacker wide
+f7|chase the ball straight away
+f12|make a block tackle
+f13|step in and take the ball
+f14|clear the ball wide
+f16|close down with small steps
+k2|roll the ball out to a teammate
+t1|high-five a teammate
+t2|find someone who is waiting for a pass
+t4|cheer up a teammate
+t6|set up a goal
+t7|tell a teammate where to go
+t8|give a teammate the better shot
+t9|celebrate a teammate's goal
+t11|help someone up
+m10|look at my coach when they talk
+bp2|say the name before I pass
+bp4|make bounce passes
+bp10|make a chest pass with no bounce
+bp11|catch the ball and face the basket
+bp12|get a rebound and pass it wide
+bs2|bend my knees before I shoot
+bs7|shoot when I'm open
+bs10|look at the rim before I shoot
+bf3|stay between my player and the basket
+bf4|grab a rebound
+bf5|box out for the rebound
+bf8|get my hand up on the shot
+bf9|tip a pass away
+bf16|make my player switch hands
+bt1|high-five a teammate
+bt2|find someone who is waiting for a pass
+bt4|cheer up a teammate
+bt6|set up a basket
+bt8|give a teammate the better shot
+bt11|help someone up
+bm10|look at my coach when they talk`.split('\n').map(l=>l.split('|')));
+const vowOf=g=>VOWS[g.gid]||(TOLD[g.gid]?TOLD[g.gid].saw.replace('~','').replace(/\byour\b/g,'my'):null);
+// One promise a line, because some goals have a comma of their own. A goal the family wrote keeps its own words.
+function vowLines(goals){const v=goals.map(vowOf).filter(Boolean),own=goals.filter(g=>!vowOf(g)).map(g=>endDot(goalName(g)));
+ return [...v.map((t,i)=>`${i?i===v.length-1?'and ':'':"I'll "}${t}${i===v.length-1?/[.!?]"?$/.test(t)?'':'.':v.length>2&&i<v.length-2?',':''}`),...own]}
+const vowHtml=goals=>vowLines(goals).map(l=>`<b>${esc(l)}</b>`).join(' ');
+function vPromised(){const k=kid(),a=k.active;if(!a)return vHome();const n=vowLines(a.goals).join(' ').length;
+ return `<section class="said full wr vow"><p class="${n<120?'m':''}">${vowHtml(a.goals)}</p><span>${esc(k.name)}, number ${esc(k.num)}</span></section>
+ <p class="vnote">${a.at?`That's your promise for ${esc(forDay(a.at))}.`:"That's your promise."} Your grown-up can read it too.</p>
+ <button class="btn" data-act="getready">Get ready</button><div class="gap"></div><button class="btn out" data-act="replan">Change my mind</button>`}
+const forDay=t=>{const n=dayDiff(t);return n===0?'today':n===1?'tomorrow':new Date(t).toLocaleDateString(undefined,n>0&&n<7?{weekday:'long'}:{day:'numeric',month:'short'})};
+const vowCard=k=>k.active?.promised?`<div class="card"><h2>${esc(k.name)}'s promise${k.active.at?` for ${esc(forDay(k.active.at))}`:''}</h2><div class="said on vow"><p>${vowHtml(k.active.goals)}</p><span>${esc(k.name)}, number ${esc(k.num)}</span></div></div>`:'';
 function sawLine(g){const t=TOLD[g.gid],try_=g.result==='did'?'':'try to ';if(!t)return `${g.result==='did'?'You did it':'So close'}: ${goalName(g)}`.slice(0,140);
  const h=t.saw[0]==='~';return endDot(`I ${h&&!try_?'heard':'saw'} you ${try_}${h?t.saw.slice(1):t.saw}`)}
 const onDay=t=>{const n=dayDiff(t);return n===0?'today':n===-1?'yesterday':'on '+new Date(t).toLocaleDateString(undefined,n>-7?{weekday:'long'}:{day:'numeric',month:'short'})};
@@ -3935,7 +3997,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   const focus=[...ranked].sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r))[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
   const sk=CATS.map(c=>({c,x:st[c.id],p:st[c.id].tried?Math.round(st[c.id].did/st[c.id].tried*100):0})).sort((a,b)=>(b.x.tried>=3)-(a.x.tried>=3)||b.p-a.p);
-  body=`${weekTop(k,pm)}${seasonGrid(k,pm)}
+  body=`${vowCard(k)}${weekTop(k,pm)}${seasonGrid(k,pm)}
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
    return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${typeOf(x.active.type).n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div></button>`}).join('')}</div>`:''}
   ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' best':''}"><span>${o.c.name}</span><div class="bar"><i data-bar="sk${o.c.id}" data-first="0" data-d="${i*45}" data-to="${o.x.tried<3?0:o.p}" style="width:${o.x.tried<3?0:o.p}%"></i></div><span class="${o.x.tried<3?'few':''}">${o.x.tried?`${o.x.did} of ${o.x.tried}`:'-'}</span></div>`).join('')}</div>
@@ -4078,7 +4140,7 @@ function render(){const was=GOING?null:mRects(),mt=GOING?null:mtRects(),ps=UI.sc
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  UI.trail=UI.screen==='parent'&&PREVSCR!=='parent'&&!RM();
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,promised:vPromised,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
  useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();saidGrow();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='parent')document.querySelectorAll('.pbody>.card').forEach((c,i)=>{if(i)c.dataset.mt='c'+(UI.ptab||'progress')+(c.querySelector('h2')?.textContent||i)});
@@ -4175,7 +4237,8 @@ const ACT={
  tips:()=>{UI.tips=!UI.tips;render()},
  lock:()=>{const k=kid();const p=UI.plan;const at=atFrom(p.day,p.time);const old=k.active;
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
-  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,...(p.gk?{gk:true}:{}),warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});const art=$('.gc[aria-pressed=true] .art');if(art)art.dataset.m='goal';if(k.firstPicks)delete k.firstPicks;save();buzz(12);go('home',{bi:p.sel??1})},
+  k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,promised:true,...(p.gk?{gk:true}:{}),warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});if(k.firstPicks)delete k.firstPicks;save();buzz([15,40,25]);go('promised')},
+ getready:()=>go('home',{bi:0}),
  btab:d=>boardSet(+d.i),
  bplay:()=>{playDia($('.bdw .dia:not(.nb)'));Stats.track('goal_animation_played',{where:'board'})},
  bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u);Stats.track('goal_read_aloud')},
@@ -4337,7 +4400,7 @@ document.addEventListener('change',e=>{if(e.target.id==='pos')mcLive()});
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}
  if($('.btn.wait')&&canCheck(k))render()},30000);
-document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');
+document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(t&&t.classList.contains('hold')&&e.detail)return;
  // The welcome header shoots from a tap anywhere on it, apart from its buttons and the text beside them.
  if(!t&&e.target.closest('.whero:not(.nogl)')&&!e.target.closest('a,button,.wcta')&&!RM()){ACT.wshoot();return}
  if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t)}});
