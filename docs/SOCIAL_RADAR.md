@@ -74,6 +74,16 @@ A post finds new people. A Story is mostly seen by people who already follow or 
 
 In `social_posts` a Story has `format` `story`, `platform` `instagram`, its own `slug` and an empty `caption`.
 
+### Posts about an event
+
+A post that goes out after an event has to be about what really happened there. This is the owner's rule.
+
+- Write it after the event ends, with the result and one thing from it that a parent can use. If the result would leave the words unchanged, they aren't good enough.
+- Check the final score and anything else you name with two sources published after the end. A live page from half-time isn't one.
+- If it has to be planned earlier, insert it as `held`, and set a check for soon after the end that rewrites the words, draws it again and only then makes it `planned`. If the result can't be confirmed, skip it.
+- Every morning, go through the queue for anything an event has overtaken: a score, a winning run, an injury, a postponed match, or words like "tonight" and "tomorrow".
+- Say the score plainly. Half the parents support the other side, so never celebrate or tease.
+
 ### Copy
 
 - [AVOID_AI_TELLS.md](AVOID_AI_TELLS.md) applies here too. No emojis and no dashes.
