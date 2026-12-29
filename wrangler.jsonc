@@ -1,0 +1,14 @@
+// How Cloudflare serves myneball.com. There is still no build step: the files in this folder are the site.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "myneball",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    // An address that doesn't exist gets 404.html. Without this line it gets an empty page.
+    "not_found_handling": "404-page"
+  }
+}
