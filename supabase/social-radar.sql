@@ -34,13 +34,13 @@ create table if not exists public.social_posts (
   slug text not null,
   platform text not null check (platform in ('instagram', 'tiktok')),
   due_at timestamptz not null,
-  format text not null check (format in ('picture', 'carousel', 'video')),
+  format text not null constraint social_posts_format_check check (format in ('picture', 'carousel', 'video', 'story')),
   kind text not null check (kind in ('trend', 'how-to', 'motivation', 'promo')),
   sport text not null check (sport in ('football', 'basketball', 'both')),
   lang text not null default 'pt' check (lang in ('pt', 'en', 'es')),
   audience text not null,
   title text not null,
-  caption text not null check (length(caption) between 1 and 2200),
+  caption text not null constraint social_posts_caption_check check (length(caption) <= 2200 and (caption <> '' or format = 'story')),  -- a Story has none
   media jsonb not null check (jsonb_typeof(media) = 'array' and jsonb_array_length(media) between 1 and 10),  -- [{"path", "alt"}] in the `social` bucket
   cover_ms int,                                    -- which moment of a video is its cover
   why text not null,
@@ -59,6 +59,11 @@ create table if not exists public.social_posts (
   made_at timestamptz not null default now(),
   unique (slug, platform)
 );
+-- For a table made before Stories were added.
+alter table public.social_posts drop constraint if exists social_posts_format_check, drop constraint if exists social_posts_caption_check;
+alter table public.social_posts add constraint social_posts_format_check check (format in ('picture', 'carousel', 'video', 'story')),
+  add constraint social_posts_caption_check check (length(caption) <= 2200 and (caption <> '' or format = 'story')),
+  drop constraint if exists social_posts_story_check, add constraint social_posts_story_check check (format <> 'story' or platform = 'instagram');
 create index if not exists social_posts_due on public.social_posts (status, due_at);
 
 -- A pass for sending files to the `social` function. It works for 30 minutes, so no lasting key is handed out.

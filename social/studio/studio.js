@@ -22,7 +22,7 @@ const Studio = (() => {
   const ease = (u) => 1 - (1 - Math.max(0, Math.min(1, u))) ** 3;
   return {
     start(p) { post = p; box = innerHeight > 1500 ? VID : PIC; for (const k of ['side', 'top', 'p', 'markb', 'up']) el.style.setProperty('--' + k, box[k] + 'px'); },
-    slide: (n) => put(post.slides[n]),
+    slide: (kind, n) => put(post[kind][n]),
     length: () => post.video.scenes.reduce((n, s) => n + s.dur, 0),
     cuts: () => plan().map((c) => c.at),
     async at(t) {

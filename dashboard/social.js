@@ -3,7 +3,7 @@
 const Social = (() => {
   const FILES = 'https://yupvlozyvvdectcwzzxb.supabase.co/storage/v1/object/public/social/';
   const at = (id) => document.getElementById(id), NET = {instagram: 'Instagram', tiktok: 'TikTok'};
-  const KIND = {trend: 'On a trend', 'how-to': 'How to', motivation: 'Motivation', promo: 'About the app'}, FORM = {picture: 'picture', carousel: 'carousel', video: 'video'};
+  const KIND = {trend: 'On a trend', 'how-to': 'How to', motivation: 'Motivation', promo: 'About the app'}, FORM = {picture: 'picture', carousel: 'carousel', video: 'video', story: 'Story'};
   const TOPIC = {football: 'Football', basketball: 'Basketball', kids: 'Kids and sport', format: 'Formats people are copying', calendar: 'Calendar'};
   let sb, data, timer;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -26,8 +26,8 @@ const Social = (() => {
   function media(p) {
     const box = make('div', 'so-media');
     p.media.forEach((m) => {
-      if (p.format === 'video') { const v = make('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = FILES + m.path + (p.cover_ms != null ? '#t=' + p.cover_ms / 1000 : ''); v.setAttribute('aria-label', m.alt || p.title); box.append(v); }
-      else { const i = make('img'); i.src = FILES + m.path; i.alt = m.alt || ''; i.loading = 'lazy'; i.width = 1080; i.height = 1350; box.append(i); }
+      if (m.path.endsWith('.mp4')) { const v = make('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = FILES + m.path + (p.cover_ms != null ? '#t=' + p.cover_ms / 1000 : ''); v.setAttribute('aria-label', m.alt || p.title); box.append(v); }
+      else { const i = make('img'); i.src = FILES + m.path; i.alt = m.alt || ''; i.loading = 'lazy'; i.width = 1080; i.height = p.format === 'story' ? 1920 : 1350; box.append(i); }
     });
     if (p.media.length > 1) { box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', `${p.media.length} pictures, scroll sideways`); }
     return box;
@@ -39,10 +39,10 @@ const Social = (() => {
     const [d1, dayIn] = field('Day', 'input', 'date', p.day), [d2, timeIn] = field('Time in Lisbon', 'input', 'time', p.time), [d3, capIn] = field('Caption', 'textarea', '', p.caption), row = make('div', 'so-when'), err = make('p', 'mb-err'), save = make('button', 'mb-btn', 'Save');
     dayIn.min = data.today; capIn.rows = 9; capIn.maxLength = 2200; save.type = 'submit'; err.setAttribute('role', 'alert'); err.id = id + 'err';
     [dayIn, timeIn, capIn].forEach((i) => i.setAttribute('aria-describedby', err.id));
-    row.append(d1, d2); const acts = make('div', 'so-acts'); acts.append(save, act('Cancel', back)); f.append(row, d3, err, acts);
+    d3.hidden = p.format === 'story'; row.append(d1, d2); const acts = make('div', 'so-acts'); acts.append(save, act('Cancel', back)); f.append(row, d3, err, acts);
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); err.textContent = '';
-      if (!capIn.value.trim()) { err.textContent = 'Write a caption.'; capIn.focus(); return; }
+      if (!d3.hidden && !capIn.value.trim()) { err.textContent = 'Write a caption.'; capIn.focus(); return; }
       if (!dayIn.value || !timeIn.value) { err.textContent = 'Pick a day and a time.'; (dayIn.value ? timeIn : dayIn).focus(); return; }
       save.disabled = true; save.textContent = 'Saving';
       const {error} = await sb.rpc('admin_social_post', {p_id: p.id, p_do: 'edit', p_day: dayIn.value, p_time: timeIn.value, p_caption: capIn.value});
@@ -54,7 +54,7 @@ const Social = (() => {
   }
   function detail(p) {
     const body = make('div', 'so-body'), text = make('div', 'so-text');
-    text.append(make('p', 'so-cap', p.caption));
+    text.append(p.caption ? make('p', 'so-cap', p.caption) : make('p', 'mb-sub', 'A Story has no caption, and is gone after a day.'));
     const why = make('p', 'mb-sub'); why.append(make('b', '', 'Why this, now. '), p.why); text.append(why);
     text.append(make('p', 'mb-sub', `Radar score ${p.score} of 100. Out of 5: right for our parents ${+p.fit}, talked about now ${+p.heat}, worth sending on ${+p.share}, leads to a sign-up ${+p.signup}.`));
     if (p.error) text.append(make('p', 'mb-err', p.error));
@@ -67,8 +67,8 @@ const Social = (() => {
     if (acts.childNodes.length) text.append(acts);
     if (open || p.status === 'unsure') {
       const d = make('details', 'so-hand'), s = make('summary', '', 'Post it by hand'), a = make('div', 'so-acts');
-      a.append(act('Copy caption', async (b) => { try { await navigator.clipboard.writeText(p.caption); flash(b, 'Copied'); } catch (e) { flash(b, "Couldn't copy"); } }));
-      p.media.forEach((m, i) => a.append(link(p.format === 'video' ? 'Save video' : p.media.length > 1 ? `Save ${i + 1}` : 'Save picture', FILES + m.path + '?download')));
+      if (p.caption) a.append(act('Copy caption', async (b) => { try { await navigator.clipboard.writeText(p.caption); flash(b, 'Copied'); } catch (e) { flash(b, "Couldn't copy"); } }));
+      p.media.forEach((m, i) => a.append(link(m.path.endsWith('.mp4') ? 'Save video' : p.media.length > 1 ? `Save ${i + 1}` : 'Save picture', FILES + m.path + '?download')));
       a.append(act("It's posted", (b) => change(b, {p_id: p.id, p_do: 'by_hand'}, 'Marked as posted')));
       d.append(s, a); text.append(d);
     }

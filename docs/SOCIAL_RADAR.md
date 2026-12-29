@@ -1,6 +1,6 @@
 # The social radar
 
-Every morning the radar looks at what people in football, basketball and kids' sport are talking about, plans posts for Instagram and TikTok, and draws them. The [Social view](https://myneball.com/dashboard#social) on the control centre shows the plan. Once Buffer is connected there, posts go out by themselves.
+Every morning the radar looks at what people in football, basketball and kids' sport are talking about, plans posts for Instagram and TikTok and Stories for Instagram, and draws them. The [Social view](https://myneball.com/dashboard#social) on the control centre shows the plan. Once Buffer is connected there, posts go out by themselves.
 
 ## How it fits together
 
@@ -32,7 +32,7 @@ To stop everything, press Pause posting, or run `update public.social_settings s
 1. **See how posts did.** Read the last 30 days of `social_posts` with `metrics`. After about 20 posts on a network, trust our own best times and formats over the table below.
 2. **Look around.** Matches today and in the next 3 days, Portuguese players abroad, national teams, kids' sport news, school dates, and formats people are copying this week. Use at least: abola.pt, record.pt, ojogo.pt, flashscore.pt, fpb.pt, fpf.pt, and a recent list of Instagram and TikTok trends.
 3. **Write signals.** Three to six, each with a source and the day it stops mattering. Written in plain English, because the page is in English.
-4. **Score ideas** and keep the plan full for the next 3 days: at most one new post a day on each network, two on a big match day.
+4. **Score ideas** and keep the plan full for the next 3 days: at most one new post a day on each network, two on a big match day, and one Story a day on Instagram, two on a match day.
 5. **Make the posts, look at every picture, then upload.** Watch the video frame by frame at the scene changes.
 6. **Insert the posts** and tell the owner what goes out today, when, for whom and why.
 
@@ -60,6 +60,20 @@ Parents in Portugal, in European Portuguese. Speak to grown-ups and never to chi
 
 For a match, post 2 hours before kick-off. For a result, the next morning at the latest. Published studies disagree about TikTok, so our own numbers win as soon as there are enough.
 
+### Stories
+
+A post finds new people. A Story is mostly seen by people who already follow or who tap the profile picture, so its job is to get a reply and send them to the link in the bio.
+
+- One a day of 2 or 3 frames, up to 5 for how the app works. On a match day, one before kick-off and one the next morning.
+- One idea in each frame. The first frame has to make sense alone, and the last one asks for one thing: a reply, the latest post, or the link in the bio.
+- Over a week, aim for three that ask a question, two that go with a match or a post, and one or two about the app. In 2026, replies to Stories more than doubled for small accounts ([Metricool](https://metricool.com/stories-instagram/)).
+- Start with these times, then trust our own numbers: 8:45 on the way to school, 17:00 to 18:30 around training, 20:00 to 20:45 after dinner.
+- Never repeat the words of a post from the same day.
+- Buffer sends the frames by itself, up to 10 in a row. Captions, polls, music and tappable links only work when somebody finishes the Story on a phone, so ask for a reply in the words and say the link is in the profile.
+- A Story is gone after a day. The one about how the app works should be kept as a Highlight, which has to be done in the Instagram app.
+
+In `social_posts` a Story has `format` `story`, `platform` `instagram`, its own `slug` and an empty `caption`.
+
 ### Copy
 
 - [AVOID_AI_TELLS.md](AVOID_AI_TELLS.md) applies here too. No emojis and no dashes.
@@ -72,7 +86,7 @@ For a match, post 2 hours before kick-off. For a result, the next morning at the
 
 ## Making a post
 
-`node social/studio/render.mjs post.json outdir` needs Playwright and ffmpeg. There are posts to copy in [social/examples](../social/examples). A post has `slides` for a carousel or a picture, `video` with `scenes` for a video, or both. `gif: true` also makes a GIF.
+`node social/studio/render.mjs post.json outdir` needs Playwright and ffmpeg. There are posts to copy in [social/examples](../social/examples). A post has `slides` for a carousel or a picture, `video` with `scenes` for a video, `story` for the frames of a Story, or any of them together. `gif: true` also makes a GIF.
 
 Each slide or scene has a `shot` (a picture) or a `move` (a short film, videos only), and the words on it:
 
@@ -90,6 +104,8 @@ It stops with an error if words don't fit, or if there's a dash or an emoji in t
 
 - **Objects** set the scene: `night-ball`, `goal-ahead`, `in-the-net`, `court-ball`, `hoop`, `sandals`, `seat`, `seat-belt`, `hallway`.
 - **The tactics table** explains a move. Violet counters are the kid's team, cream is the other team, and gold is the run or the pass: `table-shoulder`, `table-chase`, `table-hands`, `table-mates`, `table-call`, `table-coach`, and the move `dribble`.
+
+In a Story the words sit lower, so `seat`, `seat-belt`, `hallway`, `hoop` and `goal-ahead` get in their way.
 
 Use a picture once in a post, and never open two posts in a week with the same one. When none fits, make a new one in `social/shots/scenes.py`: it takes about a minute to render, and each one is a short function. Keep the subject in the lower half, and look at it full size before using it.
 
