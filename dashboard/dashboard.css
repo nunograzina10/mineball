@@ -62,6 +62,13 @@ body{margin:0;background:#0f0b1a}
 .mb-con li:before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;border:2px solid var(--dim)}.mb-con .on:before{background:var(--vio);border-color:var(--vio)}.mb-con .half:before{border-color:var(--vio)}.mb-con .on i{color:#b7a2ff}
 .mb-scroll{overflow-x:auto;margin-top:6px}.mb-t{width:100%;color:var(--ink);border-collapse:collapse;font-size:16px;line-height:1.35}.mb-t th{font-weight:400;font-size:15px;color:var(--mut);text-align:left;vertical-align:bottom}
 .mb-t td{color:var(--ink)}.mb-t th,.mb-t td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}.mb-t .r{text-align:right}.mb-t th.r{white-space:nowrap}.mb-t th:last-child,.mb-t td:last-child{padding-right:0}
+/* Words */
+.mb-filters input[type=search]{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--dim);border-radius:5px}.mb-filters input::placeholder{color:var(--mut)}.mb-filters input:focus-visible,.mb-word textarea:focus-visible{outline:2px solid var(--vio);outline-offset:1px}
+.mb-words{list-style:none;padding:0;border-top:1px solid var(--line)}.mb-view>#w-filters{margin-top:20px}.mb-view>#w-count{margin-top:16px}.mb-view>.mb-words{margin-top:10px}.mb-view>#w-more{margin-top:8px}.mb-words li{border-bottom:1px solid var(--line)}
+.mb .mb-words .row{display:block;width:100%;min-height:48px;padding:13px 0;overflow-wrap:anywhere}.mb-words .row span{display:block}.mb-words .en{color:var(--mut);font-size:15px}.mb-words .now{font-size:17px}@media(hover:hover){.mb .mb-words .row:hover .now{text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:4px}}
+.mb-words .tag{color:var(--mut);font-size:14px}.mb-words .tag.on{color:var(--gold)}
+.mb-word{padding:16px 0 18px;max-width:680px}.mb-word label{display:block;margin-bottom:8px;font-weight:600;overflow-wrap:anywhere}.mb-word textarea{display:block;width:100%;padding:11px 12px;font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:1px solid var(--dim);border-radius:5px;resize:vertical}.mb-word .mb-sub{margin-top:8px}
+.mb-word .acts{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.mb .mb-word .mb-btn{margin-top:0}
 @media(max-width:860px){
  .mb{padding:20px 20px 56px}.mb .mb-wm{height:30px}.mb h1{font-size:22px}.mb h2{font-size:32px}
  .mb-body{display:block;margin-top:14px}

@@ -245,6 +245,8 @@ function open(id, still) {
   if (!views.includes(id)) return;
   $$('.mb-view').forEach((v) => { v.hidden = v.id !== id; });
   $$('.mb-nav [data-go]').forEach((b) => { if (b.dataset.go === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  // On a phone the tabs scroll sideways, so bring this one into view.
+  $$('.mb-nav').forEach((n) => { const b = n.querySelector('[aria-current]'); n.scrollLeft = b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; });
   board.all();
   if (still) return;
   history.replaceState(null, '', '#' + id);
@@ -292,6 +294,7 @@ async function enter() {
   open(views.includes(start) ? start : 'overview', true);
   listInvites();
   Social.start(sb);
+  loadWords();
 }
 const tryEnter = () => enter().catch(() => gate('fail'));
 at('gate-retry').addEventListener('click', tryEnter);
@@ -351,6 +354,86 @@ at('invite-form').addEventListener('submit', async (e) => {
   if (error) { at('inv-error').textContent = "The link wasn't made. Check your connection and try again."; return; }
   at('inv-note').value = ''; at('inv-said').textContent = 'Link made'; listInvites(data);
 });
+// Words. The files in /lang ship with the site. What is saved here goes to Supabase and wins over them, with no deploy
+// (supabase/texts.sql). The English sentence is the name of each text, so it's what a change is saved under.
+const W = {lang: 'pt', find: '', show: '', open: '', n: 30, files: null, saved: null};
+const LANG = {pt: 'Portuguese', es: 'Spanish', en: 'English'};
+const plain = (key) => key.replace(/\|\w+$/, ''), where = (key) => (key.match(/\|(\w+)$/) || [])[1];
+const shipped = (key, lang = W.lang) => (W.files[lang] || {})[key] || plain(key);
+const mine = (key, lang = W.lang) => (W.saved[lang] || {})[key];
+const holes = (t) => [...new Set(t.match(/\{\w+\}/g) || [])], tags = (t) => t.match(/<\/?[a-z][^>]*>/gi) || [];
+const loose = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+async function loadWords() {
+  W.files = W.saved = null; at('w-list').replaceChildren(); at('w-count').textContent = 'Getting the texts.';
+  try {
+    const file = (l) => fetch(`/lang/${l}.json`, {cache: 'no-cache'}).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
+    const [pt, es, {data, error}] = await Promise.all([file('pt'), file('es'), sb.rpc('admin_texts')]);
+    if (error) throw error;
+    W.files = {pt, es}; W.saved = data; listWords();
+  } catch (e) { at('w-count').replaceChildren("The texts didn't load. ", button('Try again', loadWords)); }
+}
+function listWords() {
+  if (!W.saved) return;
+  const q = loose(W.find.trim()), keys = [...new Set([...Object.keys(W.files.pt), ...Object.keys(W.files.es)])];
+  const hits = keys.filter((k) => (W.show !== 'changed' || mine(k) != null) && (!q || loose(`${plain(k)}\n${shipped(k)}\n${mine(k) || ''}`).includes(q)));
+  at('w-count').textContent = hits.length ? `${plural(hits.length, 'text', 'texts')}${q || W.show ? '' : `, ${keys.filter((k) => mine(k) != null).length} changed here`}`
+    : W.show === 'changed' && !q ? `You haven't changed anything in ${LANG[W.lang]} yet.` : 'No text matches that.';
+  at('w-list').replaceChildren(...hits.slice(0, W.n).map(wordRow));
+  at('w-more').hidden = hits.length <= W.n;
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === W.lang)));
+  const see = at('w-see'); see.href = '/?lang=' + W.lang; see.textContent = `Open the app in ${LANG[W.lang]}`;
+}
+function wordRow(key) {
+  const li = make('li'), now = mine(key) ?? shipped(key);
+  if (W.open === key) { li.append(wordForm(key, now)); return li; }
+  const b = make('button', 'row'); b.type = 'button';
+  if (W.lang !== 'en') b.append(make('span', 'en', plain(key)));
+  b.append(make('span', 'now', now));
+  if (where(key)) b.append(make('span', 'tag', `For ${where(key)}`));
+  if (mine(key) != null) b.append(make('span', 'tag on', 'Changed here'));
+  b.addEventListener('click', () => { W.open = key; listWords(); const t = at('w-text'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); });
+  li.append(b); return li;
+}
+// What would break the text in the app, or nothing.
+function wordProblem(key, text) {
+  const need = holes(key), has = holes(text), gone = need.filter((h) => !has.includes(h)), odd = has.filter((h) => !need.includes(h));
+  if (!text) return 'Write something, or go back to the original.';
+  if (text.length > 1500) return 'Keep it under 1,500 letters.';
+  if (gone.length) return `Keep ${gone.join(' and ')} in the text. The app swaps it for the real thing.`;
+  if (odd.length) return `The app doesn't know ${odd.join(' or ')} here. Take it out.`;
+  if (tags(key).join() !== tags(text).join()) return tags(key).length ? `Keep ${[...new Set(tags(key))].join(' ')} as in the English.` : 'Take out the < > tags.';
+  return '';
+}
+function wordForm(key, now) {
+  const f = make('form', 'mb-word'), t = make('textarea'), err = make('p', 'mb-err'), acts = make('div', 'acts'), go = make('button', 'mb-btn', 'Save');
+  const label = make('label', '', W.lang === 'en' ? 'English' : `${LANG[W.lang]} for: ${plain(key)}`);
+  t.id = label.htmlFor = 'w-text'; t.value = now; t.lang = W.lang; t.rows = Math.min(8, Math.ceil(now.length / 34) + 1);
+  err.id = 'w-err'; err.setAttribute('role', 'alert'); t.setAttribute('aria-describedby', 'w-err'); go.type = 'submit';
+  const close = () => { W.open = ''; listWords(); };
+  const save = async (value, b, busy) => {
+    const lang = W.lang, was = b.textContent; b.disabled = true; b.textContent = busy;
+    const {error} = await sb.rpc('admin_save_text', {p_lang: lang, p_key: key, p_value: value});
+    if (error) { b.disabled = false; b.textContent = was; err.textContent = "That didn't save. Check your connection and try again."; return; }
+    if (value == null) delete W.saved[lang][key]; else (W.saved[lang] = W.saved[lang] || {})[key] = value;
+    if (W.open === key) W.open = ''; listWords(); at('w-count').textContent = value == null ? 'Back to the original.' : 'Saved. It shows the next time someone opens the app.';
+  };
+  acts.append(go, button('Cancel', close));
+  if (mine(key) != null) acts.append(button('Back to the original', (b) => save(null, b, 'Putting it back')));
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); const text = t.value.trim(), bad = wordProblem(key, text); err.textContent = bad;
+    if (bad) { t.focus(); return; }
+    if (text === (mine(key) ?? shipped(key))) { close(); return; }
+    save(text === shipped(key) ? null : text, go, 'Saving');
+  });
+  t.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  f.append(label, t);
+  if (mine(key) != null) f.append(make('p', 'mb-sub', `Original: ${shipped(key)}`));
+  f.append(err, acts); return f;
+}
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { W.lang = b.dataset.lang; W.open = ''; W.n = 30; listWords(); }));
+at('w-find').addEventListener('input', (e) => { W.find = e.target.value; W.open = ''; W.n = 30; listWords(); });
+at('w-show').addEventListener('change', (e) => { W.show = e.target.value; W.open = ''; W.n = 30; listWords(); });
+at('w-more').addEventListener('click', () => { W.n += 60; listWords(); });
 // Signing out in the app, in another tab, closes this page too.
 sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT' && !at('body').hidden) location.reload(); });
 tryEnter();

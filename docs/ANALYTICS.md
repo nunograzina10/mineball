@@ -40,6 +40,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 |---|---|---|
 | `stats_allowed` | A grown-up says yes | |
 | `sport_switched` | Football or basketball on the welcome page | `sport` |
+| `language_changed` | A language picked on the welcome page or in Settings | `to` (en, pt or es) |
 | `demo_started` | Try it with Leo | `sport` |
 | `signup_started`, `signin_started` | The account screen is opened | `from` |
 | `sso_started` | Continue with Google or Apple | `provider` |

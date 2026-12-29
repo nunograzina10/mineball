@@ -51,7 +51,7 @@ Over a week, aim for about two posts on a trend, two that teach something, one t
 
 ### Who and when
 
-Parents in Portugal, in European Portuguese. Speak to grown-ups and never to children. English and Spanish can follow, with `lang`.
+Parents in Portugal, in European Portuguese. Speak to grown-ups and never to children. In Portuguese the sport is always "basket" or "basketball", in pictures, captions and hashtags (`#basket`, `#minibasket`), and never "basquete", "básquete" or "basquetebol". English and Spanish can follow, with `lang`.
 
 | | Start with (Lisbon time) | Avoid |
 |---|---|---|

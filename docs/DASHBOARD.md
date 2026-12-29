@@ -25,6 +25,10 @@ Tickets has a form that makes a link such as `https://myneball.com/?invite=MB7F3
 
 Shows what the social radar plans to post, and sends it through Buffer. It has its own functions, table and file. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
 
+## Changing the words
+
+Words lists every text in the app in the three languages. A change is live as soon as it's saved. The functions behind it are in [supabase/texts.sql](../supabase/texts.sql). See [LANGUAGES.md](LANGUAGES.md).
+
 ## What isn't on it
 
 - **Failed requests and waiting times.** They're in the Supabase logs, which need a secret key to read. The Health view links there.
