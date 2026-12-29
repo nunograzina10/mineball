@@ -293,6 +293,7 @@ async function enter() {
   const start = location.hash.slice(1);
   open(views.includes(start) ? start : 'overview', true);
   listInvites();
+  Social.start(sb);
   loadWords();
 }
 const tryEnter = () => enter().catch(() => gate('fail'));

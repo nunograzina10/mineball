@@ -1,0 +1,75 @@
+{
+ "name": "2026-12-29-derbi",
+ "slides": [
+  {
+   "shot": "night-ball",
+   "h": "Hoje há dérbi.\nDá-lhes uma missão.",
+   "p": "Três coisas para os miúdos procurarem no Benfica-Sporting, às 20:45.",
+   "mark": true
+  },
+  {
+   "shot": "table-shoulder",
+   "h": "Quem espreita por cima do ombro?",
+   "p": "Contem quantas vezes um médio olha para trás antes de receber.",
+   "n": 1
+  },
+  {
+   "shot": "table-chase",
+   "h": "Quem corre logo atrás da bola?",
+   "p": "Quando uma equipa a perde, contem até cinco. Já a recuperou?",
+   "n": 2
+  },
+  {
+   "shot": "table-hands",
+   "h": "Quem dá a mão a um adversário?",
+   "p": "Vale a dobrar se estiver a perder.",
+   "n": 3
+  },
+  {
+   "shot": "in-the-net",
+   "h": "No próximo treino, uma destas é para eles.",
+   "p": "O Myneball dá-lhes três objetivos pequenos antes de cada treino e de cada jogo.",
+   "link": "myneball.com"
+  }
+ ],
+ "video": {
+  "cover": 1.2,
+  "gif": true,
+  "scenes": [
+   {
+    "shot": "night-ball",
+    "h": "Hoje há dérbi.\nDá-lhes uma missão.",
+    "p": "Três coisas para os miúdos procurarem.",
+    "dur": 3.2
+   },
+   {
+    "shot": "table-shoulder",
+    "h": "Quem espreita por cima do ombro?",
+    "p": "Antes de a bola chegar.",
+    "n": 1,
+    "dur": 3.3
+   },
+   {
+    "shot": "table-chase",
+    "h": "Quem corre logo atrás da bola?",
+    "p": "Contem até cinco.",
+    "n": 2,
+    "dur": 3.2
+   },
+   {
+    "shot": "table-hands",
+    "h": "Quem dá a mão a um adversário?",
+    "p": "Vale a dobrar se estiver a perder.",
+    "n": 3,
+    "dur": 3.3
+   },
+   {
+    "shot": "in-the-net",
+    "h": "Amanhã, uma destas é para eles.",
+    "p": "Três objetivos pequenos antes de cada treino e jogo.",
+    "link": "myneball.com",
+    "dur": 3.2
+   }
+  ]
+ }
+}

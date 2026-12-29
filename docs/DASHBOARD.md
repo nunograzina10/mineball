@@ -21,6 +21,10 @@ Tickets has a form that makes a link such as `https://myneball.com/?invite=MB7F3
 - If the link has no places left or was stopped, the app says so and the family carries on with the free plan.
 - You see how many families used each link, not who.
 
+## Social
+
+Shows what the social radar plans to post, and sends it through Buffer. It has its own functions, table and file. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
+
 ## Changing the words
 
 Words lists every text in the app in the three languages. A change is live as soon as it's saved. The functions behind it are in [supabase/texts.sql](../supabase/texts.sql). See [LANGUAGES.md](LANGUAGES.md).
