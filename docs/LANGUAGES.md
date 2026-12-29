@@ -28,6 +28,7 @@ People see the change the next time they open the app. "Back to the original" un
 
 - Portuguese from Portugal and Spanish from Spain, with tu and tú for kids and grown-ups.
 - Season Ticket is Cartão de Época and Abono de Temporada. Did it, Almost and Not yet are Feito, Quase, Ainda não and Hecho, Casi, Todavía no.
+- In Portuguese the sport is called basket or basketball, never basquetebol or basquete.
 - [AVOID_AI_TELLS.md](AVOID_AI_TELLS.md) applies in every language.
 
 ## Still in English
