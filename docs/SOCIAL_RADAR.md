@@ -25,7 +25,7 @@ Every morning the radar looks at what people in football, basketball and kids' s
 
 We post through Buffer because TikTok keeps posts from unreviewed apps private.
 
-To stop everything, press Pause posting, or run `update public.social_settings set autopost = false;`
+To stop everything, press Pause posting, or run `update public.social_settings set autopost = false where id;`
 
 ## The daily run
 
