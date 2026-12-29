@@ -66,6 +66,7 @@
     <button type="button" data-go="signups"><span class="n">Sign-ups</span><span class="f"><b data-draw="o-new">—</b> new in the last 28 days</span><span class="c" data-draw="m-signups"></span></button>
     <button type="button" data-go="tickets"><span class="n">Tickets</span><span class="f"><b data-draw="o-paid">—</b> on a Season Ticket, test mode</span><span class="c" data-draw="m-tickets"></span></button>
     <button type="button" data-go="messages"><span class="n">Messages</span><span class="f"><b data-draw="o-confirmed">—</b> of <i data-draw="o-sent">—</i> confirmed their email</span><span class="c" data-draw="m-messages"></span></button>
+    <button type="button" data-go="social"><span class="n">Social</span><span class="f"><b data-draw="o-views">—</b> views on posts from the last 28 days</span><span class="c" data-draw="m-social"></span></button>
     <button type="button" data-go="health"><span class="n">Health</span><span class="f"><b data-draw="h-answer">—</b> for the database to answer just now</span><span class="c"></span></button>
   </div>
   <p class="mb-sub">Your own accounts and test accounts are counted too. The demo with Leo isn't.</p>
@@ -204,10 +205,16 @@
     <div><label class="lb" for="so-key">Buffer key</label><input id="so-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="so-key-error"><p class="mb-err" id="so-key-error" role="alert"></p></div>
     <div><button type="submit" class="mb-btn">Connect</button></div>
   </form>
+  <div id="so-results">
+    <div class="so-top"><h3>Results</h3><div class="mb-seg" role="group" aria-label="Period for the results"><button type="button" data-so-range="7">7 days</button><button type="button" data-so-range="28">4 weeks</button><button type="button" data-so-range="56">8 weeks</button></div></div>
+    <div id="so-sum"></div>
+    <div id="so-chart" hidden><h4 id="so-chart-title"></h4><p class="mb-key"><span class="k-vio">Instagram</span><span class="k-lil">TikTok</span></p><div class="mb-chart" data-draw="so-views"></div></div>
+    <p class="mb-sub" id="so-notes"></p>
+  </div>
   <div><h3>Today</h3><div id="so-today" class="so-list"></div></div>
   <div><h3>Coming up</h3><div id="so-next" class="so-list"></div></div>
   <div><h3>What the radar saw</h3><ul class="so-saw" id="so-saw"></ul></div>
-  <div><h3>How posts did</h3><div id="so-past"></div></div>
+  <div><h3>Post by post</h3><div id="so-past"></div></div>
   <p class="mb-sr" id="so-said" role="status"></p>
 </section>
 
@@ -249,7 +256,7 @@
     <li class="half"><b>Payments</b><i>Test mode</i><p>Stripe still uses test links, so no money has moved.</p></li>
     <li class="half"><b>Usage stats</b><i>In PostHog</i><p>Collected in PostHog's EU cloud from grown-ups who said yes. Visits, funnels and replays are in <a href="https://eu.posthog.com" target="_blank" rel="noopener">PostHog</a> and not on this page yet. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/ANALYTICS.md" target="_blank" rel="noopener">What is counted</a></p></li>
     <li class="half"><b>Emails</b><i>Results not counted</i><p>Sent through Resend from hello@myneball.com. Deliveries, opens and bounces are in Resend and not on this page yet.</p></li>
-    <li class="half"><b>Social posts</b><i>Needs Buffer</i><p>Planned every morning and kept in Supabase. They go out once Buffer is connected in <button type="button" class="mb-link" data-go="social">Social</button>. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/SOCIAL_RADAR.md" target="_blank" rel="noopener">How the radar works</a></p></li>
+    <li class="on"><b>Social posts</b><i>Live</i><p>Planned every morning, and sent to Instagram and TikTok through Buffer. Buffer brings back the counts once a day, for 30 days after a post, and they show in <button type="button" class="mb-link" data-go="social">Social</button>. It doesn't give follower totals or profile visits. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/SOCIAL_RADAR.md" target="_blank" rel="noopener">How the radar works</a></p></li>
     <li class="off"><b>Feedback</b><i>Not counted</i><p>Goes to support@myneball.com by email. To count it here, the form has to save to Supabase too.</p></li>
   </ul>
 </section>

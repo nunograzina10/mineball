@@ -23,7 +23,12 @@ Tickets has a form that makes a link such as `https://myneball.com/?invite=MB7F3
 
 ## Social
 
-Shows what the social radar plans to post, and sends it through Buffer. It has its own functions, table and file. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
+Shows how posts did and what the social radar plans next, and sends it through Buffer. It has its own functions, table and file. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
+
+- **Results** adds up `metrics` in `social_posts` over 7 days, 4 weeks or 8 weeks. A post counts on the day it went out, so its column keeps growing for a while.
+- Buffer refreshes the counts once a day, for 30 days after a post. The `social` function collects them.
+- A count the network doesn't give stays empty. TikTok often reports 0 reach on a video with many views, so a reach of 0 is treated as not given.
+- Posts put up by hand aren't in Buffer, so they have no counts.
 
 ## Changing the words
 
@@ -32,6 +37,8 @@ Words lists every text in the app in the three languages. A change is live as so
 ## What isn't on it
 
 - **Failed requests and waiting times.** They're in the Supabase logs, which need a secret key to read. The Health view links there.
+- **Followers and profile visits.** Buffer's API only has counts for each post. The totals are in the Instagram and TikTok apps.
+- **Visits and sign-ups from social.** These need PostHog, using the links in the bios. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
 - **Email results.** Deliveries, opens and bounces are in Resend.
 - **Visits, demos and checkouts.** These need PostHog. See [ANALYTICS.md](ANALYTICS.md).
 

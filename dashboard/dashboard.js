@@ -168,6 +168,10 @@ board.draw('trend', (el) => { const r = ok('weeks'); r ? columns(el, r, {H: 150,
 board.draw('buckets', (el) => { const r = ok('buckets'); if (!r) return say(el, wait('buckets')); const p = board.params(), wk = p.range > 28;
   columns(el, r, {H: 230, key: 'from', parts: [['training', 'var(--vio)'], ['matches', 'var(--gold)']], tick: day, numbers: true, picked: p.on, tip: (d) => `${wk ? 'Week of ' : ''}${day(d.from)}: ${d.training} training, ${d.matches} matches`,
     pick: (d) => { const on = `${d.from}/${d.to}`; board.setParams({on: p.on === on ? '' : on}); if (p.on !== on) jump('#log'); }}); });
+const nets = [['instagram', 'var(--vio)'], ['tiktok', '#c3b1ff']], seen = (d) => `${d.instagram.toLocaleString('en-GB')} on Instagram, ${d.tiktok.toLocaleString('en-GB')} on TikTok`;
+board.draw('so-views', (el) => { const r = Social.results(); if (r) columns(el, r, {H: 230, key: 'from', parts: nets, tick: day, numbers: true, tip: (d) => `${Social.range() > 28 ? 'Week from ' : ''}${day(d.from)}: ${seen(d)}`}); });
+board.draw('m-social', (el) => { const r = Social.results(28); if (r && Social.month() != null) columns(el, r, {H: 44, key: 'from', parts: nets, tip: (d) => `${day(d.from)}: ${seen(d)}`}); else el.replaceChildren(); });
+board.draw('o-views', (el) => { const n = Social.month(); el.textContent = n == null ? '\u2014' : n.toLocaleString('en-GB'); });
 board.draw('dots', (el) => { const o = ok('overview'); el.replaceChildren(); el.classList.toggle('bar', !!o && !!o[0] && o[0].families > 40); if (!o || !o[0]) return;
   const {families: n, active_7d: a} = o[0]; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${a} of ${n} families`);
   if (n > 40) { const i = make('i', 'y'); i.style.width = 100 * a / n + '%'; el.append(i); } else for (let i = 0; i < n; i++) el.append(make('i', i < a ? 'y' : '')); });
@@ -293,7 +297,7 @@ async function enter() {
   const start = location.hash.slice(1);
   open(views.includes(start) ? start : 'overview', true);
   listInvites();
-  Social.start(sb);
+  Social.start(sb, () => ['so-views', 'm-social', 'o-views'].forEach((n) => board.draw(n)));
   loadWords();
 }
 const tryEnter = () => enter().catch(() => gate('fail'));

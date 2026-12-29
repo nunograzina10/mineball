@@ -5,7 +5,7 @@ const Social = (() => {
   const at = (id) => document.getElementById(id), NET = {instagram: 'Instagram', tiktok: 'TikTok'};
   const KIND = {trend: 'On a trend', 'how-to': 'How to', motivation: 'Motivation', promo: 'About the app'}, FORM = {picture: 'picture', carousel: 'carousel', video: 'video', story: 'Story'};
   const TOPIC = {football: 'Football', basketball: 'Basketball', kids: 'Kids and sport', format: 'Formats people are copying', calendar: 'Calendar'};
-  let sb, data, timer;
+  let sb, data, timer, range = 28, redraw = () => {};
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const act = (text, on) => { const b = make('button', 'mb-act', text); b.type = 'button'; b.addEventListener('click', () => on(b)); return b; };
   const day = (s) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
@@ -112,18 +112,55 @@ const Social = (() => {
       if (g.source_url && /^https:\/\//.test(g.source_url)) f.append(link(new URL(g.source_url).hostname.replace('www.', ''), g.source_url));
       t.append(f); li.append(dots, t); return li;
     }) : [make('li', 'mb-sub', 'Nothing yet. The radar looks every morning.')]);
-    drawPast(past, today);
+    drawPast(past, today); drawResults();
+  }
+  // The counts come from Buffer, which asks Instagram and TikTok once a day. A count a network doesn't give is left empty, never
+  // shown as 0. TikTok often says 0 reach on a video with hundreds of views, so a 0 there counts as not given.
+  const num = (p, ...k) => { const f = k.find((x) => p.metrics && p.metrics[x] != null); return f ? Math.round(p.metrics[f]) : null; };
+  const reach = (p) => num(p, 'reach') || null, views = (p) => num(p, 'views', 'impressions') ?? reach(p);
+  const early = (p) => Date.now() - Date.parse(p.sent_at) < 864e5 && !Object.values(p.metrics || {}).some(Boolean);
+  const counted = (p) => p.status === 'live' && !!p.metrics && !early(p), show = (n) => n == null ? '' : n.toLocaleString('en-GB');
+  const back = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
+  const sum = (rows, f) => { const all = rows.map(f).filter((n) => n != null); return all.length ? all.reduce((a, b) => a + b, 0) : null; };
+  const during = (n) => data.posts.filter((p) => p.status === 'live' && p.day > back(data.today, n) && p.day <= data.today);
+
+  function drawResults() {
+    const rows = during(range), got = rows.filter(counted), waiting = rows.filter((p) => !counted(p) && !p.by_hand).length, hand = rows.filter((p) => p.by_hand).length;
+    document.querySelectorAll('[data-so-range]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.soRange) === range)));
+    const total = make('p', 'so-total'), rest = make('dl', 'so-rest'), notes = [], many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+    if (got.length) total.append(make('b', '', show(sum(got, views) ?? 0)), make('span', '', `views on ${many(got.length, 'post', 'posts')}`));
+    else total.append(make('span', '', rows.length ? 'No counts yet. The first ones come in about a day after a post goes out.' : 'Nothing went out in this time.'));
+    [['Likes', (p) => num(p, 'reactions', 'likes')], ['Comments', (p) => num(p, 'comments')], ['Shares', (p) => num(p, 'shares', 'reposts')], ['Saves', (p) => num(p, 'saves')], ['New followers', (p) => num(p, 'follows')]].forEach(([name, f]) => {
+      const n = sum(got, f); if (n == null) return; const d = make('div'); d.append(make('dt', '', name), make('dd', '', show(n))); rest.append(d);
+    });
+    at('so-sum').replaceChildren(total, ...rest.children.length ? [rest] : []);
+    if (got.length && waiting) notes.push(`${many(waiting, 'newer post has', 'newer posts have')} no counts yet.`);
+    if (hand) notes.push(`${many(hand, 'post', 'posts')} you put up by hand can't be counted.`);
+    if (got.some((p) => num(p, 'follows') != null)) notes.push('New followers only counts people who followed from an Instagram feed post.');
+    at('so-notes').textContent = notes.join(' ');
+    at('so-chart').hidden = !got.length; at('so-chart-title').textContent = range > 28 ? 'Views, by the week a post went out' : 'Views, by the day a post went out';
+    redraw();
+  }
+  // One row for each day, or each week over 8 weeks.
+  function buckets(n) {
+    const step = n > 28 ? 7 : 1, got = during(n).filter(counted);
+    return Array.from({length: n / step}, (_, i) => {
+      const from = back(data.today, n - 1 - i * step), to = back(from, -step), inside = got.filter((p) => p.day >= from && p.day < to), of = (k) => sum(inside.filter((p) => p.platform === k), views) || 0;
+      return {from, instagram: of('instagram'), tiktok: of('tiktok')};
+    });
   }
   function drawPast(past, today) {
     const rows = [...today.filter((p) => p.status === 'live'), ...past], box = at('so-past');
-    if (!rows.length) { box.replaceChildren(make('p', 'mb-sub', 'Reach, shares and saves show here the day after a post goes out.')); return; }
-    const wrap = make('div', 'mb-scroll'), t = make('table', 'mb-t'), h = t.createTHead().insertRow(), b = t.createTBody(), pick = (m, ...k) => { const f = k.find((x) => m && m[x] != null); return f ? Math.round(m[f]).toLocaleString('en-GB') : ''; };
-    ['Day', 'Post', 'Seen', 'Shares', 'Saves'].forEach((n, i) => h.append(make('th', i > 1 ? 'r' : '', n)));
+    if (!rows.length) { box.replaceChildren(make('p', 'mb-sub', 'Each post shows here with its counts, from the day after it goes out.')); return; }
+    const wrap = make('div', 'mb-scroll'), t = make('table', 'mb-t'), h = t.createTHead().insertRow(), b = t.createTBody();
+    const cols = [['Views', views], ['Reach', reach, 'wide'], ['Likes', (p) => num(p, 'reactions', 'likes')], ['Comments', (p) => num(p, 'comments'), 'wide'], ['Shares', (p) => num(p, 'shares', 'reposts')], ['Saves', (p) => num(p, 'saves')]];
+    h.append(make('th', '', 'Post')); cols.forEach(([n, , c]) => h.append(make('th', 'r ' + (c || ''), n))); h.querySelectorAll('th').forEach((c) => { c.scope = 'col'; });
     rows.slice(0, 40).forEach((p) => {
-      const r = b.insertRow(), name = make('td'), done = p.status === 'live';
-      r.append(make('td', '', new Date(p.day + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'})), name);
-      name.append(p.live_url && /^https:\/\//.test(p.live_url) ? link(p.title, p.live_url) : p.title, make('span', 'so-small', `${NET[p.platform]}, ${p.time}${done ? p.by_hand ? ', by hand' : '' : '. ' + state(p)}`));
-      [pick(p.metrics, 'reach', 'viewers', 'views', 'impressions'), pick(p.metrics, 'shares', 'reposts'), pick(p.metrics, 'saves')].forEach((v) => r.append(make('td', 'r', v)));
+      const r = b.insertRow(), name = make('td'), done = p.status === 'live', watched = num(p, 'averageTimeWatched');
+      const when = new Date(p.day + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+      const extra = !done ? '. ' + state(p) : p.by_hand ? ', by hand' : !counted(p) ? '. No counts yet' : watched ? `. Watched for ${watched} s on average` : '';
+      name.append(p.live_url && /^https:\/\//.test(p.live_url) ? link(p.title, p.live_url) : p.title, make('span', 'so-small', `${NET[p.platform]} ${FORM[p.format]}, ${when}${extra}`));
+      r.append(name); cols.forEach(([, f, c]) => r.append(make('td', 'r ' + (c || ''), done && counted(p) ? show(f(p)) : '')));
     });
     wrap.append(t); box.replaceChildren(wrap);
   }
@@ -145,5 +182,8 @@ const Social = (() => {
     if (error) { err.textContent = "The key wasn't saved. Check your connection and try again."; return; }
     key.value = ''; tell('Connected'); load();
   });
-  return {start(client) { sb = client; load(); }};
+  document.querySelectorAll('[data-so-range]').forEach((b) => b.addEventListener('click', () => { range = Number(b.dataset.soRange); if (data) drawResults(); }));
+  // dashboard.js draws the columns, so they match the other views and wait until they're on screen.
+  return {start(client, again) { sb = client; redraw = again; load(); }, results: (n) => data ? buckets(n || range) : null, range: () => range,
+    month: () => { if (!data) return null; const got = during(28).filter(counted); return got.length ? sum(got, views) ?? 0 : null; }};
 })();
