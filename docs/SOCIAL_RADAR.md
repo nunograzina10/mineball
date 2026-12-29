@@ -7,7 +7,7 @@ Every morning the radar looks at what people in football, basketball and kids' s
 | Part | Where | What it does |
 |---|---|---|
 | Plan | `social_signals` and `social_posts` in Supabase ([social-radar.sql](../supabase/social-radar.sql)) | What the radar saw, and every post with its time, caption, marks and results |
-| Studio | [social/studio](../social/studio) | Draws pictures and videos with the app's own players and goals |
+| Studio | [social/studio](../social/studio) | Puts the words over the photographs in [social/shots](../social/shots), as pictures and videos |
 | Posting | [supabase/functions/social](../supabase/functions/social/index.ts) | Woken every 5 minutes. Sends due posts to Buffer and collects links and results |
 | Page | `dashboard/social.js` | Shows the plan. Edit, hold, skip, post by hand, pause, connect Buffer |
 
@@ -33,7 +33,7 @@ To stop everything, press Pause posting, or run `update public.social_settings s
 2. **Look around.** Matches today and in the next 3 days, Portuguese players abroad, national teams, kids' sport news, school dates, and formats people are copying this week. Use at least: abola.pt, record.pt, ojogo.pt, flashscore.pt, fpb.pt, fpf.pt, and a recent list of Instagram and TikTok trends.
 3. **Write signals.** Three to six, each with a source and the day it stops mattering. Written in plain English, because the page is in English.
 4. **Score ideas** and keep the plan full for the next 3 days: at most one new post a day on each network, two on a big match day.
-5. **Draw, look at every picture, then upload.** Watch the video frame by frame at the scene changes.
+5. **Make the posts, look at every picture, then upload.** Watch the video frame by frame at the scene changes.
 6. **Insert the posts** and tell the owner what goes out today, when, for whom and why.
 
 Never change a post the owner edited, held or skipped. If something planned has gone stale, skip it and say so.
@@ -70,18 +70,35 @@ For a match, post 2 hours before kick-off. For a result, the next morning at the
 - Don't promise results, and don't invent parents, numbers or quotes.
 - Say "começar é grátis". Only push the Season Ticket once checkout takes real payments (`MB_CONFIG` in `index.html` has test links until then).
 
-## Drawing a post
+## Making a post
 
-`node social/studio/render.mjs post.json outdir` needs Playwright and ffmpeg. The JSON is in [social/examples](../social/examples). A post has `slides` for a carousel or a picture, `video` for a video, or both. `gif: true` also makes a GIF.
+`node social/studio/render.mjs post.json outdir` needs Playwright and ffmpeg. There are posts to copy in [social/examples](../social/examples). A post has `slides` for a carousel or a picture, `video` with `scenes` for a video, or both. `gif: true` also makes a GIF.
 
-- `cover`: a goal's drawing with a headline and a line under it
-- `play`: a goal played out, with an optional number
-- `say`: a line struck through, and what to say instead
-- `end`: the last thing to do, with the address
+Each slide or scene has a `shot` (a picture) or a `move` (a short film, videos only), and the words on it:
 
-`goal` is the id of a goal in `index.html`. It stops with an error if words don't fit, or if there's a dash or an emoji in them.
+- `h` is the headline and `p` the line under it.
+- `n` puts a gold number in front, for steps that have an order.
+- `was` is what people usually say, struck through above the headline.
+- `mark: true` shows the logo, on the first slide. `link` shows the address, on the last.
+- In a video, `dur` is seconds. For a move, `from` is where in the film to start and `speed` how fast it runs.
 
-GIFs are for chats and by-hand posts, because Instagram and TikTok take video. Trending sounds can't be added through Buffer, so videos carry our own drum beat. To use a trending sound, post by hand and add it in TikTok.
+It stops with an error if words don't fit, or if there's a dash or an emoji in them.
+
+### The look
+
+**No kids, drawn or real.** The owner asked for something more premium than the app's players. Every picture is one real object, lit like a night match, with a dark space above it for the words.
+
+- **Objects** set the scene: `night-ball`, `goal-ahead`, `in-the-net`, `court-ball`, `hoop`, `sandals`, `seat`, `seat-belt`, `hallway`.
+- **The tactics table** explains a move. Violet counters are the kid's team, cream is the other team, and gold is the run or the pass: `table-shoulder`, `table-chase`, `table-hands`, `table-mates`, `table-call`, `table-coach`, and the move `dribble`.
+
+Use a picture once in a post, and never open two posts in a week with the same one. When none fits, make a new one in `social/shots/scenes.py`: it takes about a minute to render, and each one is a short function. Keep the subject in the lower half, and look at it full size before using it.
+
+```sh
+uv venv -p 3.13 /tmp/bl && uv pip install -p /tmp/bl/bin/python bpy==5.3.1 numpy
+/tmp/bl/bin/python social/shots/scenes.py night-ball social/shots --spp 36
+```
+
+GIFs are for chats and by-hand posts, because Instagram and TikTok take video. Trending sounds can't be added through Buffer, so videos carry a low pulse of our own. To use a trending sound, post by hand and add it in TikTok.
 
 ## Uploading and inserting
 

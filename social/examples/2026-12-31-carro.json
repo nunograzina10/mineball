@@ -1,35 +1,29 @@
 {
  "name": "2026-12-31-carro",
- "lang": "pt",
- "sport": "football",
  "slides": [
   {
-   "kind": "cover",
-   "goal": "m7",
+   "shot": "seat-belt",
    "h": "Três frases para deixar em 2026",
-   "p": "Costumam sair no carro, a caminho de casa."
+   "p": "Costumam sair no carro, a caminho de casa.",
+   "mark": true
   },
   {
-   "kind": "say",
-   "goal": "m7",
-   "was": "Porque é que não passaste a bola?",
-   "h": "Gostei de te ver jogar."
+   "shot": "table-call",
+   "h": "“Gostei de te ver jogar.”",
+   "was": "Porque é que não passaste a bola?"
   },
   {
-   "kind": "say",
-   "goal": "t4",
-   "was": "Perderam porque não correram.",
-   "h": "Falamos do jogo ou pomos música?",
-   "tail": "30%"
+   "shot": "seat",
+   "h": "“Falamos do jogo ou pomos música?”",
+   "was": "Perderam porque não correram."
   },
   {
-   "kind": "say",
-   "goal": "m2",
-   "was": "No próximo tens de marcar.",
-   "h": "Vi-te ajudar o teu colega."
+   "shot": "table-mates",
+   "h": "“Vi-te ajudar o teu colega.”",
+   "was": "No próximo tens de marcar."
   },
   {
-   "kind": "end",
+   "shot": "goal-ahead",
    "h": "Repara numa coisa boa. Diz só essa.",
    "p": "No Myneball escreves-lhe uma mensagem depois do jogo, e ela fica guardada.",
    "link": "myneball.com"

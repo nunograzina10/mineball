@@ -1,44 +1,39 @@
 {
  "name": "2027-01-02-devagar",
- "lang": "pt",
- "sport": "football",
  "video": {
-  "cover": 2.6,
+  "cover": 1,
   "gif": true,
   "scenes": [
    {
-    "kind": "play",
-    "goal": "d5",
+    "move": "dribble",
     "h": "Passar por alguém sem fazer nenhum truque",
     "p": "Dos 8 aos 12 anos.",
-    "dur": 4.4,
-    "wait": 0.1
+    "dur": 2.8,
+    "speed": 0.4,
+    "size": 128
    },
    {
-    "kind": "play",
-    "goal": "d5",
+    "move": "dribble",
     "h": "Devagar, devagar...",
     "p": "O defesa acalma e fica à espera.",
     "dur": 2.6,
-    "wait": 0.3,
-    "speed": 0.7
+    "from": 1.1,
+    "speed": 0.5
    },
    {
-    "kind": "play",
-    "goal": "d5",
+    "move": "dribble",
     "h": "Já!",
     "p": "Uma arrancada curta chega.",
-    "dur": 2.6,
-    "wait": 0.1,
-    "from": 1.6,
-    "speed": 0.8
+    "dur": 2.5,
+    "from": 2.4,
+    "speed": 0.76
    },
    {
-    "kind": "end",
+    "shot": "hallway",
     "h": "Experimentem no corredor.",
     "p": "Tu fazes de defesa. Depois é tentar uma vez no treino.",
     "link": "myneball.com",
-    "dur": 3
+    "dur": 3.2
    }
   ]
  }

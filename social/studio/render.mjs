@@ -1,14 +1,14 @@
 // Turns a post written as JSON into the files Instagram and TikTok take: pictures and carousels (1080x1350), videos
-// (1080x1920) and a small GIF. The players, pitch and ball are drawn by the app's own code in index.html, so a post
-// always looks like the app does today.
+// (1080x1920) and a small GIF. The photographs come from social/shots, and the words go on top.
 //
-//   node social/studio/render.mjs social/posts/2026-12-29-derbi.json out/
+//   node social/studio/render.mjs social/examples/2026-12-29-derbi.json out/
 //
 // What a post can hold is in docs/SOCIAL_RADAR.md. Needs Playwright with Chromium, and ffmpeg for video.
 import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {beat} from './sound.mjs';
@@ -21,8 +21,14 @@ if (!file) { console.error('Usage: render.mjs post.json [folder]'); process.exit
 const post = JSON.parse(readFileSync(file, 'utf8')), out = resolve(outArg);
 mkdirSync(out, {recursive: true});
 
-// The app's script sits in a block, so nothing in it can be reached from outside. The studio opens the block.
-const page$ = readFileSync(join(root, 'index.html'), 'utf8').replace(/<script>\n\{\n/, '<script>\n').replace(/\n\}\n<\/script>\s*<\/body>/, '\n</script></body>');
+const shots = join(root, 'social/shots'), logo = readFileSync(join(root, 'index.html'), 'utf8').match(/const WORDMARK=\(\)=>`(<svg[\s\S]*?<\/svg>)`/)[1];
+const page$ = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400&display=block"><div id="studio"></div><script>const LOGO=${JSON.stringify(logo).replace(/</g, '\\u003c')}</script>`;
+// A move is kept as a short film and taken apart into frames here.
+const moves = mkdtempSync(join(tmpdir(), 'moves-'));
+for (const m of new Set((post.video?.scenes || []).map((s) => s.move).filter(Boolean))) {
+  mkdirSync(join(moves, m)); const [code] = await once(spawn('ffmpeg', ['-loglevel', 'error', '-i', join(shots, m + '.mp4'), '-vf', 'scale=1080:1920:flags=lanczos', '-q:v', '2', join(moves, m, '%04d.jpg')], {stdio: 'inherit'}), 'close');
+  if (code) throw new Error('No move called ' + m);
+}
 const css = readFileSync(join(here, 'studio.css'), 'utf8'), draw = readFileSync(join(here, 'studio.js'), 'utf8');
 
 const browser = await playwright.chromium.launch();
@@ -31,15 +37,16 @@ async function open(w, h) {
   page.on('pageerror', (e) => { console.error('Page error:', e.message); process.exitCode = 1; });
   await page.route('**/*', (r) => {
     const u = new URL(r.request().url());
-    if (u.hostname === 'studio.local') return u.pathname === '/' ? r.fulfill({contentType: 'text/html', body: page$}) : r.abort();
+    if (u.href === 'https://studio.local/') return r.fulfill({contentType: 'text/html', body: page$});
+    const f = u.hostname === 'studio.local' && u.pathname.match(/^\/(shots|moves)\/([\w-]+(?:\/\d+)?\.jpg)$/), path = f && join(f[1] === 'shots' ? shots : moves, f[2]);
+    if (path) { if (!existsSync(path)) { console.error('No photograph: ' + f[2]); process.exitCode = 1; return r.abort(); } return r.fulfill({path}); }
     return /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) ? r.continue() : r.abort();
   });
-  await page.goto('https://studio.local/?preview');
-  await page.evaluate(() => { document.body.innerHTML = '<div id="studio"></div>'; });
+  await page.goto('https://studio.local/');
   await page.addStyleTag({content: css});
   await page.addScriptTag({content: draw});
   await page.evaluate((p) => Studio.start(p), post);
-  const ok = await page.evaluate(async () => { await Promise.all(['700 40px "Barlow Condensed"', '600 40px "Barlow Condensed"', '400 40px Barlow', '600 40px Barlow'].map((f) => document.fonts.load(f))); return document.fonts.check('700 40px "Barlow Condensed"'); });
+  const ok = await page.evaluate(async () => { await Promise.all(['600 40px "Barlow Condensed"', '400 40px Barlow'].map((f) => document.fonts.load(f))); return document.fonts.check('600 40px "Barlow Condensed"'); });
   if (!ok) throw new Error('Barlow did not load. Check the connection to Google Fonts.');
   return page;
 }
@@ -61,7 +68,7 @@ if (post.slides) {
 if (post.video) {
   const page = await open(1080, 1920), fps = 30, total = await page.evaluate(() => Studio.length()), frames = Math.round(total * fps);
   const wav = join(out, post.name + '.wav'), mp4 = join(out, post.name + '.mp4');
-  writeFileSync(wav, beat(total, await page.evaluate(() => Studio.hits())));
+  writeFileSync(wav, beat(total, await page.evaluate(() => Studio.cuts())));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-i', wav,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-vf', 'scale=in_range=pc:out_range=tv', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4], {stdio: ['pipe', 'inherit', 'inherit']});
   const seen = new Set();
@@ -86,4 +93,5 @@ if (post.video) {
   }
 }
 await browser.close();
+rmSync(moves, {recursive: true});
 console.log(made.join('\n'));
