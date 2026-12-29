@@ -56,7 +56,8 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `onboarding_completed` | The phone is handed to the player | `plan` |
 | `goals_locked` | Three goals set for a session | `type`, `sport`, `scheduled`, `replanned` |
 | `session_checked_in` | Check-in finished | `type`, `sport`, `goals_done`, `goals`, `stars`, `level_up`, `new_medals`, `reward_unlocked`, `sessions` |
-| `reward_added`, `reward_given`, `message_saved`, `next_session_set`, `custom_goal_added` | Grown-up actions | `type` on `next_session_set` |
+| `reward_added`, `reward_given`, `message_saved`, `next_session_set`, `custom_goal_added` | Grown-up actions | `type` on `next_session_set`, `about` (`goal` or `own`) on `message_saved` |
+| `message_thanked` | The player said thanks for a message | |
 | `billing_portal_opened`, `plan_cancelled` | Managing the plan | `mode` on `plan_cancelled` |
 | `signed_out`, `account_deleted` | The PostHog id is reset straight after | |
 | `landing_try_answered` | A goal answered in the try-it card on the landing page | `goal` (1 to 3), `answer`, `all_answered` |
