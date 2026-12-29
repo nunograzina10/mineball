@@ -66,11 +66,12 @@ h1{position:relative;z-index:1;pointer-events:none;font-family:var(--disp);font-
  <h1 id="h">This page went over the bar</h1>
  <div class="wair"></div>
  <button type="button" class="wshoot" id="shoot" aria-label="Take another shot"><i></i><span id="hint"></span></button>
- <p class="lead">There's nothing at this address. The link may be old, or a letter got mixed up on the way.</p>
+ <p class="lead" id="lead">There's nothing at this address. The link may be old, or a letter got mixed up on the way.</p>
  <div class="cta"><a class="go" id="go" href="/">Go to Myneball</a>
- <p class="tell">Did one of our links bring you here? Tell us at <a href="mailto:support@myneball.com">support@myneball.com</a></p></div>
+ <p class="tell" id="tell">Did one of our links bring you here? Tell us at <a href="mailto:support@myneball.com">support@myneball.com</a></p></div>
  <p class="sr" role="status" id="say"></p>
 </main>
+<script src="/lang/lang.js"></script>
 <script>
 {
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -280,16 +281,25 @@ return{
 }})();
 
 // ---------- The page ----------
-const $=i=>document.getElementById(i),btn=$('shoot'),hint=$('hint');let sport='football';
+const $=i=>document.getElementById(i),btn=$('shoot'),hint=$('hint');let sport='football',back=false;
 // Someone with a player on this phone goes back to their goals, and sees their own sport.
 try{const db=JSON.parse(localStorage.getItem('mineball.v1'))||{},kids=db.kids||[],k=kids.find(x=>x.id===db.cur)||kids[0];
- if((k?k.sport:db.sport)==='basketball')sport='basketball';if(k)$('go').textContent='Back to my goals'}catch(e){}
-if(sport==='basketball')$('h').textContent='This page went over the backboard';
+ if((k?k.sport:db.sport)==='basketball')sport='basketball';if(k)back=true}catch(e){}
+// The English is already on the page, so the words only change for the other languages or an edited text.
+const words=()=>{document.title=tt('Page not found | Myneball');btn.setAttribute('aria-label',tt('Take another shot'));
+ $('h').textContent=sport==='basketball'?tt('This page went over the backboard'):tt('This page went over the bar');
+ $('lead').textContent=tt("There's nothing at this address. The link may be old, or a letter got mixed up on the way.");
+ $('go').textContent=back?tt('Back to my goals'):tt('Go to Myneball');
+ $('tell').innerHTML=tt('Did one of our links bring you here? Tell us at {mail}',{mail:'<a href="mailto:support@myneball.com">support@myneball.com</a>'})};
+// Nothing shows in English first when the words are still on their way.
+if(Lang.code!=='en')document.body.style.visibility='hidden';
 if(RM())btn.hidden=true;
 const say=t=>{hint.innerHTML=t;btn.classList.add('say')};
-const start=()=>SCENE.mount($('scene'),sport,missed=>{if(missed)say('Tap to<br>shoot again');else{say('That one<br>went in');$('say').textContent='That one went in.'}});
+const start=()=>SCENE.mount($('scene'),sport,missed=>{if(missed)say(tt('Tap to<br>shoot again'));else{say(tt('That one<br>went in'));$('say').textContent=tt('That one went in.')}});
 // The scene is fitted around the headline, so it waits for the lettering.
-Promise.race([document.fonts?document.fonts.load('700 56px "Barlow Condensed"'):0,new Promise(r=>setTimeout(r,900))]).then(start,start);
+const font=Promise.race([document.fonts?document.fonts.load('700 56px "Barlow Condensed"'):0,new Promise(r=>setTimeout(r,900))]).catch(()=>{});
+Promise.all([font,Lang.ready.then(()=>{words();document.body.style.visibility=''})]).then(start,start);
+Lang.onchange=()=>{words();SCENE.fit()};
 btn.addEventListener('click',e=>{if(SCENE.busy())return;btn.classList.remove('say');$('say').textContent='';e.detail?SCENE.shoot(e.clientX,e.clientY):SCENE.shoot()});
 document.addEventListener('visibilitychange',()=>SCENE.show(!document.hidden));
 }
