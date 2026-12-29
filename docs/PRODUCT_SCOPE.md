@@ -12,7 +12,7 @@ Kids aged 5 to 12 at local clubs often get little individual coaching or feedbac
 2. **During:** goals are short enough to remember ("Call for the ball once by shouting the name of your teammate").
 3. **After:** kid and parent check in on each goal: Did it / Almost / Not yet, and how it felt. Stars are earned for effort too, never only for success.
 4. **Rewards:** stars, level-ups with football titles, badges, a streak, a celebration screen, and real-life rewards the parent sets ("50 stars = pick dinner").
-5. **Parent area (PIN):** the player's week (what went well, a message about it, one thing to ask on the way home), a skill grid, session history, manage rewards. The player sees the message full screen, says thanks, and keeps it in the album.
+5. **Parent area (PIN):** the player's week (what went well, a message about it, one thing to ask on the way home), a skill grid, session history, manage rewards. The player sees the message full screen, says thanks, and keeps it in My season.
 
 ## MVP features
 - Player profiles (several kids per device), emoji avatar, age, position
