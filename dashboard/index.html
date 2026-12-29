@@ -211,6 +211,17 @@
     <div id="so-chart" hidden><h4 id="so-chart-title"></h4><p class="mb-key"><span class="k-vio">Instagram</span><span class="k-lil">TikTok</span></p><div class="mb-chart" data-draw="so-views"></div></div>
     <p class="mb-sub" id="so-notes"></p>
   </div>
+  <div id="sv">
+    <h3>From social to Myneball</h3>
+    <div class="mb-funnel" id="sv-steps"><p class="mb-sub">Loading</p></div>
+    <form id="sv-connect" class="mb-form" hidden novalidate>
+      <p class="mb-sub">Connect PostHog to see how many people came from Instagram and TikTok, signed up and bought a Season Ticket. Make a <a href="https://eu.posthog.com/settings/user-api-keys" target="_blank" rel="noopener">personal key in PostHog</a> for this project only, with read access to Query and nothing else, and paste it here.</p>
+      <div><label class="lb" for="sv-key">PostHog key</label><input id="sv-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="sv-key-error"><p class="mb-err" id="sv-key-error" role="alert"></p></div>
+      <div><button type="submit" class="mb-btn">Connect</button></div>
+    </form>
+    <p class="mb-sub" id="sv-note" hidden>Follows people who first came from social in the period above. Only those who said yes to usage stats are counted, so the real numbers are higher.</p>
+    <button type="button" class="mb-act" id="sv-off" hidden>Disconnect PostHog</button>
+  </div>
   <div><h3>Today</h3><div id="so-today" class="so-list"></div></div>
   <div><h3>Coming up</h3><div id="so-next" class="so-list"></div></div>
   <div><h3>What the radar saw</h3><ul class="so-saw" id="so-saw"></ul></div>
@@ -256,7 +267,7 @@
     <li class="half"><b>Payments</b><i>Test mode</i><p>Stripe still uses test links, so no money has moved.</p></li>
     <li class="half"><b>Usage stats</b><i>In PostHog</i><p>Collected in PostHog's EU cloud from grown-ups who said yes. Visits, funnels and replays are in <a href="https://eu.posthog.com" target="_blank" rel="noopener">PostHog</a> and not on this page yet. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/ANALYTICS.md" target="_blank" rel="noopener">What is counted</a></p></li>
     <li class="half"><b>Emails</b><i>Results not counted</i><p>Sent through Resend from hello@myneball.com. Deliveries, opens and bounces are in Resend and not on this page yet.</p></li>
-    <li class="on"><b>Social posts</b><i>Live</i><p>Planned every morning, and sent to Instagram and TikTok through Buffer. Buffer brings back the counts once a day, for 30 days after a post, and they show in <button type="button" class="mb-link" data-go="social">Social</button>. It doesn't give follower totals or profile visits. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/SOCIAL_RADAR.md" target="_blank" rel="noopener">How the radar works</a></p></li>
+    <li class="on"><b>Social posts</b><i>Live</i><p>Planned every morning, and sent to Instagram and TikTok through Buffer. Buffer brings back the counts once a day, for 30 days after a post, and they show in <button type="button" class="mb-link" data-go="social">Social</button>. It doesn't give follower totals or profile visits. Visits, sign-ups and Season Tickets from social come from PostHog, once a key is added there. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/SOCIAL_RADAR.md" target="_blank" rel="noopener">How the radar works</a></p></li>
     <li class="off"><b>Feedback</b><i>Not counted</i><p>Goes to support@myneball.com by email. To count it here, the form has to save to Supabase too.</p></li>
   </ul>
 </section>
@@ -264,6 +275,7 @@
 <script src="vendor/d3-7.9.2.min.js"></script>
 <script src="vendor/supabase-2.121.0.js"></script>
 <script src="social.js"></script>
+<script src="visits.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

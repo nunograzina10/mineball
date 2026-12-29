@@ -2625,7 +2625,9 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
   setInvite(null);if(saved)await this.sb.auth.updateUser({data:{invite:null}}).catch(()=>{})})().finally(()=>{this.inviting=null})},
  redirect(){return location.origin+ROOT},
  async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,lang:Lang.code,consent_at:new Date().toISOString(),...(INVITE?{invite:INVITE}:{})},emailRedirectTo:this.redirect()}});
-  if(error)throw error;if(!data.session)return 'confirm';await this.adopt(data.user)},
+  if(error)throw error;
+  // The confirmation email often opens in another browser, so stats learn who signed up here. A used email comes back without identities.
+  if(!data.session){if(data.user?.identities?.length)Stats.who(data.user.id);return 'confirm'}await this.adopt(data.user)},
  async signIn(email,pw){this.need();const{data,error}=await this.sb.auth.signInWithPassword({email,password:pw});
   if(error)throw new Error(/invalid/i.test(error.message)?tt("That email and password don't match."):error.message);await this.adopt(data.user)},
  async sso(provider){this.need();const{error}=await this.sb.auth.signInWithOAuth({provider,options:{redirectTo:this.redirect()}});if(error)throw error},
@@ -2694,7 +2696,7 @@ const Stats={ready:false,full:false,view:null,id:null,
  tag(p){return DB.account?.demo?{...p,demo:true}:p},
  track(ev,props){if(this.ready)posthog.capture(ev,this.tag(props||{}))},
  // The parent account only. Never the email, a name or anything about a player.
- who(){if(!this.ready||!this.full)return;const id=Cloud.user?.id;
+ who(id=Cloud.user?.id){if(!this.ready||!this.full)return;
   if(id&&id!==this.id){this.id=id;posthog.identify(id,{plan:isPremium()?'season_ticket':'free',players:DB.kids.length,cloud:true})}},
  forget(){if(this.ready){this.id=null;posthog.reset()}},
  // A screen view, as a $pageview with the screen in the path. Onboarding counts each card.

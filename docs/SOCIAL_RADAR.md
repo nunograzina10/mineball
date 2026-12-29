@@ -156,3 +156,7 @@ Put these in the bios, so PostHog can tell them apart:
 - TikTok: `https://myneball.com/?utm_source=tiktok&utm_medium=social`
 
 Only visitors who accept statistics are counted.
+
+The Social view shows how many of them made an account, added a player, started checkout and bought a Season Ticket. A person counts under the network and the day of their first visit from social, and only what they did after it. A link without `utm_source` still counts when Instagram or TikTok shows as the referrer. The app's own test card doesn't count as a sale.
+
+To set it up, run `supabase/social-visits.sql`, then paste a PostHog personal key on the page. Make it for this project only, with read access to Query and nothing else. It's kept in the Supabase Vault and can't be read back.

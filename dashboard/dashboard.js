@@ -297,7 +297,8 @@ async function enter() {
   const start = location.hash.slice(1);
   open(views.includes(start) ? start : 'overview', true);
   listInvites();
-  Social.start(sb, () => ['so-views', 'm-social', 'o-views'].forEach((n) => board.draw(n)));
+  Social.start(sb, () => { ['so-views', 'm-social', 'o-views'].forEach((n) => board.draw(n)); Visits.draw(Social.range()); });
+  Visits.start(sb);
   loadWords();
 }
 const tryEnter = () => enter().catch(() => gate('fail'));

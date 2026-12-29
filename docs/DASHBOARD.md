@@ -29,6 +29,7 @@ Shows how posts did and what the social radar plans next, and sends it through B
 - Buffer refreshes the counts once a day, for 30 days after a post. The `social` function collects them.
 - A count the network doesn't give stays empty. TikTok often reports 0 reach on a video with many views, so a reach of 0 is treated as not given.
 - Posts put up by hand aren't in Buffer, so they have no counts.
+- **From social to Myneball** comes from PostHog through `admin_social_visits()` ([supabase/social-visits.sql](../supabase/social-visits.sql)). See [SOCIAL_RADAR.md](SOCIAL_RADAR.md#counting-sign-ups).
 
 ## Changing the words
 
@@ -38,7 +39,6 @@ Words lists every text in the app in the three languages. A change is live as so
 
 - **Failed requests and waiting times.** They're in the Supabase logs, which need a secret key to read. The Health view links there.
 - **Followers and profile visits.** Buffer's API only has counts for each post. The totals are in the Instagram and TikTok apps.
-- **Visits and sign-ups from social.** These need PostHog, using the links in the bios. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
 - **Email results.** Deliveries, opens and bounces are in Resend.
 - **Visits, demos and checkouts.** These need PostHog. See [ANALYTICS.md](ANALYTICS.md).
 
