@@ -38,6 +38,15 @@ To stop everything, press Pause posting, or run `update public.social_settings s
 
 Never change a post the owner edited, held or skipped. If something planned has gone stale, skip it and say so.
 
+### The afternoon check
+
+At about 16:45 the radar takes a second, shorter look, in time for the evening posts.
+
+1. Look for news since the morning, then read every post due before noon tomorrow against it.
+2. Correct, hold or skip anything the news has overtaken.
+3. Swap in a new idea only if it scores at least 10 more than the post it replaces, and there's time to draw it and check it. Move the replaced post to a free day if it will still be true then.
+4. Keep to the same number of posts a day. If nothing changed, say nothing.
+
 ### Marks, from 0 to 5
 
 Score is `fit * 6 + heat * 5 + share * 5 + signup * 4`, out of 100. Below 60, don't post it.
