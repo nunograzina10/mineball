@@ -442,17 +442,20 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 [data-skin=midnight] .sibs .on{box-shadow:0 0 0 2px var(--neon),0 0 12px rgba(176,107,255,.55)}
 .swpk{position:fixed;top:38%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;pointer-events:none;font-family:var(--disp);font-weight:700;font-size:19px;color:var(--ink);max-width:90px;text-align:center;line-height:1.05}
 /* The grown-up's message, rolling under the home header */
-.nroll{display:flex;align-items:center;gap:12px;margin:22px 0 -6px;padding:10px 0;border-top:1px solid rgba(var(--cr),.12);border-bottom:1px solid rgba(var(--cr),.12)}
-.nfrom{flex:none;font-size:12px;font-weight:600;color:var(--gold);padding-right:12px;border-right:2px solid var(--gold);line-height:1.2;max-width:90px}
-.ntrack{flex:1;overflow:hidden;text-align:left;cursor:default}
-.nrun{display:inline-flex;white-space:nowrap}
-.nrun q{quotes:none;font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.15;color:var(--cream)}
-.ntrack.roll .nrun q{padding-right:48px}
-.ntrack.roll .nrun{animation:nroll linear infinite}
-.ntrack.roll.paused .nrun{animation-play-state:paused}
-@keyframes nroll{to{transform:translateX(calc(-1 * var(--nw)))}}
-@media (prefers-reduced-motion:reduce){.nrun{white-space:normal;display:block}}
-.home-top:has(.nroll)+.next,.home-top:has(.nroll)+.hgrid .next{padding-top:40px}
+/* Words somebody said to the player. The violet field is the speech bubble, so no figure has to say them. */
+.said{position:relative;background:#5a2fd6;color:#fff;padding:22px 18px 24px;margin:0 -18px 34px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.said::after{content:"";position:absolute;left:32px;bottom:-21px;border:11px solid transparent;border-top-color:#5a2fd6;border-left-color:#5a2fd6}
+.said.full{min-height:max(260px,calc(100svh - 340px))}
+.said p,.said textarea{margin:0;font-family:var(--disp);font-weight:700;font-size:38px;line-height:1;overflow-wrap:anywhere;text-wrap:balance}
+.said .m{font-size:46px}.said .l{font-size:62px;line-height:.95}.said .xl{font-size:88px;line-height:.9}
+.said span{font-weight:600;font-size:16px;color:#e6dcff}
+.said textarea{display:block;width:100%;border:0;border-bottom:3px solid #a98bff;border-radius:0;background:none;color:#fff;resize:none;overflow:hidden;padding:0 0 8px;text-wrap:wrap}
+.said textarea::placeholder{color:#c9b8fb;opacity:1}.said.wr{min-height:max(240px,calc(100svh - 520px));padding-top:calc(22px + env(safe-area-inset-top))}
+.said textarea:focus{outline:0;border-color:#fff}.said .ferr{color:#fff}
+.said.on{margin:14px 0 26px;padding:14px 16px 15px;gap:8px;border-radius:14px 14px 14px 0}
+.said.on::after{left:0;bottom:-15px;border-width:8px}
+.said.on p{font-size:26px;line-height:1.05}.said.on span{font-size:14px}
+.alb .said.on{margin:14px 0 4px}.alb .said.on::after{display:none}
 .vs{display:flex;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vs>div{flex:1;padding:14px 0 14px 16px}.vs>div:first-child{padding-left:0}.vs>div+div{border-left:1px solid var(--line)}
 .vs b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;line-height:1}
@@ -496,7 +499,6 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .home-top.flat::before{display:none}
 .home-top.flat h1{font-size:28px}.home-top.flat .lvl{font-size:13px;color:rgba(var(--cr),.72);font-weight:500}
 .home-top.flat .hst{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600}
-.home-top.flat .nroll{margin:12px 0 0}
 .home-top.flat .demobar{margin:-4px 0 10px;padding-bottom:4px}
 .home-top.flat .sibw .lab{margin-bottom:4px}
 .bdw{margin:0 -18px 26px;padding:0 18px 10px;border-bottom:1px solid #2c2442}
@@ -600,9 +602,6 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .ashelf .link{min-height:44px}
 .sech small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--mut);margin-left:6px}
 /* Grown-ups: a weekly sheet */
-.lead2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.lead2 b{font-family:var(--disp);font-weight:700;font-size:92px;line-height:.85}
-.lead2 em{font-style:normal;font-family:var(--disp);font-weight:700;font-size:38px;color:var(--mut)}
 .form{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));gap:9px 6px;align-items:center;font-size:13px;margin-top:4px}
 .form .h{text-align:center;color:var(--mut);font-size:12px}
 .form .pip{margin:0 auto}
@@ -611,9 +610,6 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .skl .r .bar>i{background:var(--g2)}
 .skl .r.best .bar>i{background:var(--gold)}
 .skl .r span:last-child{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
-.rng{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--tabbg)}
-.rng button{padding:6px 12px;min-height:36px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mut)}
-.rng button[aria-pressed=true]{color:var(--ink)}.rng .mv{background:var(--sf)}
 /* Season Ticket drawn as a ticket */
 .ticket{margin:14px 0 18px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22))}
 .tk-main{padding:18px 18px 12px;border-radius:20px 20px 0 0;background:var(--tbg,var(--g));color:var(--cream)}
@@ -657,7 +653,7 @@ body:has(.nav) #app{--col:920px;padding-bottom:64px}
 [data-skin=midnight] .nav{background:#120d20;border-color:#2c2442}
 /* Home: the goals lead on the left, the week and the next reward sit beside them */
 .hgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:56px;align-items:start}
-.next,.home-top:has(.nroll)+.hgrid .next{margin:-36px 0 0;padding:34px 34px 28px;border:1px solid var(--line);border-radius:28px 28px 28px 8px}
+.next{margin:-36px 0 0;padding:34px 34px 28px;border:1px solid var(--line);border-radius:28px 28px 28px 8px}
 [data-skin=midnight] .next{border:1px solid #2c2442}
 .next h2{font-size:52px}
 .hside{padding-top:4px}
@@ -780,10 +776,10 @@ body.jlock{overflow:hidden}
 [data-skin=midnight] .cpk-sw .sw.on{border-color:#17112a;box-shadow:0 0 0 2px var(--neon),0 0 10px rgba(176,107,255,.5)}
 .card .cpk-sw .sw.on{border-color:var(--sf)}
 /* ===== The pill behind a chosen tab. It carries data-m, so it slides from the old tab to the new one ===== */
-.nav button,.tabs button,.rng button{position:relative;isolation:isolate}
+.nav button,.tabs button{position:relative;isolation:isolate}
 .mv{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--g)}
 /* Press: down fast, back a little slower. The glitch stays with celebrations */
-.chip,.type,.opt,.pick,.pad button,.kchip,.tabs button,.rng button{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.chip,.type,.opt,.pick,.pad button,.kchip,.tabs button{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .chip:active,.type:active,.opt:active,.pick:active,.pad button:active,.kchip:active{transform:scale(.96);transition-duration:.06s}
 .x{min-width:44px;min-height:44px;display:grid;place-items:center}
 .pin i{transition:transform .22s cubic-bezier(.3,1.6,.5,1),background .12s}.pin i.on{transform:scale(1.18)}
@@ -826,6 +822,11 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .trail{display:flex;align-items:center;margin:11px 0 0}
 .trail .pip{width:18px;height:18px}.trail u{flex:0 1 44px;height:2px;background:var(--line);transform-origin:left}
 .trail.up .pip:last-child{box-shadow:0 0 10px rgba(var(--gr),.5)}
+.pbody .proud h2{font-size:44px;line-height:.98;margin:0}.proud .mut{margin:12px 0 18px}
+.pthen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 18px;font-size:15px;font-weight:600;color:#cfc8e2}.pthen .pip{width:20px;height:20px}.pthen u{width:30px;height:2px;background:var(--gold)}
+.sgrid{width:100%;border-collapse:collapse;table-layout:fixed}.sgrid th{font-weight:500;font-size:13px;line-height:1.15;color:var(--mut);padding:0 1px 8px;vertical-align:bottom}
+.sgrid th:first-child{width:84px;text-align:left}.sgrid tbody th{font-weight:600;font-size:14px;color:var(--ink);padding:0;vertical-align:middle}.sgrid td{height:38px;text-align:center;padding:0}
+.sgrid .pip{display:inline-block;width:18px;height:18px;margin:0 1px;vertical-align:middle}.sgrid .none{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--line);vertical-align:middle}
 .askq{margin:0;font-family:var(--disp);font-weight:700;font-size:28px;line-height:1.08;text-wrap:balance}
 .askq+p{margin:10px 0 0;color:#cfc8e2;font-size:15px}
 .skl .few{color:var(--mut);font-weight:500}
@@ -2551,10 +2552,18 @@ const joinList=item=>(b,l,r,mine)=>{const by=a=>new Map((a||[]).map(x=>[x.id??JS
  for(const id of new Set([...R.keys(),...L.keys()])){const x=L.get(id),y=R.get(id),z=B.get(id);
   if(x&&y)out.push(item(z,x,y,mine));else if(!z||!same(x||y,z))out.push(x||y)}
  return out};
-const lastTouch=k=>Math.max(k.created||0,k.active?.created||0,k.note?.date||0,...(k.sessions||[]).map(x=>x.date||0));
+// Messages are kept in k.notes, one entry each: who it is from, the words, the session it is about and when the player said
+// thanks. k.note is a copy of the newest one, because phones with an older page open and the control centre still read it.
+// A message saved by such a phone only sits in k.note, so it is moved into the list here.
+function tidyNotes(k){k.notes=k.notes||[];const n=k.note;if(!n||!n.text)return;const id='n'+(n.date||0);if(k.notes.some(x=>x.id===id))return;
+ const s=[...(k.sessions||[])].reverse().find(x=>x.date<=(n.date||0));k.notes.push({id,from:n.from||'',text:n.text,date:n.date||0,sid:s?s.id:null});k.notes.sort((a,b)=>a.date-b.date)}
+function newestNote(k){const n=k.notes[k.notes.length-1];k.note=n?{from:n.from,text:n.text,date:n.date}:null}
+function addNote(k,from,text,sid){const date=Date.now();k.notes=[...(k.notes||[]),{id:'n'+date,from,text,date,sid:sid||null}];newestNote(k)}
+const noteDue=k=>(k.notes||[]).find(n=>!n.seen);
+const lastTouch=k=>Math.max(k.created||0,k.active?.created||0,k.note?.date||0,...(k.notes||[]).map(x=>x.seen||0),...(k.sessions||[]).map(x=>x.date||0));
 const starSum=k=>(k.sessions||[]).reduce((n,x)=>n+(x.stars||0),0);
 function joinKid(b,l,r,mine){if(!b)mine=lastTouch(l)>lastTouch(r);
- const k=joinObj(b,l,r,mine,{sessions:joinList(join1),customGoals:joinList(join1),rewards:joinList(joinObj),badges:joinObj});
+ const k=joinObj(b,l,r,mine,{sessions:joinList(join1),customGoals:joinList(join1),rewards:joinList(joinObj),notes:joinList(joinObj),badges:joinObj});tidyNotes(k);k.notes.sort((x,y)=>x.date-y.date);
  k.sessions.sort((x,y)=>x.date-y.date);
  // Stars follow the check-ins that were kept, so none are lost or counted twice.
  const side=mine?l:r;k.stars=(side.stars||0)+starSum(k)-starSum(side);
@@ -2742,7 +2751,7 @@ function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
 let save=function(){saveLocal();Cloud.push()}
 const kid=()=>DB.kids.find(k=>k.id===DB.cur);
 const signedIn=()=>!!(Cloud.user||(DB.account&&!DB.account.demo));
-DB.kids.forEach(k=>{(k.sessions||[]).forEach(x=>{if(x.type==='tour')x.type='game'});if(k.active&&k.active.type==='tour')k.active.type='game';if(!k.kit)k.kit=KITS[0];if(!k.sport)k.sport='football';if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text)});
+DB.kids.forEach(k=>{(k.sessions||[]).forEach(x=>{if(x.type==='tour')x.type='game'});if(k.active&&k.active.type==='tour')k.active.type='game';if(!k.kit)k.kit=KITS[0];if(!k.sport)k.sport='football';if(!k.num)k.num=10;(k.rewards||[]).forEach(r=>r.name=strip(r.name));if(k.note)k.note.text=strip(k.note.text);tidyNotes(k)});
 function strip(s){return String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim()}
 if(!DB.account&&DB.kids.length)DB.account={name:'',email:'',role:''};
 // Midnight is the only style. Older saves may still carry a skin choice, so drop it.
@@ -2891,7 +2900,7 @@ function stepBack(){const s=UI.screen;
  if($('.jsheet')){jClose();return}
  if(s==='ob')ACT.obback();else if(s==='plan')UI.plan?.goals?ACT.pback():go('home');else if(s==='checkin')ACT.ciback();else if(s==='celebrate')ACT.album();
  else if(s==='premium')ACT.parentBack();else if(s==='checkout')UI.coFrom==='ob'?ACT.obticket():go('premium');else if(s==='paid')UI.coFrom==='ob'?ACT.obdone():ACT.parentBack();
- else if(s==='feedback')ACT.fbback();else if(s==='auth')UI.pinReset?ACT.pinback():go('welcome');else if(s==='newkid')UI.edit?go('parent'):ACT.back();else go('home')}
+ else if(s==='feedback')ACT.fbback();else if(s==='auth')UI.pinReset?ACT.pinback():go('welcome');else if(s==='message')go('parent');else if(s==='newkid')UI.edit?go('parent'):ACT.back();else go('home')}
 addEventListener('popstate',()=>{if(PREVIEW||!INSIDE)return;INSIDE=false;if(ROOTS.includes(UI.screen)&&!$('.jsheet')){history.back();return}stepBack();holdBack()});
 function go(screen,extra={}){hush();const from=UI.screen,was=mRects();GOING=true;if(screen==='home'||screen==='trophies'){UI.bi=0;UI.alb=null}UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);GOING=false;NY=0;enter(from,UI.screen,!!was.goal);mPlay(was)}
 const NEON=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2900,7 +2909,7 @@ function glitch(el){el.classList.remove('glitching');void el.offsetWidth;el.clas
 let TWT=null;
 function twitchLoop(){clearTimeout(TWT);TWT=setTimeout(()=>{if(NEON()&&!document.hidden){const vis=[...document.querySelectorAll('.gl')].filter(el=>{const b=el.getBoundingClientRect();return b.height>0&&b.top>=0&&b.bottom<=innerHeight&&!el.classList.contains('glitching')});if(vis.length)glitch(vis[Math.floor(Math.random()*vis.length)])}twitchLoop()},6000+Math.random()*9000)}
 // Grown-up screens hold still: this is where parents read results and pay.
-const CALM=['parent','pin','premium','checkout','paid','feedback'];
+const CALM=['parent','message','pin','premium','checkout','paid','feedback'];
 function markGlitch(){if(!NEON()||CALM.includes(UI.screen))return;document.querySelectorAll('.top h1,.oh,.hero h1,.whero h1,.cele h1,.cstep h1,.wplay h2,.wdiff h2,.wend h2,.card h2').forEach(el=>{el.classList.add('gl');el.dataset.text=el.innerText})}
 
 const catIc=cat=>{const c=CAT[cat]||CATS[0];return `<div class="ic" style="background:${c.c};color:${c.t}">${I(c.i)}</div>`};
@@ -3537,15 +3546,12 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
   <div class="sheet${wo&&UI.warmJust?' wjust':''}" id="wsheet">${wo?a.goals.map(row).join(''):''}</div>
   ${over?'':`<div class="center" data-mt="replan"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
-// The grown-up's message rolls slowly across the gap under the header, at the owner's request. A tap pauses or restarts it.
-// It only rolls when the text is too long to fit, and never under reduced motion, where it wraps instead.
-function noteRoll(k){const n=k.note;if(!n||!n.text)return '';
- return `<div class="nroll" role="note"><span class="nfrom">From ${esc(n.from||'your grown-up')}</span><button class="ntrack" data-act="nroll" aria-label="${esc(n.text)}"><span class="nrun"><q>${esc(n.text)}</q></span></button></div>`}
-// Called after each render: starts the roll if the message overflows.
-function armRoll(){const t=$('.ntrack');if(!t)return;const run=t.firstElementChild;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches||run.scrollWidth<=t.clientWidth+2)return;
- const q=run.firstElementChild;run.insertAdjacentHTML('beforeend',`<q aria-hidden="true">${q.innerHTML}</q>`);
- const w=q.getBoundingClientRect().width+48;run.style.setProperty('--nw',w+'px');run.style.animationDuration=Math.round(w/38)+'s';t.classList.add('roll')}
+// A message from the grown-up takes the whole of home until the player says thanks. After that it stays in the album, on the
+// page of the training or match it was about. Messages wait their turn, oldest first.
+const saidSize=t=>t.length<22?'xl':t.length<48?'l':t.length<90?'m':'';
+const noteFrom=n=>esc(n.from||'Your grown-up');
+const noteFull=n=>`<section class="said full" aria-label="A message for you"><p class="${saidSize(n.text)}">${esc(n.text)}</p><span>${noteFrom(n)}</span></section>
+ <button class="btn out" data-act="thanks" data-id="${n.id}">Thanks${n.from?', '+esc(n.from):''}</button>`;
 // ---------- Players side by side ----------
 // Players on one account sit side by side on home, in the order they were added. The strip at the top right shows all of
 // them with the one on screen lit, and a tap on another switches. On a phone, a sideways swipe anywhere on home (apart
@@ -3591,16 +3597,17 @@ function swEnd(e){if(!SW||(e&&e.pointerId!==SW.id))return;const s=SW;SW=null;if(
 document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
 document.addEventListener('keydown',e=>{if(UI.screen!=='home'||DB.kids.length<2||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.target.closest('input,select,textarea,[contenteditable],.jsheet'))return;e.preventDefault();swStep(e.key==='ArrowRight'?1:-1,true)});
-function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);const a=k.active,many=DB.kids.length>1;
+function vHome(){const k=kid();const l=level(k.stars);const st=streak(k);const a=k.active,many=DB.kids.length>1,due=noteDue(k);
  const nextR=(k.rewards||[]).filter(r=>!r.given).sort((a,b)=>a.stars-b.stars)[0];
  const demo=k.demo&&!PREVIEW?`<div class="demobar"><span>You're looking at a sample player.</span><button class="link" data-act="leavedemo">Leave the demo</button></div>`:'';
  // With goals set, the header shrinks to one line and runs straight into the board, so the board gets the room.
- const top=a?`<div class="top home-top flat">${demo}<div class="row between"><div class="row"><span data-m="kit${k.id}">${kitBadge(k,48,!PREVIEW)}</span><div><h1>${esc(k.name)}</h1><div class="lvl">${many?`${k.stars} stars, `:''}Level ${l.n} · ${l.title}</div>${mkMe(k)}</div></div>
-  ${many?sibStrip(k):`<span class="hst"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span>`}</div>${noteRoll(k)}</div>`
+ const top=a||due?`<div class="top home-top flat">${demo}<div class="row between"><div class="row"><span data-m="kit${k.id}">${kitBadge(k,48,!PREVIEW)}</span><div><h1>${esc(k.name)}</h1><div class="lvl">${many?`${k.stars} stars, `:''}Level ${l.n} · ${l.title}</div>${mkMe(k)}</div></div>
+  ${many?sibStrip(k):`<span class="hst"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span>`}</div></div>`
  :`<div class="top home-top">${PITCH}${pcNum(k.num)}${demo}<div class="row between" style="align-items:flex-start"><div class="row" style="gap:16px"><span data-m="kit${k.id}">${kitBadge(k,64,!PREVIEW)}</span><div><div class="lvl">Level ${l.n} · ${l.title}</div><h1 style="margin-top:4px">${esc(k.name)}</h1>${mkMe(k)}</div></div>
  ${sibStrip(k)}</div>
  <div class="row between" style="margin-top:22px;font-size:13px"><span style="display:flex;gap:6px;align-items:baseline;color:var(--cream);font-weight:600"><b class="hstars" data-bar="stars" data-count data-to="${k.stars}">${k.stars}</b>stars</span><span style="color:rgba(var(--cr),.65)">${l.to?`${l.to-k.stars} to Level ${l.n+1}`:'Top level reached'}</span></div>
- <div class="bar" style="margin-top:8px"><i data-bar="lv${l.n}" data-first="0" data-to="${l.pct}" style="width:${l.pct}%"></i></div>${noteRoll(k)}</div>`;
+ <div class="bar" style="margin-top:8px"><i data-bar="lv${l.n}" data-first="0" data-to="${l.pct}" style="width:${l.pct}%"></i></div></div>`;
+ if(due)return `<div id="swp" class="swp${many?' multi':''}">${top}${noteFull(due)}</div>${nav('home')}`;
  return `<div id="swp" class="swp${many?' multi':''}">${top}
  <div class="hgrid"><div class="hmain">${nextBlock(k)}</div><div class="hside" data-mt="hside">${weekStrip(k,st)}
  ${nextR?`<div class="reward-row"><div style="flex:1"><div class="row between"><span class="lab">Next reward</span><span class="sm mut">${Math.min(k.stars,nextR.stars)}/${nextR.stars} stars</span></div><b style="font-size:16px">${esc(nextR.name)}</b>
@@ -3698,7 +3705,7 @@ const albTitle=(p,on)=>on?(p.at?fmtWhen(p.at):'Next '+typeOf(p.type).n.toLowerCa
 function albPage(k,p,no,on){return `<section class="alb" aria-label="Page ${no}"><div class="ahd"><h2>${p?esc(albTitle(p,on)):'Your first page'}</h2><span>Page ${no}</span></div>
  <div class="slots">${(p?p.goals:[null,null,null]).map((g,i)=>{if(!g)return `<div class="slot"><span class="sn">${i+1}</span></div>`;const r=g.result,s=r==='did'||r==='almost'?r:'';
   return `<div class="slot ${s}${UI.stick&&s?' stick':''}" style="--i:${i}"${s&&moves(g,k)?` role="button" tabindex="0" data-act="splay" aria-label="Play ${esc(goalName(g))}"`:''}><div class="art">${dia(g,k,{deco:true,near:true})}</div><div class="cap">${esc(goalName(g))}</div>${r&&r!=='did'?`<span class="tg">${RESULTS[r].n}</span>`:r?'<span class="sr">Did it</span>':''}</div>`}).join('')}</div>
- <p class="aft">${!p?'Three stickers go here after your first check-in.':on?'Three stickers to earn. Check in after you play.':`${p.stars} stars from this ${p.type==='game'?SPORT.t.match:'training'}.`}</p></section>`}
+ <p class="aft">${!p?'Three stickers go here after your first check-in.':on?'Three stickers to earn. Check in after you play.':`${p.stars} stars from this ${p.type==='game'?SPORT.t.match:'training'}.`}</p>${p&&!on?(k.notes||[]).filter(n=>n.sid===p.id&&n.seen).map(n=>`<div class="said on"><p>${esc(n.text)}</p><span>${noteFrom(n)}</span></div>`).join(''):''}</section>`}
 const ALB_MAX=12;
 function vTrophies(){const k=kid();const got=k.badges||{};const n=Object.keys(got).length;const l=level(k.stars);
  const pages=[...k.sessions,...(k.active?[k.active]:[])];const cur=Math.min(UI.alb??pages.length-1,pages.length-1),on=k.active&&cur===pages.length-1;
@@ -3732,30 +3739,203 @@ function vPin(){const p=UI.pin;const title=p.mode==='set'?(p.first?'Confirm your
 // on the free plan it looks at the same sessions the history shows.
 function repeats(k,pm){const m=new Map();(pm?k.sessions:k.sessions.slice(-FREE.history)).forEach(s=>s.goals.forEach(g=>{if(!g.result)return;const x=m.get(g.gid)||{g,t:[]};x.g=g;x.t.push({r:g.result,d:s.date,st:g.st||1});m.set(g.gid,x)}));
  const pt=r=>RKEYS.indexOf(r),better=(a,b)=>b.st>a.st||(b.st===a.st&&pt(b.r)>pt(a.r)),soft=x=>+['mind','team'].includes(x.g.cat);return [...m.values()].filter(x=>x.t.length>1).map(x=>({...x,up:better(x.t[0],x.t[x.t.length-1])})).sort((a,b)=>b.up-a.up||soft(a)-soft(b)||b.t[b.t.length-1].d-a.t[a.t.length-1].d)}
-function changed(k,pm){const last=k.sessions[k.sessions.length-1];if(!last)return '';
- const all=repeats(k,pm),up=all.filter(x=>x.up),show=(up.length?up:all).slice(0,3),day=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}),nm=esc(k.name);
- const pick=last.goals.find(g=>up.some(x=>x.g.gid===g.gid)&&g.result==='did')||last.goals.find(g=>g.result==='did')||last.goals[0],found=findGoal(k,pick.gid),tip=found&&atStep(found,pick.st||1).tip;
- const when=dayDiff(last.date)===0?"today's":dayDiff(last.date)===-1?"yesterday's":new Date(last.date).toLocaleDateString(undefined,{weekday:'long'})+"'s",what=last.type==='game'?SPORT.t.match:'training';
- const D=d=>UI.trail?`style="animation:pop .24s ${d}ms cubic-bezier(.2,.9,.3,1.3) backwards"`:'';
- return `<div class="card"><h2>${up.length?`${numw(up.length,1)} ${plural(up.length,'goal')} going better than the first time`:'What changed'}</h2>
-  ${show.length?show.map((x,n)=>`<div class="chg"><b>${esc(goalName(x.g))}</b><p>${[x.t[0],x.t[x.t.length-1]].map(t=>`${RESULTS[t.r].n}${x.t.some(y=>y.st!==x.t[0].st)?` at step ${t.st}`:''} on ${day(t.d)}.`).join(' ')}</p>
-   <div class="trail${x.up?' up':''}" role="img" aria-label="${x.t.map(t=>RESULTS[t.r].n).join(', then ')}">${x.t.slice(-6).map((t,i)=>`${i?'<u></u>':''}<i class="pip ${t.r==='not'?'':t.r}" ${D(120+n*140+i*110)}></i>`).join('')}</div></div>`).join('')
-  :`<p class="mut" style="margin:0">Goals ${nm} hasn't done yet come round again. The second try shows up here next to the first.</p>`}</div>
- <div class="card"><h2>Ask ${nm} about ${when} ${what}</h2><p class="askq">${esc(goalName(pick))}</p><p>${pick.result==='did'?`${nm} did this one. Ask to see how.`:pick.result==='almost'?`${nm} almost got this one. Ask what was missing.`:'This one was hard. Ask what got in the way.'}${tip&&tip!==OWNTIP?' '+esc(tip):''}</p></div>`}
+// How each goal is told: what the grown-up reads about the player, then what they can say to them. ~ is for things you hear.
+const TOLD=Object.fromEntries(`p1|passed to teammates|pass to your teammates
+p2|said the name before the pass|~say the name before you passed
+p3|looked up before kicking|look up before you kicked
+p4|passed with the inside of the foot|use the inside of your foot
+p5|passed with the other foot|pass with your other foot
+p6|passed, then moved|pass, then move
+p7|played a one-two|play a one-two
+p8|looked behind before getting the ball|look over your shoulder
+p9|split the defenders|split the defenders
+p10|kept the ball on the grass|keep the ball on the grass
+p11|took the first touch away from the defender|take your first touch away
+p12|moved the ball to the other side|switch the ball to the other side
+d1|kept the ball close|keep the ball close
+d2|dribbled with both feet|use both feet
+d3|froze the ball|freeze the ball
+d4|did a skill move|do a skill move
+d5|changed speed to get past|change speed and go
+d6|dribbled with eyes up|dribble with your head up
+d7|went past on the other foot|go past on your other foot
+d8|shielded the ball|shield the ball
+d9|hooked the ball away|hook the ball away
+d10|dribbled into space|dribble into the space
+d11|turned when someone came close|turn when someone came close
+d12|pulled the ball back and turned|pull the ball back and turn
+s1|went for goal|go for goal
+s2|shot with the laces|shoot with your laces
+s3|picked a corner|pick your corner
+s4|shot with the other foot|shoot with your other foot
+s5|followed the shot|follow your shot
+s6|shot first time|shoot first time
+s7|looked, then shot|look, then shoot
+s8|got close, then shot|get close, then shoot
+s9|planted a foot, then shot|plant your foot and shoot
+s10|picked a corner for the penalty|pick your corner for the penalty
+f1|ran back to help|run back to help
+f2|stayed up instead of diving in|stay on your feet
+f3|got between the attacker and the goal|get between them and the goal
+f4|won the ball back|win the ball back
+f5|pushed the attacker wide|push them wide
+f6|shouted "I've got this one!"|~shout "I've got this one!"
+f7|chased the ball straight away|chase it straight away
+f8|got in the way of the ball|get in the way of the ball
+f9|stayed close, like a shadow|stay close, like a shadow
+f10|stayed on tiptoes, ready to move|stay on your toes
+f11|kept watching the ball|keep watching the ball
+f12|made a block tackle|make that block
+f13|stepped in and took the ball|step in and take it
+f14|cleared the ball wide|clear it wide
+f15|stuck with the right player|stick with your player
+f16|closed down with small steps|close them down
+k1|hugged the ball in|hug the ball in
+k2|rolled the ball out to a teammate|roll it out to a teammate
+k3|got ready before the shot|get ready before the shot
+k4|shouted "Keeper!"|~shout "Keeper!"
+k5|waited for the shot|wait for the shot
+k6|made the goal look small|make the goal look small
+t1|high-fived a teammate|high-five your teammate
+t2|found the one who was waiting for a pass|find the one who was waiting for a pass
+t3|found a big space|find a big space
+t4|cheered up a teammate|cheer up your teammate
+t5|called for the ball|~call for the ball
+t6|set up a goal|set up that goal
+t7|told a teammate where to go|~tell your teammate where to go
+t8|gave a teammate the better shot|give them the better shot
+t9|celebrated a teammate's goal|celebrate their goal
+t10|got back into position|get back to your spot
+t11|helped someone up|help them up
+m1|ran right to the end|run right to the end
+m2|thanked the coach|thank your coach
+m3|got straight back up|get straight back up
+m4|took a big breath and went again|take a breath and go again
+m5|asked the coach a question|~ask your coach a question
+m6|got ready first|get ready first
+m7|talked about what went well|~say what went well
+m8|shook hands at the end|shake hands at the end
+m9|stayed calm with the referee|stay calm with the referee
+m10|watched the coach while they talked|look at your coach while they talked
+bp1|passed to teammates|pass to your teammates
+bp2|said the name before the pass|~say the name before you passed
+bp3|showed two hands, ready to catch|show your hands, ready to catch
+bp4|made bounce passes|bounce it to them
+bp5|found the cutter|find the cutter
+bp6|passed, then cut|pass, then cut
+bp7|passed off the dribble|pass off the dribble
+bp8|faked one way and passed the other|fake one way and pass the other
+bp9|threw it over the top|throw it over the top
+bp10|made a chest pass with no bounce|get that chest pass all the way
+bp11|caught the ball and faced the basket|catch it and face the basket
+bp12|got a rebound and passed it wide|get the rebound and pass it wide
+bd1|dribbled with fingertips|use your fingertips
+bd2|dribbled with both hands|use both hands
+bd3|kept the bounce low|keep your bounce low
+bd4|dribbled with eyes up|dribble with your eyes up
+bd5|did a crossover|do a crossover
+bd6|changed speed to get past|change speed and go
+bd7|drove with the other hand|drive with your other hand
+bd8|shielded the ball|shield the ball
+bd9|landed on both feet|land on both feet
+bd10|dribbled from line to line|dribble from line to line
+bd11|pivoted and found a teammate|pivot and look for a teammate
+bd12|backed up, then went again|back up, then go again
+bs1|went for the basket|go for the basket
+bs2|bent, then shot|bend your knees before you shot
+bs3|held the follow-through|hold your follow-through
+bs4|scored off the backboard|use the backboard
+bs5|did a layup with the other hand|do a layup with your other hand
+bs6|followed the shot|follow your shot
+bs7|shot when it was open|shoot when you were open
+bs8|kept the same free throw routine|keep your free throw routine
+bs9|kept an elbow under the ball|keep your elbow under the ball
+bs10|looked at the rim, then shot|look at the rim before you shot
+bs11|hit the square on the backboard|hit the square
+bs12|did a layup off the left foot|do a layup off your left foot
+bf1|sprinted back|sprint back
+bf2|stayed low with hands up|stay low with your hands up
+bf3|got between a player and the basket|get between them and the basket
+bf4|grabbed the rebound|grab the rebound
+bf5|boxed out for the rebound|box them out
+bf6|shouted "Ball!"|~shout "Ball!"
+bf7|slid across on defence|slide your feet
+bf8|got a hand up on the shot|get your hand up
+bf9|tipped a pass away|tip that pass away
+bf10|pointed out who to guard|point at your player
+bf11|stayed close, like a shadow|stay close, like a shadow
+bf12|defended without a foul|defend without a foul
+bf13|stepped to the ball|step to the ball
+bf14|closed out with small steps|close out with small steps
+bf15|helped a teammate, then got back|help, then get back
+bf16|made the dribbler switch hands|make them switch hands
+bt1|high-fived a teammate|high-five your teammate
+bt2|found the one who was waiting for a pass|find the one who was waiting for a pass
+bt3|spread out|spread out
+bt4|cheered up a teammate|cheer up your teammate
+bt5|called for the ball|~call for the ball
+bt6|set up a basket|set up that basket
+bt7|set a screen|set a screen
+bt8|gave a teammate the better shot|give them the better shot
+bt9|cheered from the bench|~cheer from the bench
+bt10|ran wide on the break|run wide
+bt11|helped someone up|help them up
+bm1|ran right to the buzzer|run right to the buzzer
+bm2|thanked the coach|thank your coach
+bm3|got straight back up|get straight back up
+bm4|took a big breath and got back|take a breath and get back
+bm5|asked the coach a question|~ask your coach a question
+bm6|got ready first|get ready first
+bm7|talked about what went well|~say what went well
+bm8|shook hands at the end|shake hands at the end
+bm9|stayed calm with the referee|stay calm with the referee
+bm10|watched the coach while they talked|look at your coach while they talked`.split('\n').map(l=>{const[id,did,saw]=l.split('|');return[id,{did,saw}]}));
+const endDot=t=>/[.!?]"?$/.test(t)?t:t+'.';
+function sawLine(g){const t=TOLD[g.gid],try_=g.result==='did'?'':'try to ';if(!t)return `${g.result==='did'?'You did it':'So close'}: ${goalName(g)}`.slice(0,140);
+ const h=t.saw[0]==='~';return endDot(`I ${h&&!try_?'heard':'saw'} you ${try_}${h?t.saw.slice(1):t.saw}`)}
+const onDay=t=>{const n=dayDiff(t);return n===0?'today':n===-1?'yesterday':'on '+new Date(t).toLocaleDateString(undefined,n>-7?{weekday:'long'}:{day:'numeric',month:'short'})};
+// The goal worth telling: one that went better than before, then any that was done, then one that was close.
+function proud(k,pm){const s=k.sessions[k.sessions.length-1];if(!s)return null;const up=repeats(k,pm).filter(x=>x.up),is=r=>s.goals.filter(g=>g.result===r);
+ const g=is('did').find(g=>up.some(x=>x.g.gid===g.gid))||is('did')[0]||is('almost')[0]||s.goals[0];return{s,g,up,was:up.find(x=>x.g.gid===g.gid&&g.result==='did')}}
+function proudLine(k,{s,g}){const t=TOLD[g.gid],nm=esc(k.name),d=onDay(s.date);if(g.result==='not')return `${nm} tried ${s.goals.length} ${plural(s.goals.length,'goal')} ${d}.`;
+ if(!t)return `${nm} ${g.result==='almost'?'nearly ':''}did it ${d}: ${esc(goalName(g))}`;
+ return `${nm} ${g.result==='almost'?'almost ':''}${esc(t.did)} ${d}.`}
+const pip=r=>`<i class="pip ${r==='not'?'':r}"></i>`;
+function weekTop(k,pm){const w=proud(k,pm),nm=esc(k.name),day=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+ const about=w?w.s.id:null,sent=(k.notes||[]).filter(n=>w?n.sid===about:!n.sid).slice(-1)[0];
+ const talk=sent?`<div class="said on"><p>${esc(sent.text)}</p><span role="status">${sent.seen?`${nm} said thanks`:`${nm} hasn't seen this yet`}</span></div>
+  <div class="row between"><button class="link" data-act="write">Write another</button>${sent.seen?'':`<button class="link" data-act="unsend" data-id="${sent.id}">Take it back</button>`}</div>`
+ :`<button class="btn" data-act="write">${w?`Tell ${nm} you saw it`:`Write to ${nm}`}</button>`;
+ if(!w)return `<div class="card proud"><h2>${nm} hasn't checked in yet.</h2><p class="mut">The first thing to be proud of lands here after the next training or ${SPORT.t.match}.</p>${talk}</div>`;
+ const was=w.was&&w.was.t[0],hard=['not','almost'].map(r=>w.s.goals.find(g=>g.result===r&&g!==w.g)).find(Boolean),q=hard||w.g,found=findGoal(k,q.gid),tip=found&&atStep(found,q.st||1).tip;
+ const more=w.up.filter(x=>x.g.gid!==w.g.gid).slice(0,3),D=(n,i)=>UI.trail?`style="animation:pop .24s ${120+n*140+i*110}ms cubic-bezier(.2,.9,.3,1.3) backwards"`:'';
+ return `<div class="card proud"><h2>${proudLine(k,w)}</h2><p class="pthen">${was?`${pip(was.r)}${RESULTS[was.r].n} on ${day(was.d)}<u></u>${pip('did')}Now`:`${pip(w.g.result)}${RESULTS[w.g.result].n}`}</p>${talk}</div>
+ <div class="card"><h2>Ask on the way home</h2><p class="askq">${esc(goalName(q))}</p><p>${hard?(q.result==='almost'?'This was close. "What was missing?"':'Not yet. "What made it hard?"'):'Done. "Can you show me how?"'}${tip&&tip!==OWNTIP?' '+esc(tip):''}</p></div>
+ ${more.length?`<div class="card"><h2>Also going better</h2>${more.map((x,n)=>`<div class="chg"><b>${esc(goalName(x.g))}</b><p>${[x.t[0],x.t[x.t.length-1]].map(t=>`${RESULTS[t.r].n}${x.t.some(y=>y.st!==x.t[0].st)?` at step ${t.st}`:''} on ${day(t.d)}.`).join(' ')}</p>
+   <div class="trail up" role="img" aria-label="${x.t.map(t=>RESULTS[t.r].n).join(', then ')}">${x.t.slice(-6).map((t,i)=>`${i?'<u></u>':''}<i class="pip ${t.r==='not'?'':t.r}" ${D(n,i)}></i>`).join('')}</div></div>`).join('')}</div>`:''}`}
+// The latest sessions side by side, a row for each skill. On the free plan it shows the same sessions as the history.
+function seasonGrid(k,pm){const S=k.sessions.slice(-(pm?7:FREE.history));if(!S.length)return '';const cats=CATS.filter(c=>S.some(s=>s.goals.some(g=>g.cat===c.id))),n=done(k);
+ return `<div class="card"><h2>${n} ${plural(n,'goal')} done this season</h2><table class="sgrid"><thead><tr><th scope="col"><span class="sr">Skill</span></th>${S.map(s=>`<th scope="col">${new Date(s.date).toLocaleDateString(undefined,{day:'numeric',month:'short'}).replace(' ','<br>')}</th>`).join('')}</tr></thead>
+  <tbody>${cats.map(c=>`<tr><th scope="row">${c.name}</th>${S.map(s=>{const g=s.goals.filter(g=>g.cat===c.id);return `<td>${g.length?g.map(x=>`<i class="pip ${x.result==='not'?'':x.result}" role="img" aria-label="${RESULTS[x.result].n}"></i>`).join(''):'<i class="none"></i>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+// Writing a message. The words start from a goal in the last session and can be changed or replaced.
+function vMessage(){const k=kid(),m=UI.msg,s=k.sessions.find(x=>x.id===m.sid),nm=esc(k.name);
+ return `<section class="said full wr"><label class="sr" for="nt">Your message to ${nm}</label><textarea id="nt" rows="1" maxlength="140" placeholder="I saw you...">${esc(m.text)}</textarea><span>To ${nm}</span></section>
+ ${s?`<div class="chips" role="group" aria-label="What did you see?">${s.goals.map((g,i)=>`<button class="chip ${m.i===i?'on':''}" data-act="msgpick" data-i="${i}" aria-pressed="${m.i===i}">${esc(goalName(g))}</button>`).join('')}<button class="chip ${m.i==null?'on':''}" data-act="msgpick" data-i="" aria-pressed="${m.i==null}">My own words</button></div>`:''}
+ <label class="f" for="nf">From</label><input class="in" id="nf" maxlength="20" placeholder="Dad, Mum, Grandma" value="${esc(m.from)}"><div class="gap"></div><div class="gap"></div>
+ <button class="btn" data-act="sendnote">Send to ${nm}</button><div class="gap"></div><button class="btn out" data-act="parentBack">Not now</button>`}
+function saidGrow(){const t=$('.said textarea');if(!t)return;t.className=saidSize(t.value);t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+document.addEventListener('input',e=>{if(e.target.id==='nt'){UI.msg.text=e.target.value;saidGrow()}else if(e.target.id==='nf')UI.msg.from=e.target.value});
 // A goal in the library, with its harder steps and the one this player is on.
 function libRow(k,g){const n=stepOf(k,g.id),top=maxStep(g.id);return `<div class="lib"><b>${esc(g.t)}</b>${g.only==='keep'?'<div><span class="tag">When in goal</span></div>':''}<div>${esc(g.tip)}</div>${top>1?`<ol class="lsteps" start="2">${STEPS[g.id].map((s,i)=>`<li${n===i+2?' class="on"':''}>${esc(s[0])}${n===i+2?`<em>${esc(k.name)} is on this step</em>`:''}</li>`).join('')}</ol>`:''}</div>`}
 function vParent(){const k=kid();const tab=UI.ptab||'progress';
- const tabs=[['progress','Progress'],['rewards','Rewards'],['goals','Goals'],['settings','Settings']];
+ const tabs=[['progress','Week'],['rewards','Rewards'],['goals','Goals'],['settings','Settings']];
  let body='';
  if(tab==='progress'){const pm=isPremium();const st=catStats(k);const tried=k.sessions.reduce((n,s)=>n+s.goals.length,0);const rate=tried?Math.round(done(k)/tried*100):0;
   const ranked=CATS.map(c=>({c,s:st[c.id],r:st[c.id].tried?st[c.id].did/st[c.id].tried:0}));
   const focus=[...ranked].sort((a,b)=>(a.s.did-b.s.did)||(a.r-b.r))[0];const strong=[...ranked].sort((a,b)=>b.s.did-a.s.did)[0];
   const feelAvg=k.sessions.length?k.sessions.reduce((n,s)=>n+(s.feel??1),0)/k.sessions.length:null;
-  const rg=UI.prange||'week';const inR=rg==='week'?k.sessions.filter(x=>x.date>Date.now()-7*864e5):k.sessions;const rr=inR.flatMap(x=>x.goals.map(g=>g.result));const dn=rr.filter(x=>x==='did').length;
   const sk=CATS.map(c=>({c,x:st[c.id],p:st[c.id].tried?Math.round(st[c.id].did/st[c.id].tried*100):0})).sort((a,b)=>(b.x.tried>=3)-(a.x.tried>=3)||b.p-a.p);
-  body=`${changed(k,pm)}<div class="card"><div class="row between"><h2 style="margin:0">${rg==='week'?'This week':'This season'}</h2><div class="rng" role="group" aria-label="Range"><button data-act="prange" data-v="week" aria-pressed="${rg==='week'}">${rg==='week'?MV('rng'):''}Week</button><button data-act="prange" data-v="season" aria-pressed="${rg==='season'}">${rg==='season'?MV('rng'):''}Season</button></div></div>
-   <div class="lead2" style="margin-top:14px"><b>${dn}</b><em>of ${rr.length}</em></div>
-   <p class="mut" style="margin:6px 0 0">${rr.length?`goals done in ${inR.length} session${inR.length>1?'s':''}. All ${rr.length} tries earned stars.`:rg==='week'?'No sessions in the last 7 days.':'No sessions yet. Help your player pick goals before their next training.'}</p></div>
+  body=`${weekTop(k,pm)}${seasonGrid(k,pm)}
   ${DB.kids.length>1?`<div class="card"><h2>Family</h2>${DB.kids.map(x=>{const lx=level(x.stars);const last=x.sessions[x.sessions.length-1];const days=last?Math.floor((Date.now()-last.date)/864e5):null;
    return `<button class="fam" data-act="pkid" data-id="${x.id}">${kitBadge(x,44)}<div style="flex:1"><b>${esc(x.name)}</b>${x.id===k.id?' <span class="tag">Viewing</span>':''}<div class="sm mut">Lv ${lx.n} · ${x.stars} stars · ${x.sessions.length} sessions</div><div class="sm" style="color:${x.active?'var(--g2)':'var(--mut)'}">${x.active?`Goals set for next ${typeOf(x.active.type).n.toLowerCase()}`:last?`Last session ${days===0?'today':days===1?'yesterday':days+' days ago'}`:'No sessions yet'}</div></div></button>`}).join('')}</div>`:''}
   ${pm&&k.sessions.length?`<div class="card"><h2>Skills this season</h2><div class="skl">${sk.map((o,i)=>`<div class="r${i===0&&o.p?' best':''}"><span>${o.c.name}</span><div class="bar"><i data-bar="sk${o.c.id}" data-first="0" data-d="${i*45}" data-to="${o.x.tried<3?0:o.p}" style="width:${o.x.tried<3?0:o.p}%"></i></div><span class="${o.x.tried<3?'few':''}">${o.x.tried?`${o.x.did} of ${o.x.tried}`:'-'}</span></div>`).join('')}</div>
@@ -3776,10 +3956,6 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 4px">${Object.entries(TYPES).map(([id,t])=>`<button class="opt ${nf.type===id?'on':''}" data-act="ntype" data-t="${id}" aria-pressed="${nf.type===id}">${nf.type===id?MV('ntype'):''}${t.n}</button>`).join('')}</div>
   <div class="dt"><div><label class="f" for="ndate">Day</label><input class="in" id="ndate" type="date" min="${ymd(Date.now())}" value="${esc(nf.date)}"></div><div><label class="f" for="ntime">Time</label><input class="in" id="ntime" type="time" value="${esc(nf.time)}"></div></div><div class="gap"></div>
   <button class="btn" data-act="savenext">${nx?'Update':'Save'}</button></div>
-  <div class="card"><h2>Message to ${esc(k.name)}</h2><p class="mut sm" style="margin:-4px 0 12px">Shown on their home screen.</p>
-  <input class="in" id="nf" maxlength="20" placeholder="From (e.g. Dad)" value="${esc(k.note?.from||'')}"><div class="gap"></div>
-  <textarea class="in" id="nt" rows="2" maxlength="140" placeholder="Saw that pass to Rui in the second half. Loved it.">${esc(k.note?.text||'')}</textarea><div class="gap"></div>
-  <button class="btn" data-act="savenote">Save message</button></div>
   <div class="card"><h2>Goals you write</h2><p class="mut sm" style="margin:-4px 0 12px">Something the coach asked for, or something you noticed. We'll mix one into the next set of goals.</p>
   ${(k.customGoals||[]).map(g=>`<div class="goal" data-mt="+cg${g.id}"><div class="tx">${esc(g.t)}</div><button class="x" data-act="delg" data-id="${g.id}" aria-label="Delete goal">${I('x')}</button></div>`).join('')}
   ${isPremium()?`<input class="in" id="gt" maxlength="80" placeholder="e.g. Use your arms for balance when shooting"><label class="f">Skill</label>
@@ -3799,7 +3975,7 @@ function vParent(){const k=kid();const tab=UI.ptab||'progress';
   <div class="card"><h2>Data</h2><p class="mut sm" style="margin:-4px 0 14px">${Cloud.user?'Saved to your account and on this phone.':Stats.choice()==='yes'&&Stats.on()?'Players and progress are saved in this browser only.':'Everything is saved in this browser only. Nothing is sent anywhere.'}</p>
   <button class="btn danger" data-act="delkid">${UI.confirm==='delkid'?'Tap again to delete '+esc(k.name):'Delete '+esc(k.name)}</button><div class="gap"></div><button class="btn danger" data-act="reset">${UI.confirm==='reset'?'Tap again to erase everything':'Delete all players and progress'}</button><div class="gap"></div><button class="btn danger" data-act="delacct">${UI.confirm==='delacct'?'Tap again to delete for good':'Delete account and all data'}</button></div>`}
  return `<div class="top">${PITCH}<div class="row between"><div class="lab">Grown-ups</div><button data-act="lockp" class="sm" style="color:rgba(246,241,227,.8);display:flex;gap:6px;align-items:center">Lock</button></div>
- <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${esc(k.name)}'s progress</h1></div></div>
+ <div class="row" style="gap:14px;margin-top:10px">${kitBadge(k,52)}<h1>${{progress:`${esc(k.name)}'s week`,rewards:`${esc(k.name)}'s rewards`,goals:`${esc(k.name)}'s goals`,settings:'Settings'}[tab]}</h1></div></div>
  <div class="kidbar">${DB.kids.map(x=>`<button class="kchip ${x.id===k.id?'on':''}" data-act="pkid" data-id="${x.id}">${kitBadge(x,30)}${esc(x.name)}</button>`).join('')}<button class="kchip add" data-act="addkid">Add player</button></div>
  <div class="tabs">${tabs.map(([id,n])=>`<button class="${tab===id?'on':''}" data-act="ptab" data-t="${id}">${tab===id?MV('ptab'):''}${n}</button>`).join('')}</div><div class="pbody">${body}</div>${nav('parent')}`}
 
@@ -3902,8 +4078,8 @@ function render(){const was=GOING?null:mRects(),mt=GOING?null:mtRects(),ps=UI.sc
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  UI.trail=UI.screen==='parent'&&PREVSCR!=='parent'&&!RM();
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
- useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();armRoll();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
+ useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();saidGrow();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='parent')document.querySelectorAll('.pbody>.card').forEach((c,i)=>{if(i)c.dataset.mt='c'+(UI.ptab||'progress')+(c.querySelector('h2')?.textContent||i)});
  barsPlay();holdBack();if(was)mPlay(was);if(mt)mtPlay(mt,ps);if(GOING)document.body.classList.remove('navdown');
@@ -3978,7 +4154,7 @@ const ACT={
   const n=Math.max(1,Math.min(99,parseInt($('#num').value,10)||10));
   const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0]),numC:UI.numC||null,sport:UI.sport||'football'};
   if(UI.edit){Object.assign(kid(),f,{focus:UI.focus??(kid().focus||[])});save();toast('Saved');go('parent');return}
-  const k={id:uid(),...f,stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
+  const k={id:uid(),...f,stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,notes:[],active:null,created:Date.now()};
   DB.kids.push(k);DB.cur=k.id;save();go('home')},
  pick:d=>{DB.cur=d.id;save();go('home')},
  swto:d=>{const i=DB.kids.indexOf(kid()),j=DB.kids.findIndex(x=>x.id===d.id);if(j<0||j===i)return;swGo(d.id,j>i?1:-1,true)},
@@ -4026,7 +4202,6 @@ const ACT={
  del:()=>{const p=UI.pin;if(p.busy)return;p.v=p.v.slice(0,-1);pinSync()},
  lockp:()=>go('home'),
  ptab:d=>{const o=['progress','rewards','goals','settings'],a=o.indexOf(UI.ptab||'progress'),b=o.indexOf(d.t);UI.ptab=d.t;UI.confirm=null;UI.nx=null;render();if(a!==b)slideIn([$('.pbody')],b>a?24:-24,0)},
- prange:d=>{if((UI.prange||'week')===d.v)return;roll('.lead2',()=>{UI.prange=d.v;render()},d.v==='season'?1:-1)},
  rsug:d=>{$('#rn').value=d.v},
  addr:()=>{if(!canAddReward(kid())){go('premium',{why:'rewards'});return}const n=$('#rn').value.trim(),s=parseInt($('#rs').value,10);if(!n){fieldErr('rn','Name the reward first.');return}if(!(s>0)){fieldErr('rs','Say how many stars it takes.');return}
   const k=kid();(k.rewards=k.rewards||[]).push({id:uid(),name:n,stars:s,given:false});save();Stats.track('reward_added');toast('Reward added');render()},
@@ -4037,8 +4212,14 @@ const ACT={
   const at=new Date(f.date+'T'+f.time).getTime();if(!(at>Date.now())){fieldErr('ndate','That time has passed.');return}
   const k=kid();k.next={type:f.type,at};const a=k.active;if(a){a.type=f.type;a.at=at;a.when=fmtWhen(at)}UI.nx=null;save();Stats.track('next_session_set',{type:f.type});toast(`Countdown set for ${fmtWhen(at)}`);render()},
  clearnext:()=>{const k=kid();if(k.active&&k.next&&k.active.at===k.next.at){k.active.at=null;k.active.when='No date yet'}k.next=null;UI.nx=null;save();toast('Next session cleared');render()},
- nroll:(d,t)=>{if(t.classList.contains('roll'))t.classList.toggle('paused')},
- savenote:(d,el)=>{const k=kid();k.note={from:$('#nf').value.trim(),text:$('#nt').value.trim(),date:Date.now()};save();Stats.track('message_saved');savedOn(el,'Saved')},
+ write:()=>{const k=kid(),w=proud(k,isPremium()),n=(k.notes||[]).slice(-1)[0],role=DB.account?.role,said=w&&(k.notes||[]).some(x=>x.sid===w.s.id),i=w&&!said?w.s.goals.indexOf(w.g):null;
+  go('message',{msg:{sid:w?w.s.id:null,i,text:i==null?'':sawLine(w.g),from:n?.from||(['Mum','Dad'].includes(role)?role:'')}})},
+ msgpick:d=>{const m=UI.msg,g=d.i===''?null:kid().sessions.find(x=>x.id===m.sid)?.goals[+d.i];m.i=g?+d.i:null;m.text=g?sawLine(g):'';render();if(!g)$('#nt').focus();else document.querySelector(`[data-act=msgpick][data-i="${d.i}"]`)?.focus({preventScroll:true})},
+ sendnote:()=>{const m=UI.msg,t=m.text.trim(),k=kid();if(!t){fieldErr('nt','Write a few words first.');return}
+  addNote(k,m.from.trim(),t,m.sid);save();Stats.track('message_saved',{about:m.i==null?'own':'goal'});go('parent',{ptab:'progress'});toast(`${k.name} sees it next time they open the app`)},
+ unsend:d=>{const k=kid(),n=k.notes.find(x=>x.id===d.id);if(!n||n.seen){render();return}k.notes=k.notes.filter(x=>x!==n);newestNote(k);save();render();toast('Message taken back',()=>{k.notes=[...k.notes,n].sort((a,b)=>a.date-b.date);newestNote(k);save();render()})},
+ thanks:d=>{const k=kid(),n=k.notes.find(x=>x.id===d.id);if(!n)return;n.seen=Date.now();save();buzz([20,40,20]);Stats.track('message_thanked');
+  const i=k.sessions.findIndex(x=>x.id===n.sid);if(i<0||noteDue(k))go('home');else{go('trophies',{alb:i});$('.alb .said')?.scrollIntoView({block:'center'});toast('Kept on this page of your album')}},
  addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){fieldErr('gt','Write the goal first.');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:OWNTIP});save();Stats.track('custom_goal_added');toast('Goal added');render()},
  delg:d=>{const k=kid(),old=k.customGoals;rowGone('+cg'+d.id);k.customGoals=old.filter(g=>g.id!==d.id);save();render();toast('Goal deleted',()=>{k.customGoals=[...k.customGoals,...old.filter(g=>g.id===d.id)];save();render()})},
  forgotpin:()=>{Stats.track('pin_forgotten');go('auth',{auth:'in',pinReset:UI.pin.next||'parent',af:{email:DB.account.email}})},
@@ -4090,9 +4271,9 @@ const ACT={
    o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0],numC:UI.numC||null,sport:UI.sport||'football'}}
   if(o.step===4)o.fm=$('#fm').value.trim();
   if(o.step===4&&!o.skipR){o.rn=$('#rn').value.trim()}
-  if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,active:null,created:Date.now()};
+  if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,notes:[],active:null,created:Date.now()};
    if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
-   if(o.fm)k.note={from:o.role||'',text:o.fm,date:Date.now()};
+   if(o.fm)addNote(k,o.role||'',o.fm);
    useSport(k.sport);k.firstPicks=suggest(k,'any',keepsGoal(k));
    DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
    Stats.track('player_created',{sport:k.sport,has_reward:!!o.rn,focus_skills:k.focus.length,adding_player:!!o.add,players:DB.kids.length});
@@ -4132,13 +4313,14 @@ const ACT={
   DB.kids=st.kids.filter(x=>!x.demo);DB.cur=st.old?(DB.kids[0]?.id||null):st.cur;if(!st.old||DB.account?.demo)DB.account=null;save();go(DB.account&&DB.kids.length?'home':'welcome');requestAnimationFrame(()=>window.scrollTo(0,f.y||0))},
  demo:()=>{if(signedIn()&&!PREVIEW)return;
   const sp=useSport(DB.sport||'football');if(!PREVIEW)Stats.track('demo_started',{sport:sp.id});
-  const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:KIT0,num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:OWNTIP}],note:{from:'Dad',text:'Loved how you cheered your team on Saturday.'},active:null,created:Date.now()};
+  const k={id:uid(),demo:true,sport:sp.id,name:'Leo',age:8,pos:sp.t.pos,kit:KIT0,num:8,stars:0,sessions:[],badges:{},rewards:[{id:uid(),name:'Ice cream after training',stars:30,given:true},{id:uid(),name:sp.t.ball,stars:60,given:false},{id:uid(),name:sp.t.pro,stars:120,given:false}],customGoals:[{id:'c'+uid(),cat:'pass',t:'Pass to Rui at least once',tip:OWNTIP}],note:null,notes:[],active:null,created:Date.now()};
   const plan=[['train',['did','almost','not']],['game',['did','did','almost']],['train',['did','not','did']],['train',['almost','did','did']],['game',['did','did','did']],['train',['not','did','almost']],['game',['did','did','not']]];
   // Goals are random, so try again until one that went wrong comes back and works, in the sessions the free plan shows.
   for(let tr=0;tr<40;tr++){k.sessions=[];k.stars=0;k.badges={};
   plan.forEach(([type,res],i)=>{const g=suggest(k,type);g.forEach((x,j)=>x.result=res[j]);const did=res.filter(r=>r==='did').length;const stars=res.reduce((n,r)=>n+RESULTS[r].s,0)+(did===3?3:0);
    k.sessions.push({id:uid(),type,date:Date.now()-(plan.length-i)*3.5*864e5,goals:g.map(({tip,...x})=>x),feel:[0,1,0,1,0,2,0][i],stars});k.stars+=stars;
    BADGES.forEach(b=>{if(!k.badges[b.id]&&b.f(k))k.badges[b.id]=k.sessions[i].date})});if(repeats(k).some(x=>x.up))break}
+  const old=k.sessions[4],od=old.date+36e5;k.notes=[{id:'n'+od,from:'Dad',text:'Loved how you cheered your team.',date:od,sid:old.id,seen:od+36e5}];newestNote(k);
   k.next={type:'game',at:atFrom((6-new Date().getDay()+7)%7||7,'10:00')};
   if(!PREVIEW){DB.demoFrom={y:Math.round(scrollY)};DB.demoStash={kids:DB.kids,cur:DB.cur||null,synced:DB.synced};delete DB.synced;DB.kids=[];DB.account={name:'',email:'',role:'Dad',demo:true}}DB.kids.push(k);DB.cur=k.id;if(!DB.account)DB.account={name:'',email:'',role:'Dad',demo:true};save();go('home')}
 };
