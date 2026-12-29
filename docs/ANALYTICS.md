@@ -54,7 +54,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `checkout_completed` | Back from Stripe with the plan active, or test payment done | `interval`, `mode` |
 | `access_code_redeemed` | An access code worked | `from` (invite link or typed) |
 | `onboarding_completed` | The phone is handed to the player | `plan` |
-| `goals_locked` | Three goals set for a session | `type`, `sport`, `scheduled`, `replanned` |
+| `goals_locked` | Three goals promised for a session | `type`, `sport`, `scheduled`, `replanned` |
 | `session_checked_in` | Check-in finished | `type`, `sport`, `goals_done`, `goals`, `stars`, `level_up`, `new_medals`, `reward_unlocked`, `sessions` |
 | `reward_added`, `reward_given`, `message_saved`, `next_session_set`, `custom_goal_added` | Grown-up actions | `type` on `next_session_set`, `about` (`goal` or `own`) on `message_saved` |
 | `message_thanked` | The player said thanks for a message | |
