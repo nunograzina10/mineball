@@ -14,7 +14,7 @@ This is a standing rule for Myneball. Check every change against this list befor
 - **The kid is the player.** Each kid makes their own on the My player sheet: hair type and colour, eye type and colour, and skin colour, listed in `LOOKS`. Any choice goes with any other. Hair types sit in one mixed list, never sorted or labelled as for boys or for girls. Every kid has the same body, and only grown-ups are taller. A body is one continuous shape with one outline and no seams at the joints. The shirt number is on the back, so it shows when a player turns round. The other team always wears the opposite of the player's shirt. Never swap in stock or generated characters.
 - **Bodies face where they are going.** Someone running, passing or catching turns towards it, and someone sliding sideways faces us with their feet stepping apart. Arms and legs sit at their own depth, so nothing crosses the body from the wrong side. The kid's own passes and runs are drawn coming towards us where that is possible, so their face shows. Basketball players wear sleeveless vests and football players wear short sleeves. A basketball is always orange with dark seams, and a football is white.
 - **One pale surface.** The album is pale, because it is a printed page.
-- **Words somebody said get the violet field.** A grown-up's message sits in one solid violet shape with a tail, large on the player's home until they say thanks, then small on that session's album page. The player's own promise uses the same shape: large when they make it, then small on the grown-up's page. Don't use the shape for anything the app itself says, and don't add a figure to say the words.
+- **Words somebody said get the violet field.** A grown-up's message sits in one solid violet shape with a tail, large on the player's home until they say thanks, then small on that session's album page. The player's own promise uses the same shape: large when they make it, then small on the grown-up's page. So do the words a grown-up can shout, right after a warm-up. Don't use the shape for anything the app itself says, and don't add a figure to say the words.
 - **Vary the shapes.** Cards, buttons, inputs and chips don't all share one corner radius.
 
 ## Typography
@@ -50,7 +50,7 @@ This is a standing rule for Myneball. Check every change against this list befor
 - **The tab bar steps aside** while someone reads down a page on a phone, and returns on the first scroll up. The grown-ups tabs stay at the top.
 - **Waiting shows a pass.** While the app waits for sign-in or payment, a small ball goes back and forth between two rings on the button that was pressed. It stops when the wait ends.
 - **Album stickers replay their move once when tapped**, and an earned medal turns over to show its date.
-- **Presses are plain.** A button sinks slightly and comes back. It never glitches. Phones that support it give a short buzz when goals are set, an answer is picked, a warm-up is ticked, a medal is turned or a PIN is wrong.
+- **Presses are plain.** A button sinks slightly and comes back. It never glitches. Phones that support it give a short buzz when goals are set, an answer is picked, a warm-up is counted, a medal is turned or a PIN is wrong.
 - **Grown-up screens hold still.** Headers in the grown-ups area, the PIN, the Season Ticket and checkout don't twitch.
 - **Keep it short:** under about 350 ms for routine changes. Longer is allowed only for celebrations.
 - **Respect reduced motion.** Under `prefers-reduced-motion`, everything is skipped.

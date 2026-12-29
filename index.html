@@ -393,23 +393,10 @@ details[open] summary .chev{transform:rotate(90deg)}
 .cd b{font-family:var(--disp);font-weight:700;font-size:76px;line-height:.82;font-variant-numeric:tabular-nums}
 .cd span{font-family:var(--disp);font-weight:600;font-size:24px;line-height:1;color:var(--mut)}
 .next.has-cd h2{font-size:28px;margin:26px 0 4px}
-.sheet .srow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);font-weight:600;font-size:16px;line-height:1.35}
-.sheet .srow:first-child{border-top:0}
-.sheet .wnum{width:28px;font-size:42px}
-.sheet .tx{flex:1}
 .next .wnote{margin:0 0 6px;font-size:14px;color:var(--mut);max-width:44ch}
 .next.after .btn{margin:4px 0 14px}
-.drill{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin-top:10px;padding:2px 0;font-size:14px;font-weight:500;line-height:1.35;color:var(--ink)}
-.drill .dtx{flex:1}.drill small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:1px}
-.drill .tick{width:26px;height:26px;flex:none;margin-top:1px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:background .12s,border-color .12s,transform .12s}
-.drill .tick svg.i{width:15px;height:15px;stroke-width:2.6;opacity:0;transition:opacity .12s}
-.drill:active .tick{transform:scale(.88)}
-.drill.on .tick{background:var(--g);border-color:var(--g)}.drill.on .tick svg.i{opacity:1}
-.drill.on .dtx{color:var(--mut)}
 .wsum{padding:12px 0 0;border-top:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--mut)}
 .next .back{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}.next .back .link{margin-top:0;min-height:40px}
-[data-skin=midnight] .drill .tick{border-color:#3a2f5c}
-[data-skin=midnight] .drill.on .tick{border-color:var(--neon);box-shadow:0 0 10px rgba(176,107,255,.5)}
 [data-skin=midnight] .wsum{border-color:#3a2f5c}
 .dt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
 .nxset{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
@@ -453,6 +440,10 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .said textarea::placeholder{color:#c9b8fb;opacity:1}.said.wr{min-height:max(240px,calc(100svh - 520px));padding-top:calc(22px + env(safe-area-inset-top))}
 .said textarea:focus{outline:0;border-color:#fff}.said .ferr{color:#fff}
 .vow b{display:block;font-weight:inherit}.vow b+b{margin-top:.16em}.said.full.vow{min-height:max(280px,calc(100svh - 290px))}
+.tapb{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:124px;margin:14px 0 4px;padding:10px 18px;border-radius:14px;background:var(--g);color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s}
+.tapb:active{transform:scale(.97)}.tapb b{font-family:var(--disp);font-size:84px;line-height:1;font-variant-numeric:tabular-nums}.tapb span{max-width:170px;font-size:17px;font-weight:600;line-height:1.25;text-align:left}.tapb span:only-child{max-width:none;text-align:center}
+.bopen{margin:8px 0 0;font-size:14px;color:var(--mut);text-align:center}
+.card h3{margin:4px 0 6px;font-size:15px;font-weight:600}.yells{list-style:none;margin:0;padding:0}.yells li{padding:9px 0;border-top:1px solid var(--line)}.yells span{display:block;font-size:14px;color:var(--mut)}.yells b{font-family:var(--disp);font-size:22px;line-height:1.15}
 .vnote{margin:0 0 16px;font-size:16px}
 .hold{position:relative;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hold i{position:absolute;inset:0;background:#5a2fd6;transform:scaleX(0);transform-origin:left;transition:transform .15s}.hold.go i{transform:none;transition:transform .7s linear}.hold span{position:relative}
@@ -521,10 +512,9 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .bwhen{margin:0 0 8px;font-size:14px;color:var(--mut)}
 .bcd{color:var(--ink);font-weight:600}.bcd::before{content:"\00b7";margin:0 .4em;font-weight:400}.bcd b{margin-right:.28em}
 .bdw .btn{min-height:56px;font-size:17px;border-radius:14px 14px 14px 4px}
-[data-skin=midnight] .bdw .btn.wait[disabled]{opacity:1;background:#2a2140;color:#bdb4d6;box-shadow:none}
 .bdw .center .link{min-height:44px}
 /* On short phones the check-in button moves up under the tabs, clear of the tab bar */
-@media (max-height:720px){.bdw .board{min-height:160px;height:27vh}.bdw.open{display:flex;flex-direction:column}.bdw.open>*{order:1}.bdw.open>.board,.bdw.open>.btabs,.bdw.open>.btn{order:0}.bdw.open>.btn{margin-top:14px}}
+@media (max-height:720px){.bdw .board{min-height:160px;height:27vh}.bdw.open{display:flex;flex-direction:column}.bdw.open>*{order:1}.bdw.open>.board,.bdw.open>.btabs,.bdw.open>.btn.gold{order:0}.bdw.open>.btn.gold{margin-top:14px}}
 /* Check-in: the board on top, three answers under the thumb */
 body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:env(safe-area-inset-bottom)}
 .cib{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
@@ -710,15 +700,6 @@ body[data-screen=welcome] #app{max-width:none;padding:0 0 64px}
 .usage p{margin:0 0 12px}.usage a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .usage div{display:flex;gap:8px;justify-content:flex-end}
 body[data-screen=parent] .usage{bottom:96px}
-/* Warm-ups fold away under the goals until the player opens them */
-.wtog{min-height:44px;display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 2px;padding:10px 0;font-weight:600;font-size:14px;color:var(--ink);text-align:left}
-.wtog .wc{margin-left:auto;font-weight:500;color:var(--mut)}
-.wtog svg.i{width:18px;height:18px;transform:rotate(90deg);transition:transform .22s}
-.wtog.open svg.i{transform:rotate(-90deg)}
-.wtog:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:6px}
-.wtog:active{opacity:.7}
-[data-skin=midnight] .wtog{color:#c7a8ff}
-.sheet.wjust .srow{animation:wIn .22s .11s ease-out both}
 @keyframes wIn{from{opacity:0;transform:translateY(-6px)}}
 /* The player's own shirt opens the jersey editor */
 .kit.ked{cursor:pointer;transition:transform .12s}
@@ -789,7 +770,7 @@ body.jlock{overflow:hidden}
 .pin i{transition:transform .22s cubic-bezier(.3,1.6,.5,1),background .12s}.pin i.on{transform:scale(1.18)}
 [data-skin=midnight] .pin.ok i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(var(--gr),.6)}
 .perr{color:var(--bad);font-weight:600;text-align:center;margin:-10px 0 20px;min-height:1.5em}
-.drill .tick path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .22s .05s}.drill.on .tick path{stroke-dashoffset:0}
+
 .fly{position:fixed;z-index:40;margin:0;pointer-events:none}
 .btn.saved{background:var(--sf);box-shadow:0 0 0 1px var(--neon)}
 .btn.saved path{stroke-dasharray:22;animation:draw .28s .06s ease-out backwards}@keyframes draw{from{stroke-dashoffset:22}}
@@ -3527,6 +3508,30 @@ function bsEnd(e){if(!BS||(e&&e.pointerId!==BS.id))return;const b=BS;BS=null;if(
  const mv=$('.btabs .mv');[b.cur,mv].forEach(x=>{if(!x||!x.style.transform)return;const f=x.style.transform;x.style.transform='';x.animate([{transform:f},{transform:'none'}],{duration:220,easing:EASE})})}
 document.addEventListener('pointerup',bsEnd);document.addEventListener('pointercancel',bsEnd);
 // Home leads with one goal at a time on the board. Without goals it asks for them.
+// How a warm-up is counted, read from its own words: so many times, or for so long. More than 20 is too many to tap, so
+// those are one tap at the end. The ones the words don't settle are listed here.
+const DRILL_N={t1:{n:5},bt1:{n:5},bp10:{n:5},bs1_3:{n:20},f13_2:{n:10},bs11_3:{n:10},k1_2:{n:15},m1:{sec:20},bm1:{sec:20}};
+function drillOf(k,g){const t=warmFor(k,g),st=g.st||1,fix=DRILL_N[g.gid+(st>1?'_'+st:'')];if(fix)return fix;let m;const cap=n=>({n:n>20?1:n});
+ if(m=t.match(/(\d+) goes/))return{n:+m[1]};if(/twice more/.test(t))return{n:3};if(m=t.match(/(\d+) minutes?\b/))return{sec:60*m[1]};
+ if(m=t.match(/(\d+)[^.]*?\b(?:and|then) (\d+)/))return cap(+m[1]+ +m[2]);
+ const all=[...t.matchAll(/(\d+)(?=(?: [a-z'-]+){0,3} (?:times|passes|shots|catches|penalties|one-twos|layups?|crossovers))/g)];
+ return all.length?cap(all[all.length-1][1]*(/with each|each way/.test(t)?2:1)):{n:1}}
+const clock=s=>`${Math.floor(s/60)}:${pad2(s%60)}`;
+// The first goal without a warm-up, starting from the one on the board.
+const warmNext=(a,from=0)=>[0,1,2].map(j=>(from+j)%a.goals.length).find(j=>!(a.warm||[])[j]);
+function tapIn(){const k=kid(),d=UI.dr,o=drillOf(k,k.active.goals[d.i]),nm=esc(k.name);
+ if(o.sec)return d.end?`<b>${clock(Math.max(0,Math.ceil((d.end-Date.now())/1000)))}</b><span>Keep going</span>`:`<b>${clock(o.sec)}</b><span>Tap to start the clock</span>`;
+ return o.n===1?`<span>Tap when ${nm} has done it</span>`:`<b>${d.n}</b><span>${d.n?`of ${o.n}`:`Tap each time ${nm} does it`}</span>`}
+function vDrill(){const k=kid(),a=k.active,g=a?.goals[UI.dr?.i];if(!g)return vHome();const o=drillOf(k,g);
+ return `<div class="cib drl"><div class="board"${tapPlay('Play '+goalName(g))}>${dia(g,k)}</div><div class="say"><h1 tabindex="-1"${DRAW[g.gid]?'':' class="own"'}>${esc(goalName(g))}</h1><p>${esc(warmFor(k,g))}</p></div>
+  <button type="button" class="tapb" data-act="rep">${tapIn()}</button><div class="row between"><button class="link cbk" data-act="nav" data-s="home">${I('back')}Back to home</button>${o.n===1?'':'<button class="link cbk" data-act="drilled">Already done</button>'}</div></div>`}
+function vYell(){const k=kid(),a=k.active,g=a?.goals[UI.dr?.i];if(!g)return vHome();const nx=warmNext(a),t=yellOf(g);
+ return `<section class="said full wr vow"><p class="${saidSize(t)}">${esc(t)}</p><span>${yellWord(g)} this ${a.at?esc(onNext(a.at)):'on the day'}</span></section>
+ <p class="vnote">Grown-up, this one's for you. It's on ${esc(k.name)}'s week too.</p>
+ ${nx==null?`<button class="btn" data-act="nav" data-s="home">${esc(k.name)} is ready</button>`:`<button class="btn" data-act="drill" data-i="${nx}">Next: ${esc(goalName(a.goals[nx]))}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Later</button>`}`}
+const onNext=t=>{const d=forDay(t);return /^to/.test(d)?d:'on '+d};
+let DT=0;
+function drillTick(){clearTimeout(DT);const d=UI.dr;if(UI.screen!=='drill'||!d?.end)return;if(Date.now()>=d.end){ACT.drilled();return}const b=$('.tapb');if(b)b.innerHTML=tapIn();DT=setTimeout(drillTick,250)}
 function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown(nx.at,nx.type,k.age);
  const head=nx?`<div class="whenr"><div class="lab">Next ${typeOf(nx.type).n.toLowerCase()}</div><span class="mut sm">${esc(nx.when||'')}</span></div>
   ${cd?`<div class="cd" data-cd="${nx.at}" data-ty="${nx.type}">${cdHTML(cd)}</div>`:''}`:'';
@@ -3537,17 +3542,14 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
  const over=a.at&&a.at<=Date.now(),open=canCheck(k);
  const when=over?`${dayDiff(a.at)===0?`Today's ${tn.toLowerCase()}, ${fmtTime(a.at)}`:`${tn}, ${esc(fmtWhen(a.at))}`}`:`${tn}, ${a.at?esc(fmtWhen(a.at)):'no date yet'}${cd?`<span class="bcd" data-cd="${a.at}" data-ty="${a.type}">${cdHTML(cd)}</span>`:''}`;
  const opens=a.at?(a.type==='game'?`Check-in opens at ${SPORT.t.kickoff}`:'Check-in opens when training starts'):`Check-in opens at ${fmtTime(opensAt(a))}`;
- // The warm-ups stay folded away until the player opens them, and stay after the session too, so a late check-in can still look back.
- const wo=!!UI.warmOpen;
- const row=(g,j)=>`<div class="srow"><span class="wnum">${j+1}</span><div class="tx">${esc(goalName(g))}
-   <button class="drill${w[j]?' on':''}" data-act="warm" data-i="${j}" aria-pressed="${!!w[j]}"><span class="tick">${I('check')}</span><span class="dtx"><small>Warm-up at home</small>${esc(warmFor(k,g))}</span></button></div></div>`;
+ const wn=warmNext(a,i),wb=c=>`<button class="btn${c}" data-act="drill" data-i="${wn??i}">${wn==null?'Practise again':nw?'Next warm-up':'Warm up at home'}</button>
+  <p class="bopen${open?'':' wait'}">${wn==null?`You're ready, ${esc(k.name)}.`:`${nw} of ${a.goals.length} warm-ups done.`}${open?'':` ${opens}.`}</p>`;
  return `<section class="bdw${open?' open':''}"><div class="board" data-m="goal"${RM()?'':' data-act="bplay"'}>${dia(g,k)}</div>${boardTabs(a,i)}
   <div class="say" aria-live="polite">${goalSay(g)}</div>
   <div class="two">${TALK?`<button type="button" class="link" data-act="bsay">${I('ear')}Read it to me</button>`:''}${RM()?'':`<button type="button" class="link" id="bplay" data-act="bplay"${moves(g,k)?'':' hidden'}>${I('play')}Show the move</button>`}</div>
   <p class="bwhen">${when}</p>
-  ${open?`<button class="btn gold" data-act="checkin">${over||!k.demo?"I'm back. How did it go?":`Skip to after the ${a.type==='game'?SPORT.t.match:'training'}`}</button>`:`<button class="btn wait" disabled>${opens}</button>`}
-  <button type="button" class="wtog${wo?' open':''}" data-act="wtog" aria-expanded="${wo}" aria-controls="wsheet"><span>${wo?'Hide':'Show'} the warm-ups</span><span class="wc">${nw} of ${a.goals.length} done</span>${I('chev')}</button>
-  <div class="sheet${wo&&UI.warmJust?' wjust':''}" id="wsheet">${wo?a.goals.map(row).join(''):''}</div>
+  ${open?`<button class="btn gold" data-act="checkin">${over||!k.demo?"I'm back. How did it go?":`Skip to after the ${a.type==='game'?SPORT.t.match:'training'}`}</button>`:''}
+  ${over?'':`<div class="gap"></div>${wb(open||wn==null?' out':'')}`}
   ${over?'':`<div class="center" data-mt="replan"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
 // A message from the grown-up takes the whole of home until the player says thanks. After that it stays in the album, on the
@@ -3901,6 +3903,91 @@ bm9|stayed calm with the referee|stay calm with the referee
 bm10|watched the coach while they talked|look at your coach while they talked`.split('\n').map(l=>{const[id,did,saw]=l.split('|');return[id,{did,saw}]}));
 const endDot=t=>/[.!?]"?$/.test(t)?t:t+'.';
 // The promise, in the player's words. Most goals reuse what the grown-up would say, with my for your. These need their own.
+// What the grown-up can shout on the day. It praises what they saw and never tells the player what to do.
+const YELL=Object.fromEntries(`Great pass!|p1 p4 bp1
+You said the name!|p2 bp2
+You looked first!|p3 p8 s7
+Other foot, brilliant!|p5 s4 d7
+Lovely run!|p6 t10
+What a one-two!|p7
+Right through the middle!|p9
+Right along the grass!|p10
+What a first touch!|p11
+Great switch!|p12
+So close to your feet!|d1
+Both feet, brilliant!|d2 bd9
+Great stop!|d3
+Loved that move!|d4 bd5
+What a burst!|d5 bd6
+Head up, great!|d6
+So strong!|d8 bd8 f12
+Lovely turn!|d9 d11 d12
+You found the space!|d10 t3 bt3
+Great that you went for it!|s1 bs1
+What a strike!|s2 s9
+You chose that corner!|s3 s10
+You followed it in!|s5 bs6
+First time, wow!|s6
+You got in close!|s8
+Great run back!|f1 bf1
+You stayed up!|f2 k5
+Great spot!|f3 bf3
+You won it!|f4 f7 bf4
+You pushed them wide!|f5
+I heard you!|f6 t5 k4 t7 bf6 bt5
+You got in the way!|f8 bf8
+Right there with them!|f9 bf11 f15
+So quick on your feet!|f10
+You read that!|f11 f13 bf9 bf13
+Great clearance!|f14
+Great feet!|f16 bf7 bf14
+Great hands!|k1
+Great throw!|k2 bp9 bp10
+Ready and waiting!|k3 bp3 bf2
+So big in goal!|k6
+Good teammate!|t1 t4 t11 bt1 bt4 bt11
+You saw them!|t2 bp5 bt2 bd11
+You made that goal!|t6
+So generous!|t8 bt8
+That's a team!|t9
+You never stopped!|m1 bm1
+That was kind!|m2 bm2
+Straight back up!|m3 bm3
+Nice and calm!|m4 m9 bm4 bm9
+Great question!|m5 bm5
+First one ready!|m6 bm6
+I love hearing that!|m7 bm7
+That was a proper handshake!|m8 bm8
+You really listened!|m10 bm10
+Great bounce pass!|bp4
+Pass and gone!|bp6
+So quick!|bp7
+You fooled them!|bp8
+You turned to face it!|bp11
+Great rebound!|bp12
+Lovely dribbling!|bd1 bd2 bd10
+Nice and low!|bd3
+Eyes up, great!|bd4
+Other hand, brilliant!|bd7 bs5
+Good thinking!|bd12
+Lovely knees!|bs2
+Look at that follow-through!|bs3
+Off the board, lovely!|bs4 bs11
+You were open and you took it!|bs7
+Your routine, every time!|bs8
+Lovely shot!|bs9
+Eyes on the rim, great!|bs10
+Lovely footwork!|bs12
+You held your spot!|bf5 bt7
+You found your player!|bf10
+Great defending!|bf12 bf16
+You helped out!|bf15
+You made that basket!|bt6
+I heard you from here!|bt9
+What a run!|bt10`.split('\n').flatMap(l=>{const[t,ids]=l.split('|');return ids.split(' ').map(id=>[id,t])}));
+const yellOf=g=>YELL[g.gid]||'I saw that!';
+// Some goals happen after the whistle or close up, so nobody shouts those.
+const yellWord=g=>/^b?m(2|5|7|8|10)$/.test(g.gid)?'Say':'Shout';
 const VOWS=Object.fromEntries(`p2|say the name before I pass
 p3|look up before I kick
 d11|turn when someone comes close
@@ -3952,7 +4039,8 @@ function vPromised(){const k=kid(),a=k.active;if(!a)return vHome();const n=vowLi
  <p class="vnote">${a.at?`That's your promise for ${esc(forDay(a.at))}.`:"That's your promise."} Your grown-up can read it too.</p>
  <button class="btn" data-act="getready">Get ready</button><div class="gap"></div><button class="btn out" data-act="replan">Change my mind</button>`}
 const forDay=t=>{const n=dayDiff(t);return n===0?'today':n===1?'tomorrow':new Date(t).toLocaleDateString(undefined,n>0&&n<7?{weekday:'long'}:{day:'numeric',month:'short'})};
-const vowCard=k=>k.active?.promised?`<div class="card"><h2>${esc(k.name)}'s promise${k.active.at?` for ${esc(forDay(k.active.at))}`:''}</h2><div class="said on vow"><p>${vowHtml(k.active.goals)}</p><span>${esc(k.name)}, number ${esc(k.num)}</span></div></div>`:'';
+const vowCard=k=>k.active?.promised?`<div class="card"><h2>${esc(k.name)}'s promise${k.active.at?` for ${esc(forDay(k.active.at))}`:''}</h2><div class="said on vow"><p>${vowHtml(k.active.goals)}</p><span>${esc(k.name)}, number ${esc(k.num)}</span></div>
+ <h3>What to shout when you see it</h3><ul class="yells">${k.active.goals.map(g=>`<li><span>${esc(goalName(g))}</span><b>${esc(yellOf(g))}</b></li>`).join('')}</ul></div>`:'';
 function sawLine(g){const t=TOLD[g.gid],try_=g.result==='did'?'':'try to ';if(!t)return `${g.result==='did'?'You did it':'So close'}: ${goalName(g)}`.slice(0,140);
  const h=t.saw[0]==='~';return endDot(`I ${h&&!try_?'heard':'saw'} you ${try_}${h?t.saw.slice(1):t.saw}`)}
 const onDay=t=>{const n=dayDiff(t);return n===0?'today':n===-1?'yesterday':'on '+new Date(t).toLocaleDateString(undefined,n>-7?{weekday:'long'}:{day:'numeric',month:'short'})};
@@ -4140,7 +4228,7 @@ function render(){const was=GOING?null:mRects(),mt=GOING?null:mtRects(),ps=UI.sc
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  UI.trail=UI.screen==='parent'&&PREVSCR!=='parent'&&!RM();
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,promised:vPromised,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,promised:vPromised,drill:vDrill,yell:vYell,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
  useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();saidGrow();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='parent')document.querySelectorAll('.pbody>.card').forEach((c,i)=>{if(i)c.dataset.mt='c'+(UI.ptab||'progress')+(c.querySelector('h2')?.textContent||i)});
@@ -4198,7 +4286,6 @@ const ACT={
   fbOpen(fbMail());f.sent=true;render()},
  fbcopy:async()=>{const f=UI.fb;try{await navigator.clipboard.writeText(f.msg.trim());toast('Message copied');Stats.track('feedback_copied',{kind:f.kind})}catch{toast('Copy did not work. Select the text and copy it.')}},
  fbback:()=>{const from=UI.fb?.from;if(from==='site'){go('welcome');requestAnimationFrame(()=>$('.wsite')?.scrollIntoView())}else go('parent',{ptab:'settings'})},
- wtog:()=>{UI.warmOpen=!UI.warmOpen;UI.warmJust=UI.warmOpen;render();UI.warmJust=false},
  jersey:()=>{jOpen();Stats.track('player_editor_opened',{tab:'kit',from:UI.screen})},
  looks:()=>{jOpen('hair');Stats.track('player_editor_opened',{tab:'looks',from:UI.screen})},
  jtab:d=>{if(JED)jTab(d.t)},
@@ -4227,7 +4314,6 @@ const ACT={
  ptype:d=>{const first=!UI.plan.type;readPlanTime();UI.plan.type=d.t;render();$(`.type[data-t=${d.t}]`)?.focus({preventScroll:true});if(first)slideIn([$('.pmore')],0,-10)},
  pkeep:()=>{readPlanTime();UI.plan.gk=!UI.plan.gk;render()},
  pday:d=>{readPlanTime();UI.plan.day=d.d===''?null:+d.d;render()},
- warm:(d,el)=>{const a=kid().active;if(!a)return;a.warm=a.warm||[];const on=a.warm[+d.i]=!a.warm[+d.i];save();el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);if(on)buzz(12);const c=$('.wtog .wc');if(c)c.textContent=`${a.goals.filter((_,j)=>a.warm[j]).length} of ${a.goals.length} done`},
  pgoals:()=>{readPlanTime();if(!UI.plan.type)return;const k=kid();const gk=!!UI.plan.gk;UI.plan.goals=k.firstPicks&&!k.sessions.length&&k.firstPicks.some(g=>isKeep(g.gid))===gk?k.firstPicks:suggest(k,UI.plan.type,gk);UI.plan.sel=1;render();window.scrollTo(0,0);handDeal()},
  pback:()=>{UI.plan.goals=null;render()},
  swap:d=>{const p=UI.plan;const i=+d.i;const el=document.querySelector(`.gc[data-i="${i}"]`);
@@ -4239,10 +4325,14 @@ const ACT={
   const warm=p.goals.map(g=>{const j=old?old.goals.findIndex(o=>o.gid===g.gid):-1;return j>=0&&!!(old.warm||[])[j]});
   k.active={id:uid(),type:p.type,at,when:at?fmtWhen(at):'No date yet',goals:p.goals,promised:true,...(p.gk?{gk:true}:{}),warm,created:old?.created||Date.now()};k.next=at?{type:p.type,at}:null;save();Stats.track('goals_locked',{type:p.type,sport:SPORT.id,scheduled:!!at,replanned:!!old});if(k.firstPicks)delete k.firstPicks;save();buzz([15,40,25]);go('promised')},
  getready:()=>go('home',{bi:0}),
+ drill:d=>{go('drill',{dr:{i:+d.i||0,n:0,end:0}});const b=$('.drl .dia:not(.nb)');if(b&&!RM())playDia(b)},
+ rep:()=>{const k=kid(),d=UI.dr,o=drillOf(k,k.active.goals[d.i]);buzz(12);if(o.sec){if(!d.end){d.end=Date.now()+o.sec*1000;drillTick()}return}
+  if(++d.n>=o.n){ACT.drilled();return}$('.tapb').innerHTML=tapIn()},
+ drilled:()=>{const k=kid(),a=k.active,d=UI.dr;clearTimeout(DT);if(!a||!a.goals[d.i])return;const o=drillOf(k,a.goals[d.i]);a.warm=a.goals.map((_,j)=>j===d.i||!!(a.warm||[])[j]);save();buzz([15,40,25]);Stats.track('warmup_done',{counted:o.sec?'clock':o.n===1?'once':'taps'});go('yell')},
  btab:d=>boardSet(+d.i),
  bplay:()=>{playDia($('.bdw .dia:not(.nb)'));Stats.track('goal_animation_played',{where:'board'})},
  bsay:()=>{const a=kid().active;if(!a||!TALK)return;const g=a.goals[bIdx(a)];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(DRAW[g.gid]?dot(goalName(g))+' '+g.t:g.t);u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u);Stats.track('goal_read_aloud')},
- scplay:(d,el)=>{if(UI.screen==='checkin'&&UI.ci?.busy)return;playDia(el.querySelector('.dia:not(.nb)'));Stats.track('goal_animation_played',{where:el.closest('.wage')?'landing':el.closest('.first3')?'setup':'checkin'})},
+ scplay:(d,el)=>{if(UI.screen==='checkin'&&UI.ci?.busy)return;playDia(el.querySelector('.dia:not(.nb)'));Stats.track('goal_animation_played',{where:el.closest('.wage')?'landing':el.closest('.first3')?'setup':el.closest('.drl')?'warmup':'checkin'})},
  checkin:()=>{const k=kid();if(!canCheck(k)){render();return}go('checkin',{ci:{res:k.active.goals.map(()=>null),feel:null,i:0}})},
  res:(d,el)=>{const c=UI.ci;if(c.busy)return;c.busy=true;const i=c.i;c.res[i]=d.r;document.querySelectorAll('.ans button').forEach(b=>b.classList.toggle('sel',b.dataset.r===d.r));buzz(12);ansFly(el,i,d.r);
   const next=()=>{if(UI.ci!==c||UI.screen!=='checkin')return;c.busy=false;c.i=i+1;ciFocus(1)};if(d.r==='not'||!moves(kid().active.goals[i],kid()))setTimeout(next,RM()?280:520);else playDia($('.cib .dia'),next,1500)},
@@ -4399,7 +4489,7 @@ document.addEventListener('change',e=>{if(e.target.id==='pos')mcLive()});
 // The countdown's words change once a minute or so. Only the text is swapped, nothing animates. When the session starts, home re-renders.
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}
- if($('.btn.wait')&&canCheck(k))render()},30000);
+ if($('.bopen.wait')&&canCheck(k))render()},30000);
 document.addEventListener('click',e=>{if(SUPPRESS){e.preventDefault();return}const t=e.target.closest('[data-act]');if(t&&t.classList.contains('hold')&&e.detail)return;
  // The welcome header shoots from a tap anywhere on it, apart from its buttons and the text beside them.
  if(!t&&e.target.closest('.whero:not(.nogl)')&&!e.target.closest('a,button,.wcta')&&!RM()){ACT.wshoot();return}

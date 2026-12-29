@@ -55,6 +55,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `access_code_redeemed` | An access code worked | `from` (invite link or typed) |
 | `onboarding_completed` | The phone is handed to the player | `plan` |
 | `goals_locked` | Three goals promised for a session | `type`, `sport`, `scheduled`, `replanned` |
+| `warmup_done` | A warm-up at home was finished | `counted` (`taps`, `clock` or `once`) |
 | `session_checked_in` | Check-in finished | `type`, `sport`, `goals_done`, `goals`, `stars`, `level_up`, `new_medals`, `reward_unlocked`, `sessions` |
 | `reward_added`, `reward_given`, `message_saved`, `next_session_set`, `custom_goal_added` | Grown-up actions | `type` on `next_session_set`, `about` (`goal` or `own`) on `message_saved` |
 | `message_thanked` | The player said thanks for a message | |
@@ -65,7 +66,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `landing_age_picked`, `landing_more_goals` | An age picked, or more sample goals asked for, on the landing page | `age`, `times` |
 | `player_editor_opened`, `player_saved` | My player: the jersey and looks editor opened or saved | `tab`, `from`, `sport` |
 | `album_opened`, `album_page_turned` | The sticker album opened from a celebration, or a page turned | `from` |
-| `goal_animation_played` | A goal's animation played | `where` (board, album, landing, setup or checkin) |
+| `goal_animation_played` | A goal's animation played | `where` (board, album, landing, setup, warmup or checkin) |
 | `goal_read_aloud` | Read it to me on the goal board. The button is hidden for now, so nothing is sent | |
 | `feedback_started`, `feedback_copied` | The feedback form opened the mail app, or the message was copied | `kind`, `from` |
 | `pin_forgotten` | Forgot the parent PIN | |
