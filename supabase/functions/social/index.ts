@@ -64,16 +64,17 @@ async function findChannels(key: string): Promise<Channels> {
 }
 
 export function postInput(p: Post, channelId: string) {
-  const video = p.format === "video", file = (path: string) => `${URL_}/storage/v1/object/public/social/${path}`;
+  const story = p.format === "story", file = (path: string) => `${URL_}/storage/v1/object/public/social/${path}`;
   return {
-    channelId, text: p.caption, schedulingType: "automatic", mode: "shareNow", needsApproval: false, aiAssisted: true,
-    assets: p.media.map((m) => video
+    // Instagram takes no caption, link or sticker on a Story that goes out by itself.
+    channelId, ...(story ? {} : { text: p.caption }), schedulingType: "automatic", mode: "shareNow", needsApproval: false, aiAssisted: true,
+    assets: p.media.map((m) => m.path.endsWith(".mp4")
       ? { video: { url: file(m.path), ...(p.cover_ms != null ? { metadata: { thumbnailOffset: p.cover_ms } } : {}) } }
       : { image: { url: file(m.path), metadata: { altText: m.alt || p.title } } }),
     // isBrandOrganic is TikTok's "promotes your own business" label, which its rules ask for.
     metadata: p.platform === "instagram"
-      ? { instagram: { type: video ? "reel" : "post", shouldShareToFeed: true } }
-      : { tiktok: { isBrandOrganic: true, ...(video ? {} : { title: p.title.slice(0, 90) }) } },
+      ? { instagram: { type: story ? "story" : p.format === "video" ? "reel" : "post", shouldShareToFeed: !story } }
+      : { tiktok: { isBrandOrganic: true, ...(p.format === "video" ? {} : { title: p.title.slice(0, 90) }) } },
   };
 }
 

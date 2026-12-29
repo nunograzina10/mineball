@@ -34,13 +34,13 @@ create table if not exists public.social_posts (
   slug text not null,
   platform text not null check (platform in ('instagram', 'tiktok')),
   due_at timestamptz not null,
-  format text not null check (format in ('picture', 'carousel', 'video')),
+  format text not null constraint social_posts_format_check check (format in ('picture', 'carousel', 'video', 'story')),
   kind text not null check (kind in ('trend', 'how-to', 'motivation', 'promo')),
   sport text not null check (sport in ('football', 'basketball', 'both')),
   lang text not null default 'pt' check (lang in ('pt', 'en', 'es')),
   audience text not null,
   title text not null,
-  caption text not null check (length(caption) between 1 and 2200),
+  caption text not null constraint social_posts_caption_check check (length(caption) <= 2200 and (caption <> '' or format = 'story')),  -- a Story has none
   media jsonb not null check (jsonb_typeof(media) = 'array' and jsonb_array_length(media) between 1 and 10),  -- [{"path", "alt"}] in the `social` bucket
   cover_ms int,                                    -- which moment of a video is its cover
   why text not null,
@@ -59,6 +59,11 @@ create table if not exists public.social_posts (
   made_at timestamptz not null default now(),
   unique (slug, platform)
 );
+-- For a table made before Stories were added.
+alter table public.social_posts drop constraint if exists social_posts_format_check, drop constraint if exists social_posts_caption_check;
+alter table public.social_posts add constraint social_posts_format_check check (format in ('picture', 'carousel', 'video', 'story')),
+  add constraint social_posts_caption_check check (length(caption) <= 2200 and (caption <> '' or format = 'story')),
+  drop constraint if exists social_posts_story_check, add constraint social_posts_story_check check (format <> 'story' or platform = 'instagram');
 create index if not exists social_posts_due on public.social_posts (status, due_at);
 
 -- A pass for sending files to the `social` function. It works for 30 minutes, so no lasting key is handed out.
@@ -138,6 +143,7 @@ select cron.schedule('social-post', '*/5 * * * *', 'select public.social_wake()'
 select cron.schedule('social-tidy', '17 4 * * *', $$delete from public.social_tickets where expires_at < now()$$);
 
 -- ---------- For the Social view on /dashboard ----------
+-- Supabase refuses an update without a WHERE when it comes from the app, even inside these functions.
 create or replace function public.admin_social()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -178,7 +184,7 @@ $$;
 
 create or replace function public.admin_social_autopost(p_on boolean)
 returns void language plpgsql security definer set search_path = '' as $$
-begin perform public.require_admin(); update public.social_settings set autopost = p_on; end;
+begin perform public.require_admin(); update public.social_settings set autopost = p_on where id; end;
 $$;
 
 -- Keeps the Buffer key in the Vault. It can be replaced or removed from the page, never read back.
@@ -188,7 +194,7 @@ declare k uuid; v text := nullif(trim(p_key), '');
 begin
   perform public.require_admin();
   select id into k from vault.secrets where name = 'social_buffer_key';
-  update public.social_settings set channels = '{}'::jsonb, buffer_error = null, checked_at = null;
+  update public.social_settings set channels = '{}'::jsonb, buffer_error = null, checked_at = null where id;
   if v is null then delete from vault.secrets where id = k; return; end if;
   if length(v) not between 16 and 400 or v ~ '\s' then raise exception 'Not a key'; end if;
   if k is null then perform vault.create_secret(v, 'social_buffer_key'); else perform vault.update_secret(k, v); end if;
@@ -199,4 +205,4 @@ $$;
 revoke all on function public.admin_social(), public.admin_social_post(bigint, text, date, text, text), public.admin_social_autopost(boolean), public.admin_social_connect(text) from public, anon;
 grant execute on function public.admin_social(), public.admin_social_post(bigint, text, date, text, text), public.admin_social_autopost(boolean), public.admin_social_connect(text) to authenticated;
 
--- To stop all posting at once: update public.social_settings set autopost = false;
+-- To stop all posting at once: update public.social_settings set autopost = false where id;

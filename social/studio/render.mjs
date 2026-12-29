@@ -1,5 +1,5 @@
-// Turns a post written as JSON into the files Instagram and TikTok take: pictures and carousels (1080x1350), videos
-// (1080x1920) and a small GIF. The photographs come from social/shots, and the words go on top.
+// Turns a post written as JSON into the files Instagram and TikTok take: pictures and carousels (1080x1350), Stories and
+// videos (1080x1920) and a small GIF. The photographs come from social/shots, and the words go on top.
 //
 //   node social/studio/render.mjs social/examples/2026-12-29-derbi.json out/
 //
@@ -53,12 +53,12 @@ async function open(w, h) {
 const fits = async (page, what) => { const bad = await page.evaluate(() => Studio.check()); if (bad.length) { console.error(`${what}: ${bad.join('; ')}`); process.exitCode = 1; } };
 const made = [];
 
-if (post.slides) {
-  const page = await open(1080, 1350);
-  for (let i = 0; i < post.slides.length; i++) {
-    await page.evaluate((n) => Studio.slide(n), i);
-    await fits(page, `Slide ${i + 1}`);
-    const path = join(out, `${post.name}-${i + 1}.jpg`);
+for (const [kind, h] of [['slides', 1350], ['story', 1920]]) if (post[kind]) {
+  const page = await open(1080, h);
+  for (let i = 0; i < post[kind].length; i++) {
+    await page.evaluate(([k, n]) => Studio.slide(k, n), [kind, i]);
+    await fits(page, `${kind} ${i + 1}`);
+    const path = join(out, `${post.name}-${kind === 'story' ? 'story-' : ''}${i + 1}.jpg`);
     await page.screenshot({path, type: 'jpeg', quality: 92});
     made.push(path);
   }
