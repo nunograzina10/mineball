@@ -9,7 +9,7 @@
 import math, os, sys
 import bpy, bmesh
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 G = (1 + 5 ** .5) / 2
 C = bpy.context
@@ -208,19 +208,63 @@ def table(ball=(0, 0), path=None):
     if path: tube([(*p, .10) for p in path], .075, mat('Gold', (1, .66, .22), .3, .6, emit=.55)[0])
 
 
-def counter(x, y, side, r=1.35, h=.62):
-    prof = [(0, h - .10), (r * .60, h - .10), (r * .66, h - .02), (r * .72, h), (r * .92, h), (r * .985, h - .05), (r, h - .14), (r, .10), (r * .97, .02), (r * .9, 0)]; n = 128; v, f = [], []
+# A table football player: a painted figure on a heavy round base. It is moulded from a few bones, and every point takes the
+# paint of the bone it is closest to. face turns it (0 looks at the camera's side, -y), and pose bends it.
+SKIN, HAIR = [(.60, .33, .20), (.36, .17, .085), (.13, .055, .028), (.66, .40, .26)], [(.030, .014, .008), (.012, .008, .008), (.010, .007, .007), (.20, .10, .035)]
+POSES = {  # knee, foot, elbow and hand on the left (x < 0), then on the right
+    'stand': [(-.25, -.03, .92), (-.27, 0, .16), (-.66, .02, 2.16), (-.80, -.10, 1.72), (.25, -.03, .92), (.27, 0, .16), (.66, .02, 2.16), (.80, -.10, 1.72)],
+    'run': [(-.22, -.42, 1.02), (-.23, -.30, .22), (-.62, .32, 2.20), (-.56, .02, 1.86), (.22, .08, .92), (.24, .52, .30), (.62, -.24, 2.18), (.46, -.62, 2.26)],
+    'call': [(-.27, -.05, .92), (-.31, 0, .16), (-.64, .06, 2.16), (-.76, -.10, 1.72), (.27, -.03, .92), (.31, .04, .16), (.62, -.04, 2.98), (.66, -.10, 3.48)],
+    'point': [(-.27, -.05, .92), (-.31, 0, .16), (-.64, .06, 2.16), (-.76, -.10, 1.72), (.27, -.03, .92), (.31, .04, .16), (.66, -.34, 2.36), (.74, -.84, 2.40)],
+    'reach': [(-.25, -.03, .92), (-.27, 0, .16), (-.66, .02, 2.16), (-.80, -.10, 1.72), (.25, -.03, .92), (.27, 0, .16), (.58, -.44, 2.18), (.50, -1.02, 2.12)],
+}
+
+
+def figure(side, pose='stand', who=0, look=0, seg=.018):
+    P = POSES[pose.lstrip('-')]; P = [(-x, y, z) for x, y, z in P[4:] + P[:4]] if pose[0] == '-' else P  # a minus mirrors the pose
+    lk, lf, le, lh, rk, rf, re, rh = P; coach = side == 'coach'; kit = VIOLET if side == 'us' else (.028, .018, .075) if coach else (.80, .77, .86); second = (.045, .025, .13) if side == 'them' else (.80, .77, .86); skin, hair, boot = SKIN[who % 4], HAIR[who % 4], (.012, .009, .02)
+    H = Vector((0, -.03, 3.08)); turn = Vector((math.sin(look), -math.cos(look), 0)); bones = [  # from, to, radius at each end, and what it is
+        ((-.20, 0, 1.62), lk, .205, .145, 'thigh'), (lk, lf, .155, .105, 'shin'), ((.20, 0, 1.62), rk, .205, .145, 'thigh'), (rk, rf, .155, .105, 'shin'),
+        (lf, (lf[0] - .03, lf[1] - .24, lf[2] - .06), .115, .085, 'boot'), (rf, (rf[0] + .03, rf[1] - .24, rf[2] - .06), .115, .085, 'boot'),
+        ((-.13, 0, 1.70), (.13, 0, 1.70), .215, .215, 'hips'), ((-.13, 0, 1.92), (-.20, -.02, 2.40), .215, .235, 'body'), ((.13, 0, 1.92), (.20, -.02, 2.40), .215, .235, 'body'), ((-.33, 0, 2.48), (.33, 0, 2.48), .175, .175, 'body'), ((0, -.04, 1.92), (0, -.05, 2.42), .215, .235, 'body'),
+        ((-.39, 0, 2.47), le, .165, .125, 'arm'), (le, lh, .125, .095, 'fore'), ((.39, 0, 2.47), re, .165, .125, 'arm'), (re, rh, .125, .095, 'fore'),
+        ((0, 0, 2.60), (0, -.02, 2.86), .135, .115, 'neck'), (tuple(H + Vector((0, 0, .06))), tuple(H + turn * .035 - Vector((0, 0, .11))), .245, .185, 'head'), (tuple(H + turn * .20 - Vector((0, 0, .02))), tuple(H + turn * .235 - Vector((0, 0, .07))), .030, .042, 'head')]
+    for q, e in ((lh, le), (rh, re)): d = (Vector(q) - Vector(e)).normalized(); bones.append((q, tuple(Vector(q) + d * .10), .108, .092, 'hand'))
+    bm = bmesh.new()
+    for p, q, r1, r2, _ in bones:
+        part = bmesh.new()
+        for c, r in ((p, r1), (q, r2)): bmesh.ops.create_icosphere(part, subdivisions=3, radius=r, matrix=Matrix.Translation(c))
+        h = bmesh.ops.convex_hull(part, input=part.verts[:]); bmesh.ops.delete(part, geom=[g for g in h['geom_interior'] + h['geom_unused'] if isinstance(g, bmesh.types.BMVert)], context='VERTS'); d = bpy.data.meshes.new('Part'); part.to_mesh(d); part.free(); bm.from_mesh(d)
+    d = bpy.data.meshes.new('Body'); bm.to_mesh(d); bm.free(); o = bpy.data.objects.new('Figure', d); C.collection.objects.link(o)
+    k = o.modifiers.new('Cast', 'REMESH'); k.mode, k.voxel_size = 'VOXEL', seg; k = o.modifiers.new('Soft', 'SMOOTH'); k.factor, k.iterations = .5, 9
+    C.view_layer.update(); d = bpy.data.meshes.new_from_object(o.evaluated_get(C.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = d
+    n = len(d.vertices); v = np.empty(n * 3); d.vertices.foreach_get('co', v); v = v.reshape(-1, 3); far, along = [], []
+    for p, q, r1, r2, _ in bones: p, q = np.array(p), np.array(q); t = np.clip((v - p) @ (q - p) / max(1e-9, (q - p) @ (q - p)), 0, 1); far.append(np.linalg.norm(v - p - t[:, None] * (q - p), axis=1) - r1 - (r2 - r1) * t); along.append(t)
+    far, along = np.array(far), np.array(along); best = far.argmin(0); t = along[best, np.arange(n)]; kind = np.array([b[4] for b in bones])[best]; col = np.tile(np.array(kit), (n, 1)); z = v[:, 2]
+    put = lambda where, c: col.__setitem__(where, c)
+    put(kind == 'hips', second); put((kind == 'body') & (z < 1.80), second); put((kind == 'thigh') & (t < .62), second); put((kind == 'thigh') & (t >= .62), skin); put((kind == 'shin') & (t < .20), skin); put((kind == 'shin') & (t >= .20) & (t < .32), second)
+    if coach: put((kind == 'thigh') | (kind == 'shin') | (kind == 'hips') | (kind == 'body'), kit); put((kind == 'body') & (np.abs(v[:, 0]) < .035) & (v[:, 1] < 0), (.80, .77, .86))
+    put(kind == 'boot', boot); put(kind == 'hand', skin); put((kind == 'fore') & (t > .84), second); put(kind == 'neck', skin); put((kind != 'head') & (z > 2.60) & (z < 2.72) & (np.hypot(v[:, 0], v[:, 1]) < .24), second)
+    head = kind == 'head'; put(head, skin); u = (v - np.array(H)) / .25; front = u @ np.array(turn); put(head & ((u[:, 2] > .62 + .10 * front) | ((front < .10) & (u[:, 2] > -.42 - .5 * front))), hair)
+    a = d.color_attributes.new('Paint', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.c_[col, np.ones(n)].astype(np.float32).ravel())
+    m, nt, b = mat('Paint', rough=.30, coat=.55); c = nt.nodes.new('ShaderNodeAttribute'); c.attribute_name = 'Paint'; nt.links.new(c.outputs['Color'], b.inputs['Base Color']); bump(nt, b, tex(nt, 'Noise', 14).outputs['Fac'], .06, .02); return give(o, m)
+
+
+def player(x, y, side, r=1.35, size=1, face=0, pose='stand', who=0, look=0, front=0):
+    h = r * .62; n = 128; v, f = [], []; prof = [(0, h - .03), (r * .93, h - .03), (r * .95, h), (r * .985, h - .01), (r, h - .05), (r * .985, h * .74), (r * .93, h * .50), (r * .82, h * .28), (r * .66, h * .11), (r * .48, h * .02), (r * .40, 0), (0, 0)]
     for q, z in prof: v += [(q * math.cos(a), q * math.sin(a), z) for a in np.linspace(0, math.tau, n, False)]
-    for i in range(len(prof) - 1): f += [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for j in range(n)]
-    o = mesh('Counter', v, f, mat('Enamel', VIOLET if side == 'us' else (.80, .77, .86), .16, coat=1)[0]); o.location = (x, y, 0)
-    bpy.ops.mesh.primitive_torus_add(major_radius=r * .69, minor_radius=.035, major_segments=128, location=(0, 0, h - .015)); give(C.object, mat('Brass', GOLD, .2, 1)[0]); C.object.parent = o; return o
+    for i in range(len(prof) - 1): f += [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for j in range(n)]
+    o = mesh('Base', v, f, mat('Enamel', (.80, .77, .86) if side == 'them' else VIOLET, .16, coat=1)[0]); o.location, o.rotation_euler = (x, y, 0), (0, 0, face)
+    bpy.ops.mesh.primitive_torus_add(major_radius=r * .80, minor_radius=.030, major_segments=128, location=(0, 0, h - .025)); give(C.object, mat('Brass', GOLD, .2, 1)[0]); C.object.parent = o
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=r * .42, depth=.07, location=(0, 0, h)); C.object.modifiers.new('B', 'BEVEL').width = .02; give(C.object, mat('Plate', (.045, .025, .13) if side == 'them' else (.80, .77, .86), .3, coat=.6)[0], False); C.object.parent = o
+    g = figure(side, pose, who, look); g.parent = o; g.location, g.scale = (0, .06 - front, h - .01), (size * r / 1.5,) * 3; return o
 
 
 def smooth(pts, n=60):
     p = np.array(pts, float); t = np.linspace(0, 1, len(p)); u = np.linspace(0, 1, n); c = [np.polyfit(t, p[:, k], len(p) - 1) for k in (0, 1)]; return [(np.polyval(c[0], q), np.polyval(c[1], q)) for q in u]
 
 
-def table_light(): world((.0016, .0010, .0050)); light((-24, 12, 13), (0, 0, 0), 11000, 4); light((18, -8, 20), (0, 2, 0), 2600, 14, (.55, .44, 1))
+def table_light(): world((.0016, .0010, .0050)); light((-24, 12, 13), (0, 0, 0), 11000, 4); light((18, -8, 20), (0, 2, 0), 2600, 14, (.55, .44, 1)); light((-9, -20, 9), (0, 0, 2.5), 1500, 5, (1, .90, .80))
 
 
 SHOTS = {}
@@ -373,39 +417,39 @@ def dashes(pts, every=5):
 @shot
 def table_shoulder():
     # A pass on its way to a counter with somebody behind it.
-    table(); counter(1, 0, 'us', 1.5); counter(4.4, 6.0, 'them', 1.5); counter(-5.4, -6.2, 'us', 1.5); football((-2.1, -3.0, .66), (.4, .2, 0), r=.66, wet=False); gold(smooth([(-4.5, -5.35), (-2.75, -3.65)], 8)); table_light(); camera((-5, -23, 13), (0, 1.5, 3.2), 52, 3.6, (0, -1, .5))
+    table(); player(1, 0, 'us', 1.5, face=-.5, look=1.9); player(4.4, 6.0, 'them', 1.5, face=-.5, pose='run', who=3); player(-5.4, -6.2, 'us', 1.5, face=2.5, pose='run', who=1); football((-2.1, -3.0, .66), (.4, .2, 0), r=.66, wet=False); gold(smooth([(-4.5, -5.35), (-2.75, -3.65)], 8)); table_light(); camera((-5, -23, 13), (0, 1.5, 3.2), 52, 3.6, (0, -1, .5), 0.08)
 
 
 @shot
 def table_chase():
     # Straight after the ball is lost.
-    table(); counter(1.6, 2.2, 'them', 1.5); football((3.6, 4.2, .66), (.9, .2, 0), r=.66, wet=False); counter(-2.0, -1.2, 'us', 1.5); gold(smooth([(-6.6, -6.2), (-5.2, -3.6), (-3.2, -2.1)], 40)); counter(-7.0, 7.5, 'us', 1.5); table_light(); camera((-5, -23, 13), (0, 1.5, 3.2), 52, 3.6, (0, -.5, .5))
+    table(); player(1.6, 2.2, 'them', 1.5, face=2.4, pose='run', who=3); football((3.6, 4.2, .66), (.9, .2, 0), r=.66, wet=False); player(-2.0, -1.2, 'us', 1.5, face=2.3, pose='run', who=1); gold(smooth([(-6.6, -6.2), (-5.2, -3.6), (-3.2, -2.1)], 40)); table_light(); camera((-5, -23, 13), (0, 1.5, 3.2), 52, 3.6, (0, -.5, .5), 0.09)
 
 
 @shot
 def table_hands():
-    table(); counter(-1.52, -.6, 'us', 1.5); counter(1.50, -.6, 'them', 1.5); table_light(); camera((-2.4, -18, 9.4), (0, .8, 2.7), 50, 3.0, (0, -1.6, .5))
+    table(); player(-1.52, -.6, 'us', 1.5, face=1.1, pose='reach', who=2, look=-.35, front=.34); player(1.50, -.6, 'them', 1.5, face=-1.1, pose='-reach', look=.35, front=.34); table_light(); camera((-2.4, -18, 9.4), (0, .8, 2.7), 50, 3.0, (0, -1.6, .5), 0.07)
 
 
 @shot
 def table_mates():
-    table(); counter(-1.5, -.8, 'us', 1.5); counter(1.35, .35, 'us', 1.5); football((3.6, -1.2, .66), (.9, .4, .2), r=.66, wet=False); counter(-5, 8, 'them', 1.5); table_light(); camera((-2, -20, 10.4), (.6, .8, 3.0), 50, 3.0, (0, -1.6, .5))
+    table(); player(-1.5, -.8, 'us', 1.5, face=.5, who=1); player(1.35, .35, 'us', 1.5, face=-.35); football((3.6, -1.2, .66), (.9, .4, .2), r=.66, wet=False); player(-5, 8, 'them', 1.5, face=.4, who=3); table_light(); camera((-2, -20, 10.4), (.6, .8, 3.0), 50, 3.0, (0, -1.6, .5), 0.07)
 
 
 @shot
 def table_call():
     # Somebody free, and the pass they are asking for.
-    table(); counter(-4.6, -4.4, 'us', 1.5); football((-3.0, -2.4, .66), (.2, .4, .2), r=.66, wet=False); counter(4.3, 4.3, 'us', 1.5); counter(-1.8, 4.8, 'them', 1.5); dashes(smooth([(-2.2, -1.7), (1.2, .4), (3.2, 3.0)], 42)); table_light(); camera((-5, -23, 13), (0, 1.5, 3.2), 52, 4, (0, -1, .5))
+    table(); player(-4.6, -4.4, 'us', 1.5, face=2.5, who=1); football((-3.0, -2.4, .66), (.2, .4, .2), r=.66, wet=False); player(4.3, 4.3, 'us', 1.5, face=-.6, pose='call'); player(-1.8, 4.8, 'them', 1.5, face=.2, who=3); dashes(smooth([(-2.2, -1.7), (1.2, .4), (3.2, 3.0)], 42)); table_light(); camera((-5, -23, 13), (0, 1.5, 3.2), 52, 4, (0, -1, .5), 0.115)
 
 
 @shot
 def table_coach():
-    table(); counter(-1.9, -.8, 'us', 1.15, .5); counter(1.15, -.2, 'us', 2.0, .95); table_light(); camera((-2.4, -19, 9.6), (.3, .8, 2.9), 50, 3.0, (0, -1.8, .5))
+    table(); player(-1.9, -.8, 'us', 1.15, face=.9, look=.2, who=1); player(1.15, -.2, 'coach', 1.9, face=-.6, pose='stand', who=3); table_light(); camera((-2.4, -19, 9.6), (.3, .8, 2.9), 50, 3.0, (0, -1.8, .5), 0.13)
 
 
 # Moves: a counter and the ball go past another one. at(t) puts everything in place t seconds in.
 def dribble():
-    table(); d = counter(0, 1.5, 'them', 1.5); u = counter(-7, -8, 'us', 1.5); b = football((0, 0, .66), r=.66, wet=False); table_light(); camera((-4, -25, 16), (0, 1.5, 3.6), 50, 5, (0, -1, .5)); b.rotation_mode = 'QUATERNION'
+    table(); d = player(0, 1.5, 'them', 1.5, who=3); u = player(-7, -8, 'us', 1.5, face=math.pi, pose='run', who=1); b = football((0, 0, .66), r=.66, wet=False); table_light(); camera((-4, -25, 16), (0, 1.5, 3.6), 50, 5, (0, -1, .5)); b.rotation_mode = 'QUATERNION'
     ys = lambda t: np.interp(t, [0, .2, 2.4, 2.75, 3.6, 4.4], [-7.2, -7.1, -3.6, -3.2, 5.6, 9.5]); last = {}
     def at(t):
         y = float(ys(t)); side = lambda y: -.6 - 3.0 * float(step(-3.0, .6, y)) + 1.6 * float(step(4, 10, y)); x = side(y); u.location = (x, y, 0); touch = .55 * abs(math.sin(t * 3.2)) if t < 2.4 else .9 + 1.1 * float(step(2.5, 3, t)) * (1 - float(step(3.2, 4.2, t))); p = Vector((side(y + 2.3 + touch) , y + 2.3 + touch, .66))
