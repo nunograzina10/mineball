@@ -2617,11 +2617,11 @@ const Cloud={on:!!(MB_CONFIG.supabaseUrl&&MB_CONFIG.supabaseAnonKey),sb:null,use
   DB.plan={tier:'premium',source:'comp',until:data?Date.parse(data):null};saveLocal()},
  // Uses the code from an invite link once. Sign-up also keeps it on the account, in case the confirmation email is opened in
  // another browser. Without a connection the code stays and is tried the next time the app opens.
- useInvite(saved){const code=INVITE||saved;if(!code)return;return this.inviting=this.inviting||(async()=>{
-  if(DB.plan?.source!=='stripe'){let m;
+ useInvite(saved){const code=INVITE||saved;if(!code)return;return this.inviting=this.inviting||(async()=>{let m;
+  if(DB.plan?.source==='stripe')m=tt("You already have a Season Ticket, so this invite wasn't used.");else{
    try{await this.redeem(code);Stats.track('access_code_redeemed',{from:'invite'});m=DB.plan.until?tt('Your free Season Ticket is on until {day}.',{day:fmtDay(DB.plan.until)}):tt('Your free Season Ticket is on.')}
-   catch(e){if(!e.refused||/confirm your email/i.test(e.message))return;if(!/already used/i.test(e.message))m=tt("Your invite didn't work. {reason}",{reason:tt(e.message)})}
-   if(m)setTimeout(()=>toast(m,null,6000),400)}
+   catch(e){if(!e.refused||/confirm your email/i.test(e.message))return;if(!/already used/i.test(e.message))m=tt("Your invite didn't work. {reason}",{reason:tt(e.message)})}}
+  if(m)setTimeout(()=>toast(m,null,6000),400);
   setInvite(null);if(saved)await this.sb.auth.updateUser({data:{invite:null}}).catch(()=>{})})().finally(()=>{this.inviting=null})},
  redirect(){return location.origin+ROOT},
  async signUp(name,email,pw){this.need();const{data,error}=await this.sb.auth.signUp({email,password:pw,options:{data:{name,lang:Lang.code,consent_at:new Date().toISOString(),...(INVITE?{invite:INVITE}:{})},emailRedirectTo:this.redirect()}});
