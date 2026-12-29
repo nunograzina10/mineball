@@ -65,7 +65,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `landing_try_again`, `landing_shot` | Try it again, or the ball shot on the landing pitch or court | `sport` on `landing_shot` |
 | `landing_age_picked`, `landing_more_goals` | An age picked, or more sample goals asked for, on the landing page | `age`, `times` |
 | `player_editor_opened`, `player_saved` | My player: the jersey and looks editor opened or saved | `tab`, `from`, `sport` |
-| `album_opened`, `album_page_turned` | The sticker album opened from a celebration, or a page turned | `from` |
+| `album_opened`, `album_page_turned` | My season opened from a celebration, or an older session opened in it | `from` |
 | `goal_animation_played` | A goal's animation played | `where` (board, album, landing, setup, warmup or checkin) |
 | `goal_read_aloud` | Read it to me on the goal board. The button is hidden for now, so nothing is sent | |
 | `feedback_started`, `feedback_copied` | The feedback form opened the mail app, or the message was copied | `kind`, `from` |

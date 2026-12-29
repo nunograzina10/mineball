@@ -450,7 +450,7 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .said.on{margin:14px 0 26px;padding:14px 16px 15px;gap:8px;border-radius:14px 14px 14px 0}
 .said.on::after{left:0;bottom:-15px;border-width:8px}
 .said.on p{font-size:26px;line-height:1.05}.said.on span{font-size:14px}
-.alb .said.on{margin:14px 0 4px}.alb .said.on::after{display:none}
+.alb .said.on{margin:0 0 14px}.alb .said.on::after{display:none}
 .vs{display:flex;margin:0 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vs>div{flex:1;padding:14px 0 14px 16px}.vs>div:first-child{padding-left:0}.vs>div+div{border-left:1px solid var(--line)}
 .vs b{display:block;font-family:var(--disp);font-weight:700;font-size:30px;line-height:1}
@@ -585,15 +585,16 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{padding-bottom:e
 .slot.did:first-child .art{background:#1d1240;--bd:#1d1240;--pl:#4a3a86;--me:#6b3df0;--au:#e8c26a;--fl:#2a1a61}
 .slot.almost .art{opacity:1;background:#c9bcf0;--bd:#c9bcf0;--pl:#ab9be0;--ch:#1a1036;--me:#6b3df0;--au:#1a1036;--fl:#b3a2e6}
 .slot .tg{position:absolute;right:5px;top:5px;padding:1px 8px;border-radius:3px;background:#1a1036;color:#fff;font-weight:600;font-size:13px}
-.slot .sn{margin:auto;font-family:var(--disp);font-weight:700;font-size:52px;color:#8b7dba}
 .slot.stick{animation:stick .32s cubic-bezier(.2,.8,.3,1) calc(var(--i)*.16s + .1s) backwards}@keyframes stick{from{transform:translateY(90px) rotate(9deg) scale(1.15);opacity:0}}
-.aft{margin:12px 0 0;font-size:14px;font-weight:500;color:#574d74}
-.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.pg{padding:7px 7px 6px;border-radius:3px 8px 8px 3px;background:#ebe5fb;color:#1a1036;font-size:13px;font-weight:600;text-align:center;opacity:.8}
-.pg[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--neon)}.pg:active{transform:scale(.97)}
-.mp{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:20px 20px;gap:4px;margin-bottom:5px}
-.mp i{border:1.5px dashed #8b7dba;border-radius:2px}.mp i:first-child{grid-row:span 2}.mp .did{background:#6b3df0;border:0}.mp .almost{background:#b3a1ea;border:0}
-.ashelf .link{min-height:44px}
+.stop .sbig{display:flex;align-items:flex-end;gap:14px;margin:0;font-size:30px;line-height:1}.sbig b{font-size:104px;line-height:.78;color:var(--gold);font-variant-numeric:tabular-nums}
+.stop .snx{margin:20px 0 10px;font-size:16px}.snx b{color:var(--gold)}.sempty{font-size:17px;margin:4px 0 18px}
+.day{border-top:1px solid var(--line);padding:14px 0 12px}.day:first-child{border-top:0}.alb+.day{border-top:0;margin-top:8px}.day+.alb{margin-bottom:18px}
+.day button{display:block;width:100%;text-align:left}.day button:active{opacity:.7}
+.dd{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;color:var(--mut);margin-bottom:6px}.dd em{font-style:normal;color:var(--gold)}
+.dg{display:flex;align-items:center;gap:12px;min-height:36px;color:var(--mut)}.dg.did{color:var(--ink)}.dg b{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.05;overflow-wrap:anywhere}.dg .pip{width:20px;height:20px}
+.day .said.on{margin:10px 0 20px}.day .said.on p{font-size:22px}
+.lvd{margin-top:22px}.lvd summary{min-height:44px;font-size:16px}
+.alb h2:focus{outline:0}
 .sech small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--mut);margin-left:6px}
 /* Grown-ups: a weekly sheet */
 .form{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));gap:9px 6px;align-items:center;font-size:13px;margin-top:4px}
@@ -662,12 +663,10 @@ body[data-screen=checkin] #app,body[data-screen=celebrate] #app{--col:480px}
 .cib .board,.cib .btabs{margin:0}.cib .board{max-height:420px}
 /* Album: the open page beside the older ones, medals on a shelf, levels in two columns */
 .abook{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}.abook>:only-child{max-width:560px}
-.alb{margin:0}.slots{height:440px}.ashelf .sech{margin-top:0}.pages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.alb{margin:0}.slots{height:440px}.ashelf .sech{margin-top:0}
 .stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:22px 12px;overflow:visible;margin:0;padding:4px 0 8px}
 .stk>div{width:auto}
 .sech{margin-top:40px}
-.lvls{columns:2;column-gap:56px}
-.lvls>div{break-inside:avoid}
 /* Grown-ups: two columns of sections */
 .tabs{max-width:560px}
 .pbody{columns:2;column-gap:64px}
@@ -3222,7 +3221,7 @@ return{
 // ---------- Screens ----------
 const MV=n=>`<i class="mv" data-m="${n}" aria-hidden="true"></i>`;
 function nav(a){return `<nav class="nav"><span class="nbrand">${BADGE()}${WORDMARK()}</span><div>
- <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}" ${a==='trophies'?'aria-current="page"':''}>${a==='trophies'?MV('nav'):''}${I('album')}Album</button>
+ <button data-act="nav" data-s="trophies" class="${a==='trophies'?'on':''}" ${a==='trophies'?'aria-current="page"':''}>${a==='trophies'?MV('nav'):''}${I('album')}My season</button>
  <button data-act="nav" data-s="home" class="${a==='home'?'on':''}" ${a==='home'?'aria-current="page"':''}>${a==='home'?MV('nav'):''}${I('mark')}My Goals</button>
  <button data-act="nav" data-s="parent" class="${a==='parent'?'on':''}" ${a==='parent'?'aria-current="page"':''}>${a==='parent'?MV('nav'):''}${I('lock')}Grown-ups</button>
 </div></nav>`}
@@ -3552,7 +3551,7 @@ function nextBlock(k){const a=k.active;const nx=nextOf(k);const cd=nx&&countdown
   ${over?'':`<div class="gap"></div>${wb(open||wn==null?' out':'')}`}
   ${over?'':`<div class="center" data-mt="replan"><button class="link" data-act="replan">Change goals</button></div>`}</section>`}
 
-// A message from the grown-up takes the whole of home until the player says thanks. After that it stays in the album, on the
+// A message from the grown-up takes the whole of home until the player says thanks. After that it stays in My season, on the
 // page of the training or match it was about. Messages wait their turn, oldest first.
 const saidSize=t=>t.length<22?'xl':t.length<48?'l':t.length<90?'m':'';
 const noteFrom=n=>esc(n.from||'Your grown-up');
@@ -3684,13 +3683,13 @@ function ansFly(btn,i,r){const slot=document.querySelectorAll('.btabs.prog span'
   const p=document.createElement('span');p.className='wplus';p.style.cssText='position:fixed;flex:none;border:0;height:auto;right:auto;left:'+(b.right+6)+'px;top:'+(b.top-6)+'px';p.textContent='+'+RESULTS[r].s;document.body.appendChild(p);setTimeout(()=>p.remove(),560)}}
 const ciFocus=dir=>{const old=$('.cib .board .dia');render();if(dir&&old){const bd=$('.cib .board');passBoard(bd,old,dir,0);slideIn([$('.cib .say')],dir*18,0)}window.scrollTo(0,0);$('.cib h1')?.focus({preventScroll:true})};
 
-// After a check-in: the three moves run together as one, then a level-up, new medals face down and rewards if there are any. Then the album.
+// After a check-in: the three moves run together as one, then a level-up, new medals face down and rewards if there are any. Then My season.
 function celSteps(r){return ['stars',r.levelUp&&'level',r.badges.length&&'badges',r.rewards.length&&'reward'].filter(Boolean)}
 function vCelebrate(){const r=UI.result;const k=kid();const l=level(k.stars);const steps=celSteps(r);const at=Math.min(UI.cstep||0,steps.length-1);const st=steps[at];
  const head=r.all?'Perfect day':r.did?`${r.did} out of ${r.total}, ${esc(k.name)}`:'Thanks for being honest, '+esc(k.name);
  const stick=r.res.some(x=>x!=='not');
- const foot=`<div class="cfoot">${at<steps.length-1?`<button class="btn" data-act="cnext">Next ${I('arrow')}</button><button class="link cskip" data-act="album">Skip to my album</button>`
-  :`<button class="btn gold" data-act="album">${stick?'Stick them in my album':'Open my album'}</button><button class="link cskip" data-act="plan">Set my next goals</button>`}</div>`;
+ const foot=`<div class="cfoot">${at<steps.length-1?`<button class="btn" data-act="cnext">Next ${I('arrow')}</button><button class="link cskip" data-act="album">Skip to my season</button>`
+  :`<button class="btn gold" data-act="album">${stick?'Stick them in my season':'See my season'}</button><button class="link cskip" data-act="plan">Set my next goals</button>`}</div>`;
  if(st==='stars')return `<div class="cib done"><div class="board"${tapPlay('Play your three goals')}>${chain(r.res,sportOf(k))}</div>
   <div class="tot"><b class="big" data-pre="+" data-to="${r.stars}">+${r.stars}</b><div><h1>${head}</h1><p>${r.all?`You did all ${r.total}, so you get ${r.bonus} bonus stars.`:r.did?'You get stars for the others too.':'You still get your stars. Have another go next time.'}</p></div></div>
   ${(r.steps||[]).map(x=>`<p class="stepup"><b>${esc(x.to)}</b><span>A harder step. It takes over from ${esc(x.from)} next time.</span></p>`).join('')}
@@ -3709,26 +3708,26 @@ function celPlay(){const big=$('.tot .big[data-to]');if(big){countUp(big,0,+big.
  const rl=$('.ladder .rails');if(rl){const sh=+rl.dataset.shift*60;if(RM()){rl.style.transform=`translateY(${sh}px)`}else{rl.style.transition='none';rl.style.transform=`translateY(${sh-60}px)`;void rl.offsetWidth;rl.style.transition='';requestAnimationFrame(()=>requestAnimationFrame(()=>rl.style.transform=`translateY(${sh}px)`))}
   const h=$('.cstep h1');if(h&&NEON())setTimeout(()=>glitch(h),500)}}
 
-// ---------- Sticker album ----------
-// Every session is a page with three stickers: the goal's own drawing. Did it is a sticker in full colour, almost is a pale
-// one, and not yet leaves the outline to fill another day. The next session's page waits at the front with its outlines.
-const albTitle=(p,on)=>on?(p.at?fmtWhen(p.at):'Next '+typeOf(p.type).n.toLowerCase()):`${typeOf(p.type).n}, ${fmtDate(p.date)}`;
-function albPage(k,p,no,on){return `<section class="alb" aria-label="Page ${no}"><div class="ahd"><h2>${p?esc(albTitle(p,on)):'Your first page'}</h2><span>Page ${no}</span></div>
- <div class="slots">${(p?p.goals:[null,null,null]).map((g,i)=>{if(!g)return `<div class="slot"><span class="sn">${i+1}</span></div>`;const r=g.result,s=r==='did'||r==='almost'?r:'';
-  return `<div class="slot ${s}${UI.stick&&s?' stick':''}" style="--i:${i}"${s&&moves(g,k)?` role="button" tabindex="0" data-act="splay" aria-label="Play ${esc(goalName(g))}"`:''}><div class="art">${dia(g,k,{deco:true,near:true})}</div><div class="cap">${esc(goalName(g))}</div>${r&&r!=='did'?`<span class="tg">${RESULTS[r].n}</span>`:r?'<span class="sr">Did it</span>':''}</div>`}).join('')}</div>
- <p class="aft">${!p?'Three stickers go here after your first check-in.':on?'Three stickers to earn. Check in after you play.':`${p.stars} stars from this ${p.type==='game'?SPORT.t.match:'training'}.`}</p>${p&&!on?(k.notes||[]).filter(n=>n.sid===p.id&&n.seen).map(n=>`<div class="said on"><p>${esc(n.text)}</p><span>${noteFrom(n)}</span></div>`).join(''):''}</section>`}
-const ALB_MAX=12;
-function vTrophies(){const k=kid();const got=k.badges||{};const n=Object.keys(got).length;const l=level(k.stars);
- const pages=[...k.sessions,...(k.active?[k.active]:[])];const cur=Math.min(UI.alb??pages.length-1,pages.length-1),on=k.active&&cur===pages.length-1;
- const stk=k.sessions.reduce((m,s)=>m+s.goals.filter(g=>g.result!=='not').length,0);
- const mini=pages.map((p,i)=>({p,i})).reverse(),all=UI.albAll||mini.length<=ALB_MAX;
- return `<div class="top">${PITCH}${pcNum(k.num)}<h1>${esc(k.name)}'s album</h1><p>${stk} ${plural(stk,'sticker')} from ${k.sessions.length} ${plural(k.sessions.length,'session')}. ${k.stars} stars, Level ${l.n}.</p></div>
- <div class="abook"><div>${albPage(k,pages[cur],Math.max(1,cur+1),on)}</div>
- ${pages.length>1?`<div class="ashelf"><h2 class="sech">All pages</h2><div class="pages">${(all?mini:mini.slice(0,ALB_MAX)).map(({p,i})=>`<button type="button" class="pg" data-act="apage" data-i="${i}" aria-pressed="${i===cur}" aria-label="Page ${i+1}, ${esc(albTitle(p,k.active&&i===pages.length-1))}, ${p.goals.map(g=>g.result?RESULTS[g.result].n:'to earn').join(', ')}"><span class="mp" aria-hidden="true">${p.goals.map(g=>`<i class="${g.result||''}"></i>`).join('')}</span>${p.date?new Date(p.date).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'Next'}</button>`).join('')}</div>${all?'':`<button class="link" data-act="apall">Show all ${pages.length} pages</button>`}</div>`:''}</div>
- <h2 class="sech">Medals <small>${n} of ${BADGES.length}</small></h2>
+// ---------- My season ----------
+// It opens on what the player did, then every session, newest first. One session at a time is open as a sticker page: did it is a
+// sticker in full colour, almost is a pale one, and not yet leaves the outline. The others are a line for each goal, and a tap opens them.
+const albTitle=p=>`${typeOf(p.type).n}, ${fmtDate(p.date)}`;
+const dayNotes=(k,p)=>(k.notes||[]).filter(n=>n.sid===p.id&&n.seen).map(n=>`<div class="said on"><p>${esc(n.text)}</p><span>${noteFrom(n)}</span></div>`).join('');
+const allThree=p=>p.goals.length>1&&p.goals.every(g=>g.result==='did');
+function albPage(k,p){return `<section class="alb" aria-label="${esc(albTitle(p))}"><div class="ahd"><h2 tabindex="-1">${esc(albTitle(p))}</h2><span>${p.stars} stars</span></div>${dayNotes(k,p)}
+ <div class="slots">${p.goals.map((g,i)=>{const r=g.result,s=r==='did'||r==='almost'?r:'';
+  return `<div class="slot ${s}${UI.stick&&s?' stick':''}" style="--i:${i}"${s&&moves(g,k)?` role="button" tabindex="0" data-act="splay" aria-label="Play ${esc(goalName(g))}"`:''}><div class="art">${dia(g,k,{deco:true,near:true})}</div><div class="cap">${esc(goalName(g))}</div>${r!=='did'?`<span class="tg">${RESULTS[r].n}</span>`:'<span class="sr">Did it</span>'}</div>`}).join('')}</div></section>`}
+const dayRow=(k,p,i)=>`<section class="day"><button type="button" data-act="apage" data-i="${i}"><span class="dd">${esc(albTitle(p))}${allThree(p)?'<em>All three</em>':''}</span>${p.goals.map(g=>`<span class="dg ${g.result}">${pip(g.result)}<b>${esc(goalName(g))}</b><span class="sr">, ${RESULTS[g.result].n}.</span></span>`).join('')}<span class="sr">Open the stickers</span></button>${dayNotes(k,p)}</section>`;
+const DAYS_MAX=8;
+function vTrophies(){const k=kid(),got=k.badges||{},n=Object.keys(got).length,l=level(k.stars),S=k.sessions,g=done(k),cur=Math.min(UI.alb??S.length-1,S.length-1);
+ const days=S.map((p,i)=>({p,i})).reverse(),all=UI.albAll||days.length<=DAYS_MAX||cur<S.length-DAYS_MAX,nx=LEVELS[l.n];
+ return `<div class="top stop">${PITCH}<h1 class="sbig"><b>${g}</b> <span>${plural(g,'goal')} you did</span></h1>
+ <p class="snx">${nx?`<b>${l.to-k.stars} ${plural(l.to-k.stars,'star')}</b> to Level ${l.n+1}, ${nx[1]}`:`<b>Level ${l.n}, ${l.title}.</b> You reached the top.`}</p><div class="bar"><i style="width:${l.pct}%"></i></div></div>
+ <div class="abook"><div>${S.length?(all?days:days.slice(0,DAYS_MAX)).map(({p,i})=>i===cur?albPage(k,p):dayRow(k,p,i)).join('')+(all?'':`<button class="btn out" data-act="apall">Show all ${S.length} sessions</button>`)
+  :`<p class="sempty">Your first training or ${SPORT.t.match} starts the list, with a sticker for each goal.</p>${k.active?'':'<button class="btn" data-act="plan">Set my goals</button>'}`}</div>
+ <div class="ashelf"><h2 class="sech">Medals <small>${n} of ${BADGES.length}</small></h2>
  <div class="stk">${[...BADGES].sort((a,b)=>(got[b.id]?1:0)-(got[a.id]?1:0)).map(b=>`<div class="${got[b.id]?'':'off'}">${got[b.id]?`<button type="button" class="mturn" data-act="mturn" aria-pressed="false" aria-label="${b.n}, earned ${fmtDate(got[b.id])}"><span class="mfl"><span class="medal">${I(b.i)}</span><span class="medal mbk" aria-hidden="true">${new Date(got[b.id]).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span></span>${b.n}</button>`:`<div class="medal">${I('lock')}</div>${b.n}`}${got[b.id]?'':`<small class="mut" style="display:block;font-weight:500;font-size:11px;margin-top:2px">${b.d}</small>`}</div>`).join('')}</div>
- <h2 class="sech">Levels</h2>
- <div class="lvls">${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:${i?'1px solid var(--line)':'0'}"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1} · ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}</div>
+ <details class="lvd"><summary>All ${LEVELS.length} levels<span class="chev">${I('chev')}</span></summary>${LEVELS.map((l,i)=>{const on=k.stars>=l[0];return `<div class="row between" style="padding:9px 0;border-top:1px solid var(--line)"><span style="display:flex;gap:10px;align-items:center;font-weight:600;${on?'':'color:var(--mut)'}"><span style="color:${on?'var(--gold)':'var(--mut)'}">${I(on?'check':'lock')}</span>Level ${i+1}, ${l[1]}</span><span class="sm mut">${l[0]} stars</span></div>`}).join('')}</details></div></div>
  <div class="gap"></div>${nav('trophies')}`}
 
 const pinDots=p=>`<div class="pin" role="img" aria-label="PIN, ${p.v.length} of 4 digits entered">${[0,1,2,3].map(i=>`<i class="${p.v.length>i?'on':''}"></i>`).join('')}</div><p class="perr" role="alert">${p.err||''}</p>`;
@@ -4341,7 +4340,7 @@ const ACT={
  finish:()=>{if(!UI.ci.res.every(Boolean)||UI.ci.feel==null)return;const k=kid();const r=finishSession(k);Stats.track('session_checked_in',{type:k.sessions[k.sessions.length-1].type,sport:sportOf(k),goals_done:r.did,goals:r.total,stars:r.stars,level_up:r.levelUp,new_medals:r.badges.length,reward_unlocked:r.rewards.length>0,sessions:k.sessions.length});go('celebrate',{result:r,cstep:0})},
  cnext:()=>{UI.cstep=(UI.cstep||0)+1;render();window.scrollTo(0,0)},
  album:()=>{go('trophies',{alb:null,stick:true});UI.stick=false;Stats.track('album_opened',{from:'celebration'})},
- apage:d=>{const pv=UI.alb??Infinity;UI.alb=+d.i;if(+d.i!==pv)Stats.track('album_page_turned');const y=scrollY;render();const b=document.querySelector(`.pg[data-i="${d.i}"]`);if(b)b.focus({preventScroll:true});window.scrollTo(0,y);if(+d.i!==pv)slideIn([$('.alb')],+d.i>pv?30:-30,0);$('.alb').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})},
+ apage:d=>{const pv=UI.alb??Infinity;UI.alb=+d.i;Stats.track('album_page_turned');render();$('.alb h2').focus({preventScroll:true});$('.alb').scrollIntoView({block:'center'});slideIn([$('.alb')],0,+d.i>pv?-16:16)},
  splay:(d,el)=>{playDia(el.querySelector('.dia'));Stats.track('goal_animation_played',{where:'album'})},
  mturn:(d,el)=>{const on=el.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.mturn[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));el.setAttribute('aria-pressed',on);if(on)buzz(8)},
  apall:()=>{UI.albAll=true;render()},
@@ -4372,7 +4371,7 @@ const ACT={
   addNote(k,m.from.trim(),t,m.sid);save();Stats.track('message_saved',{about:m.i==null?'own':'goal'});go('parent',{ptab:'progress'});toast(`${k.name} sees it next time they open the app`)},
  unsend:d=>{const k=kid(),n=k.notes.find(x=>x.id===d.id);if(!n||n.seen){render();return}k.notes=k.notes.filter(x=>x!==n);newestNote(k);save();render();toast('Message taken back',()=>{k.notes=[...k.notes,n].sort((a,b)=>a.date-b.date);newestNote(k);save();render()})},
  thanks:d=>{const k=kid(),n=k.notes.find(x=>x.id===d.id);if(!n)return;n.seen=Date.now();save();buzz([20,40,20]);Stats.track('message_thanked');
-  const i=k.sessions.findIndex(x=>x.id===n.sid);if(i<0||noteDue(k))go('home');else{go('trophies',{alb:i});$('.alb .said')?.scrollIntoView({block:'center'});toast('Kept on this page of your album')}},
+  const i=k.sessions.findIndex(x=>x.id===n.sid);if(i<0||noteDue(k))go('home');else{go('trophies',{alb:i});$('.alb .said')?.scrollIntoView({block:'center'});toast('Kept in your season')}},
  addg:()=>{if(!isPremium()){go('premium',{why:'goals'});return}const t=$('#gt').value.trim();if(!t){fieldErr('gt','Write the goal first.');return}const k=kid();(k.customGoals=k.customGoals||[]).push({id:'c'+uid(),cat:$('#gc').value,t,tip:OWNTIP});save();Stats.track('custom_goal_added');toast('Goal added');render()},
  delg:d=>{const k=kid(),old=k.customGoals;rowGone('+cg'+d.id);k.customGoals=old.filter(g=>g.id!==d.id);save();render();toast('Goal deleted',()=>{k.customGoals=[...k.customGoals,...old.filter(g=>g.id===d.id)];save();render()})},
  forgotpin:()=>{Stats.track('pin_forgotten');go('auth',{auth:'in',pinReset:UI.pin.next||'parent',af:{email:DB.account.email}})},
