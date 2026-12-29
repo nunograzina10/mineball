@@ -21,6 +21,10 @@ Tickets has a form that makes a link such as `https://myneball.com/?invite=MB7F3
 - If the link has no places left or was stopped, the app says so and the family carries on with the free plan.
 - You see how many families used each link, not who.
 
+## Social
+
+Shows what the social radar plans to post, and sends it through Buffer. It has its own functions, table and file. See [SOCIAL_RADAR.md](SOCIAL_RADAR.md).
+
 ## What isn't on it
 
 - **Failed requests and waiting times.** They're in the Supabase logs, which need a secret key to read. The Health view links there.

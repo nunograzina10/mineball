@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://yupvlozyvvdectcwzzxb.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://yupvlozyvvdectcwzzxb.supabase.co; media-src https://yupvlozyvvdectcwzzxb.supabase.co; connect-src https://yupvlozyvvdectcwzzxb.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f0b1a">
@@ -37,6 +37,7 @@
   <button type="button" data-go="signups">Sign-ups</button>
   <button type="button" data-go="tickets">Tickets</button>
   <button type="button" data-go="messages">Messages</button>
+  <button type="button" data-go="social">Social</button>
   <button type="button" data-go="health">Health</button>
   <button type="button" data-go="setup">Setup</button>
 </nav>
@@ -194,6 +195,21 @@
   </div>
 </section>
 
+<section id="social" class="mb-view" hidden>
+  <h2>Social</h2>
+  <div id="so-state"><p class="mb-lead" id="so-lead">Loading</p><div class="so-acts" id="so-switch"></div></div>
+  <form id="so-connect" class="mb-form" hidden novalidate>
+    <div><h3>Connect Buffer</h3><p class="mb-sub">Buffer is the service that posts to Instagram and TikTok for us. In Buffer, connect both accounts, then make a key under <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Settings, API</a> and paste it here. From then on, posts go out by themselves.</p></div>
+    <div><label class="lb" for="so-key">Buffer key</label><input id="so-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="so-key-error"><p class="mb-err" id="so-key-error" role="alert"></p></div>
+    <div><button type="submit" class="mb-btn">Connect</button></div>
+  </form>
+  <div><h3>Today</h3><div id="so-today" class="so-list"></div></div>
+  <div><h3>Coming up</h3><div id="so-next" class="so-list"></div></div>
+  <div><h3>What the radar saw</h3><ul class="so-saw" id="so-saw"></ul></div>
+  <div><h3>How posts did</h3><div id="so-past"></div></div>
+  <p class="mb-sr" id="so-said" role="status"></p>
+</section>
+
 <section id="health" class="mb-view" hidden>
   <h2>Health</h2>
   <div class="mb-two">
@@ -211,19 +227,21 @@
 
 <section id="setup" class="mb-view" hidden>
   <h2>Setup</h2>
-  <p class="mb-sub">Where each number comes from, and what's still missing. Checked on 28 December 2026.</p>
+  <p class="mb-sub">Where each number comes from, and what's still missing. Checked on 29 December 2026.</p>
   <ul class="mb-con">
     <li class="on"><b>Accounts and play</b><i>Live</i><p>Read from Supabase when you open this page, for admin accounts only. Names and email addresses are left out.</p></li>
     <li class="half"><b>Requests and errors</b><i>In Supabase</i><p>Kept in the Supabase logs, for one day at a time. Not shown on this page.</p></li>
     <li class="half"><b>Payments</b><i>Test mode</i><p>Stripe still uses test links, so no money has moved.</p></li>
     <li class="half"><b>Usage stats</b><i>In PostHog</i><p>Collected in PostHog's EU cloud from grown-ups who said yes. Visits, funnels and replays are in <a href="https://eu.posthog.com" target="_blank" rel="noopener">PostHog</a> and not on this page yet. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/ANALYTICS.md" target="_blank" rel="noopener">What is counted</a></p></li>
     <li class="half"><b>Emails</b><i>Results not counted</i><p>Sent through Resend from hello@myneball.com. Deliveries, opens and bounces are in Resend and not on this page yet.</p></li>
+    <li class="half"><b>Social posts</b><i>Needs Buffer</i><p>Planned every morning and kept in Supabase. They go out once Buffer is connected in <button type="button" class="mb-link" data-go="social">Social</button>. <a href="https://github.com/nunograzina10/mineball/blob/main/docs/SOCIAL_RADAR.md" target="_blank" rel="noopener">How the radar works</a></p></li>
     <li class="off"><b>Feedback</b><i>Not counted</i><p>Goes to support@myneball.com by email. To count it here, the form has to save to Supabase too.</p></li>
   </ul>
 </section>
 </main></div></div>
 <script src="vendor/d3-7.9.2.min.js"></script>
 <script src="vendor/supabase-2.121.0.js"></script>
+<script src="social.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

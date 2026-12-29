@@ -1,0 +1,89 @@
+{
+ "name": "2026-12-29-derbi",
+ "lang": "pt",
+ "sport": "football",
+ "slides": [
+  {
+   "kind": "cover",
+   "goal": "bt9",
+   "h": "Hoje há dérbi.\nDá-lhes uma missão.",
+   "p": "Três coisas para os miúdos procurarem no Benfica-Sporting, às 20:45.",
+   "size": 132
+  },
+  {
+   "kind": "play",
+   "n": 1,
+   "goal": "p8",
+   "h": "Quem espreita por cima do ombro?",
+   "p": "Escolham um médio. Contem quantas vezes olha para trás antes de receber a bola."
+  },
+  {
+   "kind": "play",
+   "n": 2,
+   "goal": "f7",
+   "h": "Quem corre logo atrás da bola?",
+   "p": "Quando uma equipa a perde, contem até cinco. Já a recuperou?"
+  },
+  {
+   "kind": "play",
+   "n": 3,
+   "goal": "t11",
+   "h": "Quem dá a mão a um adversário?",
+   "p": "Vale a dobrar se for da outra equipa. Ou se estiverem a perder."
+  },
+  {
+   "kind": "end",
+   "h": "No próximo treino, uma destas é para eles.",
+   "p": "O Myneball dá-lhes três objetivos pequenos antes de cada treino e de cada jogo.",
+   "link": "myneball.com"
+  }
+ ],
+ "video": {
+  "cover": 1.2,
+  "gif": true,
+  "scenes": [
+   {
+    "kind": "play",
+    "goal": "bt9",
+    "h": "Hoje há dérbi.\nDá-lhes uma missão.",
+    "p": "Três coisas para os miúdos procurarem.",
+    "dur": 2.9,
+    "wait": 0.1
+   },
+   {
+    "kind": "play",
+    "n": 1,
+    "goal": "p8",
+    "h": "Quem espreita por cima do ombro?",
+    "p": "Antes de a bola chegar.",
+    "dur": 3.6,
+    "wait": 0.4
+   },
+   {
+    "kind": "play",
+    "n": 2,
+    "goal": "f7",
+    "h": "Quem corre logo atrás da bola?",
+    "p": "Contem até cinco.",
+    "dur": 3.2,
+    "wait": 0.4
+   },
+   {
+    "kind": "play",
+    "n": 3,
+    "goal": "t11",
+    "h": "Quem dá a mão a um adversário?",
+    "p": "Vale a dobrar.",
+    "dur": 3.5,
+    "wait": 0.4
+   },
+   {
+    "kind": "end",
+    "h": "Amanhã, uma destas é para eles.",
+    "p": "Três objetivos pequenos antes de cada treino e jogo.",
+    "link": "myneball.com",
+    "dur": 2.8
+   }
+  ]
+ }
+}

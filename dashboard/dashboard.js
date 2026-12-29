@@ -291,6 +291,7 @@ async function enter() {
   const start = location.hash.slice(1);
   open(views.includes(start) ? start : 'overview', true);
   listInvites();
+  Social.start(sb);
 }
 const tryEnter = () => enter().catch(() => gate('fail'));
 at('gate-retry').addEventListener('click', tryEnter);
