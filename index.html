@@ -230,7 +230,6 @@ details[open] summary .chev{transform:rotate(90deg)}
 .oh{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;margin:8px 0 8px}
 .osub{margin:0 0 20px;font-size:15px}
 .ofoot{margin-top:auto;padding-top:18px}
-.pick.slim{padding:11px 16px;margin-bottom:8px}
 .pick .pname{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
 .ocard .pad{width:100%;align-self:center}
 .sibs{display:flex;gap:6px;align-items:center}.sibs .kit{box-shadow:0 0 0 2px var(--g)}.sibs button{border-radius:50%}
@@ -330,11 +329,6 @@ details[open] summary .chev{transform:rotate(90deg)}
 .whero p.winv{margin:0 0 14px;font-size:16px;line-height:1.4;color:var(--ink)}.whero p.winv b{display:block;color:var(--gold)}
 .whero.inv .wshoot span{display:none}
 .whero p.wkid{margin:18px 0 0;font-size:14px;color:var(--mut);text-align:center}
-.hello{padding-bottom:4px}
-.hello h1{font-size:44px;max-width:8em;margin-left:auto;margin-right:auto}
-.hello+.hfirst{margin:6px 0 26px;padding:16px 0 4px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
-.hfirst h2{font-family:var(--disp);font-size:28px;line-height:1;margin:6px 0 12px}
-.hfirst .bar{margin:0 0 8px}
 /* entrance, plays once when the welcome screen opens */
 .win .wbrand .wball{animation:wbadge .34s cubic-bezier(.2,.8,.2,1) both}
 @keyframes wbadge{from{transform:translateY(-10px) scale(.86);opacity:0}to{transform:none;opacity:1}}
@@ -409,12 +403,6 @@ input[type=date].in,input[type=time].in{min-height:50px;-webkit-appearance:none;
 .foil.go{animation:foil .9s ease-out 1}
 @keyframes foil{0%{opacity:1;left:-90px}100%{opacity:1;left:110%}}
 /* Mini card in the player form and at the end of onboarding */
-.mcard{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;margin:2px 0 8px;padding:14px;border-radius:18px 18px 18px 6px;background:var(--tbg,var(--g));color:var(--cream)}
-.mcard .pc-num{top:-14px;right:8px;font-size:112px}
-.mcard b{display:block;font-family:var(--disp);font-weight:700;font-size:36px;line-height:.95;overflow-wrap:anywhere}
-.mcard span[data-mc]{font-size:13px;color:rgba(var(--cr),.7)}
-.mcard>*{position:relative}.mcard>.pc-num,.mcard>.foil{position:absolute}
-.mcard.big{padding:22px 18px;margin:6px 0 14px}.mcard.big b{font-size:46px}
 /* Home: the header carries the card's number */
 .top>.pc-num{position:absolute}
 .home-top .pc-num{top:6px;right:-4px;font-size:150px;-webkit-text-stroke-color:rgba(var(--cr),.13)}
@@ -704,44 +692,52 @@ body[data-screen=parent] .usage{bottom:96px}
 .kit.ked{cursor:pointer;transition:transform .12s}
 .kit.ked:active{transform:scale(.93)}
 .kit.ked:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-/* Jersey editor sheet */
+/* My player: a still mirror on top, one row of parts and the choices under it. The new player screen shares the picture and the shirt */
 body.jlock{overflow:hidden}
-.jsheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.jscrim{position:absolute;inset:0;background:rgba(6,4,12,.62)}
-.jpanel{position:relative;width:100%;max-width:480px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;background:var(--sf);border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
-[data-skin=midnight] .jpanel{background:#17112a;box-shadow:0 -1px 0 #2c2442}
-.jsheet.in .jscrim{animation:jFade .2s ease-out both}.jsheet.in .jpanel{animation:jUp .26s cubic-bezier(.2,.8,.2,1) both}
-.jsheet.out .jscrim{animation:jFade .2s ease-in reverse both}.jsheet.out .jpanel{animation:jUp .2s ease-in reverse both}
+.jsheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,4,12,.62)}
+.jpanel{width:100%;max-width:480px;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:#0f0b18;display:flex;flex-direction:column}
+.jsheet.up{animation:jFade .2s ease-out both}.jsheet.up .jpanel{animation:jUp .26s cubic-bezier(.2,.8,.2,1) both}
+.jsheet.out{animation:jFade .2s ease-in reverse both}.jsheet.out .jpanel{animation:jUp .2s ease-in reverse both}
 @keyframes jFade{from{opacity:0}}@keyframes jUp{from{transform:translateY(100%)}}
-.jhead{display:flex;gap:14px;align-items:center}
-.jhead h2{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;margin:0 0 4px;outline:0}
-.jhead p{margin:0;max-width:30ch}
-.jhead{position:relative;margin:-30px -20px 0;height:196px;overflow:hidden;border-radius:22px 22px 0 0;background:#1d1240;touch-action:none}
-.jhead::after{content:"";position:absolute;inset:auto 0 0;height:62px;background:#2a1a61;border-top:1px solid #4f3da0}
-.jgrab{z-index:2}.jhead h2{position:absolute;left:20px;top:28px;z-index:1;color:#fff}
-.jfig{position:absolute;inset:12px 0 4px;z-index:1;display:grid;place-items:center}.jfig svg{height:180px;width:auto;overflow:visible}.jfig text{font-family:var(--disp)}
-.jturn{position:absolute;right:12px;bottom:10px;z-index:2;min-height:44px;padding:0 8px;font-weight:600;font-size:14px;color:#c7a8ff}
-.jtabs{margin:14px 0 12px}.jbody{min-height:min(480px,calc(94vh - 370px))}
-.jopt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.jopt button{padding:0 0 7px;border-radius:12px 12px 12px 4px;background:#1d1240;border:1px solid #3a2f5c;overflow:hidden;font-weight:600;font-size:12px;line-height:1.1;color:#b9aedb}
-.jopt svg{display:block;width:100%;aspect-ratio:1.3;margin-bottom:6px;background:#2a1a61}
-.jopt.eyes{grid-template-columns:repeat(3,1fr)}.jopt.eyes svg{aspect-ratio:1.5}
-.jopt button[aria-pressed=true]{border-color:var(--neon);color:#fff;box-shadow:0 0 0 1px var(--neon),0 0 12px rgba(176,107,255,.4)}
-.jsw{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;gap:8px 4px}.jsw.six{grid-template-columns:repeat(6,44px)}
-.jsw .sw{width:44px;height:44px;border-color:#17112a;box-shadow:0 0 0 1px #4a3d6e}.jsw .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--neon),0 0 10px rgba(176,107,255,.5)}
-.jbody h3{font-size:14px;font-weight:600;margin:14px 0 8px}
-.jopt .bare{padding:0}.jopt .bare svg{margin:0}
+.look{flex:1 1 0;min-height:230px;position:relative;background:#1d1240;overflow:hidden;display:grid;place-items:center}
+.jfig{position:absolute;inset:0;display:grid;place-items:center}
+.jfig>svg{position:absolute;inset:52px 0 0;width:100%;height:calc(100% - 52px)}
+.jer{position:relative;height:min(330px,calc(100% - 84px));max-width:88%;aspect-ratio:1;container-type:size;margin-top:40px}.jer>svg{display:block;width:100%;height:100%}
+.jer .onb{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:47%;text-align:center;font-family:var(--disp);font-weight:700;line-height:1.2;white-space:nowrap}
+.ltp{position:absolute;left:20px;right:20px;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:2;min-height:44px}
+.ltp h2{font-family:var(--disp);font-weight:700;font-size:28px;line-height:1;margin:0;color:#fff;outline:0;overflow-wrap:anywhere}
+.ltp button{flex:none;min-width:44px;min-height:44px;color:#fff;font-weight:600;font-size:16px}
+.jpan{flex:none;padding:14px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.jpanel .jpan{min-height:246px}
+.jseg{display:flex;background:#1f1736;border-radius:12px;padding:4px}
+.jseg button{flex:1;min-height:44px;padding:0 8px;border-radius:9px;font-weight:600;font-size:15px;color:#cfc8e2}
+.jseg [aria-pressed=true]{background:var(--g);color:#fff}
+.jbody{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.tray{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:3px 20px}
+.tray::-webkit-scrollbar{display:none}
+.tray button{flex:none;width:78px;height:78px;border-radius:14px;background:#241853;border:3px solid transparent;overflow:hidden}
+.tray button svg{display:block;width:100%;height:100%}
+.tray [aria-pressed=true]{border-color:var(--neon)}
+.tray.dots button{width:48px;height:48px;border-radius:50%;border-color:#2c2442}.tray.dots [aria-pressed=true]{border-color:#fff}
+.tray.nums button{font-family:var(--disp);font-weight:700;font-size:34px;width:66px;color:#fff}
+.tray .anyc{background:conic-gradient(#e8483a,#e8c26a,#3f8a52,#3f8fd8,#6b3df0,#d64a92,#e8483a)}
+.jpan .link{justify-self:start;min-height:44px}
 .mkme{min-height:44px;font-size:14px}.lvl+.mkme,h1+.mkme{display:flex;margin:0 0 -10px}
-.jnum{display:flex;gap:8px;align-items:stretch}
-.jnum .in{text-align:center;font-family:var(--disp);font-weight:700;font-size:26px;padding:6px 8px}
-.jnum button{flex:none;width:54px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
-.jnum button:active{transform:scale(.94)}
-[data-skin=midnight] .jnum button{border-color:#3a2f5c}
-.jbtns{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:3;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:8px -20px calc(-18px - env(safe-area-inset-bottom));padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:var(--sf)}
-[data-skin=midnight] .jbtns{background:#17112a}
-.jbtns .btn{min-height:52px}
+/* New player, and the profile in Settings */
+.nk{margin:0 -18px calc(-100px - env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#0f0b18}
+.nk .steps-bar{flex:1;max-width:120px;margin:0}
+.nk .jpan{gap:16px}
+.nk.edit .look{flex:none;height:300px}.nk.edit .jer{height:200px}
+.nmi{width:100%;background:none;border:0;border-bottom:3px solid #6d5fa6;color:#fff;font-family:var(--disp);font-weight:700;font-size:40px;line-height:1.1;padding:4px 0;border-radius:0}
+.nmi::placeholder{color:#8f84b8;opacity:1}.nmi:focus{outline:0;border-color:var(--neon)}
+.nk .flab{margin:0 0 8px;color:#cfc8e2}
+.nk .ages button{background:#1f1736;border:2px solid transparent;border-radius:10px;font-size:23px;height:50px}.nk .ages [aria-pressed=true]{background:var(--g);border-color:var(--neon)}
+/* My player and new player stay a phone-wide panel in the middle of a big screen */
+@media (min-width:960px){
+.jpanel{height:min(100vh - 64px,800px);border-radius:24px 24px 24px 8px}.jpanel .ltp{top:14px}
+body[data-screen=newkid] #app{--col:460px}.nk{min-height:0;margin:max(32px,50vh - 400px) 0 0;border-radius:24px 24px 24px 8px;overflow:hidden}.nk .look{flex:none;height:400px}
+}
 /* Colour wheel */
-.cpk{margin-top:14px}
 .cpk-t{margin-bottom:14px}
 .cwh{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:0 auto;border-radius:50%;touch-action:none;cursor:crosshair}
 .cwh canvas{width:100%;height:100%;display:block;border-radius:50%}
@@ -818,11 +814,6 @@ body[data-screen=parent] .tabs{position:sticky;top:calc(8px + env(safe-area-inse
 .ages button{position:relative;isolation:isolate;height:52px;font-family:var(--disp);font-weight:700;font-size:26px;color:var(--mut);border-radius:12px 12px 12px 4px}
 .ages button[aria-pressed=true]{color:#fff}.ages .mv{box-shadow:0 0 14px rgba(176,107,255,.55)}
 /* ===== Setup: the first three goals, on the ready card ===== */
-.first3 .fg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.first3 .fg:first-child{border-top:0}
-.first3 .fa{height:70px;border-radius:10px 10px 10px 3px;overflow:hidden;background:#1d1240}
-.first3 b{display:block;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05}
-.first3 .fg span{font-size:14px;line-height:1.35;color:var(--mut);display:block;margin-top:2px}
 @media (min-width:960px){
 .wroot>.wend{grid-row:10}.wroot>.wsite{grid-row:11}
 }
@@ -2834,7 +2825,7 @@ function toast(m,undo,ms){clearTimeout(TOT);document.querySelectorAll('.toast').
 // the tab bar, or from below when they are a step further in. Bars and star counts start from the value last seen.
 const EASE='cubic-bezier(.2,.8,.2,1)';
 const TABPOS={trophies:0,home:1,parent:2};
-const DEPTH={welcome:0,pick:0,trophies:1,home:1,parent:1,auth:1,hello:2,pin:2,plan:2,checkin:2,premium:2,feedback:2,newkid:2,celebrate:3,checkout:3,paid:3};
+const DEPTH={welcome:0,pick:0,trophies:1,home:1,parent:1,auth:1,pin:2,plan:2,checkin:2,premium:2,feedback:2,newkid:2,celebrate:3,checkout:3,paid:3};
 let GOING=false;const SEEN={};
 const buzz=n=>{if(!RM()&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
 const mRects=()=>{const m={};if(!RM())document.querySelectorAll('#app [data-m]').forEach(el=>{const r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)m[el.dataset.m]=r});return m};
@@ -2884,7 +2875,7 @@ function stepBack(){const s=UI.screen;
  if($('.jsheet')){jClose();return}
  if(s==='ob')ACT.obback();else if(s==='plan')UI.plan?.goals?ACT.pback():go('home');else if(s==='checkin')ACT.ciback();else if(s==='celebrate')ACT.album();
  else if(s==='premium')ACT.parentBack();else if(s==='checkout')UI.coFrom==='ob'?ACT.obticket():go('premium');else if(s==='paid')UI.coFrom==='ob'?ACT.obdone():ACT.parentBack();
- else if(s==='feedback')ACT.fbback();else if(s==='auth')UI.pinReset?ACT.pinback():go('welcome');else if(s==='message')go('parent');else if(s==='newkid')UI.edit?go('parent'):ACT.back();else go('home')}
+ else if(s==='feedback')ACT.fbback();else if(s==='auth')UI.pinReset?ACT.pinback():go('welcome');else if(s==='message')go('parent');else if(s==='newkid')go('parent');else go('home')}
 addEventListener('popstate',()=>{if(PREVIEW||!INSIDE)return;INSIDE=false;if(ROOTS.includes(UI.screen)&&!$('.jsheet')){history.back();return}stepBack();holdBack()});
 function go(screen,extra={}){hush();const from=UI.screen,was=mRects();GOING=true;if(screen==='home'||screen==='trophies'){UI.bi=0;UI.alb=null}UI={...UI,confirm:null,...extra,screen};render();window.scrollTo(0,0);GOING=false;NY=0;enter(from,UI.screen,!!was.goal);mPlay(was)}
 const NEON=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2913,8 +2904,8 @@ const mkMe=k=>PREVIEW||k.demo||readLook(k.look)?'':'<button class="link mkme" da
 
 // ---------- Colour wheel ----------
 // One picker edits either the shirt colour or the number colour. The wheel sets hue (around) and strength (out from the
-// middle), the bar under it sets how dark, and the swatches are quick picks. It writes into a draft: UI in the player
-// form in Settings, JED in the jersey editor. Nothing re-renders while a finger is on the wheel. Only the previews change.
+// middle), the bar under it sets how dark, and the swatches are quick picks. It writes into JED, the
+// player being edited. Nothing re-renders while a finger is on the wheel. Only the previews change.
 const rgbHex=(r,g,b)=>'#'+[r,g,b].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');
 function hsv2hex(h,s,v){const f=n=>{const k=(n+h/60)%6;return (v-v*s*Math.max(0,Math.min(k,4-k,1)))*255};return rgbHex(f(5),f(3),f(1))}
 function hex2hsv(hex){const [r,g,b]=hexRGB(hex).map(x=>x/255);const mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);
@@ -2923,7 +2914,7 @@ const NUMC=['#f6f1e3','#0e1612','#e8c26a','#ffffff','#9b2c24','#1d3f8f','#6b3df0
 let PK=null;// {d:draft, hsv, el}
 const pkCol=d=>d.cmode==='num'?(d.numC||autoNum(d.kit)):d.kit;
 function pkHTML(d){const T=SPORT.t;const kw=T.kit[0].toUpperCase()+T.kit.slice(1);
- return `<div class="cpk" data-cpk><div class="tabs cpk-t" role="group" aria-label="Which colour">
+ return `<div class="cpk" data-cpk><div class="jseg cpk-t" role="group" aria-label="Which colour">
   <button type="button" data-act="pkmode" data-m="kit" aria-pressed="${d.cmode!=='num'}" class="${d.cmode!=='num'?'on':''}">${kw}</button>
   <button type="button" data-act="pkmode" data-m="num" aria-pressed="${d.cmode==='num'}" class="${d.cmode==='num'?'on':''}">Number</button></div>
   <div class="cwh" tabindex="0" role="slider" aria-label="Colour wheel. Left and right change the colour, up and down make it stronger or softer."><canvas width="400" height="400"></canvas><i class="cknob"></i></div>
@@ -2942,9 +2933,9 @@ function pkSync(){if(!PK)return;const {d,el,hsv}=PK;const c=pkCol(d);
  const bc=el.querySelector('.cbr canvas'),bx=bc.getContext('2d');for(let i=0;i<bc.width;i++){bx.fillStyle=hsv2hex(hsv.h,hsv.s,.08+.92*i/(bc.width-1));bx.fillRect(i,0,1,2)}
  const rg=el.querySelector('.cbr input');rg.value=Math.round(hsv.v*100);rg.setAttribute('aria-valuetext',`${Math.round(hsv.v*100)} percent bright`);
  const set=d.cmode==='num'?NUMC:KITS;el.querySelector('.cpk-sw').innerHTML=set.map(s=>`<button type="button" class="sw${s===c?' on':''}" style="background:${s}" data-act="pksw" data-c="${s}" aria-label="${d.cmode==='num'?'Number colour':SPORT.t.kitC} ${s}" aria-pressed="${s===c}"></button>`).join('');
- const num=d===UI?($('#num')?.value||10):d.num;document.querySelectorAll('[data-jprev],#app .mcard .kit').forEach(p=>{const z=+p.dataset.jprev||Math.round(p.offsetWidth*.72);p.innerHTML=shirt(d.kit,num,z,d.sport||SPORT.id,d.numC)});if(d===JED)jDraw()}
+ jDraw()}
 // Writes a colour into the draft without moving the wheel's own reading, so a grey or black never throws away the hue.
-function pkPut(c){const d=PK.d;if(d.cmode==='num')d.numC=c;else d.kit=c;pkSync()}
+function pkPut(c){const d=PK.d;jMark();if(d.cmode==='num')d.numC=c;else d.kit=c;pkSync();clearTimeout(JT);JT=setTimeout(jKeep,350)}
 function pkHSV(){const {h,s,v}=PK.hsv;pkPut(hsv2hex(h,s,v))}
 document.addEventListener('pointerdown',e=>{const w=e.target.closest('.cwh');if(!w||!PK)return;e.preventDefault();w.focus();
  const mv=ev=>{const b=w.getBoundingClientRect(),dx=ev.clientX-b.left-b.width/2,dy=ev.clientY-b.top-b.height/2;
@@ -2956,52 +2947,56 @@ document.addEventListener('keydown',e=>{const w=e.target.closest?.('.cwh');if(!w
  PK.hsv.h=(PK.hsv.h+m[0]+360)%360;PK.hsv.s=Math.max(0,Math.min(1,PK.hsv.s+m[1]));pkHSV()});
 document.addEventListener('input',e=>{if(!PK||!e.target.closest('.cbr'))return;PK.hsv.v=e.target.value/100;pkHSV()});
 
-// ---------- Jersey editor ----------
-// Tapping the player's shirt on their own screens opens this sheet, so the kid can change the number and both colours
-// without a grown-up's PIN. It slides up from the bottom, and under reduced motion it just appears.
-let JED=null;
-// The sheet has four tabs. The kid sees their whole player on top, and turns it round to see the number, which is on the back.
-const JTABS=()=>[['kit',SPORT.t.kit[0].toUpperCase()+SPORT.t.kit.slice(1)],['hair','Hair'],['eyes','Eyes'],['skin','Skin']];
+// ---------- My player ----------
+// The kid's mirror, opened from the shirt on their own screens and handed over when a new player is set up. The figure stands
+// still. Every choice is kept as it is made and Undo takes it back, so there is nothing to save.
+let JED=null,JT=0;
+const KITC=['#6b3df0','#1d3f8f','#3f8fd8','#0f7a4a','#d9361c','#d9661c','#e8c26a','#e9e6dd','#24212e','#d64a92'];
 const jLook=(part,i)=>{const n=JED.look.split('-');n[PARTS.indexOf(part)]=i;return n.join('-')};
 const jAt=part=>+JED.look.split('-')[PARTS.indexOf(part)];
 const jArt=(o,look)=>{const f=STAGE.portrait({...wearing(JED),look:look||JED.look},o);return `<svg viewBox="${vbOf(f.vb)}" aria-hidden="true">${f.art}</svg>`};
-const jTiles=(part,cls,o)=>`<div class="jopt ${cls}" role="group" aria-label="${{hair:'Hair type',eyes:'Eye type',skin:'Skin colour'}[part]}">${LOOKS[part].map((x,i)=>`<button type="button" data-act="jset" data-p="${part}" data-i="${i}" aria-pressed="${i===jAt(part)}"${part==='skin'?` class="bare" aria-label="${x[1]}"`:''}>${jArt(o,jLook(part,i))}${part==='skin'?'':x[1]}</button>`).join('')}</div>`;
-const jDots=(part,name,cls='')=>`<h3>${name}</h3><div class="jsw ${cls}" role="group" aria-label="${name}">${LOOKS[part].map((x,i)=>`<button type="button" class="sw" style="background:${x[0]}" data-act="jset" data-p="${part}" data-i="${i}" aria-label="${x[1]}" title="${x[1]}" aria-pressed="${i===jAt(part)}"></button>`).join('')}</div>`;
-function jBody(){const T=SPORT.t;
- if(JED.tab==='hair')return jTiles('hair','',{head:1})+jDots('hairC','Hair colour');
- if(JED.tab==='eyes')return jTiles('eyes','eyes',{head:1,eyes:1})+jDots('eyeC','Eye colour','six');
- if(JED.tab==='skin')return jTiles('skin','',{head:1});
- return `<label class="f" for="jnum" style="margin-top:0">${T.num}</label><div class="jnum"><button type="button" data-act="jstep" data-d="-1" aria-label="One less">${I('minus')}</button><input class="in" id="jnum" type="number" min="1" max="99" inputmode="numeric" value="${esc(JED.num)}"><button type="button" data-act="jstep" data-d="1" aria-label="One more">${I('plus')}</button></div>${pkHTML(JED)}`}
-function jDraw(){const e=$('.jfig');if(!e||!JED)return;e.innerHTML=jArt({rear:JED.rear});$('.jturn').textContent=JED.rear?'See the front':'See the back'}
-function jTab(tab){JED.tab=tab;JED.rear=false;PK=null;$('.jbody').innerHTML=jBody();document.querySelectorAll('.jtabs button').forEach(b=>{const on=b.dataset.t===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(tab==='kit')pkMount(JED);jDraw()}
-function jOpen(tab='kit'){const k=kid();if(!k||$('.jsheet'))return;JED={kit:k.kit,num:k.num,numC:k.numC||null,look:lookOf(k),sport:sportOf(k),cmode:'kit',from:document.activeElement};
+// The shirt with a name over the number. A long name gets smaller letters, so it always fits between the sleeves.
+const onShirt=(name,num,kit,sport,numC)=>`<div class="jer">${shirt(kit,num,330,sport,numC)}<div class="onb" style="color:${numC||autoNum(kit)};font-size:${Math.min(9.7,96/Math.max(1,name.length))}cqw">${esc(name)}</div></div>`;
+const jBtns=(items,cls,label)=>{const at=Math.max(0,items.findIndex(x=>x.on));return `<div class="tray ${cls}" role="group" aria-label="${label}">${items.map((x,i)=>`<button type="button" ${x.a} aria-pressed="${!!x.on}" tabindex="${i===at?0:-1}"${x.l?` aria-label="${x.l}"`:''}${x.c?` style="background:${x.c}"`:''}>${x.h||''}</button>`).join('')}</div>`};
+const jTiles=(part,label,o)=>jBtns(LOOKS[part].map((x,i)=>({a:`data-act="jset" data-p="${part}" data-i="${i}"`,on:i===jAt(part),l:x[1],h:jArt(o,jLook(part,i))})),'',label);
+const jDots=(part,label)=>jBtns(LOOKS[part].map((x,i)=>({a:`data-act="jset" data-p="${part}" data-i="${i}"`,on:i===jAt(part),l:x[1],c:x[0]})),'dots',label);
+function jBody(){const T=SPORT.t,p=JED.part;
+ if(p==='hair')return jTiles('hair','Hair type',{head:1})+jDots('hairC','Hair colour');
+ if(p==='eyes')return jTiles('eyes','Eye type',{head:1,eyes:1})+jDots('eyeC','Eye colour');
+ if(p==='skin')return jTiles('skin','Skin colour',{head:1});
+ if(JED.any)return `<div>${pkHTML(JED)}</div><button type="button" class="link" data-act="jany">Close the colour wheel</button>`;
+ const own=!KITC.includes(JED.kit);
+ return jBtns([...KITC.map(c=>({a:`data-act="jkit" data-c="${c}"`,on:c===JED.kit,l:T.kitC+' '+c,c})),{a:'data-act="jany"',on:own,l:'Any colour',c:own?JED.kit:''}],'dots',T.kitC).replace('data-act="jany"','data-act="jany" class="anyc"')
+  +jBtns(Array.from({length:99},(_,i)=>({a:`data-act="jnum" data-n="${i+1}"`,on:i+1===+JED.num,h:i+1})),'nums',T.num)}
+function jDraw(){const e=$('.jfig');if(!e||!JED)return;e.innerHTML=JED.part==='shirt'?onShirt(JED.name,JED.num,JED.kit,JED.sport,JED.numC):jArt({head:1});
+ const u=$('.jundo'),h=$('#jsh');u.hidden=!JED.was.length;h.hidden=!u.hidden}
+// Trays keep their place when a choice redraws them. A part that was just opened starts with the chosen one in the middle.
+function jShow(fresh){const b=$('.jbody'),at=fresh?[]:[...b.querySelectorAll('.tray')].map(x=>x.scrollLeft);PK=null;b.innerHTML=jBody();
+ b.querySelectorAll('.tray').forEach((x,i)=>{const e=x.querySelector('[aria-pressed=true]');x.scrollLeft=at[i]??(e?e.offsetLeft-x.offsetLeft-x.offsetWidth/2+e.offsetWidth/2:0)});
+ document.querySelectorAll('.jseg [data-act=jpart]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===JED.part));if($('.jbody [data-cpk]'))pkMount(JED);jDraw()}
+const jNow=()=>JSON.stringify([JED.look,JED.kit,JED.num,JED.numC]);
+// One step back for each choice. A drag on the colour wheel is many colours but one choice.
+function jMark(){if(JT)return;JED.was.push(jNow());if(JED.was.length>30)JED.was.shift()}
+function jKeep(){clearTimeout(JT);JT=0;const k=JED&&DB.kids.find(x=>x.id===JED.id);if(!k)return;JED.saved=true;Object.assign(k,{look:JED.look,kit:JED.kit,num:JED.num,numC:JED.numC||null});save()}
+function jPick(o,focus){if(JT)jKeep();const was=jNow();JED.was.push(was);Object.assign(JED,o);if(jNow()===was){JED.was.pop();return}if(JED.was.length>30)JED.was.shift();jKeep();jShow();$('.jbody '+focus)?.focus({preventScroll:true});buzz(8)}
+function jOpen(part='shirt',isNew){const k=kid();if(!k||$('.jsheet'))return;const form=UI.screen==='newkid';
+ JED={id:k.id,name:form?UI.nm||k.name:k.name,look:lookOf(k),kit:k.kit,num:k.num,numC:k.numC||null,sport:SPORT.id,part,isNew,cmode:'kit',was:[],from:document.activeElement};
  const s=document.createElement('div');s.className='jsheet';
- s.innerHTML=`<div class="jscrim" data-act="jclose"></div><div class="jpanel" role="dialog" aria-modal="true" aria-labelledby="jsh"><span class="jgrab" aria-hidden="true"></span>
-  <div class="jhead"><h2 id="jsh" tabindex="-1">My player</h2><div class="jfig"></div><button type="button" class="jturn" data-act="jturn"></button></div>
-  <div class="tabs jtabs" role="group" aria-label="What to change">${JTABS().map(([t,n])=>`<button type="button" data-act="jtab" data-t="${t}">${n}</button>`).join('')}</div>
-  <div class="jbody"></div>
-  <div class="jbtns"><button type="button" class="btn out" data-act="jclose">Cancel</button><button type="button" class="btn" data-act="jsave">Save my player</button></div></div>`;
- document.body.appendChild(s);document.body.classList.add('jlock');jTab(tab);if(!RM())s.classList.add('in');$('#jsh').focus()}
-// Pull the sheet down by its top edge to put it away. It follows the finger and springs back if you change your mind.
-let JD=null;
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.jgrab,.jhead')||e.target.closest('button'))return;JD={y:e.clientY,dy:0,v:0,t:performance.now(),id:e.pointerId,p:$('.jpanel')};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
-document.addEventListener('pointermove',e=>{if(!JD||e.pointerId!==JD.id)return;const dy=Math.max(0,e.clientY-JD.y),now=performance.now();JD.v=(dy-JD.dy)/Math.max(1,now-JD.t);JD.t=now;JD.dy=dy;if(RM())return;JD.p.style.animation='none';JD.p.style.transform=`translateY(${dy}px)`;$('.jscrim').style.opacity=Math.max(.2,1-dy/500)});
-function jdEnd(e){if(!JD||e.pointerId!==JD.id)return;const d=JD;JD=null;if(!d.p.isConnected||!d.dy)return;if(e.type!=='pointercancel'&&(d.dy>120||(d.v>.6&&d.dy>30))){jClose(d.dy);return}
- d.p.style.transform='';$('.jscrim').style.opacity='';if(!RM())d.p.animate([{transform:`translateY(${d.dy}px)`},{transform:'none'}],{duration:220,easing:EASE})}
-document.addEventListener('pointerup',jdEnd);document.addEventListener('pointercancel',jdEnd);
-// The saved shirt travels from the editor to its place on home.
+ s.innerHTML=`<div class="jpanel" role="dialog" aria-modal="true" aria-label="My player"><div class="look"><div class="ltp"><h2 id="jsh" tabindex="-1">${isNew?`Your turn, ${esc(k.name)}`:'<span class="sr">My player</span>'}</h2><button type="button" class="jundo" data-act="jundo" hidden>Undo</button><button type="button" data-act="jme">${form?'Done':"That's me"}</button></div><div class="jfig"></div></div>
+  <div class="jpan"><div class="jseg" role="group" aria-label="What to change">${[['hair','Hair'],['eyes','Eyes'],['skin','Skin'],['shirt',SPORT.t.kit[0].toUpperCase()+SPORT.t.kit.slice(1)]].map(([p,n])=>`<button type="button" data-act="jpart" data-p="${p}">${n}</button>`).join('')}</div><div class="jbody"></div></div></div>`;
+ document.body.appendChild(s);document.body.classList.add('jlock');jShow(true);if(!RM()&&!isNew)s.classList.add('up');$('#jsh').focus()}
+// The shirt travels from the editor to its place on home.
 function shirtHome(r){const to=$('.kit.ked');if(!r||!to||RM())return;const b=to.getBoundingClientRect();if(b.bottom<0)return;to.style.zIndex=2;to.animate([{transform:`translate(${r.left+r.width/2-b.left-b.width/2}px,${r.top+r.height/2-b.top-b.height/2}px) scale(${r.width/b.width})`},{transform:'none'}],{duration:420,easing:EASE}).onfinish=()=>to.style.zIndex=''}
-function jClose(dy){const s=$('.jsheet');if(!s)return;const back=JED?.from;JED=null;PK=$('#app [data-cpk]')?PK:null;document.body.classList.remove('jlock');
- if(RM()){s.remove()}else{s.classList.remove('in');if(dy>0){const p=s.querySelector('.jpanel');p.animate([{transform:`translateY(${dy}px)`},{transform:'translateY(100%)'}],{duration:220,easing:'ease-in',fill:'forwards'});s.querySelector('.jscrim').animate([{opacity:0}],{duration:220,fill:'forwards'})}else s.classList.add('out');s.style.pointerEvents='none';setTimeout(()=>s.remove(),215)}if(back&&document.contains(back))back.focus()}
-document.addEventListener('input',e=>{if(e.target.id!=='jnum'||!JED)return;const n=parseInt(e.target.value,10);if(n>=1&&n<=99){JED.num=n;JED.rear=true;pkSync()}});
-document.addEventListener('keydown',e=>{const s=$('.jsheet');if(!s)return;if(e.key==='Escape'){e.preventDefault();jClose();return}
- if(e.key==='Tab'){const f=[...s.querySelectorAll('button,input,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent);const a=f[0],z=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+function jClose(){const s=$('.jsheet');if(!s||!JED)return;if(JT)jKeep();const {from,saved,isNew,part}=JED,sel=from?.dataset?.act,f=$('.jfig .jer')?.getBoundingClientRect();JED=null;PK=null;document.body.classList.remove('jlock');
+ if(saved)Stats.track('player_saved',{sport:SPORT.id});
+ if(RM())s.remove();else{s.classList.remove('up');s.classList.add('out');s.style.pointerEvents='none';setTimeout(()=>s.remove(),195)}
+ if(isNew||saved)render();if(saved&&!isNew&&part==='shirt')shirtHome(f&&{left:f.left+f.width/2-32,top:f.top+f.height/2-32,width:64,height:64});if(sel)$(`#app [data-act="${sel}"]`)?.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{const s=$('.jsheet');if(!s||!JED)return;if(e.key==='Escape'){e.preventDefault();jClose();return}
+ const b=e.target.closest?.('.tray button'),to=b&&{ArrowRight:b.nextElementSibling,ArrowLeft:b.previousElementSibling}[e.key];if(to){e.preventDefault();to.focus();return}
+ if(e.key==='Tab'){const f=[...s.querySelectorAll('button,input,[tabindex="0"]')].filter(x=>!x.disabled&&x.tabIndex>=0&&x.offsetParent);const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===a||document.activeElement.id==='jsh')){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 const goalTags=g=>`${g.retry?'<span class="tag">Try again</span>':''}${g.custom?'<span class="tag">From grown-up</span>':''}${g.st>1?`<span class="tag">Step ${g.st} of ${maxStep(g.gid)}</span>`:''}`;
-// ---------- Player card ----------
 const pcNum=n=>`<span class="pc-num" aria-hidden="true">${+n||''}</span>`;
-const mcard=(k,o={})=>{const sub=[k.pos&&k.pos!=='Not sure yet'?k.pos:null,SPORT.n].filter(Boolean).join(' · ');
- return `<div class="mcard${o.big?' big':''}">${pcNum(k.num)}${kitBadge(k,o.big?72:60)}<div><b data-mc="name">${esc(k.name)||'Your player'}</b><span data-mc="sub">${esc(sub)}</span></div>${o.foil?'<span class="foil"></span>':''}</div>`};
 function foil(el){const f=el&&el.querySelector('.foil');if(!f||RM())return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 // A save is confirmed on the button that was pressed.
 function savedOn(b,t){if(!b||b.classList.contains('saved'))return;const was=b.innerHTML;b.classList.add('saved');b.innerHTML=I('check')+t;setTimeout(()=>{if(b.isConnected){b.classList.remove('saved');b.innerHTML=was}},1600)}
@@ -3368,33 +3363,18 @@ function vAuth(){const m=UI.auth;const f=UI.af||{};const up=m==='up';
 function aerr(msg){const e=$('#aerr');if(e){e.textContent=msg;e.hidden=false}else toast(msg)}
 function abusy(on,lbl){const b=$('#ago');if(!b)return;if(on){b.dataset.lbl=b.innerHTML;b.disabled=true;b.innerHTML='<span class="bw" aria-hidden="true"><i></i></span>';b.append(lbl)}else if(b.dataset.lbl){b.disabled=false;b.innerHTML=b.dataset.lbl}}
 
-const OB_STEPS=5;
-const obTot=()=>UI.ob.add?3:OB_STEPS,obIdx=()=>UI.ob.add?UI.ob.step-1:UI.ob.step;
-function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?(o.add?'New player · ':'')+'Card '+obIdx()+' of '+obTot():'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
+// The cards are 1 who you are, 2 the player, 5 the PIN and 7 the Season Ticket. The numbers are kept from when there were more
+// cards, so the usage stats still line up. Adding another player is card 2 alone.
+const OB_STEPS=5,obTot=()=>3,obIdx=()=>({1:1,2:2,5:3})[UI.ob.step]||3;
+function obCard(){const o=UI.ob;const st=o.step;const h=(t,sub)=>`<div class="lab" style="color:var(--gold)">${st<=OB_STEPS?'Card '+obIdx()+' of '+obTot():'All set'}</div><h2 class="oh">${t}</h2><p class="mut osub">${sub}</p>`;
  const next=(lbl,dis)=>`<div class="ofoot"><button class="btn" data-act="obnext" ${dis?'disabled':''}>${lbl} ${I('arrow')}</button></div>`;
  if(st===1)return h(`Hi${DB.account?.name?' '+esc(DB.account.name.split(' ')[0]):''}. How do you know the player?`,"We'll sign your messages this way.")+
   ['Mum','Dad','Guardian','Other family'].map(r=>`<button class="pick ${o.role===r?'on':''}" data-act="obrole" data-r="${r}"><b class="pname">${r}</b><span class="ck">${I('check')}</span></button>`).join('')+next('Continue',!o.role);
- if(st===2)return h(o.add?'Add another player':'Add your player','Their age decides which goals they get.')+kidFields(null,true)+next('Continue');
- if(st===3){const fo=o.focus||[];return h(`What should ${esc(o.kid.name)} work on?`,'Pick up to two. Goals in these skills come up more often.')+
-  CATS.map(c=>`<button class="pick slim ${fo.includes(c.id)?'on':''}" data-act="obfocus" data-c="${c.id}"><span><b class="pname">${c.name}</b><small>${FOCUS_SUB[c.id]}</small></span><span class="ck">${I('check')}</span></button>`).join('')+next(fo.length?'Continue':'Skip for now')}
- if(st===4)return h('Set a first reward',"Pick something they'd really want, and how many stars it takes.")+
-  `<label class="f" style="margin-top:0">Reward</label><input class="in" id="rn" maxlength="50" placeholder="e.g. Ice cream after training" value="${esc(o.rn||'')}">
-  <div class="chips" style="margin-top:10px">${['Ice cream after training','Extra game time',SPORT.t.ball,'Pick dinner'].map(v=>`<button class="chip" data-act="rsug" data-v="${v}">${v}</button>`).join('')}</div>
-  <label class="f">Unlocks at</label><div class="chips">${[20,30,50].map(n=>`<button class="chip ${(o.rs||30)===n?'on':''}" data-act="obrs" data-n="${n}">${n} stars</button>`).join('')}</div>
-  <p class="mut sm" style="margin:10px 0 0">About ${Math.round((o.rs||30)/9)} trainings or ${SPORT.t.match==='match'?'matches':'games'}.</p>
-  <label class="f" for="fm">Write ${esc(o.kid.name)} a first message</label><textarea class="in" id="fm" rows="2" maxlength="140" placeholder="It shows on their home screen. Leave it empty to send nothing.">${esc(o.fm||'')}</textarea>
-  <div class="ofoot"><button class="btn" data-act="obnext">Continue ${I('arrow')}</button><div class="center" style="margin-top:12px"><button class="link" data-act="obskip">Skip for now</button></div></div>`;
- if(st===5){const p=UI.pin;return h(p.first?'Confirm your PIN':'Create your PIN','So nobody gives themselves a new reward.')+
+
+ if(st===5){const p=UI.pin;return h(p.first?'Confirm your PIN':'Create your PIN','It keeps rewards and settings on your side of the app.')+
   `${pinDots(p)}
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="digit" data-d="${n}">${n}</button>`).join('')}<span></span><button data-act="digit" data-d="0">0</button><button class="t" data-act="del" aria-label="Delete">${I('back')}</button></div>`}
- if(st===7)return obTicket();
- const k=kid();return `${mcard(k,{big:true,foil:true})}<div class="center"><div class="lab" style="color:var(--gold);margin-top:6px">All set</div><h2 class="oh" style="font-size:40px">${esc(k.name)}'s card is ready.</h2>
-  <p class="mut osub" style="max-width:30ch;margin-left:auto;margin-right:auto">${obOffer()?'One more card for you, then hand':'Hand'} the phone to ${esc(k.name)} to set these for the next training or ${SPORT.t.match}.</p></div>
-  ${firstThree(k)}
-  <div class="ofoot">${obOffer()?`<button class="btn" data-act="obnext">Continue ${I('arrow')}</button>`:`<button class="btn gold" data-act="obdone">Hand it to ${esc(k.name)} ${I('arrow')}</button>`}<div class="gap"></div><button class="btn out" data-act="obanother">${I('plus')} Add another player</button></div>`}
-// The ready card shows the grown-up the real first three goals, chosen for this player's age and skills. The player gets the same three.
-function firstThree(k){if(!k.firstPicks)return '';const fo=(k.focus||[]).map(c=>CAT[c]?.name).filter(Boolean);
- return `<p class="mut sm" style="margin:4px 0 2px">First up, picked for age ${k.age}${fo.length?` with extra ${esc(fo.join(' and ').toLowerCase())}`:''}:</p><div class="first3">${k.firstPicks.map(g=>`<div class="fg"><div class="fa"${tapPlay('Play '+goalName(g))}>${dia(g,k,{deco:true,near:true})}</div><div><b>${esc(goalName(g))}</b><span>${esc(dot(g.t))}</span></div></div>`).join('')}</div>`}
+ return obTicket()}
 const obOffer=()=>!UI.ob.add&&!isPremium();
 // The Season Ticket is drawn as a ticket: who it admits on top, the price on a stub that tears off on the way to checkout.
 function ticket(k,rows){const iv=UI.iv||'year';
@@ -3409,11 +3389,11 @@ function obTicket(){const k=kid();
   <p class="mut osub">Free covers ${esc(k.name)}, with one reward at a time. With a Season Ticket you can add more players, line up rewards and see progress by skill. ${esc(k.name)} never sees prices or this card.</p>
   ${ticket(k,[['Players','Any'],['Rewards at once','Any'],['Goals you write','Yes'],['Progress by skill','Yes']])}
   <div class="ofoot"><button class="btn gold" data-act="checkout" data-from="ob">Continue to checkout</button><div class="gap"></div><button class="btn out" data-act="obdone">Use the free plan</button></div>`}
-function vOb(){const st=UI.ob.step;const ghosts=st>OB_STEPS?0:Math.max(0,Math.min(2,obTot()-obIdx()));
- return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st===6||(UI.ob.resumed&&st===5&&!UI.pin.first)?'hidden':'visible'}">${I('back')}</button>
+function vOb(){const st=UI.ob.step;if(st===2)return vJoin();const ghosts=st>OB_STEPS?0:Math.max(0,Math.min(2,obTot()-obIdx()));
+ return `<div class="obwrap">${PITCH}<div class="obhead"><button data-act="obback" aria-label="Back" style="color:var(--cream);visibility:${st===7||(UI.ob.resumed&&st===5&&!UI.pin.first)?'hidden':'visible'}">${I('back')}</button>
  <div class="steps-bar">${Array.from({length:obTot()},(_,i)=>`<i class="${i<(st>OB_STEPS?99:obIdx())?'on':''}"></i>`).join('')}</div></div>
  <div class="deck">${ghosts>1?'<div class="ghost g2"></div>':''}${ghosts>0?'<div class="ghost g1"></div>':''}<div class="ocard" id="ocard">${obCard()}</div></div>
- <p class="hint">${UI.ob.resumed&&st===5?'':st===1?'Swipe the card to move back and forth':st<=OB_STEPS?'Swipe left to continue, right to go back':st===7?'You can buy it later in the grown-ups area':''}</p></div>`}
+ <p class="hint">${UI.ob.resumed&&st===5?'':st===1?'Swipe left to continue':st<=OB_STEPS?'Swipe right to go back':st===7?'You can buy it later in the grown-ups area':''}</p></div>`}
 // ---------- Card deck motion ----------
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
@@ -3422,7 +3402,7 @@ function obAnim(dir){const deck=$('.deck');const old=$('#ocard');
  Object.assign(ghost.style,{position:'absolute',left:(r.left-dr.left)+'px',top:(r.top-dr.top)+'px',width:r.width+'px',height:r.height+'px',zIndex:5,pointerEvents:'none',margin:0});
  const from=old.style.transform||'none';
  render();window.scrollTo(0,0);
- const nd=$('.deck');nd.appendChild(ghost);const card=$('#ocard');
+ const nd=$('.deck');if(!nd)return;nd.appendChild(ghost);const card=$('#ocard');
  const outT=dir>0?'translateX(-130%) rotate(-14deg)':'translateX(130%) rotate(14deg)';
  if(dir>0){ghost.animate([{transform:from,opacity:1},{transform:outT,opacity:.6}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>ghost.remove();
   card.animate([{transform:'translateY(22px) scale(.94)',opacity:.4},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.9,.3,1.15)'})}
@@ -3448,21 +3428,21 @@ function vPick(){return `<div class="top">${PITCH}<div class="lab blab">${BADGE(
  ${DB.kids.map(k=>{const l=level(k.stars);return `<button class="k" data-act="pick" data-id="${k.id}"><span data-m="kit${k.id}">${kitBadge(k,52)}</span><div><b style="font-size:17px">${esc(k.name)}</b><div class="mut sm">Level ${l.n} · ${l.title} · ${k.stars} stars</div></div></button>`}).join('')}
  </div><button class="btn out" data-act="addkid">Add another player</button>`}
 
-function vNewKid(){const e=UI.edit?kid():null;const fo=UI.focus??(e?.focus||[]);
- return `<div class="top">${PITCH}<div class="lab">${e?'Edit':'New player'}</div><h1 style="margin-top:6px">${e?esc(e.name):'Make your player card'}</h1>${e?'':'<p>A grown-up can help with this part.</p>'}</div>
- ${kidFields(e)}${e?`<div class="card"><h2>Focus skills</h2><p class="mut sm" style="margin:-4px 0 12px">Up to two. Goals in these skills come up more often.</p><div class="chips">${CATS.map(c=>`<button class="chip ${fo.includes(c.id)?'on':''}" data-act="efocus" data-c="${c.id}">${c.name}</button>`).join('')}</div></div>`:''}
- <button class="btn" data-act="savekid">${e?'Save changes':"Let's go"}</button><div class="gap"></div>
- <button class="btn out" data-act="${e?'parentBack':'back'}">Cancel</button>`}
-function kidFields(e,bare){const kit=UI.kit||(e?e.kit:KITS[0]);const num=UI.num??(e?e.num:10);const T=SPORT.t;
- const numC=UI.numC!==undefined?UI.numC:(e?.numC||null);UI.kit=kit;UI.numC=numC;
- const nm=UI.nm??(e?e.name:''),pos=UI.pos??(e?e.pos:'');
- return `<div class="${bare?'':'card'}">${mcard({name:nm,num,kit,numC,pos,sport:SPORT.id})}
- <label class="f">Colours</label>${pkHTML(UI)}
- <label class="f">${T.num}</label><input class="in" id="num" type="number" min="1" max="99" inputmode="numeric" value="${esc(num)}">
- <label class="f">Player name</label><input class="in" id="nm" maxlength="20" placeholder="e.g. Tomás" value="${esc(UI.nm??(e?e.name:''))}">
- <label class="f">Age</label><select class="in" id="age">${[5,6,7,8,9,10,11,12].map(a=>`<option ${(UI.age??(e?e.age:8))==a?'selected':''}>${a}</option>`).join('')}</select>
- <label class="f">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${(UI.pos??(e?e.pos:''))===p?'selected':''}>${p}</option>`).join('')}</select>
- <label class="f">Sport</label><div class="chips" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button class="chip ${x===SPORT?'on':''}" data-act="ksport" data-v="${x.id}" aria-pressed="${x===SPORT}">${x.n}</button>`).join('')}</div></div>`}
+// A grown-up types a name and it lands on a shirt. The same picture tops the profile in Settings.
+const nkReady=()=>!!(UI.nm||'').trim()&&!!UI.age;
+const nkName=add=>`<label class="sr" for="nm">Player's name</label><input class="nmi" id="nm" maxlength="20" autocomplete="off" placeholder="${add?"Who's joining?":"Who's playing?"}" value="${esc(UI.nm||'')}">`;
+const nkAge=()=>`<div><p class="flab">Age</p><div class="ages" role="group" aria-label="Age">${[5,6,7,8,9,10,11,12].map(a=>`<button type="button" data-act="nkage" data-a="${a}" aria-pressed="${+UI.age===a}">${a}</button>`).join('')}</div></div>`;
+const nkSport=()=>`<div class="jseg" role="group" aria-label="Sport">${Object.values(SPORTS).map(x=>`<button type="button" data-act="ksport" data-v="${x.id}" aria-pressed="${x===SPORT}">${x.n}</button>`).join('')}</div>`;
+const nkGo=()=>{const n=(UI.nm||'').trim();return UI.ob.add?(n?`Hand ${esc(n)} the phone`:'Hand over the phone'):'Continue'};
+function vJoin(){const add=UI.ob.add;
+ return `<div class="nk"><h1 class="sr">${add?'Add another player':'Add your player'}</h1><div class="look"><div class="ltp"><button type="button" data-act="obback" aria-label="Back">${I('back')}</button>${add?'':`<div class="steps-bar">${[1,2,3].map(i=>`<i class="${i<=2?'on':''}"></i>`).join('')}</div><span style="width:44px"></span>`}</div>${onShirt((UI.nm||'').trim(),10,KIT0,SPORT.id)}</div>
+ <div class="jpan">${nkName(add)}${nkAge()}${nkSport()}<button class="btn" id="nkgo" data-act="obnext" ${nkReady()?'':'disabled'}>${nkGo()}</button></div></div>`}
+function vNewKid(){const k=kid(),fo=UI.focus??(k.focus||[]),pos=UI.pos??k.pos;UI.nm??=k.name;UI.age??=k.age;
+ return `<div class="nk edit"><h1 class="sr">${esc(k.name)}'s profile</h1><div class="look"><div class="ltp"><button type="button" data-act="parentBack">Cancel</button><button type="button" data-act="looks">Change the look</button></div>${onShirt(UI.nm.trim(),k.num,k.kit,SPORT.id,k.numC)}</div>
+ <div class="jpan">${nkName()}${nkAge()}${nkSport()}
+ <div><label class="flab" for="pos" style="display:block">Favourite position</label><select class="in" id="pos">${POSITIONS.map(p=>`<option ${pos===p?'selected':''}>${p}</option>`).join('')}</select></div>
+ <div><p class="flab">Focus skills, up to two. Goals in these come up more often.</p><div class="chips">${CATS.map(c=>`<button class="chip ${fo.includes(c.id)?'on':''}" data-act="efocus" data-c="${c.id}" aria-pressed="${fo.includes(c.id)}">${c.name}</button>`).join('')}</div></div>
+ <button class="btn" data-act="savekid">Save changes</button></div></div>`}
 
 // This week against the week before: the player measured against their own past, never against other players.
 function weekStrip(k,st){if(!k.sessions.length)return '';const now=Date.now();
@@ -4055,7 +4035,7 @@ function weekTop(k,pm){const w=proud(k,pm),nm=esc(k.name),day=d=>new Date(d).toL
  const talk=sent?`<div class="said on"><p>${esc(sent.text)}</p><span role="status">${sent.seen?`${nm} said thanks`:`${nm} hasn't seen this yet`}</span></div>
   <div class="row between"><button class="link" data-act="write">Write another</button>${sent.seen?'':`<button class="link" data-act="unsend" data-id="${sent.id}">Take it back</button>`}</div>`
  :`<button class="btn" data-act="write">${w?`Tell ${nm} you saw it`:`Write to ${nm}`}</button>`;
- if(!w)return `<div class="card proud"><h2>${nm} hasn't checked in yet.</h2><p class="mut">The first thing to be proud of lands here after the next training or ${SPORT.t.match}.</p>${talk}</div>`;
+ if(!w)return `<div class="card proud"><h2>${nm} hasn't checked in yet.</h2><p class="mut">The first thing to be proud of lands here after the next training or ${SPORT.t.match}.</p>${talk}</div>${openRewards(k)?'':`<div class="card"><h2>Give the stars a point</h2><p class="mut">Pick something ${nm} would really want, and how many stars it takes.</p><button class="btn out" data-act="ptab" data-t="rewards">Set a first reward</button></div>`}`;
  const was=w.was&&w.was.t[0],hard=['not','almost'].map(r=>w.s.goals.find(g=>g.result===r&&g!==w.g)).find(Boolean),q=hard||w.g,found=findGoal(k,q.gid),tip=found&&atStep(found,q.st||1).tip;
  const more=w.up.filter(x=>x.g.gid!==w.g.gid).slice(0,3),D=(n,i)=>UI.trail?`style="animation:pop .24s ${120+n*140+i*110}ms cubic-bezier(.2,.9,.3,1.3) backwards"`:'';
  return `<div class="card proud"><h2>${proudLine(k,w)}</h2><p class="pthen">${was?`${pip(was.r)}${RESULTS[was.r].n} on ${day(was.d)}<u></u>${pip('did')}Now`:`${pip(w.g.result)}${RESULTS[w.g.result].n}`}</p>${talk}</div>
@@ -4199,13 +4179,6 @@ function vPaid(){const p=DB.plan||{};
    .map(([i,a,b],j)=>`<div class="row" style="padding:10px 0;${j?'border-top:1px solid var(--line)':''}"><div><b>${a}</b><div class="sm mut">${b}</div></div></div>`).join('')}</div>
  ${UI.coFrom==='ob'&&kid()?`<button class="btn gold" data-act="obdone">Hand it to ${esc(kid().name)} ${I('arrow')}</button>`:`<button class="btn" data-act="parentBack">Back to grown-ups</button>`}`}
 // First screen after the grown-up hands the phone over. Everything before this talks to the parent.
-function vHello(){const k=kid();const r=(k.rewards||[]).filter(x=>!x.given).sort((a,b)=>a.stars-b.stars)[0];
- return `<div class="cele hello"><div class="pop" style="display:inline-block">${kitBadge(k,120,true)}</div>
- <div><button class="link mkme" data-act="looks">${readLook(k.look)?'Change my player':'Make your player'}</button></div>
- <h1>Your turn, ${esc(k.name)}.</h1>
- <p class="mut" style="margin:0 auto 22px;max-width:30ch">Before every training or ${SPORT.t.match} you get three goals to try. Afterwards, say how each one went and collect your stars.</p></div>
- ${r?`<section class="hfirst"><div class="lab" style="color:var(--gold)">Your first reward</div><h2>${esc(r.name)}</h2><div class="bar"><i style="width:0%"></i></div><p class="mut sm" style="margin:0 0 12px">0 of ${r.stars} stars. One session can earn you up to 12.</p></section>`:''}
- <button class="btn gold" data-act="plan">Get my first goals ${I('arrow')}</button><div class="gap"></div><button class="btn out" data-act="nav" data-s="home">Look around first</button>`}
 const lockRow=(text,why)=>`<div class="locked">${I('lock')}<span style="flex:1">${text}</span><button class="link" data-act="premium" data-why="${why}">See the Season Ticket</button></div>`;
 
 // Which sport the screen speaks: the sport being set up in a form, the homepage choice before sign-in, otherwise the current player's.
@@ -4222,17 +4195,16 @@ function sportLink(){if(PREVIEW||!location.protocol.startsWith('http'))return;co
  setMeta('og:image:alt',bb?'A floodlit court with the ball through the hoop and three gold stars. Three things to try at every game.':'A floodlit pitch with the ball in the net and three gold stars over the goal. Three things to try at every match.')}
 function render(){const was=GOING?null:mRects(),mt=GOING?null:mtRects(),ps=UI.screen==='parent'&&PREVSCR==='parent';
  if(!DB.account&&!['auth','welcome','feedback'].includes(UI.screen))UI.screen='welcome';
- else if(DB.account&&!DB.kids.length&&!['newkid','ob','auth','feedback'].includes(UI.screen))UI.screen='welcome';
+ else if(DB.account&&!DB.kids.length&&!['ob','auth','feedback'].includes(UI.screen))UI.screen='welcome';
  else if(DB.account&&DB.kids.length&&!kid()&&!['newkid','pick','ob'].includes(UI.screen))UI.screen='pick';
  if(!UI.screen)UI.screen='home';
  if(ticketGate())return;
  UI.trail=UI.screen==='parent'&&PREVSCR!=='parent'&&!RM();
- const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,promised:vPromised,drill:vDrill,yell:vYell,auth:vAuth,ob:vOb,hello:vHello,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
- useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();saidGrow();if($('#app [data-cpk]'))pkMount(UI);else if(!JED)PK=null;PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
+ const v={welcome:vWelcome,pick:vPick,newkid:vNewKid,home:vHome,plan:vPlan,checkin:vCheckin,celebrate:vCelebrate,trophies:vTrophies,pin:vPin,parent:vParent,message:vMessage,promised:vPromised,drill:vDrill,yell:vYell,auth:vAuth,ob:vOb,premium:vPremium,checkout:vCheckout,paid:vPaid,feedback:vFeedback}[UI.screen]||vHome;
+ useSport(sportNow());sportLink();document.body.dataset.screen=UI.screen;$('#app').innerHTML=v();saidGrow();PREVSCR=UI.screen;Stats.screen();Stats.ask();markGlitch();wArm();
  if(UI.screen==='celebrate')celPlay();
  if(UI.screen==='parent')document.querySelectorAll('.pbody>.card').forEach((c,i)=>{if(i)c.dataset.mt='c'+(UI.ptab||'progress')+(c.querySelector('h2')?.textContent||i)});
  barsPlay();holdBack();if(was)mPlay(was);if(mt)mtPlay(mt,ps);if(GOING)document.body.classList.remove('navdown');
- if(UI.screen==='ob'&&UI.ob?.step===6&&!UI.ob.printed){UI.ob.printed=true;setTimeout(()=>foil($('#ocard .mcard')),440)}
 }
 
 // ---------- Actions ----------
@@ -4255,26 +4227,26 @@ function finishSession(k){
 // Anyone who already has a Season Ticket, paid or on the house, skips it.
 function ticketGate(){const due=DB.ticketDue;if(!due||!DB.account||DB.account.demo||PREVIEW)return false;
  const k=DB.kids.find(x=>x.id===due);
- if(!k||isPremium()){delete DB.ticketDue;saveLocal();Cloud.push(true);if(UI.screen==='ob'&&UI.ob?.step===7)UI.ob.step=6;return false}
+ if(!k||isPremium()){delete DB.ticketDue;saveLocal();Cloud.push(true);if(UI.screen==='ob'&&UI.ob?.step===7){ACT.obdone();return true}return false}
  if(['ob','checkout','paid','premium','auth','welcome'].includes(UI.screen)&&(UI.screen!=='ob'||UI.ob))return false;
  resumeTicket();return true}
 function resumeTicket(){const k=DB.kids.find(x=>x.id===DB.ticketDue)||kid();if(!k){go('home');return}DB.cur=k.id;saveLocal();
  const step=DB.pin?7:5;
- go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,focus:k.focus||[],kidId:k.id,kid:{name:k.name,age:k.age,pos:k.pos,num:k.num,kit:k.kit,numC:k.numC||null,sport:sportOf(k)}},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
-function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null,focus:[]},kit:null,numC:undefined,num:null,nm:null,age:WA.age,pos:null,pin:{mode:'set',v:'',first:null,next:'ob'}})}
+ go('ob',{sport:sportOf(k),ob:{step,resumed:true,role:DB.account?.role||null,kidId:k.id},pin:{mode:'set',v:'',first:null,next:'ob'},coFrom:null})}
+function startOb(){go('ob',{sport:DB.sport||'football',ob:{step:1,role:DB.account?.role||null},nm:null,age:WA.age,pin:{mode:'set',v:'',first:null,next:'ob'}})}
+// After the player and the PIN, a free grown-up sees the Season Ticket once. Then the phone goes to the kid.
+function obLast(){if(obOffer()){UI.ob.step=7;obAnim(1)}else ACT.obdone()}
 const readNext=()=>({type:UI.nx?.type||kid().next?.type||'train',date:$('#ndate')?.value||'',time:$('#ntime')?.value||''});
 const readPlanTime=()=>{const t=$('#ptime');if(t&&UI.plan&&t.value)UI.plan.time=t.value};
-const keepForm=()=>({nm:$('#nm').value,age:$('#age').value,pos:$('#pos').value,num:$('#num').value});
+const keepForm=()=>({nm:$('#nm').value,...($('#pos')?{pos:$('#pos').value}:{})});
 const ACT={
  nav:d=>{if(d.s==='parent'){go('pin',{pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'parent'}});return}go(d.s)},
  back:()=>go(DB.kids.length?(kid()?'home':'pick'):'welcome'),
- newkid:()=>go('newkid',{sport:DB.sport||'football',edit:false,kit:null,numC:undefined,num:null,nm:null,age:null,pos:null}),
- editkid:()=>go('newkid',{sport:sportOf(kid()),edit:true,kit:null,numC:undefined,num:null,nm:null,age:null,pos:null,focus:null}),
+ editkid:()=>go('newkid',{sport:sportOf(kid()),nm:null,age:null,pos:null,focus:null}),
  efocus:d=>{const fo=[...(UI.focus??(kid().focus||[]))];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}Object.assign(UI,keepForm(),{focus:fo});render()},
  addkid:()=>{if(!canAddKid()){if(['parent','ob','premium'].includes(UI.screen))go('premium',{why:'kids'});else go('pin',{why:'kids',pin:{mode:DB.pin?'enter':'set',v:'',first:null,next:'premium'}});return}
-  go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,role:DB.account?.role||'',focus:[],from:UI.screen==='pick'?'pick':'parent'},kit:null,numC:undefined,num:null,nm:null,age:null,pos:null})},
+  go('ob',{sport:kid()?sportOf(kid()):(DB.sport||'football'),ob:{step:2,add:true,from:UI.screen==='pick'?'pick':'parent'},nm:null,age:null})},
  pkid:d=>{DB.cur=d.id;save();UI.confirm=null;UI.nx=null;render();window.scrollTo(0,0)},
- obanother:()=>{if(!canAddKid()){go('premium',{why:'kids'});return}const role=UI.ob.role;Object.assign(UI,{kit:null,numC:undefined,num:null,nm:null,age:null,pos:null,sport:sportOf(kid())});UI.ob={step:2,add:true,role,focus:[],from:'home'};obAnim(1)},
  parentBack:()=>go('parent'),
  fb:d=>go('feedback',{fb:{from:d.from,kind:'bug',msg:'',email:DB.account?.demo?'':(DB.account?.email||''),sent:false}}),
  fbkind:d=>{fbKeep();UI.fb.kind=d.k;render();$('#fbm')?.focus()},
@@ -4286,24 +4258,23 @@ const ACT={
  fbcopy:async()=>{const f=UI.fb;try{await navigator.clipboard.writeText(f.msg.trim());toast('Message copied');Stats.track('feedback_copied',{kind:f.kind})}catch{toast('Copy did not work. Select the text and copy it.')}},
  fbback:()=>{const from=UI.fb?.from;if(from==='site'){go('welcome');requestAnimationFrame(()=>$('.wsite')?.scrollIntoView())}else go('parent',{ptab:'settings'})},
  jersey:()=>{jOpen();Stats.track('player_editor_opened',{tab:'kit',from:UI.screen})},
- looks:()=>{jOpen('hair');Stats.track('player_editor_opened',{tab:'looks',from:UI.screen})},
- jtab:d=>{if(JED)jTab(d.t)},
- jturn:()=>{if(!JED)return;JED.rear=!JED.rear;jDraw()},
- jset:d=>{if(!JED)return;JED.look=jLook(d.p,+d.i);JED.rear=false;const p=$('.jpanel'),y=p.scrollTop;$('.jbody').innerHTML=jBody();p.scrollTop=y;jDraw();$(`.jbody [data-p=${d.p}][data-i="${+d.i}"]`)?.focus({preventScroll:true});buzz(8)},
- jclose:()=>jClose(),
- jstep:d=>{if(!JED)return;JED.num=Math.max(1,Math.min(99,(+JED.num||10)+ +d.d));$('#jnum').value=JED.num;JED.rear=true;pkSync()},
- jsave:()=>{const k=kid();if(!k||!JED)return;const n=parseInt($('#jnum')?$('#jnum').value:JED.num,10);if(!(n>=1&&n<=99)){toast('Pick a number from 1 to 99');return}
-  Object.assign(k,{kit:JED.kit,num:n,numC:JED.numC||null,look:JED.look});const f=$('.jfig')?.getBoundingClientRect(),r=f&&{left:f.left+f.width/2-32,top:f.top+f.height/2-32,width:64,height:64};save();jClose();render();buzz(12);shirtHome(r);Stats.track('player_saved',{sport:sportOf(k)})},
+ looks:()=>{if(UI.screen==='newkid')Object.assign(UI,keepForm());jOpen('hair');Stats.track('player_editor_opened',{tab:'looks',from:UI.screen})},
+ jpart:d=>{if(!JED)return;if(JT)jKeep();JED.part=d.p;JED.any=false;jShow(true)},
+ jset:d=>{if(JED)jPick({look:jLook(d.p,+d.i)},`[data-p=${d.p}][data-i="${+d.i}"]`)},
+ // A number colour the kid picked goes back to automatic when it would disappear on the new shirt.
+ jkit:d=>{if(!JED)return;const [a,b]=[lumOf(d.c),lumOf(JED.numC||autoNum(d.c))].sort((x,y)=>y-x);jPick({kit:d.c,numC:(a+.05)/(b+.05)<1.8?null:JED.numC},`[data-c="${d.c}"]`)},
+ jnum:d=>{if(JED)jPick({num:+d.n},`[data-n="${+d.n}"]`)},
+ jany:()=>{if(!JED)return;if(JT)jKeep();JED.any=!JED.any;jShow(true);$(JED.any?'.cwh':'.anyc')?.focus({preventScroll:true})},
+ jundo:()=>{if(!JED)return;if(JT)jKeep();const w=JED.was.pop();if(!w)return;[JED.look,JED.kit,JED.num,JED.numC]=JSON.parse(w);jKeep();jShow(true);(JED.was.length?$('.jundo'):$('#jsh')).focus()},
+ // A new player goes straight on to the first three goals.
+ jme:()=>{if(!JED)return;const n=JED.isNew;if(JT||UI.screen!=='newkid')jKeep();jClose();buzz(12);if(n)ACT.plan()},
  pkmode:d=>{if(!PK)return;PK.d.cmode=d.m;PK.hsv=hex2hsv(pkCol(PK.d));pkSync()},
  pksw:d=>{if(!PK)return;PK.hsv=hex2hsv(d.c);pkPut(d.c)},
- ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render()},
+ ksport:d=>{Object.assign(UI,keepForm(),{sport:d.v});render();$(`[data-act=ksport][data-v=${d.v}]`)?.focus()},
+ nkage:d=>{Object.assign(UI,keepForm(),{age:+d.a});render();$(`[data-act=nkage][data-a="${d.a}"]`)?.focus()},
  wsport:d=>{if(DB.sport===d.v||(!DB.sport&&d.v==='football'))return;DB.sport=d.v;save();Stats.track('sport_switched',{sport:d.v});render();const h=$('.whero h1');if(h&&NEON())glitch(h)},
  savekid:()=>{const name=$('#nm').value.trim();if(!name){fieldErr('nm','Add a name first.');return}
-  const n=Math.max(1,Math.min(99,parseInt($('#num').value,10)||10));
-  const f={name,age:+$('#age').value,pos:$('#pos').value,num:n,kit:UI.kit||(UI.edit?kid().kit:KITS[0]),numC:UI.numC||null,sport:UI.sport||'football'};
-  if(UI.edit){Object.assign(kid(),f,{focus:UI.focus??(kid().focus||[])});save();toast('Saved');go('parent');return}
-  const k={id:uid(),...f,stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,notes:[],active:null,created:Date.now()};
-  DB.kids.push(k);DB.cur=k.id;save();go('home')},
+  Object.assign(kid(),{name,age:+UI.age,pos:$('#pos').value,sport:UI.sport||'football',focus:UI.focus??(kid().focus||[])});save();toast('Saved');go('parent')},
  pick:d=>{DB.cur=d.id;save();go('home')},
  swto:d=>{const i=DB.kids.indexOf(kid()),j=DB.kids.findIndex(x=>x.id===d.id);if(j<0||j===i)return;swGo(d.id,j>i?1:-1,true)},
  switch:()=>{DB.cur=null;save();go('pick')},
@@ -4349,7 +4320,7 @@ const ACT={
   if(p.v.length<4)return;
   if(p.mode==='enter'){if(p.v===DB.pin)pinYes(()=>go(p.next,{ptab:UI.ptab||'progress'}));else pinNo('Wrong PIN, try again');return}
   if(!p.first){pinYes(()=>{p.first=p.v;p.v='';if(UI.screen==='ob')obAnim(1);else render()});return}
-  if(p.first===p.v)pinYes(()=>{DB.pin=p.v;save();if(p.next==='ob'){UI.ob.step=6;obAnim(1);return}toast('PIN saved');go(p.next,{ptab:'progress'})});
+  if(p.first===p.v)pinYes(()=>{DB.pin=p.v;save();if(p.next==='ob'){obLast();return}toast('PIN saved');go(p.next,{ptab:'progress'})});
   else{p.first=null;pinNo("PINs didn't match. Start again.")}},
  del:()=>{const p=UI.pin;if(p.busy)return;p.v=p.v.slice(0,-1);pinSync()},
  lockp:()=>go('home'),
@@ -4410,30 +4381,19 @@ const ACT={
  sso:async d=>{Stats.track('sso_started',{provider:d.p});try{await Cloud.sso(d.p)}catch(e){aerr(e.message)}},
  setpw:async()=>{const pw=$('#ap').value;if(pw.length<8){aerr('Use at least 8 characters for the password.');return}
   abusy(true,'Saving');try{await Cloud.newPassword(pw);toast('Password changed');go(DB.kids.length?(kid()?'home':'pick'):'welcome')}catch(e){abusy(false);aerr(e.message)}},
- obback:()=>{const o=UI.ob;if(o.resumed&&o.step===5&&!UI.pin.first){snapBack($('#ocard'));return}if(o.step===1){go('auth');return}if(o.step===7){o.step=6;obAnim(-1);return}if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
-  if(o.step===3&&o.kid){Object.assign(UI,{nm:o.kid.name,age:o.kid.age,pos:o.kid.pos,num:o.kid.num,kit:o.kid.kit,numC:o.kid.numC})}o.step--;obAnim(-1)},
+ obback:()=>{const o=UI.ob;if(o.resumed&&o.step===5&&!UI.pin.first){snapBack($('#ocard'));return}if(o.step===1){go('auth');return}if(o.step===7)return;if(o.add&&o.step===2){if(o.from==='parent')go('parent');else go(kid()?'home':'pick');return}if(o.step===5&&UI.pin.first){UI.pin={...UI.pin,first:null,v:'',err:null};obAnim(-1);return}
+  o.step=o.step===5?2:1;obAnim(-1)},
  obrole:d=>{const n=UI.ob.role!==d.r;UI.ob.role=d.r;render();if(n)tickDraw('.pick.on')},
- obfocus:d=>{const fo=UI.ob.focus=UI.ob.focus||[];const i=fo.indexOf(d.c);if(i>=0)fo.splice(i,1);else{if(fo.length>=2)fo.shift();fo.push(d.c)}render();if(i<0)tickDraw(`[data-c="${d.c}"]`)},
- obrs:d=>{UI.ob.rn=$('#rn').value;UI.ob.fm=$('#fm').value;UI.ob.rs=+d.n;render()},
- obskip:()=>{UI.ob.rn='';UI.ob.skipR=true;ACT.obnext()},
  obnext:()=>{const o=UI.ob;
-  if(o.step===6){if(obOffer()){o.step=7;obAnim(1)}else ACT.obdone();return}
-  if(o.step===1){if(!o.role){toast('Pick one to continue');return}DB.account.role=o.role;save()}
-  if(o.step===2){const name=$('#nm').value.trim();if(!name){fieldErr('nm','Add a name first.');return}
-   o.kid={name,age:+$('#age').value,pos:$('#pos').value,num:Math.max(1,Math.min(99,parseInt($('#num').value,10)||10)),kit:UI.kit||KITS[0],numC:UI.numC||null,sport:UI.sport||'football'}}
-  if(o.step===4)o.fm=$('#fm').value.trim();
-  if(o.step===4&&!o.skipR){o.rn=$('#rn').value.trim()}
-  if(o.step===4){const k={id:o.kidId||uid(),...o.kid,focus:o.focus||[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,notes:[],active:null,created:Date.now()};
-   if(o.rn)k.rewards.push({id:uid(),name:o.rn,stars:o.rs||30,given:false});
-   if(o.fm)addNote(k,o.role||'',o.fm);
-   useSport(k.sport);k.firstPicks=suggest(k,'any',keepsGoal(k));
-   DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
-   Stats.track('player_created',{sport:k.sport,has_reward:!!o.rn,focus_skills:k.focus.length,adding_player:!!o.add,players:DB.kids.length});
-   if(DB.pin){o.step=6;obAnim(1);return}
-   UI.pin={mode:'set',v:'',first:null,next:'ob'}}
-  o.skipR=false;o.step++;obAnim(1)},
+  if(o.step===1){if(!o.role){toast('Pick one to continue');return}DB.account.role=o.role;save();o.step=2;obAnim(1);return}
+  if(o.step!==2)return;Object.assign(UI,keepForm());if(!nkReady())return;
+  const k={id:o.kidId||uid(),name:UI.nm.trim(),age:+UI.age,pos:'Not sure yet',num:10,kit:KIT0,numC:null,sport:UI.sport||'football',focus:[],stars:0,sessions:[],badges:{},rewards:[],customGoals:[],note:null,notes:[],active:null,created:Date.now()};
+  DB.kids=DB.kids.filter(x=>x.id!==o.kidId);o.kidId=k.id;DB.kids.push(k);DB.cur=k.id;if(!o.add)DB.ticketDue=k.id;save();
+  Stats.track('player_created',{sport:k.sport,adding_player:!!o.add,players:DB.kids.length});
+  if(o.add||DB.pin){obLast();return}
+  UI.pin={mode:'set',v:'',first:null,next:'ob'};o.step=5;obAnim(1)},
  obticket:()=>{if(UI.ob)go('ob');else resumeTicket()},
- obdone:()=>{Stats.track('onboarding_completed',{plan:isPremium()?'season_ticket':'free'});if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go(kid()?'hello':'home',{coFrom:null})},
+ obdone:()=>{Stats.track('onboarding_completed',{plan:isPremium()?'season_ticket':'free'});if(DB.ticketDue){delete DB.ticketDue;saveLocal();Cloud.push(true)}go('home',{coFrom:null});if(kid())jOpen('hair',true)},
  signout:async()=>{let cloud;try{cloud=await Auth.signOut()}catch(e){toast(e.message);return}Stats.track('signed_out');Stats.forget();
   if(cloud){DB={pin:null,kids:[],cur:null};saveLocal();go('welcome');toast('Signed out. Your players are saved to your account.');return}
   DB.cur=null;saveLocal();go('welcome');toast('Signed out. Your players stay on this phone.')},
@@ -4478,13 +4438,8 @@ const ACT={
 };
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{if(e.target.id==='ptime'&&UI.plan)UI.plan.time=e.target.value});
-// The mini card in the player form follows the name, number and position as they are typed.
-function mcLive(){const c=$('.mcard');if(!c)return;const nm=$('#nm'),num=$('#num'),pos=$('#pos');
- if(nm)c.querySelector('[data-mc="name"]').textContent=nm.value.trim()||'Your player';
- if(num){const n=Math.max(0,Math.min(99,parseInt(num.value,10)||0));c.querySelector('.pc-num').textContent=n||'';const t=c.querySelector('.kit text');if(t){t.textContent=n||'';t.setAttribute('font-size',String(n).length>1?6.2:7)}}
- if(pos){const v=pos.value;c.querySelector('[data-mc="sub"]').textContent=[v&&v!=='Not sure yet'?v:null,SPORT.n].filter(Boolean).join(' · ')}}
-document.addEventListener('input',e=>{if(['nm','num'].includes(e.target.id))mcLive()});
-document.addEventListener('change',e=>{if(e.target.id==='pos')mcLive()});
+// The name goes on the shirt as it is typed.
+document.addEventListener('input',e=>{if(e.target.id!=='nm'||!$('.nk'))return;UI.nm=e.target.value;$('.nk .jer').outerHTML=UI.screen==='ob'?onShirt(UI.nm.trim(),10,KIT0,SPORT.id):onShirt(UI.nm.trim(),kid().num,kid().kit,SPORT.id,kid().numC);const b=$('#nkgo');if(b){b.disabled=!nkReady();b.textContent=nkGo()}});
 // The countdown's words change once a minute or so. Only the text is swapped, nothing animates. When the session starts, home re-renders.
 setInterval(()=>{if(document.hidden||UI.screen!=='home')return;const k=kid();if(!k)return;
  for(const el of document.querySelectorAll('[data-cd]')){const c=countdown(+el.dataset.cd,el.dataset.ty,k.age);if(!c){render();return}el.innerHTML=cdHTML(c)}

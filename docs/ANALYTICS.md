@@ -45,8 +45,8 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `sso_started` | Continue with Google or Apple | `provider` |
 | `signup_email_sent` | Sign-up needs the email confirmed | |
 | `signed_up`, `signed_in` | Account created or signed in | `cloud` |
-| `onboarding_step_viewed` | Each onboarding card | `step`, `adding_player` |
-| `player_created` | Onboarding saves a player | `sport`, `has_reward`, `focus_skills`, `adding_player`, `players` |
+| `onboarding_step_viewed` | Each onboarding card: 1 who you are, 2 the player, 5 the PIN, 7 the Season Ticket. Cards 3, 4 and 6 are gone, and the numbers were kept so older stats still line up | `step`, `adding_player` |
+| `player_created` | Onboarding saves a player | `sport`, `adding_player`, `players` |
 | `paywall_viewed` | Season Ticket card or screen shown | `reason` (onboarding, kids, rewards, goals, reports, settings) |
 | `plan_interval_selected` | Monthly or Yearly tapped | `interval` |
 | `checkout_started` | Continue to checkout | `interval`, `mode` (stripe or test), `from` |
@@ -64,7 +64,7 @@ Every screen change is a `$pageview` with a `screen` property, and the screen is
 | `landing_try_answered` | A goal answered in the try-it card on the landing page | `goal` (1 to 3), `answer`, `all_answered` |
 | `landing_try_again`, `landing_shot` | Try it again, or the ball shot on the landing pitch or court | `sport` on `landing_shot` |
 | `landing_age_picked`, `landing_more_goals` | An age picked, or more sample goals asked for, on the landing page | `age`, `times` |
-| `player_editor_opened`, `player_saved` | My player: the jersey and looks editor opened or saved | `tab`, `from`, `sport` |
+| `player_editor_opened`, `player_saved` | My player opened, and closed with something changed. Every choice is kept as it is made, so there is no save button | `tab`, `from`, `sport` |
 | `album_opened`, `album_page_turned` | My season opened from a celebration, or an older session opened in it | `from` |
 | `goal_animation_played` | A goal's animation played | `where` (board, album, landing, setup, warmup or checkin) |
 | `goal_read_aloud` | Read it to me on the goal board. The button is hidden for now, so nothing is sent | |
