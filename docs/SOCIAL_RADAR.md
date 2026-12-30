@@ -119,14 +119,16 @@ It stops with an error if words don't fit, or if there's a dash or an emoji in t
 
 ### The look
 
-**No kids, drawn or real.** The owner asked for something more premium than the app's players. Every picture is one real object, lit like a night match, with a dark space above it for the words.
+**No kids, drawn or photographed.** The owner asked for something more premium than the app's players. Every picture is one real object, lit like a night match, with a dark space above it for the words.
 
 - **Objects** set the scene: `night-ball`, `goal-ahead`, `in-the-net`, `court-ball`, `hoop`, `sandals`, `seat`, `seat-belt`, `hallway`.
-- **The tactics table** explains a move. Violet counters are the kid's team, cream is the other team, and gold is the run or the pass: `table-shoulder`, `table-chase`, `table-hands`, `table-mates`, `table-call`, `table-coach`, and the move `dribble`.
+- **The tactics table** explains a move, with painted table football players on round bases, which was the owner's idea. Violet is the kid's team, cream is the other team, the coach wears a dark tracksuit, and gold is the run or the pass: `table-shoulder`, `table-chase`, `table-hands`, `table-mates`, `table-call`, `table-coach`, and the move `dribble`.
+- **The court** is the same for basketball: `court-call`, `court-mates`, `court-shot`. Basketball players always wear sleeveless jerseys, never a football shirt, and stand on wood.
+- The figures are toys, never portraits. No crests, numbers, real club kits, or a likeness of a real player.
 
 In a Story the words sit lower, so `seat`, `seat-belt`, `hallway`, `hoop` and `goal-ahead` get in their way.
 
-Use a picture once in a post, and never open two posts in a week with the same one. When none fits, make a new one in `social/shots/scenes.py`: it takes about a minute to render, and each one is a short function. Keep the subject in the lower half, and look at it full size before using it.
+Use a picture once in a post, and never open two posts in a week with the same one. A new scene is `player(x, y, side, pose=...)`, or `hooper(...)` for basketball, and a new pose is one line in `POSES`. When none fits, make a new one in `social/shots/scenes.py`: it takes about a minute to render, and each one is a short function. Keep the subject in the lower half, and look at it full size before using it.
 
 ```sh
 uv venv -p 3.13 /tmp/bl && uv pip install -p /tmp/bl/bin/python bpy==5.3.1 numpy
