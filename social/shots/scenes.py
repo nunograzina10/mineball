@@ -197,10 +197,10 @@ def world(color=(.010, .006, .030), power=1):
 
 
 # ---------- the table: a pitch in slate, with table football players ----------
-def table(ball=(0, 0), path=None):
+def table(ball=(0, 0), path=None, spot=None):  # spot draws the box in front of a goal instead of the centre circle
     m, nt, b = mat('Slate', (.030, .018, .085), .55); n = tex(nt, 'Noise', 9, Detail=8.0); bump(nt, b, n.outputs['Fac'], .18, .03)
     mesh('Table', [(-80, -60, 0), (80, -60, 0), (400, 700, 0), (-400, 700, 0)], [(0, 1, 2, 3)], m, False)
-    for p in (arc(0, 0, 9), [(-60, 0), (60, 0)], arc(0, 0, .35, n=30), [(-20, 60), (-20, 34), (20, 34), (20, 60)]): 
+    for p in ((arc(*spot, .30, n=30), arc(*spot, .14, n=30), [(-60, 7), (60, 7)], [(-11, 7), (-11, 2.2), (11, 2.2), (11, 7)]) if spot else (arc(0, 0, 9), [(-60, 0), (60, 0)], arc(0, 0, .35, n=30), [(-20, 60), (-20, 34), (20, 34), (20, 60)])): 
         q = [];  # corners need close points either side, so the line keeps its width
         for a, c in zip(p, p[1:]): q += [tuple(np.array(a) + (np.array(c) - np.array(a)) * t) for t in (.001, .999)]
         for i in range(0, len(q) if len(p) < 10 else 0, 2): stripe(q[i:i + 2], .16)
@@ -218,6 +218,7 @@ POSES = {  # knee, foot, elbow and hand on the left (x < 0), then on the right
     'point': [(-.27, -.05, .92), (-.31, 0, .16), (-.64, .06, 2.16), (-.76, -.10, 1.72), (.27, -.03, .92), (.31, .04, .16), (.66, -.34, 2.36), (.74, -.84, 2.40)],
     'shoot': [(-.25, -.10, .94), (-.27, 0, .16), (-.50, -.30, 2.74), (-.24, -.34, 3.42), (.25, -.10, .94), (.27, 0, .16), (.50, -.30, 2.74), (.24, -.34, 3.42)],
     'bounce': [(-.26, -.12, .92), (-.30, -.06, .16), (-.64, .10, 2.14), (-.70, -.14, 1.74), (.27, .02, .92), (.31, .12, .16), (.62, -.26, 2.06), (.70, -.74, 1.98)],
+    'save': [(-.34, -.10, .98), (-.46, 0, .16), (-.88, -.10, 2.56), (-1.30, -.20, 2.86), (.34, -.10, .98), (.46, 0, .16), (.88, -.10, 2.56), (1.30, -.20, 2.86)],
     'reach': [(-.25, -.03, .92), (-.27, 0, .16), (-.66, .02, 2.16), (-.80, -.10, 1.72), (.25, -.03, .92), (.27, 0, .16), (.58, -.44, 2.18), (.50, -1.02, 2.12)],
 }
 
@@ -450,6 +451,31 @@ def table_call():
 @shot
 def table_coach():
     table(); player(-1.9, -.8, 'us', 1.15, face=.9, look=.2, who=1); player(1.15, -.2, 'coach', 1.9, face=-.6, pose='stand', who=3); table_light(); camera((-2.4, -19, 9.6), (.3, .8, 2.9), 50, 3.0, (0, -1.8, .5), 0.13)
+
+
+def toy_goal(y=7, w=8, h=5, d=3):
+    # The small goal that stands on the tactics table.
+    m = mat('Post', (.85, .84, .9), .25, coat=.8)[0]; tube([(-w, y, 0), (-w, y, h), (w, y, h), (w, y, 0)], .17, m); n = mat('Net', (.42, .40, .52), .6)[0]
+    for i in np.linspace(-w, w, 29): tube([(i, y, h), (i, y + d * .5, h * .94), (i, y + d, 0)], .018, n)
+    for j in np.linspace(0, 1, 11): tube([(-w, y + d - d * .5 * j, h * .94 * j), (w, y + d - d * .5 * j, h * .94 * j)], .018, n)
+
+
+@shot
+def penalty():
+    # One against one, before the run-up.
+    table(spot=(.5, -2.2)); toy_goal(); player(.9, 5.4, 'them', 1.5, pose='save', who=3); football((.5, -2.2, .66), (.4, .2, .3), r=.66, wet=False); player(-2.2, -4.6, 'us', 1.5, face=2.6, who=1); table_light(); camera((-5, -23, 12), (0, 1.5, 3.2), 43, 4, (0, -2, .5), .205)
+
+
+@shot
+def penalty_side():
+    # The corner is chosen, and the ball hasn't moved yet.
+    table(spot=(.6, -3.6)); toy_goal(); player(1.2, 5.4, 'them', 1.5, pose='save', who=3); football((.6, -3.6, .66), (.9, .4, .2), r=.66, wet=False); dashes(smooth([(-.1, -2.6), (-3.4, 2.2), (-6.4, 7.6)], 42)); table_light(); camera((2.4, -23, 12), (-1, 1.5, 3.2), 43, 4, (0, -1, .5), .205)
+
+
+@shot
+def penalty_spot():
+    grass(y=(-8, 90), line=lambda x, y: np.hypot(x, (y - 1) * .8) < 2.5); football((0, 1, 1.05), (.9, .5, .3)); goal(62, 24, 17); world((.012, .007, .036)); light((-20, 52, 40), (0, 56, 0), 16000, 8)
+    light((-13, 18, 15), (0, 1, 1), 7000, 3); light((12, 10, 9), (0, 1, 1), 2400, 4, (.55, .42, 1)); light((-5, -12, 10), (0, 1, 1), 1100, 7, (.85, .8, 1)); camera((1.6, -13, 6.4), (0, 4, 4.0), 48, 2.0, (0, .6, 1.3))
 
 
 # The same players for basketball: sleeveless jerseys, on a wooden court.
