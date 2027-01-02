@@ -38,9 +38,9 @@ function same(a: string, b: string) {
 // Buffer said no, so nothing was posted. Any other error leaves that open.
 class Refused extends Error {}
 
-async function buffer(key: string, query: string, variables: Record<string, unknown> = {}) {
+async function buffer(key: string, query: string, variables: Record<string, unknown> = {}, wait = 25000) {
   const r = await fetch(BUFFER, {
-    method: "POST", signal: AbortSignal.timeout(25000),
+    method: "POST", signal: AbortSignal.timeout(wait),
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({ query, variables }),
   });
@@ -83,13 +83,44 @@ async function send(key: string, p: Post, channelId: string) {
   try {
     const { createPost: r } = await buffer(key,
       "mutation Post($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } } }",
-      { input: postInput(p, channelId) });
+      { input: postInput(p, channelId) }, 45000);
     change = r?.post?.id ? { buffer_id: r.post.id } : { status: "failed", error: r?.message || "Buffer refused the post." };
   } catch (e) {
-    // After a timeout the post may still be out. It's never sent again by itself.
+    // After a timeout the post may still be out. It's never sent again by itself, and find() looks for it.
     change = e instanceof Refused ? { status: "failed", error: e.message } : { status: "unsure", error: "Buffer didn't answer. Check the account before posting it again." };
   }
   await must(db.from("social_posts").update(change).eq("id", p.id));
+}
+
+// Buffer can take a post and answer too late. This looks for those in its own list, and only reads.
+type Listed = { id: string; text: string | null; createdAt: string; channelId: string };
+export function match(p: Post, channelId: string, listed: Listed[], taken: Set<string>) {
+  const at = Date.parse(p.sent_at), words = (t: string | null) => (t || "").replace(/\s+/g, " ").trim();
+  return listed.find((b) => {
+    const late = Date.parse(b.createdAt) - at;
+    return b.channelId === channelId && !taken.has(b.id) && late > -6e4 && late < 6e5 && words(b.text) === (p.format === "story" ? "" : words(p.caption));
+  });
+}
+
+async function find(key: string, channels: Channels, posts: Post[]) {
+  const { account } = await buffer(key, "query { account { organizations { id } } }"), listed: Listed[] = [];
+  const oldest = Math.min(...posts.map((p) => Date.parse(p.sent_at)));
+  let all = true;
+  for (const o of account.organizations) {
+    const { posts: r } = await buffer(key, "query Recent($input: PostsInput!) { posts(first: 50, input: $input) { pageInfo { hasNextPage } edges { node { id text createdAt channelId } } } }",
+      { input: { organizationId: o.id, sort: [{ field: "createdAt", direction: "desc" }], filter: { channelIds: Object.values(channels).map((c) => c.id) } } });
+    const got = (r?.edges || []).map((e: { node: Listed }) => e.node) as Listed[];
+    listed.push(...got);
+    if (!r || (r.pageInfo.hasNextPage && !got.some((b) => Date.parse(b.createdAt) < oldest))) all = false;
+  }
+  console.log(`find: ${posts.length} in doubt, ${listed.length} in Buffer's list, newest ${listed[0]?.createdAt}, oldest ${listed.at(-1)?.createdAt}`);
+  const known = await must(db.from("social_posts").select("buffer_id").not("buffer_id", "is", null)) as { buffer_id: string }[], taken = new Set(known.map((k) => k.buffer_id));
+  for (const p of posts) {
+    const b = channels[p.platform] && match(p, channels[p.platform].id, listed, taken);
+    if (b) { taken.add(b.id); p.buffer_id = b.id; }
+    const change = b ? { buffer_id: b.id } : all && channels[p.platform] && Date.now() - Date.parse(p.sent_at) > 12e5 ? { status: "failed", error: "Buffer never got it, so it didn't go out." } : null;
+    if (change) await must(db.from("social_posts").update(change).eq("id", p.id).eq("status", "unsure"));
+  }
 }
 
 // Asks about many posts in one request, because Buffer counts requests.
@@ -128,7 +159,10 @@ async function tick(key: string) {
   const due = await must(db.rpc("social_claim", { p_platforms: Object.keys(channels) })) as Post[];
   for (const p of due) await send(key, p, channels[p.platform].id);
 
-  const waiting = await must(db.from("social_posts").select("*").eq("status", "sending").not("buffer_id", "is", null).gt("sent_at", new Date(Date.now() - 864e5).toISOString())) as Post[];
+  const lost = await must(db.from("social_posts").select("*").eq("status", "unsure").is("buffer_id", null).gt("sent_at", new Date(Date.now() - 3 * 864e5).toISOString())) as Post[];
+  if (lost.length) await find(key, channels, lost).catch((e) => console.error("find: " + (e as Error).message));
+
+  const waiting = await must(db.from("social_posts").select("*").in("status", ["sending", "unsure"]).not("buffer_id", "is", null).gt("sent_at", new Date(Date.now() - 3 * 864e5).toISOString())) as Post[];
   const counted = await must(db.from("social_posts").select("*").eq("status", "live").not("buffer_id", "is", null)
     .gt("sent_at", new Date(Date.now() - 30 * 864e5).toISOString()).lt("metrics_at", new Date(Date.now() - 72e6).toISOString())) as Post[];
   const ask = [...waiting, ...counted];
