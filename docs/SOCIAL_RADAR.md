@@ -11,7 +11,7 @@ Every morning the radar looks at what people in football, basketball and kids' s
 | Posting | [supabase/functions/social](../supabase/functions/social/index.ts) | Woken every 5 minutes. Sends due posts to Buffer and collects links and results |
 | Page | `dashboard/social.js` | Shows the plan. Edit, hold, skip, post by hand, pause, connect Buffer |
 
-- A post is taken once, so it can't go out twice. If Buffer's answer is lost, the post is marked "Needs a look" and never sent again by itself.
+- A post is taken once, so it can't go out twice. If Buffer's answer is lost, the post is marked "Needs a look" and never sent again by itself. The next runs look for it in Buffer's own list and mark it live, or say that it never went out.
 - A post more than 2 hours late isn't sent. A line about tonight's match is wrong tomorrow.
 - The `social` bucket is public, because Buffer has to fetch the files. Nothing private goes in it.
 
