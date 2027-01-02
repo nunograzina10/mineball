@@ -121,8 +121,8 @@ It stops with an error if words don't fit, or if there's a dash or an emoji in t
 
 **No kids, drawn or photographed.** The owner asked for something more premium than the app's players. Every picture is one real object, lit like a night match, with a dark space above it for the words.
 
-- **Objects** set the scene: `night-ball`, `goal-ahead`, `in-the-net`, `court-ball`, `hoop`, `sandals`, `seat`, `seat-belt`, `hallway`.
-- **The tactics table** explains a move, with painted table football players on round bases, which was the owner's idea. Violet is the kid's team, cream is the other team, the coach wears a dark tracksuit, and gold is the run or the pass: `table-shoulder`, `table-chase`, `table-hands`, `table-mates`, `table-call`, `table-coach`, and the move `dribble`.
+- **Objects** set the scene: `night-ball`, `penalty-spot`, `goal-ahead`, `in-the-net`, `court-ball`, `hoop`, `sandals`, `seat`, `seat-belt`, `hallway`.
+- **The tactics table** explains a move, with painted table football players on round bases, which was the owner's idea. Violet is the kid's team, cream is the other team, the coach wears a dark tracksuit, and gold is the run or the pass: `table-shoulder`, `table-chase`, `table-hands`, `table-mates`, `table-call`, `table-coach`, `penalty`, `penalty-side`, and the move `dribble`.
 - **The court** is the same for basketball: `court-call`, `court-mates`, `court-shot`. Basketball players always wear sleeveless jerseys, never a football shirt, and stand on wood.
 - The figures are toys, never portraits. No crests, numbers, real club kits, or a likeness of a real player.
 
